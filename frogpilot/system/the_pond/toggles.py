@@ -235,8 +235,10 @@ class Context:
     else:
       self.level, _ = frogpilot_settings.first_open(params)
 
+    self.always_on_lateral_lkas_button_forced = False
     self.can_disable_openpilot_long = True
     self.can_map_gears = True
+    self.can_use_always_on_lateral_lkas_button = True
     self.can_use_dsu_bypass = False
     self.can_use_pedal = False
     self.can_use_sdsu = False
@@ -263,10 +265,10 @@ class Context:
     self.is_hkg_can_fd = True
     self.is_honda_nidec = False
     self.is_subaru = False
+    self.is_tesla = False
     self.is_torque_car = False
     self.is_toyota = True
     self.is_volt = True
-    self.lkas_allowed_for_aol = False
     self.openpilot_longitudinal_control_disabled = False
 
     self.friction = 0.0
@@ -306,8 +308,10 @@ class Context:
     self.car_fingerprint = car_params["carFingerprint"]
     self.is_torque_car = torque is not None
 
+    self.always_on_lateral_lkas_button_forced = frogpilot_toggles.always_on_lateral_lkas_button_forced
     self.can_disable_openpilot_long = frogpilot_toggles.can_disable_openpilot_long
     self.can_map_gears = frogpilot_toggles.can_map_gears
+    self.can_use_always_on_lateral_lkas_button = frogpilot_toggles.can_use_always_on_lateral_lkas_button
     self.can_use_dsu_bypass = frogpilot_toggles.can_use_dsu_bypass
     self.has_auto_tune = frogpilot_toggles.has_auto_tune
     self.has_bsm = car_params["enableBsm"]
@@ -330,9 +334,9 @@ class Context:
     self.is_hkg_can_fd = self.is_hkg and len(safety_configs) > 0 and safety_configs[-1]["safetyModel"] == "hyundaiCanfd"
     self.is_honda_nidec = frogpilot_toggles.is_honda_nidec
     self.is_subaru = car_make == "subaru"
+    self.is_tesla = car_make == "tesla"
     self.is_toyota = car_make == "toyota"
     self.is_volt = car_params["carFingerprint"] == "CHEVROLET_VOLT"
-    self.lkas_allowed_for_aol = frogpilot_toggles.lkas_allowed_for_aol
 
     if self.is_torque_car:
       self.friction = torque["friction"]

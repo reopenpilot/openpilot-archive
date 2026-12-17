@@ -12,18 +12,18 @@ from openpilot.common.conversions import Conversions as CV
 from openpilot.common.params import Params
 from openpilot.selfdrive.car import gen_empty_fingerprint
 from openpilot.selfdrive.car.gm.values import CC_ONLY_CAR, GMFlags
-from openpilot.selfdrive.car.hyundai.values import HyundaiFrogPilotFlags
+from openpilot.selfdrive.car.hyundai.values import CANFD_CAR, HyundaiFrogPilotFlags
 from openpilot.selfdrive.car.interfaces import CarInterfaceBase
 from openpilot.selfdrive.car.mock.interface import CarInterface as MockCarInterface
 from openpilot.selfdrive.car.mock.values import CAR as MOCK
-from openpilot.selfdrive.car.toyota.values import ToyotaFlags, ToyotaFrogPilotFlags
+from openpilot.selfdrive.car.toyota.values import CAR as TOYOTA, UNSUPPORTED_DSU_CAR, ToyotaFlags, ToyotaFrogPilotFlags
 from openpilot.selfdrive.controls.lib.desire_helper import LANE_CHANGE_SPEED_MIN
 from openpilot.selfdrive.controls.lib.drive_helpers import MAX_LATERAL_ACCEL_NO_ROLL
 from openpilot.selfdrive.locationd import torqued
 from openpilot.selfdrive.modeld.constants import ModelConstants
 from openpilot.system.hardware.power_monitoring import VBATT_PAUSE_CHARGING
 from openpilot.system.version import get_build_metadata
-from panda import ALTERNATIVE_EXPERIENCE, Panda
+from panda import Panda
 
 from openpilot.frogpilot.common import frogpilot_paths, frogpilot_utilities
 
@@ -65,21 +65,26 @@ UPDATE_CLEANUP_RATIO = 0.93               # How long git's cleanup after an upda
 UPDATE_COPY_AVERAGE_WEIGHT = 0.3          # Share of the way each update's copy time moves the remembered average copy time toward it
 UPDATE_COPY_SECONDS = 22                  # Seconds an update's copy takes until a device's first update measures its own, measured on a C3
 UPDATE_PROGRESS_INTERVAL = 0.1            # Seconds between update progress checks; the shown percent climbs at most 1% per check so it counts up smoothly
+VOLKSWAGEN_MAIN_PRESS_FRAMES = 5          # GRA_ACC_01 frames (33 Hz) in the startup cruise main press, about 150 ms like a driver's; the panda blocks the rest once main reads off
+VOLKSWAGEN_TSK_START_TIME = 1.0           # Seconds after TSK_06 reads its start-up state (1) that a main off reading still counts as start-up; seen up to 0.36 s
 
 ACTION_DELAY_MODELS = {"cd210-model", "pop-model"}
 CAR_MAKE_NAMES = {"GMC": "GMC", "SEAT": "SEAT", "SKODA": "Škoda"}
 CLASSIC_MODEL_VERSIONS = {"v1", "v2", "v3", "v4"}
+CRUISE_MAIN_OFF_AT_START_BRANDS = {"chrysler"}
+CRUISE_MAIN_OFF_AT_START_CARS = set(CANFD_CAR) | (set(TOYOTA) - UNSUPPORTED_DSU_CAR)
 CURRENT_SPEED_STOP_MODELS = {"cd210-model", "pop-model"}
 DISTANCE_BUTTON_BRANDS = {"chrysler", "ford", "gm", "honda", "hyundai", "mazda", "nissan", "volkswagen"}
-LKAS_BUTTON_BRANDS = {"chrysler", "ford", "gm", "honda", "mazda", "nissan", "subaru"}
-LKAS_STATUS_BRANDS = {"mazda", "nissan", "subaru"}
+LKAS_BUTTON_BRANDS = {"chrysler", "ford", "honda", "mazda", "nissan"}
+LKAS_STATUS_BRANDS = {"mazda", "nissan"}
 MAP_GEARS_BRANDS = {"gm", "toyota"}
 MIN_STABLE_DELAY_MODELS = {"cd210-model"}
 THNEED_MODEL_VERSIONS = CLASSIC_MODEL_VERSIONS | {"v5", "v6"}
 
-DEFAULT_MODEL = "dark-souls"
-DEFAULT_MODEL_NAME = "Dark Souls (Default) 👀📡"
-DEFAULT_MODEL_VERSION = "v9"
+COMBINED_MODEL_VERSION = "v10"
+DEFAULT_MODEL = "crumbly-cheddar-model"
+DEFAULT_MODEL_NAME = "Crumbly Cheddar Model (Default) 👀📡"
+DEFAULT_MODEL_VERSION = "v10"
 
 MAP_MATCH_MAX_AGE_NS = 2_000_000_000
 
@@ -352,6 +357,7 @@ EXCLUDED_KEYS = {
   "RandomizedModel",
   "SecOCKey",
   "SecOCKeys",
+  "StatsMoveAckedId",
   "ThePondPairing",
   "UpdaterAvailableBranches"
 }
@@ -1226,6 +1232,11 @@ THEME_SLOTS = {
   "sounds": ("disengage", "engage", "prompt", "prompt_distracted", "refuse", "startup", "warning_immediate", "warning_soft")
 }
 
+TINYGRAD_COMBINED_FILES = [
+  ("driving_metadata.pkl", "metadata"),
+  ("driving_tinygrad.pkl", "model"),
+]
+
 TINYGRAD_FILES = [
   ("driving_policy_metadata.pkl", "policy metadata"),
   ("driving_policy_tinygrad.pkl", "policy model"),
@@ -1757,7 +1768,6 @@ class FrogPilotVariables:
     selected_car_model = params.get("CarModel", encoding="utf-8")
     toggle.force_fingerprint = self.get_value("ForceFingerprint", condition=bool(selected_car_model))
 
-    toggle.always_on_lateral_set = bool(CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.ALWAYS_ON_LATERAL)
     toggle.car_make = CP.carName
     toggle.car_model = selected_car_model if toggle.force_fingerprint else CP.carFingerprint
     toggle.can_disable_openpilot_long = frogpilot_utilities.can_disable_openpilot_long(CP, FPCP)
@@ -1786,10 +1796,9 @@ class FrogPilotVariables:
     steerRatio = CP.steerRatio
     stopAccel = CP.stopAccel
     toggle.stoppingDecelRate = CP.stoppingDecelRate
-    toggle.lkas_allowed_for_aol = toggle.car_make == "hyundai" and (hyundai_canfd or bool(FPCP.fpFlags & HyundaiFrogPilotFlags.CAN_LFA_BTN.value))
-    toggle.has_lkas_button = toggle.car_make in LKAS_BUTTON_BRANDS or toggle.lkas_allowed_for_aol
-    toggle.has_lkas_button |= toggle.car_make == "toyota" and bool(CP.flags & ToyotaFlags.TSS2.value)
-    toggle.has_lkas_button |= toggle.has_sdsu and not CP.flags & ToyotaFlags.RADAR_CAN_FILTER.value
+    toggle.has_lkas_button = toggle.car_make in LKAS_BUTTON_BRANDS
+    toggle.has_lkas_button |= toggle.car_make == "hyundai" and (hyundai_canfd or bool(FPCP.fpFlags & HyundaiFrogPilotFlags.CAN_LFA_BTN.value))
+    toggle.has_lkas_button |= toggle.car_make == "toyota" and CP.carFingerprint != TOYOTA.TOYOTA_PRIUS_V
     toggle.has_distance_button = toggle.car_make in DISTANCE_BUTTON_BRANDS
     toggle.has_distance_button |= toggle.car_make == "toyota" and bool(CP.flags & ToyotaFlags.TSS2.value) and not CP.flags & ToyotaFlags.RADAR_ACC.value
     toggle.has_distance_button |= toggle.has_sdsu and not CP.flags & ToyotaFlags.RADAR_CAN_FILTER.value
@@ -1866,13 +1875,12 @@ class FrogPilotVariables:
     toggle.warning_soft_volume = self.get_value("WarningSoftVolume", cast=float, condition=toggle.alert_volume_controller, minimum=25)
     toggle.warning_immediate_volume = self.get_value("WarningImmediateVolume", cast=float, condition=toggle.alert_volume_controller, minimum=25)
 
-    lkas_required_for_aol = not toggle.openpilot_longitudinal and hyundai_canfd
     toggle.always_on_lateral = self.get_value("AlwaysOnLateral")
-    toggle.always_on_lateral_set &= toggle.always_on_lateral
-    toggle.always_on_lateral_lkas_selected = self.get_value("AlwaysOnLateralLKASButton")
-    toggle.always_on_lateral_lkas = toggle.always_on_lateral_set and toggle.lkas_allowed_for_aol and (toggle.always_on_lateral_lkas_selected or lkas_required_for_aol)
-    toggle.always_on_lateral_main = toggle.always_on_lateral_set and not toggle.always_on_lateral_lkas
-    toggle.always_on_lateral_pause_speed = self.get_value("PauseAOLOnBrake", cast=float, condition=toggle.always_on_lateral, conversion=speed_conversion)
+    toggle.can_use_always_on_lateral_lkas_button = toggle.car_make not in LKAS_STATUS_BRANDS and toggle.has_lkas_button
+    toggle.always_on_lateral_lkas_button = self.get_value("AlwaysOnLateralLKASButton", condition=toggle.can_use_always_on_lateral_lkas_button and toggle.always_on_lateral)
+    toggle.always_on_lateral_lkas_button_forced = FPCP.alwaysOnLateralLKASButton and toggle.has_lkas_button
+    toggle.always_on_lateral_lkas_button |= toggle.always_on_lateral_lkas_button_forced and toggle.always_on_lateral
+    toggle.always_on_lateral_pause_on_brake_speed = self.get_value("PauseAOLOnBrake", cast=float, condition=toggle.always_on_lateral, conversion=speed_conversion)
 
     automatic_updates_changeable = self.release_branch or self.vetting_branch or self.frogs_go_moo
     toggle.automatic_updates = self.get_value("AutomaticUpdates", condition=automatic_updates_changeable, default=get_default_value("AutomaticUpdates") == "1")
@@ -2059,7 +2067,7 @@ class FrogPilotVariables:
     toggle.nnff_lite = not is_angle_car and not toggle.nnff and toggle.nnff_lite_selected
     toggle.use_turn_desires = self.get_value("TurnDesires", condition=lateral_tuning)
 
-    if toggle.has_lkas_button and not toggle.always_on_lateral_lkas:
+    if toggle.has_lkas_button and not toggle.always_on_lateral_lkas_button:
       toggle.lkas_button_function = self.get_button_function("LKASButtonControl")
     else:
       toggle.lkas_button_function = BUTTON_FUNCTIONS["NOTHING"]
@@ -2082,8 +2090,7 @@ class FrogPilotVariables:
     toggle.available_model_names = (params.get("AvailableModelNames", encoding="utf-8") or "") + f",{DEFAULT_MODEL_NAME}"
     model_versions = (params.get("ModelVersions", encoding="utf-8") or "") + f",{DEFAULT_MODEL_VERSION}"
     model_version_lookup = dict(zip(toggle.available_models.split(","), model_versions.split(",")))
-    thneed_models = {model for model, version in model_version_lookup.items() if version in THNEED_MODEL_VERSIONS}
-    downloaded_models = frogpilot_utilities.get_downloaded_models(toggle.available_models.split(","), thneed_models)
+    downloaded_models = frogpilot_utilities.get_downloaded_models(model_version_lookup)
     toggle.model_randomizer = self.get_value("ModelRandomizer")
     if toggle.model_randomizer:
       if not started:

@@ -17,7 +17,10 @@ public:
   void updateTuningLevel();
   void updateVariables();
 
+  bool alwaysOnLateralLKASButton = false;
+  bool alwaysOnLateralLKASButtonForced = false;
   bool canDisableOpenpilotLong = true;
+  bool canUseAlwaysOnLateralLKASButton = true;
   bool canUseDSUBypass = false;
   bool canUsePedal = false;
   bool carDetected = false;
@@ -45,12 +48,12 @@ public:
   bool isHonda = true;
   bool isHondaNidec = true;
   bool isSubaru = false;
+  bool isTesla = false;
   bool isTorqueCar = false;
   bool isToyota = true;
   bool isTSK = false;
   bool isVolt = true;
   bool keepScreenOn = false;
-  bool lkasAllowedForAOL = false;
   bool subaruSNG = false;
 
   float friction = 0;

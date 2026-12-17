@@ -39,10 +39,12 @@ DEFAULT_THEME_COMPONENTS = {
   "sounds": FROG_THEME_PATH / "sounds",
 }
 
+CRASH_RETRACE_PATH = Path("/data/crash_retrace")
 ERROR_LOGS_PATH = Path("/data/error_logs")
 ERROR_FILE_PATH = ERROR_LOGS_PATH / "error.txt"
 SCREEN_RECORDINGS_PATH = Path("/data/media/screen_recordings")
 SENTRY_QUEUE_PATH = Path("/data/sentry_queue")
+SWAGLOG_ERROR_PATH = Path("/dev/shm/swaglog_error")
 VIDEO_CACHE_PATH = Path("/data/video_cache")
 
 FROGPILOT_PANELS_PATH = Path(BASEDIR) / "frogpilot/ui/qt/offroad"
@@ -53,6 +55,8 @@ FROGS_GO_MOO_PATH = Path("/persist/frogsgomoo.py")
 HD_LOGS_PATH = Path("/data/media/0/realdata_HD")
 HD_PATH = Path("/cache/use_HD")
 
+INTER_MEDIUM_FONT_PATH = Path(BASEDIR) / "selfdrive/assets/fonts/Inter-Medium.ttf"
+
 KONIK_LOGS_PATH = Path("/data/media/0/realdata_konik")
 KONIK_PATH = Path("/cache/use_konik")
 
@@ -62,6 +66,7 @@ LOG_ROOTS = (Path("/data/media/0/realdata"), HD_LOGS_PATH, KONIK_LOGS_PATH)
 
 MAPS_PATH = Path("/data/media/0/osm/offline")
 
+COMBINED_MODEL_COMPILE_SCRIPT = Path(BASEDIR) / "frogpilot/tools/compile_combined_model.py"
 METADATA_SCRIPT = Path(BASEDIR) / "frogpilot/selfdrive/modeld/tinygrad/get_model_metadata.py"
 
 METADATAS_PATH = Path(__file__).parents[1] / "selfdrive/modeld/model_metadata"

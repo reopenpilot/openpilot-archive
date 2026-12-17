@@ -21,6 +21,9 @@ from openpilot.common.swaglog import cloudlog
 WATCHDOG_FN = "/dev/shm/wd_"
 ENABLE_WATCHDOG = os.getenv("NO_WATCHDOG") is None
 
+# FrogPilot variables
+WATCHDOG_CORE_DUMP_TIMEOUT = 20
+
 
 def launcher(proc: str, name: str) -> None:
   try:
@@ -77,6 +80,9 @@ class ManagerProcess(ABC):
   watchdog_seen = False
   shutting_down = False
 
+  # FrogPilot variables
+  watchdog_abort_time = 0.0
+
   @abstractmethod
   def prepare(self) -> None:
     pass
@@ -105,8 +111,14 @@ class ManagerProcess(ABC):
 
     if dt > self.watchdog_max_dt:
       if self.watchdog_seen and ENABLE_WATCHDOG:
-        cloudlog.error(f"Watchdog timeout for {self.name} (exitcode {self.proc.exitcode}) restarting ({started=})")
-        self.restart()
+        # FrogPilot variables
+        if self.watchdog_abort_time == 0:
+          cloudlog.error(f"Watchdog timeout for {self.name} (exitcode {self.proc.exitcode}) restarting ({started=})")
+          self.signal(signal.SIGABRT)
+          self.watchdog_abort_time = time.monotonic()
+        elif self.proc.exitcode is not None or time.monotonic() - self.watchdog_abort_time > WATCHDOG_CORE_DUMP_TIMEOUT:
+          self.watchdog_abort_time = 0.0
+          self.restart()
     else:
       self.watchdog_seen = True
 

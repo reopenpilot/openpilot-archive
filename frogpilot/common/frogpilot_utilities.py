@@ -299,10 +299,10 @@ def get_directory_size(path):
         continue
   return size
 
-def get_downloaded_models(models, thneed_models):
+def get_downloaded_models(model_versions):
   return [
-    model for model in models
-    if all((frogpilot_paths.MODELS_PATH / filename).is_file() for filename, _ in model_files(model, model in thneed_models))
+    model for model, version in model_versions.items()
+    if all((frogpilot_paths.MODELS_PATH / filename).is_file() for filename, _ in model_files(model, version))
   ]
 
 def get_log_roots():
@@ -370,6 +370,9 @@ def has_preserve_attr(path, attribute, value):
 
 def is_classic_model(model):
   return get_model_version(model) in frogpilot_variables.CLASSIC_MODEL_VERSIONS
+
+def is_combined_model(model):
+  return get_model_version(model) == frogpilot_variables.COMBINED_MODEL_VERSION
 
 @cache
 def is_FrogsGoMoo():
@@ -441,9 +444,11 @@ def load_json_file(path):
 
   return data
 
-def model_files(model, thneed):
-  if thneed:
+def model_files(model, version):
+  if version in frogpilot_variables.THNEED_MODEL_VERSIONS:
     return [(f"{model}.thneed", "model")]
+  if version == frogpilot_variables.COMBINED_MODEL_VERSION:
+    return [(f"{model}_{filename}", description) for filename, description in frogpilot_variables.TINYGRAD_COMBINED_FILES]
   return [(f"{model}_{filename}", description) for filename, description in frogpilot_variables.TINYGRAD_FILES]
 
 @cache
@@ -500,7 +505,7 @@ def update_json_file(path, data):
 
 @cache
 def use_action_delay(model):
-  return model in frogpilot_variables.ACTION_DELAY_MODELS
+  return is_combined_model(model) or model in frogpilot_variables.ACTION_DELAY_MODELS
 
 def use_classic_longitudinal(model):
   return get_model_version(model) in frogpilot_variables.THNEED_MODEL_VERSIONS or model in frogpilot_variables.PRE_TOMB_RAIDER_MODELS
@@ -527,7 +532,7 @@ def use_min_stable_delay(model):
 
 @cache
 def use_model_lead_trajectory(model):
-  return get_model_version(model) == "v9"
+  return is_combined_model(model) or get_model_version(model) == "v9"
 
 @cache
 def use_navigation_model(model):

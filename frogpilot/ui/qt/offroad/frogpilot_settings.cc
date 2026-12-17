@@ -337,7 +337,9 @@ void FrogPilotSettingsWindow::updateVariables() {
     std::string effectiveCarFingerprint = carModel.empty() ? carFingerprint : carModel;
     carMake = CP.getCarName();
 
+    alwaysOnLateralLKASButtonForced = frogpilot_toggles.value("always_on_lateral_lkas_button_forced").toBool();
     canDisableOpenpilotLong = frogpilot_toggles.value("can_disable_openpilot_long").toBool();
+    canUseAlwaysOnLateralLKASButton = frogpilot_toggles.value("can_use_always_on_lateral_lkas_button").toBool();
     canUseDSUBypass = frogpilot_toggles.value("can_use_dsu_bypass").toBool();
     carDetected = true;
     friction = CP.getLateralTuning().which() == cereal::CarParams::LateralTuning::TORQUE ? CP.getLateralTuning().getTorque().getFriction() : 0.0;
@@ -364,12 +366,12 @@ void FrogPilotSettingsWindow::updateVariables() {
     isHonda = carMake == "honda";
     isHondaNidec = isHonda && firstSafetyModel == cereal::CarParams::SafetyModel::HONDA_NIDEC;
     isSubaru = carMake == "subaru";
+    isTesla = carMake == "tesla";
     isTorqueCar = CP.getLateralTuning().which() == cereal::CarParams::LateralTuning::TORQUE;
     isToyota = carMake == "toyota";
     isTSK = CP.getSecOcRequired();
     isVolt = effectiveCarFingerprint == "CHEVROLET_VOLT";
     latAccelFactor = isTorqueCar ? CP.getLateralTuning().getTorque().getLatAccelFactor() : 0.0;
-    lkasAllowedForAOL = frogpilot_toggles.value("lkas_allowed_for_aol").toBool();
     longitudinalActuatorDelay = CP.getLongitudinalActuatorDelay();
     startAccel = CP.getStartAccel();
     steerActuatorDelay = CP.getSteerActuatorDelay();
@@ -423,6 +425,10 @@ void FrogPilotSettingsWindow::updateVariables() {
     hasDashSpeedLimits = FPCP.getHasDashboardSpeedLimit();
   }
 
+  bool alwaysOnLateralLKASButtonSelected = tuningLevel >= frogpilotToggleLevels.value("AlwaysOnLateralLKASButton").toDouble() && params.getBool("AlwaysOnLateralLKASButton");
+  alwaysOnLateralLKASButtonSelected &= canUseAlwaysOnLateralLKASButton;
+  alwaysOnLateralLKASButton = (alwaysOnLateralLKASButtonForced || alwaysOnLateralLKASButtonSelected) && params.getBool("AlwaysOnLateral");
+
   drivingPanelButtons->setVisibleButton(0, tuningLevel >= frogpilotToggleLevels.value("Model").toDouble());
   drivingPanelButtons->setVisibleButton(1, hasOpenpilotLongitudinal);
 
@@ -430,7 +436,7 @@ void FrogPilotSettingsWindow::updateVariables() {
 
   themePanelButtons->setVisibleButton(0, hasOpenpilotLongitudinal || tuningLevel >= frogpilotToggleLevels.value("Compass").toDouble());
 
-  vehiclePanelButtons->setVisibleButton(1, (hasDistanceButton || hasLKASButton) && tuningLevel >= frogpilotToggleLevels.value("WheelControls").toDouble());
+  vehiclePanelButtons->setVisibleButton(1, (hasDistanceButton || (hasLKASButton && !alwaysOnLateralLKASButton)) && tuningLevel >= frogpilotToggleLevels.value("WheelControls").toDouble());
 
   update();
 }

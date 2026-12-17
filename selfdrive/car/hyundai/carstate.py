@@ -80,7 +80,10 @@ class CarState(CarStateBase):
     self.lkas_pressed = False
     self.lkas_previously_enabled = False
     self.lkas_release_pending = False
-    self.main_enabled = False
+    self.main_cruise_on = False
+    self.main_pressed = False
+    self.rx_checks_invalid = False
+    self.rx_checks_invalid_prev = False
 
     self.drive_mode = 0
 
@@ -135,10 +138,7 @@ class CarState(CarStateBase):
     # cruise state
     if self.CP.openpilotLongitudinalControl:
       # These are not used for engage/disengage since openpilot keeps track of state using the buttons
-      if self.CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.ALWAYS_ON_LATERAL:
-        ret.cruiseState.available = self.main_enabled
-      else:
-        ret.cruiseState.available = cp.vl["TCS13"]["ACCEnable"] == 0
+      ret.cruiseState.available = cp.vl["TCS13"]["ACCEnable"] == 0
       ret.cruiseState.enabled = cp.vl["TCS13"]["ACC_REQ"] == 1
       ret.cruiseState.standstill = False
       ret.cruiseState.nonAdaptive = False
@@ -199,9 +199,7 @@ class CarState(CarStateBase):
     self.steer_state = cp.vl["MDPS12"]["CF_Mdps_ToiActive"]  # 0 NOT ACTIVE, 1 ACTIVE
     self.prev_cruise_buttons = self.cruise_buttons[-1]
     self.cruise_buttons.extend(cp.vl_all["CLU11"]["CF_Clu_CruiseSwState"])
-    self.prev_main_buttons = self.main_buttons[-1]
     self.main_buttons.extend(cp.vl_all["CLU11"]["CF_Clu_CruiseSwMain"])
-    self.update_main_button(cp.vl_all["CLU11"]["CF_Clu_CruiseSwMain"])
 
     # FrogPilot CarState functions
     fp_ret.brakeLights = bool(cp.vl["TCS13"]["BrakeLight"])
@@ -213,6 +211,10 @@ class CarState(CarStateBase):
 
     if self.FPCP.fpFlags & HyundaiFrogPilotFlags.CAN_LFA_BTN:
       self.update_lkas_button(cp.vl_all["BCM_PO_11"]["LFA_Pressed"])
+
+    if self.CP.openpilotLongitudinalControl and self.CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.ALWAYS_ON_LATERAL:
+      main_cruise_on = self.update_main_cruise(cp.vl_all["CLU11"]["CF_Clu_CruiseSwMain"])
+      ret.cruiseState.available &= main_cruise_on
 
     return ret, fp_ret
 
@@ -273,10 +275,7 @@ class CarState(CarStateBase):
     # cruise state
     # CAN FD cars enable on main button press, set available if no TCS faults preventing engagement
     if self.CP.openpilotLongitudinalControl:
-      if self.CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.ALWAYS_ON_LATERAL:
-        ret.cruiseState.available = self.main_enabled
-      else:
-        ret.cruiseState.available = cp.vl["TCS"]["ACCEnable"] == 0
+      ret.cruiseState.available = cp.vl["TCS"]["ACCEnable"] == 0
       # These are not used for engage/disengage since openpilot keeps track of state using the buttons
       ret.cruiseState.enabled = cp.vl["TCS"]["ACC_REQ"] == 1
       ret.cruiseState.standstill = False
@@ -297,9 +296,7 @@ class CarState(CarStateBase):
 
     self.prev_cruise_buttons = self.cruise_buttons[-1]
     self.cruise_buttons.extend(cp.vl_all[self.cruise_btns_msg_canfd]["CRUISE_BUTTONS"])
-    self.prev_main_buttons = self.main_buttons[-1]
     self.main_buttons.extend(cp.vl_all[self.cruise_btns_msg_canfd]["ADAPTIVE_CRUISE_MAIN_BTN"])
-    self.update_main_button(cp.vl_all[self.cruise_btns_msg_canfd]["ADAPTIVE_CRUISE_MAIN_BTN"])
     self.buttons_counter = cp.vl[self.cruise_btns_msg_canfd]["COUNTER"]
     ret.accFaulted = cp.vl["TCS"]["ACCEnable"] != 0  # 0 ACC CONTROL ENABLED, 1-3 ACC CONTROL DISABLED
 
@@ -327,6 +324,10 @@ class CarState(CarStateBase):
 
     self.update_lkas_button(cp.vl_all[self.cruise_btns_msg_canfd]["LFA_BTN"])
 
+    if self.CP.openpilotLongitudinalControl and self.CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.ALWAYS_ON_LATERAL:
+      main_cruise_on = self.update_main_cruise(cp.vl_all[self.cruise_btns_msg_canfd]["ADAPTIVE_CRUISE_MAIN_BTN"])
+      ret.cruiseState.available &= main_cruise_on
+
     return ret, fp_ret
 
   # FrogPilot variables
@@ -344,17 +345,17 @@ class CarState(CarStateBase):
     self.lkas_previously_enabled = lkas_released and not self.lkas_enabled
     self.lkas_release_pending = lkas_released and self.lkas_enabled
 
-  # FrogPilot variables
-  def update_main_button(self, main_samples):
-    if not self.car_safety_mode_set:
-      self.main_enabled = False
-      return
+  def update_main_cruise(self, main_samples):
+    if not self.car_safety_mode_set or (self.rx_checks_invalid and not self.rx_checks_invalid_prev):
+      self.main_cruise_on = False
+    self.rx_checks_invalid_prev = self.rx_checks_invalid
 
-    main_pressed = self.prev_main_buttons != 0
-    for main_button in main_samples:
-      if main_button != 0 and not main_pressed:
-        self.main_enabled = not self.main_enabled
-      main_pressed = main_button != 0
+    for main_pressed in main_samples:
+      if main_pressed and not self.main_pressed and self.car_safety_mode_set:
+        self.main_cruise_on = not self.main_cruise_on
+      self.main_pressed = main_pressed
+
+    return self.main_cruise_on
 
   def get_can_parser(self, CP, FPCP):
     if CP.carFingerprint in CANFD_CAR:

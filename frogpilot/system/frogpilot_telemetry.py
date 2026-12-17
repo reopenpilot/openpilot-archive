@@ -3,9 +3,9 @@ import capnp
 import hashlib
 import hmac
 import json
+import os
 import requests
 import secrets
-import shutil
 import time
 import zstandard
 
@@ -34,7 +34,7 @@ EXCLUDED_CAN_ADDRESSES = {
   "ford": frozenset((0x5, 0x6, 0x84, 0x21E, 0x306, 0x3F3, 0x3F4, 0x40A, 0x454, 0x462, 0x463, 0x464, 0x465, 0x466, 0x467, 0x473, 0x47E)),
   "gm": frozenset((0x137, 0x260, 0x261, 0x262, 0x264, 0x32A, 0x4E1, 0x514, 0x741, 0x743)),
   "honda": frozenset((0x40C, 0x651)),
-  "hyundai": frozenset((0x2D2, 0x332, 0x333, 0x374)),
+  "hyundai": frozenset((0x2D2, 0x301, 0x332, 0x333, 0x374)),
   "mazda": frozenset((0x40A, 0x439)),
   "psa": frozenset((0x492, 0x4B2)),
   "rivian": frozenset((0x342, 0x349)),
@@ -264,7 +264,10 @@ class FrogPilotTelemetry:
       staging_path = frogpilot_paths.TELEMETRY_SCHEMAS_PATH / f".{self.git_commit}"
       for name in SCHEMA_FILES:
         (staging_path / name).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(Path(CEREAL_PATH, name), staging_path / name)
+        with open(staging_path / name, "wb") as f:
+          f.write(Path(CEREAL_PATH, name).read_bytes())
+          f.flush()
+          os.fsync(f.fileno())
       staging_path.rename(schema_path)
 
     self.retry_at = 0
@@ -424,6 +427,9 @@ class FrogPilotTelemetry:
         return
       except FileNotFoundError:
         pass
+      except capnp.KjException as error:
+        sentry.capture_exception(error, crash_log=False)
+        setxattr(log_path, frogpilot_variables.UPLOAD_ATTR_NAME, drive_id.encode())
       except Exception as error:
         sentry.capture_exception(error, crash_log=False)
 

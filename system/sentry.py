@@ -167,7 +167,7 @@ def init(project: SentryProject, native: bool = False) -> bool:
                   release=get_version(),
                   integrations=integrations,
                   traces_sample_rate=1.0,
-                  max_value_length=8192,
+                  max_value_length=65536,
                   transport=DeliveryTrackingTransport,
                   environment=env)
 

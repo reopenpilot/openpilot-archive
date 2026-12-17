@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import datetime
 import json
+import threading
 import time
 
 from pathlib import Path
@@ -21,7 +22,7 @@ from openpilot.frogpilot.system.updated.update_helpers import update_openpilot
 from openpilot.frogpilot.common import frogpilot_backups, frogpilot_functions, frogpilot_paths, frogpilot_utilities, frogpilot_variables
 from openpilot.frogpilot.controls.frogpilot_planner import FrogPilotPlanner
 from openpilot.frogpilot.controls.lib.speed_limit_filler import upload_speed_limits
-from openpilot.frogpilot.system.frogpilot_stats import send_stats
+from openpilot.frogpilot.system.frogpilot_stats import reset_stats, send_stats
 from openpilot.frogpilot.system.frogpilot_tracking import FrogPilotTracking
 
 ASSET_CHECK_RATE = (1 / DT_MDL)
@@ -160,6 +161,9 @@ class FrogPilotRequests:
       self.theme_manager.previous_asset_mappings = {}
       self.theme_manager.theme_update_count += 1
       self.theme_manager.theme_updated = True
+
+    if self.take("resetStats") is not None:
+      reset_stats(frogpilot_variables.params)
 
     if not frogpilot_utilities.is_thread_alive("send_door_command"):
       request = self.take("lockDoors")
@@ -305,6 +309,8 @@ def frogpilot_thread():
 
   frogpilot_requests = FrogPilotRequests(model_manager, theme_manager)
 
+  stats_lock = threading.Lock()
+
   frogpilot_toggles = variables.frogpilot_toggles
 
   pm = messaging.PubMaster(["frogpilotAccountState", "frogpilotPlan", "frogpilotProcessState"])
@@ -336,6 +342,8 @@ def frogpilot_thread():
       frogpilot_paths.ERROR_FILE_PATH.unlink(missing_ok=True)
 
       frogpilot_planner = FrogPilotPlanner(theme_manager, frogpilot_api)
+
+      stats_lock.acquire()
       frogpilot_tracking = FrogPilotTracking(frogpilot_planner, frogpilot_toggles)
 
       waiting_for_car_params = True
@@ -351,6 +359,7 @@ def frogpilot_thread():
       share_speed_limits = True
 
       frogpilot_tracking.save_stats(blocking=True)
+      stats_lock.release()
       stats_saved_count += 1
 
       if frogpilot_toggles.model_randomizer:
@@ -370,7 +379,7 @@ def frogpilot_thread():
         theme_manager.update_active_theme(time_validated, frogpilot_toggles, randomize_theme=True)
 
       if time_validated:
-        frogpilot_utilities.run_thread_with_lock("send_stats", send_stats, (frogpilot_variables.params, frogpilot_toggles, frogpilot_api))
+        frogpilot_utilities.run_thread_with_lock("send_stats", send_stats, (frogpilot_variables.params, frogpilot_toggles, frogpilot_api, stats_lock))
 
     if model_manager.models_updated or theme_manager.theme_updated:
       update_toggles(variables, started, model_manager, theme_manager, time_validated)
@@ -434,7 +443,7 @@ def frogpilot_thread():
       frogpilot_utilities.run_thread_with_lock("update_checks", update_checks, (model_manager, now, speed_limit_reader_models, theme_manager, sm, frogpilot_toggles, True))
 
       frogpilot_utilities.run_thread_with_lock("backup_toggles", frogpilot_backups.backup_toggles, (frogpilot_variables.params_cache, True), report=False)
-      frogpilot_utilities.run_thread_with_lock("send_stats", send_stats, (frogpilot_variables.params, frogpilot_toggles, frogpilot_api))
+      frogpilot_utilities.run_thread_with_lock("send_stats", send_stats, (frogpilot_variables.params, frogpilot_toggles, frogpilot_api, stats_lock))
 
 def main():
   frogpilot_thread()

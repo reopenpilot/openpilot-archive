@@ -27,8 +27,8 @@ class CarInterface(CarInterfaceBase):
       ret.safetyConfigs[0].safetyParam |= Panda.FLAG_NISSAN_ALT_EPS_BUS
 
     # FrogPilot variables
-    if candidate in (CAR.NISSAN_ROGUE, CAR.NISSAN_XTRAIL, CAR.NISSAN_ALTIMA):
-      ret.safetyConfigs[0].safetyParam |= Panda.FLAG_NISSAN_PRO_PILOT
+    if candidate in (CAR.NISSAN_LEAF, CAR.NISSAN_LEAF_IC):
+      ret.safetyConfigs[0].safetyParam |= Panda.FLAG_NISSAN_LEAF
 
     return ret
 
