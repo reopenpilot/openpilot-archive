@@ -354,7 +354,9 @@ void FrogPilotMapsPanel::updateDownloadLabels(const std::string &osmDownloadProg
 
         refreshMapInfo();
       } else if (isVisible()) {
-        ConfirmationDialog::alert(tr("Some maps could not be downloaded. Check your connection and try again."), this);
+        QTimer::singleShot(0, this, [this]() {
+          ConfirmationDialog::alert(tr("Some maps could not be downloaded. Check your connection and try again."), this);
+        });
       }
 
       previousDownloadedFiles = 0;

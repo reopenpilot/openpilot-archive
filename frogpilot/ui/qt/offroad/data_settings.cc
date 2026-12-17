@@ -767,11 +767,11 @@ FrogPilotDataPanel::FrogPilotDataPanel(FrogPilotSettingsWindow *parent, bool for
         return;
       }
       if (ConfirmationDialog::confirm(tr("Are you sure you want to reset all of your FrogPilot stats?"), tr("Reset"), this)) {
-        params.remove("FrogPilotStats");
-
-        updateStatsLabels(statsLabelsList);
+        frogpilotUIState()->resetStats();
       }
     } else if (id == 1) {
+      updateStatsLabels(statsLabelsList);
+
       emit openSubPanel();
       dataLayout->setCurrentWidget(statsLabelsPanel);
     }
@@ -813,12 +813,17 @@ FrogPilotDataPanel::FrogPilotDataPanel(FrogPilotSettingsWindow *parent, bool for
   QObject::connect(parent, &FrogPilotSettingsWindow::closeSubPanel, [dataLayout, dataMainPanel] {
     dataLayout->setCurrentWidget(dataMainPanel);
   });
-  QObject::connect(parent, &FrogPilotSettingsWindow::updateMetric, [statsLabelsList, this](bool metric) {
+  QObject::connect(parent, &FrogPilotSettingsWindow::updateMetric, [statsLabelsList, statsLabelsPanel, this](bool metric) {
     isMetric = metric;
-    updateStatsLabels(statsLabelsList);
+
+    if (statsLabelsPanel->isVisible()) {
+      updateStatsLabels(statsLabelsList);
+    }
   });
-  QObject::connect(frogpilotUIState(), &FrogPilotUIState::statsSaved, this, [statsLabelsList, this] {
-    updateStatsLabels(statsLabelsList);
+  QObject::connect(frogpilotUIState(), &FrogPilotUIState::statsSaved, this, [statsLabelsList, statsLabelsPanel, this] {
+    if (statsLabelsPanel->isVisible()) {
+      updateStatsLabels(statsLabelsList);
+    }
   });
 
   QObject::connect(uiState(), &UIState::uiUpdate, this, &FrogPilotDataPanel::updateState);

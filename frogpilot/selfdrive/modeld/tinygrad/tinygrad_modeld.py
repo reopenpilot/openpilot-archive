@@ -61,7 +61,10 @@ def get_action_from_model(model_output: dict[str, np.ndarray], prev_action: log.
                           lat_action_t: float, long_action_t: float, v_ego: float, use_curvature_from_plan: bool,
                           lat_smooth_seconds: float, current_speed_stop: bool, min_stable_delay: float) -> log.ModelDataV2.Action:
     plan = model_output['plan'][0]
-    if current_speed_stop:
+    if "action" in model_output:
+      desired_accel = model_output["action"][0, 1]
+      should_stop = v_ego < V_EGO_STOPPING and desired_accel < 0.1
+    elif current_speed_stop:
       desired_accel, should_stop = get_current_speed_accel_from_plan(plan[:,Plan.VELOCITY][:,0],
                                                                      plan[:,Plan.ACCELERATION][:,0],
                                                                      long_action_t,
@@ -73,7 +76,9 @@ def get_action_from_model(model_output: dict[str, np.ndarray], prev_action: log.
                                                        action_t=long_action_t)
     desired_accel = smooth_value(desired_accel, prev_action.desiredAcceleration, LONG_SMOOTH_SECONDS)
 
-    if use_curvature_from_plan:
+    if "action" in model_output:
+      desired_curvature = model_output["action"][0, 0] / (max(2.5, v_ego))**2
+    elif use_curvature_from_plan:
       desired_curvature = get_stable_curvature_from_plan(plan[:,Plan.T_FROM_CURRENT_EULER][:,2],
                                                          plan[:,Plan.ORIENTATION_RATE][:,2],
                                                          v_ego,
@@ -267,11 +272,74 @@ class ModelState:
     return combined_outputs_dict
 
 
+class CombinedModelState(ModelState):
+  def __init__(self, context: CLContext, model: str):
+    with open(frogpilot_paths.MODELS_PATH / f"{model}_driving_metadata.pkl", "rb") as f:
+      metadata = pickle.load(f)
+      self.input_shapes = metadata["input_shapes"]
+      self.output_slices = metadata["output_slices"]
+      self.state_names = [name for name in self.input_shapes if f"next_{name}" in metadata["output_shapes"]]
+
+    self.desire_type = "desire"
+    self.use_lateral_control_params = False
+    self.vision_input_names = ["img", "big_img"]
+    self.vision_input_shape = (1, 2 * self.input_shapes["new_img"][1], *self.input_shapes["new_img"][2:])
+
+    # the model keeps its own frame history, so only the newest frame (the second half of each buffer) is read
+    self.frames = {name: DrivingModelFrame(context, 0) for name in self.vision_input_names}
+    self.prev_desire = np.zeros(ModelConstants.DESIRE_LEN, dtype=np.float32)
+
+    self.numpy_inputs = {k: np.zeros(self.input_shapes[k], dtype=np.float32) for k in ("action_t", "desire", "traffic_convention")}
+    self.host_inputs = {k: Tensor(v, device="NPY").realize() for k, v in self.numpy_inputs.items()}
+    self.states = {}
+    for k in self.state_names:
+      if "img" in k:
+        dtype = dtypes.uint8
+      else:
+        dtype = dtypes.float32
+      self.states[k] = Tensor.zeros(*self.input_shapes[k], dtype=dtype).contiguous().realize()
+    self.vision_inputs: dict[str, Tensor] = {}
+    self.parser = Parser(ignore_missing=True)
+
+    with open(frogpilot_paths.MODELS_PATH / f"{model}_driving_tinygrad.pkl", "rb") as f:
+      self.model_run = pickle.load(f)
+
+  def run(self, bufs: dict[str, VisionBuf], transforms: dict[str, np.ndarray],
+                inputs: dict[str, np.ndarray], prepare_only: bool) -> dict[str, np.ndarray] | None:
+    # Model decides when action is completed, so desire input is just a pulse triggered on rising edge
+    inputs["desire"][0] = 0
+    self.numpy_inputs["desire"][:] = np.where(inputs["desire"] - self.prev_desire > .99, inputs["desire"], 0)
+    self.prev_desire[:] = inputs["desire"]
+    self.numpy_inputs["action_t"][:] = inputs["action_t"]
+    self.numpy_inputs["traffic_convention"][:] = inputs["traffic_convention"]
+
+    imgs_cl = {name: self.frames[name].prepare(bufs[name], transforms[name].flatten()) for name in self.vision_input_names}
+
+    if TICI:
+      # The imgs tensors are backed by opencl memory, only need init once
+      for key in imgs_cl:
+        if key not in self.vision_inputs:
+          self.vision_inputs[key] = qcom_tensor_from_opencl_address(imgs_cl[key].mem_address, self.vision_input_shape, dtype=dtypes.uint8)
+    else:
+      for key in imgs_cl:
+        frame_input = self.frames[key].buffer_from_cl(imgs_cl[key]).reshape(self.vision_input_shape)
+        self.vision_inputs[key] = Tensor(frame_input, dtype=dtypes.uint8).realize()
+
+    model_output = self.model_run(**self.vision_inputs, **self.states, **self.host_inputs).uop.base.buffer.numpy()
+    outputs_dict = self.parser.parse_combined_outputs(self.slice_outputs(model_output, self.output_slices))
+
+    if SEND_RAW_PRED:
+      outputs_dict["raw_pred"] = model_output.copy()
+
+    return outputs_dict
+
+
 def main(demo=False):
   # FrogPilot variables
   frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles()
 
   model_name = frogpilot_toggles.model
+  combined_model = frogpilot_utilities.is_combined_model(model_name)
   lat_smooth_seconds = frogpilot_utilities.get_model_lat_smooth_seconds(model_name)
   use_curvature_from_plan = not frogpilot_utilities.use_desired_curvature_action(model_name)
   current_speed_stop = frogpilot_utilities.use_current_speed_stop(model_name)
@@ -292,7 +360,10 @@ def main(demo=False):
   cloudlog.warning("setting up CL context")
   cl_context = CLContext()
   cloudlog.warning("CL context ready; loading model")
-  model = ModelState(cl_context, model_name)
+  if combined_model:
+    model = CombinedModelState(cl_context, model_name)
+  else:
+    model = ModelState(cl_context, model_name)
   cloudlog.warning(f"models loaded in {time.monotonic() - st:.1f}s, tinygrad_modeld starting")
 
   # visionipc clients
@@ -320,7 +391,8 @@ def main(demo=False):
 
   # messaging
   pm = PubMaster(["modelV2", "drivingModelData", "cameraOdometry", "frogpilotModelV2"])
-  sm = SubMaster(["deviceState", "carState", "roadCameraState", "liveCalibration", "driverMonitoringState", "carControl", "liveDelay", "frogpilotPlan"])
+  sm = SubMaster(["deviceState", "carState", "roadCameraState", "liveCalibration", "driverMonitoringState", "carControl", "liveDelay", "frogpilotPlan",
+                  "controlsState"])
 
   publish_state = PublishState()
   params = Params()
@@ -416,16 +488,20 @@ def main(demo=False):
     run_count = run_count + 1
 
     frame_drop_ratio = frames_dropped / (1 + frames_dropped)
-    prepare_only = vipc_dropped_frames > 0
+    # a combined model keeps its own frame history, so it runs on every frame like master's
+    prepare_only = vipc_dropped_frames > 0 and not combined_model
     if prepare_only:
       cloudlog.error(f"skipping model eval. Dropped {vipc_dropped_frames} frames")
 
     bufs = {name: buf_extra if 'big' in name else buf_main for name in model.vision_input_names}
     transforms = {name: model_transform_extra if 'big' in name else model_transform_main for name in model.vision_input_names}
+    lat_action_t = lat_delay + DT_MDL + action_delay
+    long_action_t = long_delay + DT_MDL + action_delay
     inputs:dict[str, np.ndarray] = {
       model.desire_type: vec_desire,
       'traffic_convention': traffic_convention,
       **({'lateral_control_params': lateral_control_params} if model.use_lateral_control_params else {}),
+      "action_t": np.array([lat_action_t, long_action_t], dtype=np.float32),
     }
 
     mt1 = time.perf_counter()
@@ -439,7 +515,10 @@ def main(demo=False):
       drivingdata_send = messaging.new_message('drivingModelData')
       posenet_send = messaging.new_message('cameraOdometry')
 
-      action = get_action_from_model(model_output, prev_action, lat_delay + DT_MDL + action_delay, long_delay + DT_MDL + action_delay, v_ego,
+      if not sm["carControl"].latActive and combined_model:
+        prev_action.desiredCurvature = sm["controlsState"].curvature
+
+      action = get_action_from_model(model_output, prev_action, lat_action_t, long_action_t, v_ego,
                                      use_curvature_from_plan, lat_smooth_seconds, current_speed_stop, min_stable_delay)
       prev_action = action
       fill_model_msg(drivingdata_send, modelv2_send, model_output, action,

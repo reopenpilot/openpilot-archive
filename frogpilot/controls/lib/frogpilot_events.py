@@ -68,6 +68,12 @@ class FrogPilotEvents:
     else:
       self.max_acceleration = 0
 
+    if sm["frogpilotCarState"].alwaysOnLateralSteeringOff:
+      self.events.add(FrogPilotEventName.alwaysOnLateralSteeringOff)
+
+    if sm["frogpilotCarState"].alwaysOnLateralWaiting:
+      self.events.add(FrogPilotEventName.alwaysOnLateralWaiting)
+
     if frogpilot_paths.ERROR_FILE_PATH.is_file():
       if frogpilot_toggles.random_events:
         self.events.add(FrogPilotEventName.openpilotCrashedRandomEvent)

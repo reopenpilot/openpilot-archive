@@ -23,8 +23,7 @@ def download_error(the_pond, missing_models):
 
 
 def get_model_files(model):
-  thneed = model["version"] in frogpilot_variables.THNEED_MODEL_VERSIONS
-  return [frogpilot_paths.MODELS_PATH / filename for filename, _ in frogpilot_utilities.model_files(model["id"], thneed)]
+  return [frogpilot_paths.MODELS_PATH / filename for filename, _ in frogpilot_utilities.model_files(model["id"], model["version"])]
 
 
 def get_downloaded_models():

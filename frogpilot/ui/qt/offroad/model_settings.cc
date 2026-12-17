@@ -5,7 +5,7 @@ bool modelFileMatches(const QString &file, const QString &modelKey) {
     return true;
   }
 
-  for (const QString &suffix : tinygradSuffixes) {
+  for (const QString &suffix : tinygradCombinedSuffixes + tinygradSuffixes) {
     if (file == modelKey + suffix) {
       return true;
     }

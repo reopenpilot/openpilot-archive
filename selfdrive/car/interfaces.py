@@ -21,7 +21,7 @@ from openpilot.selfdrive.car.ford.values import CAR as FordCAR, FordFlags
 from openpilot.selfdrive.car.gm.values import CAR as GMCAR
 from openpilot.selfdrive.car.honda.values import CAR as HondaCAR, HONDA_BOSCH
 from openpilot.selfdrive.car.hyundai.hyundaicanfd import CanBus
-from openpilot.selfdrive.car.hyundai.values import CAR as HyundaiCAR, CANFD_CAR, HyundaiFlags, HyundaiFrogPilotFlags
+from openpilot.selfdrive.car.hyundai.values import CAR as HyundaiCAR, CANFD_CAR, CRUISE_STANDBY_LFA_BUTTON_CAR, HyundaiFlags, HyundaiFrogPilotFlags
 from openpilot.selfdrive.car.mock.values import CAR as MockCAR
 from openpilot.selfdrive.car.subaru.values import CAR as SubaruCAR
 from openpilot.selfdrive.car.toyota.values import CAR as ToyotaCAR, TSS2_CAR, UNSUPPORTED_DSU_CAR, ToyotaFlags, ToyotaFrogPilotFlags, dsu_bypass_enabled
@@ -180,6 +180,7 @@ class CarInterfaceBase(ABC):
             fp_ret.fpFlags |= ChryslerFrogPilotFlags.RAM_HD_ALT_BUTTONS.value
 
       elif platform in FordCAR:
+        fp_ret.alwaysOnLateralLKASButton = bool(CP.flags & FordFlags.CANFD)
         fp_ret.hasDashboardSpeedLimit = bool(CP.flags & FordFlags.CANFD) and 0x3CD in fingerprint[FordCanBus(CP).camera]
 
       elif platform in GMCAR:
@@ -192,6 +193,7 @@ class CarInterfaceBase(ABC):
         if CP.enableGasInterceptor and candidate not in HONDA_BOSCH:
           fp_ret.safetyConfigs[-1].safetyParam |= Panda.FLAG_HONDA_GAS_INTERCEPTOR
 
+        fp_ret.alwaysOnLateralLKASButton = True
         fp_ret.canUsePedal = candidate not in HONDA_BOSCH
 
       elif platform in HyundaiCAR:
@@ -204,6 +206,8 @@ class CarInterfaceBase(ABC):
           if 0x1fa in fingerprint[speed_limit_bus]:
             fp_ret.fpFlags |= HyundaiFrogPilotFlags.NAV_MSG.value
 
+          fp_ret.alwaysOnLateralLKASButton = True
+
           fp_ret.hasDashboardSpeedLimit = 0x1fa in fingerprint[speed_limit_bus]
 
           if frogpilot_toggles.taco_tune_hacks:
@@ -211,7 +215,9 @@ class CarInterfaceBase(ABC):
         else:
           if 0x391 in fingerprint[0]:
             fp_ret.fpFlags |= HyundaiFrogPilotFlags.CAN_LFA_BTN.value
-            fp_ret.safetyConfigs[-1].safetyParam |= Panda.FLAG_HYUNDAI_HAS_LDA_BUTTON
+            fp_ret.safetyConfigs[-1].safetyParam |= Panda.FLAG_HYUNDAI_LFA_BUTTON
+
+            fp_ret.alwaysOnLateralLKASButton = candidate not in CRUISE_STANDBY_LFA_BUTTON_CAR
 
           if 0x53E in fingerprint[2]:
             fp_ret.fpFlags |= HyundaiFrogPilotFlags.LKAS12.value
@@ -220,11 +226,6 @@ class CarInterfaceBase(ABC):
             fp_ret.fpFlags |= HyundaiFrogPilotFlags.NAV_MSG.value
 
           fp_ret.hasDashboardSpeedLimit = 0x53E in fingerprint[2] or 0x544 in fingerprint[0]
-
-        lkas_allowed_for_aol = candidate in CANFD_CAR or 0x391 in fingerprint[0]
-        lkas_required_for_aol = candidate in CANFD_CAR and not CP.openpilotLongitudinalControl
-        if lkas_allowed_for_aol and frogpilot_toggles.always_on_lateral and (frogpilot_toggles.always_on_lateral_lkas_selected or lkas_required_for_aol):
-          fp_ret.safetyConfigs[-1].safetyParam |= Panda.FLAG_HYUNDAI_ALWAYS_ON_LATERAL_LKAS
 
       elif platform in SubaruCAR:
         if CP.autoResumeSng and frogpilot_toggles.subaru_sng:

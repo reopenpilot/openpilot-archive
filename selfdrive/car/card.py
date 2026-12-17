@@ -30,7 +30,7 @@ class Car:
 
   def __init__(self, CI=None):
     self.can_sock = messaging.sub_sock('can', timeout=20)
-    self.sm = messaging.SubMaster(['pandaStates', 'carControl', 'liveCalibration', 'onroadEvents', 'frogpilotControlsState', 'frogpilotPlan'])
+    self.sm = messaging.SubMaster(['pandaStates', 'carControl', 'onroadEvents', 'frogpilotPlan'])
     self.pm = messaging.PubMaster(['sendcan', 'carState', 'carParams', 'carOutput', 'frogpilotCarParams', 'frogpilotCarState'])
 
     self.can_rcv_cum_timeout_counter = 0
@@ -102,12 +102,9 @@ class Car:
       self.params.put("CarParamsPrevRoute", prev_cp)
 
     # FrogPilot variables
-    self.frogpilot_card = FrogPilotCard(self)
-
     self.frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles()
 
-    if not self.CP.passive and self.frogpilot_toggles.always_on_lateral:
-      self.CP.alternativeExperience |= ALTERNATIVE_EXPERIENCE.ALWAYS_ON_LATERAL
+    self.frogpilot_card = FrogPilotCard(self)
 
     fpcp_bytes = self.FPCP.to_bytes()
     self.params.put("FrogPilotCarParams", fpcp_bytes)

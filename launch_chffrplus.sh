@@ -31,12 +31,22 @@ function agnos_init {
       while true; do sleep 1; done
     fi
 
+    if [ "$(< /sys/devices/soc0/soc_id)" == "348" ]; then
+      $DIR/frogpilot/system/ui/frogpilot_text.py unsupported_processor
+      while true; do sleep 1; done
+    fi
+
     AGNOS_PY="$DIR/system/hardware/tici/agnos.py"
     MANIFEST="$DIR/system/hardware/tici/agnos.json"
     if $AGNOS_PY --verify $MANIFEST; then
       sudo reboot
     fi
     $DIR/system/hardware/tici/updater $AGNOS_PY $MANIFEST
+
+    # FrogPilot variables
+    $DIR/frogpilot/system/ui/frogpilot_text.py agnos_update &
+    $AGNOS_PY --swap $MANIFEST
+    sudo reboot
   fi
 }
 

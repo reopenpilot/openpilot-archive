@@ -188,10 +188,13 @@ class CarInterface(CarInterfaceBase):
       button_events += create_button_events(self.CS.distance_button, self.CS.prev_distance_button, {1: ButtonType.gapAdjustCruise})
 
     # FrogPilot variables
-    if self.CP.carFingerprint in TSS2_CAR or (self.CP.flags & ToyotaFlags.SMART_DSU and not self.CP.flags & ToyotaFlags.RADAR_CAN_FILTER):
-      # Cycles between 1 and 2 when pressing the button, then rests back at 0 after ~3s
-      if self.CS.lkas_button != 0 and self.CS.lkas_button != self.CS.prev_lkas_button:
-        button_events += create_button_events(1, 0, {1: ButtonType.lkas}) + create_button_events(0, 1, {1: ButtonType.lkas})
+    # LDA_ON_MESSAGE shows when a press turns lane assist on, and LKAS_STATUS falls to 0 when a press turns it off. The camera also
+    # turns lane assist off by itself, flagged by LDA_MALFUNCTION, LDA_UNAVAILABLE or TWO_BEEPS, or while cruise is engaged
+    camera_turned_off = self.CS.lkas_hud.get("LDA_MALFUNCTION") or self.CS.lkas_hud.get("LDA_UNAVAILABLE") or self.CS.lkas_hud.get("TWO_BEEPS")
+    lkas_off_pressed = not camera_turned_off and not ret.cruiseState.enabled and self.CS.lkas_status == 0 and self.CS.prev_lkas_status != 0
+
+    if lkas_off_pressed or (self.CS.lkas_button != 0 and self.CS.lkas_button != self.CS.prev_lkas_button):
+      button_events += create_button_events(1, 0, {1: ButtonType.lkas}) + create_button_events(0, 1, {1: ButtonType.lkas})
 
     ret.buttonEvents = button_events
 

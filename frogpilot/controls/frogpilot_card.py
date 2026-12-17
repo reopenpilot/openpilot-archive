@@ -5,10 +5,10 @@ from cereal import car
 from openpilot.selfdrive.car import create_button_events
 from openpilot.selfdrive.controls.lib.drive_helpers import CRUISE_LONG_PRESS
 
-from openpilot.frogpilot.common import frogpilot_paths, frogpilot_utilities, frogpilot_variables
+from openpilot.frogpilot.common import frogpilot_variables
+from openpilot.frogpilot.controls.lib.always_on_lateral import AlwaysOnLateral
 
 ButtonType = car.CarState.ButtonEvent.Type
-EventName = car.CarEvent.EventName
 
 class FrogPilotCard:
   def __init__(self, Car):
@@ -17,10 +17,7 @@ class FrogPilotCard:
     self.long_press_threshold = CRUISE_LONG_PRESS * (1.5 if self.car.CP.carName == "gm" else 1)
     self.very_long_press_threshold = CRUISE_LONG_PRESS * 5
 
-    self.always_on_lateral_allowed = False
-    self.cruise_available_previously = True
     self.force_coast = False
-    self.lkas_press_used = False
     self.manual_transmission = self.car.CP.transmissionType == car.CarParams.TransmissionType.manual
     self.onroad_distance_button = False
     self.pause_lateral = False
@@ -33,8 +30,7 @@ class FrogPilotCard:
     self.experimental_mode_press_count = 0
     self.gap_counter = 0
 
-    self.error_log = frogpilot_paths.ERROR_FILE_PATH
-    self.lkas_starts_lateral = self.car.CP.carName not in frogpilot_variables.LKAS_STATUS_BRANDS
+    self.always_on_lateral = AlwaysOnLateral(self.car.CP, self.car.FPCP, self.car.frogpilot_toggles)
 
     self.ui_event_sock = messaging.sub_sock("frogpilotUIEvent")
 
@@ -61,11 +57,13 @@ class FrogPilotCard:
   def update(self, carState, frogpilotCarState, sm):
     frogpilot_toggles = self.car.frogpilot_toggles
 
-    car_safety_mode_set = True
+    panda_states = [panda_state for panda_state in sm["pandaStates"] if panda_state.safetyModel == self.car.CP.safetyConfigs[-1].safetyModel]
+    rx_checks_invalid = any(panda_state.safetyRxChecksInvalid for panda_state in panda_states)
+
+    self.car.CI.CS.car_safety_mode_set = len(panda_states) > 0
+
     if self.car.CP.carName == "hyundai":
-      safety_model = self.car.CP.safetyConfigs[-1].safetyModel
-      car_safety_mode_set = any(panda_state.safetyModel == safety_model for panda_state in sm["pandaStates"])
-      self.car.CI.CS.car_safety_mode_set = car_safety_mode_set
+      self.car.CI.CS.rx_checks_invalid = rx_checks_invalid
 
     onroad_distance_button_events = []
     for msg in messaging.drain_sock(self.ui_event_sock):
@@ -78,39 +76,6 @@ class FrogPilotCard:
       carState.buttonEvents = [*(be.copy() for be in carState.buttonEvents), *onroad_distance_button_events]
 
     frogpilotCarState.distancePressed |= self.onroad_distance_button
-
-    if frogpilot_toggles.always_on_lateral_lkas:
-      if not car_safety_mode_set:
-        self.always_on_lateral_allowed = False
-      else:
-        if any(be.pressed and be.type == ButtonType.lkas for be in carState.buttonEvents):
-          self.always_on_lateral_allowed = not self.always_on_lateral_allowed
-
-        self.always_on_lateral_allowed |= any(panda_state.controlsAllowed for panda_state in sm["pandaStates"])
-    elif frogpilot_toggles.always_on_lateral_main:
-      self.always_on_lateral_allowed |= sm["carControl"].enabled or not self.cruise_available_previously
-      self.always_on_lateral_allowed &= carState.cruiseState.available
-
-      if carState.cruiseState.available and self.lkas_starts_lateral and not self.always_on_lateral_allowed:
-        if any(be.pressed and be.type == ButtonType.lkas for be in carState.buttonEvents):
-          self.always_on_lateral_allowed = True
-          self.lkas_press_used = True
-
-      if carState.canValid:
-        self.cruise_available_previously = carState.cruiseState.available
-
-    if self.lkas_press_used:
-      self.lkas_press_used = not any(not be.pressed and be.type == ButtonType.lkas for be in carState.buttonEvents)
-      carState.buttonEvents = [be.copy() for be in carState.buttonEvents if be.type != ButtonType.lkas]
-
-    self.always_on_lateral_enabled = self.always_on_lateral_allowed and frogpilot_toggles.always_on_lateral_set
-    self.always_on_lateral_enabled &= carState.gearShifter not in frogpilot_variables.NON_DRIVING_GEARS
-    self.always_on_lateral_enabled &= sm["frogpilotPlan"].lateralCheck
-    self.always_on_lateral_enabled &= sm["liveCalibration"].calPerc >= 1
-    self.always_on_lateral_enabled &= not sm["frogpilotControlsState"].hasDisableEvents or frogpilot_utilities.is_FrogsGoMoo()
-    self.always_on_lateral_enabled &= not any(event.name == EventName.tooDistracted for event in sm["onroadEvents"])
-    self.always_on_lateral_enabled &= not (carState.brakePressed and carState.vEgo < frogpilot_toggles.always_on_lateral_pause_speed) or carState.standstill
-    self.always_on_lateral_enabled &= not self.error_log.is_file() or frogpilot_utilities.is_FrogsGoMoo()
 
     if any(be.pressed and be.type in (ButtonType.accelCruise, ButtonType.resumeCruise) for be in carState.buttonEvents):
       self.accel_press_count += 1
@@ -136,11 +101,11 @@ class FrogPilotCard:
     if any(be.pressed and be.type == ButtonType.lkas for be in carState.buttonEvents):
       self.handle_button_event(frogpilot_toggles.lkas_button_function, sm)
 
+    self.always_on_lateral.update(carState, frogpilotCarState, sm, frogpilot_toggles, rx_checks_invalid)
+
     self.prev_distance_button = frogpilotCarState.distancePressed
 
     frogpilotCarState.accelPressCount = self.accel_press_count
-    frogpilotCarState.alwaysOnLateralAllowed = self.always_on_lateral_allowed
-    frogpilotCarState.alwaysOnLateralEnabled = self.always_on_lateral_enabled
     frogpilotCarState.decelPressCount = self.decel_press_count
     frogpilotCarState.distanceLongPressed = self.very_long_press_threshold > self.gap_counter >= self.long_press_threshold
     frogpilotCarState.distanceVeryLongPressed = self.gap_counter >= self.very_long_press_threshold

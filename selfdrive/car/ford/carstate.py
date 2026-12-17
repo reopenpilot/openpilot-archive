@@ -11,6 +11,8 @@ TransmissionType = car.CarParams.TransmissionType
 
 
 # FrogPilot variables
+MAX_SPEED_DELTA = 2.0
+
 # Traffic signals for Speed Limit Controller
 def calculate_speed_limit(cp_cam):
   speed_limit_unit = cp_cam.vl["Traffic_RecognitnData"]["TsrVlUnitMsgTxt_D_Rq"]
@@ -155,6 +157,8 @@ class CarState(CarStateBase):
     if self.CP.flags & FordFlags.CANFD:
       fp_ret.dashboardSpeedLimit = calculate_speed_limit(cp_cam)
 
+    fp_ret.speedSensorsDisagree = abs(cp.vl["EngVehicleSpThrottle2"]["Veh_V_ActlEng"] * CV.KPH_TO_MS - ret.vEgoRaw) > MAX_SPEED_DELTA
+
     self.lkas_previously_enabled = self.lkas_enabled
     self.lkas_enabled = ret.genericToggle
 
@@ -213,6 +217,11 @@ class CarState(CarStateBase):
         ("Side_Detect_L_Stat", 5),
         ("Side_Detect_R_Stat", 5),
       ]
+
+    # FrogPilot variables
+    messages += [
+      ("EngVehicleSpThrottle2", 50),
+    ]
 
     return CANParser(DBC[CP.carFingerprint]["pt"], messages, CanBus(CP).main)
 

@@ -77,8 +77,10 @@ class CarState(CarStateBase):
 
     self.angle_offset_zss = 0
     self.lkas_button = 0
+    self.lkas_status = 0
     self.pcm_acc_status = 0
     self.prev_lkas_button = 0
+    self.prev_lkas_status = 0
     self.prev_pcm_acc_status = 0
 
   def update(self, cp, cp_cam, CC, frogpilot_toggles):
@@ -241,8 +243,10 @@ class CarState(CarStateBase):
         fp_ret.sportGear = cp.vl["GEAR_PACKET"]["SPORT_ON"] == 1
 
     self.prev_lkas_button = self.lkas_button
+    self.prev_lkas_status = self.lkas_status
     if self.CP.carFingerprint != CAR.TOYOTA_PRIUS_V:
       self.lkas_button = self.lkas_hud.get("LDA_ON_MESSAGE")
+      self.lkas_status = self.lkas_hud.get("LKAS_STATUS")
 
     # ZSS Support - Credit goes to Erich!
     if self.FPCP.fpFlags & ToyotaFrogPilotFlags.ZSS:

@@ -161,7 +161,6 @@ void TogglesPanel::updateToggles() {
   FrogPilotUIState &fs = *frogpilotUIState();
   QJsonObject &frogpilot_toggles = fs.frogpilot_toggles;
 
-  toggles["DisengageOnAccelerator"]->setVisible(!frogpilot_toggles.value("always_on_lateral").toBool());
   toggles["RecordFront"]->setVisible(!(frogpilot_toggles.value("no_logging").toBool() && frogpilot_toggles.value("no_uploads").toBool()));
 #ifdef ENABLE_MAPS
   toggles["NavSettingLeftSide"]->setVisible(!frogpilot_toggles.value("full_map").toBool());

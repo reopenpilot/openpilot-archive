@@ -9,6 +9,7 @@ import cereal.messaging as messaging
 
 from cereal import car, custom, log
 from msgq.visionipc import VisionIpcClient, VisionStreamType
+from panda import ALTERNATIVE_EXPERIENCE
 
 
 from openpilot.common.conversions import Conversions as CV
@@ -478,6 +479,9 @@ class Controls:
     if frogpilot_utilities.block_user():
       self.frogpilot_events.add(FrogPilotEventName.blockUser)
 
+    if self.sm["frogpilotCarState"].speedSensorsDisagree:
+      self.frogpilot_events.add(FrogPilotEventName.speedSensorsDisagree)
+
   def data_sample(self):
     """Receive data from sockets"""
 
@@ -648,11 +652,16 @@ class Controls:
     CC = car.CarControl.new_message()
     CC.enabled = self.enabled
 
+    # FrogPilot variables
+    force_decel = (self.sm["driverMonitoringState"].awarenessStatus < 0.) or \
+                  (self.state == State.softDisabling)
+
     # Check which actuators can be enabled
     standstill = CS.vEgo <= max(self.CP.minSteerSpeed, MIN_LATERAL_CONTROL_SPEED) or CS.standstill
-    CC.latActive = (self.active or self.sm['frogpilotCarState'].alwaysOnLateralEnabled) and not CS.steerFaultTemporary and not CS.steerFaultPermanent and \
+    CC.latActive = (self.active and (self.sm['frogpilotCarState'].alwaysOnLateralAllowed or not self.CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.ALWAYS_ON_LATERAL) or self.sm['frogpilotCarState'].alwaysOnLateralEnabled) and not CS.steerFaultTemporary and not CS.steerFaultPermanent and \
                    (not standstill or self.joystick_mode) and self.sm['frogpilotPlan'].lateralCheck
-    CC.longActive = self.enabled and not self.contains_event_type(ET.OVERRIDE_LONGITUDINAL) and not self.sm['frogpilotCarState'].pauseLongitudinal and self.CP.openpilotLongitudinalControl
+    CC.longActive = self.enabled and not self.contains_event_type(ET.OVERRIDE_LONGITUDINAL) and \
+                    (force_decel or not self.sm['frogpilotCarState'].pauseLongitudinal) and self.CP.openpilotLongitudinalControl
 
     actuators = CC.actuators
     actuators.longControlState = self.LoC.long_control_state
@@ -696,7 +705,10 @@ class Controls:
       self.desired_curvature, curvature_limited = clip_curvature(CS.vEgo, self.desired_curvature, new_desired_curvature, lp.roll)
 
       # FrogPilot variables
-      lat_delay = self.sm["liveDelay"].lateralDelay + self.lat_smooth_seconds
+      if self.sm.seen["liveDelay"]:
+        lat_delay = self.sm["liveDelay"].lateralDelay + self.lat_smooth_seconds
+      else:
+        lat_delay = self.CP.steerActuatorDelay + frogpilot_variables.LATERAL_DELAY_OFFSET + self.lat_smooth_seconds
 
       actuators.curvature = self.desired_curvature
       steer, steeringAngleDeg, lac_log = self.LaC.update(CC.latActive, CS, self.VM, lp,
@@ -980,8 +992,6 @@ class Controls:
       frogpilotControlsState.alertBlinkingRate = current_frogpilot_alert.alert_rate
       frogpilotControlsState.alertType = current_frogpilot_alert.alert_type
       frogpilotControlsState.alertSound = current_frogpilot_alert.audible_alert
-
-    frogpilotControlsState.hasDisableEvents = self.events.contains_disable_event() or self.frogpilot_events.contains_disable_event()
 
     self.pm.send('frogpilotControlsState', frogpilot_dat)
 

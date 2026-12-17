@@ -8,6 +8,7 @@ from urllib.parse import quote_plus
 
 from openpilot.frogpilot.common import frogpilot_download_utilities, frogpilot_paths, frogpilot_utilities, frogpilot_variables
 
+MODEL_LIST_VERSION = "v20"
 VERSION = "v17"
 
 class ModelManager:
@@ -37,7 +38,7 @@ class ModelManager:
 
   def download_model(self, model, repo_url, model_sizes):
     thneed = self.is_thneed_model(model)
-    files = frogpilot_utilities.model_files(model, thneed)
+    files = frogpilot_utilities.model_files(model, self.model_version(model))
 
     if thneed:
       folder = "Models"
@@ -168,7 +169,7 @@ class ModelManager:
     return True
 
   def is_downloaded(self, model):
-    return all((frogpilot_paths.MODELS_PATH / filename).is_file() for filename, _ in frogpilot_utilities.model_files(model, self.is_thneed_model(model)))
+    return all((frogpilot_paths.MODELS_PATH / filename).is_file() for filename, _ in frogpilot_utilities.model_files(model, self.model_version(model)))
 
   def is_thneed_model(self, model):
     return self.model_version(model) in frogpilot_variables.THNEED_MODEL_VERSIONS
@@ -178,10 +179,18 @@ class ModelManager:
       (frogpilot_paths.CLASSIC_MODEL_PATH / "supercombo.thneed", frogpilot_paths.MODELS_PATH / "wd-40.thneed"),
       (frogpilot_paths.STOCK_MODEL_PATH / "supercombo.thneed", frogpilot_paths.MODELS_PATH / "national-public-radio.thneed"),
     ]
-    for filename, _ in frogpilot_variables.TINYGRAD_FILES:
+    for filename, _ in frogpilot_variables.TINYGRAD_COMBINED_FILES:
       source = frogpilot_paths.TINYGRAD_MODELD_PATH / "models" / filename
       target = frogpilot_paths.MODELS_PATH / f"{frogpilot_variables.DEFAULT_MODEL}_{filename}"
       default_models.append((source, target))
+
+    default_sources = [source for source, _ in default_models]
+    default_targets = [target for _, target in default_models]
+
+    for model_file in frogpilot_paths.MODELS_PATH.iterdir():
+      if model_file not in default_targets and model_file.is_symlink() and model_file.readlink() in default_sources:
+        model_file.unlink()
+        print(f"Removed {model_file}, which linked to a previous default model")
 
     for source, target in default_models:
       if not source.is_file() or (target.is_symlink() and target.readlink() == source):
@@ -229,7 +238,7 @@ class ModelManager:
       if model == frogpilot_variables.DEFAULT_MODEL:
         continue
 
-      filenames = [filename for filename, _ in frogpilot_utilities.model_files(model, self.is_thneed_model(model))]
+      filenames = [filename for filename, _ in frogpilot_utilities.model_files(model, self.model_version(model))]
 
       outdated = any(model_sizes.get(filename, 0) > 0 and self.model_sizes.get(filename) != model_sizes.get(filename) for filename in filenames)
       if not outdated or not any((frogpilot_paths.MODELS_PATH / filename).is_file() for filename in filenames):
@@ -242,15 +251,16 @@ class ModelManager:
       self.models_updated = True
 
   def remove_unavailable_models(self):
+    tinygrad_files = [*frogpilot_variables.TINYGRAD_COMBINED_FILES, *frogpilot_variables.TINYGRAD_FILES]
     downloaded_models = [
       model_file for model_file in frogpilot_paths.MODELS_PATH.iterdir()
-      if model_file.suffix == ".thneed" or any(model_file.name.endswith(f"_{filename}") for filename, _ in frogpilot_variables.TINYGRAD_FILES)
+      if model_file.suffix == ".thneed" or any(model_file.name.endswith(f"_{filename}") for filename, _ in tinygrad_files)
     ]
 
     available_files = set()
     for model in [*self.available_models, frogpilot_variables.DEFAULT_MODEL]:
       available_files.add(f"{model}.thneed")
-      available_files.update(f"{model}_{filename}" for filename, _ in frogpilot_variables.TINYGRAD_FILES)
+      available_files.update(f"{model}_{filename}" for filename, _ in tinygrad_files)
 
     for model_file in downloaded_models:
       if model_file.name not in available_files:
@@ -299,7 +309,7 @@ class ModelManager:
       return
 
     for url in dict.fromkeys((repo_url, frogpilot_download_utilities.GITLAB_URL)):
-      if self.fetch_models(f"{url}/Versions/model_names_{VERSION}.json"):
+      if self.fetch_models(f"{url}/Versions/model_names_{MODEL_LIST_VERSION}.json"):
         repo_url = url
         break
     else:
@@ -331,7 +341,7 @@ class ModelManager:
   def update_tinygrad_models(self):
     print("Updating old Tinygrad models...")
 
-    for filename, _ in frogpilot_variables.TINYGRAD_FILES:
+    for filename, _ in [*frogpilot_variables.TINYGRAD_COMBINED_FILES, *frogpilot_variables.TINYGRAD_FILES]:
       for file_path in frogpilot_paths.MODELS_PATH.glob(f"*_{filename}"):
         frogpilot_utilities.delete_path(file_path)
 
