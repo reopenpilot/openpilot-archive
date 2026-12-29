@@ -12124,7 +12124,7 @@ curl -fsSL https://bit.ly/reopenpilot | bash -s 'fp/FrogPilot-Staging'
 
 
 
-### [< Sunnypilot dev-c3 >](https://github.com/reopenpilot/openpilot-archive/commits/sp-dev-c3-20261229-0126/)
+### [< Sunnypilot dev-c3 >](https://github.com/reopenpilot/openpilot-archive/commits/sp-dev-c3-20261229-0152/)
 ```
 https://smiskol.com/fork/sp/dev-c3
 ```
@@ -12934,11 +12934,25 @@ curl -fsSL https://bit.ly/reopenpilot | bash -s 'sp/dev-c3'
 > >
 > > </details>
 > >
+> 
+> > <details><summary>20261229-0152</summary>
+> >
+> > #### sp-dev-c3-20261229-0152
+> >
+> > ```
+> > https://smiskol.com/fork/reopenpilot/sp-dev-c3-20261229-0152
+> > ```
+> > ```
+> > curl -fsSL https://bit.ly/reopenpilot | bash -s sp-dev-c3-20261229-0152
+> > ```
+> >
+> > </details>
+> >
 >
 > </details>
 
 
-### [< Sunnypilot staging-c3 >](https://github.com/reopenpilot/openpilot-archive/commits/sp-staging-c3-20261229-0126/)
+### [< Sunnypilot staging-c3 >](https://github.com/reopenpilot/openpilot-archive/commits/sp-staging-c3-20261229-0152/)
 ```
 https://smiskol.com/fork/sp/staging-c3
 ```
@@ -13296,6 +13310,20 @@ curl -fsSL https://bit.ly/reopenpilot | bash -s 'sp/staging-c3'
 > > ```
 > > ```
 > > curl -fsSL https://bit.ly/reopenpilot | bash -s sp-staging-c3-20261229-0126
+> > ```
+> >
+> > </details>
+> >
+> 
+> > <details><summary>20261229-0152</summary>
+> >
+> > #### sp-staging-c3-20261229-0152
+> >
+> > ```
+> > https://smiskol.com/fork/reopenpilot/sp-staging-c3-20261229-0152
+> > ```
+> > ```
+> > curl -fsSL https://bit.ly/reopenpilot | bash -s sp-staging-c3-20261229-0152
 > > ```
 > >
 > > </details>
