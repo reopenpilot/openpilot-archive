@@ -174,13 +174,10 @@ class Controls:
 
     self.live_torque = self.params.get_bool("LiveTorque")
     self.torqued_override = self.params.get_bool("TorquedOverride")
-    self.custom_stock_planner_speed = self.params.get_bool("CustomStockLongPlanner")
 
     self.enable_mads = self.params.get_bool("EnableMads")
     self.mads_disengage_lateral_on_brake = self.params.get_bool("DisengageLateralOnBrake")
     self.mads_ndlob = self.enable_mads and not self.mads_disengage_lateral_on_brake
-    self.pcm_v_cruise_override = self.params.get_bool("PCMVCruiseOverride")
-    self.pcm_v_cruise_override_speed = int(self.params.get("PCMVCruiseOverrideSpeed", encoding="utf-8"))
     self.process_not_running = False
     self.experimental_mode_update = False
 
@@ -189,12 +186,6 @@ class Controls:
                                      self.custom_model_metadata.capabilities & ModelCapabilities.LateralPlannerSolution
 
     self.dynamic_personality = self.params.get_bool("DynamicPersonality")
-    self.overtaking_accel = self.params.get_bool("OvertakingAccelerationAssist")
-    self.overtaking_accel_engaged = False
-    self.prev_overtaking_accel_engaged = False
-    self.overtaking_accel_allowed = False
-    self.prev_overtaking_accel_allowed = False
-    self.overtaking_accel_blocked = False
 
     self.accel_personality = self.read_accel_personality_param()
 
@@ -499,9 +490,7 @@ class Controls:
   def state_transition(self, CS):
     """Compute conditional state transitions and execute actions on state transitions"""
 
-    # sp - PCM speed override
-    sp_override_speed = self.pcm_v_cruise_override_speed if self.pcm_v_cruise_override else False
-    self.v_cruise_helper.update_v_cruise(CS, self.enabled_long, self.is_metric, self.reverse_acc_change, sp_override_speed, self.sm['longitudinalPlanSP'])
+    self.v_cruise_helper.update_v_cruise(CS, self.enabled_long, self.is_metric, self.reverse_acc_change, self.sm['longitudinalPlanSP'])
 
     # decrement the soft disable timer at every step, as it's reset on
     # entrance in SOFT_DISABLING state
@@ -650,15 +639,9 @@ class Controls:
       self.LoC.reset()
 
     if not self.joystick_mode:
-      speeds = long_plan.speeds
-      a_lead = self.sm['radarState'].leadOne.aLeadK
-      resume = False
-      if len(speeds):
-        resume = self.enabled_long and CS.standstill and self.CP.carName == "hyundai" and speeds[-1] > 0.1 and a_lead > 0.1
-
       # accel PID loop
       pid_accel_limits = self.CI.get_pid_accel_limits(self.CP, CS.vEgo, self.v_cruise_helper.v_cruise_kph * CV.KPH_TO_MS)
-      actuators.accel = self.LoC.update(CC.longActive, CS, long_plan.aTarget, long_plan.shouldStop, pid_accel_limits, resume)
+      actuators.accel = self.LoC.update(CC.longActive, CS, long_plan.aTarget, long_plan.shouldStop, pid_accel_limits)
 
       # Steering PID loop and lateral MPC
       if self.model_use_lateral_planner:
@@ -834,35 +817,10 @@ class Controls:
 
     # Curvature & Steering angle
     lp = self.sm['liveParameters']
-    dh = 'lateralPlanDEPRECATED' if self.model_use_lateral_planner else 'modelV2'
+    lp_mono_time_svs = 'lateralPlanDEPRECATED' if self.model_use_lateral_planner else 'modelV2'
 
     steer_angle_without_offset = math.radians(CS.steeringAngleDeg - lp.angleOffsetDeg)
     curvature = -self.VM.calc_curvature(steer_angle_without_offset, CS.vEgo, lp.roll)
-
-    lat_plan = self.sm['lateralPlanDEPRECATED']
-    long_plan = self.sm['longitudinalPlan']
-    dm_state = self.sm['driverMonitoringState']
-    blinker_svs = lat_plan if self.model_use_lateral_planner else model_v2.meta
-    self.prev_overtaking_accel_allowed = self.overtaking_accel_allowed
-    if not self.overtaking_accel_allowed and not self.prev_overtaking_accel_allowed:
-      self.overtaking_accel_blocked = False
-    self.overtaking_accel_allowed = ((blinker_svs.laneChangeDirection == LaneChangeDirection.right and dm_state.isRHD) or
-                                     (blinker_svs.laneChangeDirection == LaneChangeDirection.left and not dm_state.isRHD)) and \
-                                    (blinker_svs.laneChangeState in (LaneChangeState.preLaneChange, LaneChangeState.laneChangeStarting)) and \
-                                    not self.overtaking_accel_blocked
-    self.prev_overtaking_accel_engaged = self.overtaking_accel_engaged
-    ttc = self.sm['radarState'].leadOne.dRel / CS.vEgo if CS.vEgo > 0 else 255
-    overtaking_accel_engaged = self.overtaking_accel and self.overtaking_accel_allowed and \
-                               (CS.vEgo > ((60 * CV.KPH_TO_MS) if self.is_metric else (40 * CV.MPH_TO_MS))) and \
-                               not (CS.leftBlinker and CS.rightBlinker)
-    if ttc < 0.75 and self.prev_overtaking_accel_engaged and overtaking_accel_engaged:
-      overtaking_accel_engaged = False
-      self.overtaking_accel_blocked = True
-    if overtaking_accel_engaged and not self.prev_overtaking_accel_engaged and \
-      long_plan.hasLead and long_plan.aTarget > -0.1 and (0.75 < ttc < 3.0):
-      self.overtaking_accel_engaged = True
-    elif not overtaking_accel_engaged:
-      self.overtaking_accel_engaged = False
 
     # controlsState
     dat = messaging.new_message('controlsState')
@@ -878,7 +836,7 @@ class Controls:
       controlsState.alertSound = current_alert.audible_alert
 
     controlsState.longitudinalPlanMonoTime = self.sm.logMonoTime['longitudinalPlan']
-    controlsState.lateralPlanMonoTime = self.sm.logMonoTime[dh]
+    controlsState.lateralPlanMonoTime = self.sm.logMonoTime[lp_mono_time_svs]
     controlsState.enabled = not (CS.brakePressed and (not self.CS_prev.brakePressed or not CS.standstill)) and (self.enabled or CS.cruiseState.enabled) and CS.gearShifter not in [GearShifter.park, GearShifter.reverse]
     controlsState.active = not (CS.brakePressed and (not self.CS_prev.brakePressed or not CS.standstill)) and (self.active or CS.cruiseState.enabled)
     controlsState.curvature = curvature
@@ -916,7 +874,6 @@ class Controls:
     controlsStateSP.personality = self.personality
     controlsStateSP.dynamicPersonality = self.dynamic_personality
     controlsStateSP.accelPersonality = self.accel_personality
-    controlsStateSP.overtakingAccelerationAssist = self.overtaking_accel_engaged
 
     if self.enable_nnff and lat_tuning == 'torque':
       controlsStateSP.lateralControlState.torqueState = self.LaC.pid_long_sp
@@ -974,8 +931,7 @@ class Controls:
   def params_thread(self, evt):
     while not evt.is_set():
       self.is_metric = self.params.get_bool("IsMetric")
-      self.experimental_mode = self.params.get_bool("ExperimentalMode") and (self.CP.openpilotLongitudinalControl or
-                                                                             (not self.CP.pcmCruiseSpeed and self.custom_stock_planner_speed))
+      self.experimental_mode = self.params.get_bool("ExperimentalMode") and self.CP.openpilotLongitudinalControl
       self.personality = self.read_personality_param()
       self.dynamic_personality = self.params.get_bool("DynamicPersonality")
       self.accel_personality = self.read_accel_personality_param()
@@ -984,11 +940,9 @@ class Controls:
 
       self.reverse_acc_change = self.params.get_bool("ReverseAccChange")
       self.dynamic_experimental_control = self.params.get_bool("DynamicExperimentalControl")
-      self.overtaking_accel = self.params.get_bool("OvertakingAccelerationAssist")
 
       if self.sm.frame % int(2.5 / DT_CTRL) == 0:
         self.live_torque = self.params.get_bool("LiveTorque")
-        self.custom_stock_planner_speed = self.params.get_bool("CustomStockLongPlanner")
       time.sleep(0.1)
 
   def controlsd_thread(self):

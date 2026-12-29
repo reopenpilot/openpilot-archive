@@ -1,1 +1,1 @@
-#define COMMA_VERSION "2024.11.16-3490"
+#define COMMA_VERSION "0.9.8.0-staging"

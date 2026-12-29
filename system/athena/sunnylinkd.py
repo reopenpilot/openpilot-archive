@@ -5,7 +5,6 @@ from __future__ import annotations
 import base64
 import gzip
 import os
-import ssl
 import threading
 import time
 
@@ -30,8 +29,7 @@ SUNNYLINK_RECONNECT_TIMEOUT_S = 70  # FYI changing this will also would require 
 DISALLOW_LOG_UPLOAD = threading.Event()
 
 params = Params()
-sunnylink_dongle_id = params.get("SunnylinkDongleId", encoding='utf-8')
-sunnylink_api = SunnylinkApi(sunnylink_dongle_id)
+sunnylink_api = SunnylinkApi(params.get("SunnylinkDongleId", encoding='utf-8'))
 def handle_long_poll(ws: WebSocket, exit_event: threading.Event | None) -> None:
   cloudlog.info("sunnylinkd.handle_long_poll started")
   sm = messaging.SubMaster(['deviceState'])
@@ -45,7 +43,7 @@ def handle_long_poll(ws: WebSocket, exit_event: threading.Event | None) -> None:
     threading.Thread(target=ws_ping, args=(ws, end_event), name='ws_ping'),
     threading.Thread(target=ws_queue, args=(end_event,), name='ws_queue'),
     # threading.Thread(target=upload_handler, args=(end_event,), name='upload_handler'),
-    threading.Thread(target=sunny_log_handler, args=(end_event, comma_prime_cellular_end_event), name='log_handler'),
+    # threading.Thread(target=sunny_log_handler, args=(end_event, comma_prime_cellular_end_event), name='log_handler'),
     # threading.Thread(target=stat_handler, args=(end_event,), name='stat_handler'),
   ] + [
     threading.Thread(target=jsonrpc_handler, args=(end_event,), name=f'worker_{x}')
@@ -206,7 +204,7 @@ def main(exit_event: threading.Event = None):
 
   UploadQueueCache.initialize(upload_queue)
 
-  ws_uri = f"{SUNNYLINK_ATHENA_HOST}"
+  ws_uri = SUNNYLINK_ATHENA_HOST
   conn_start = None
   conn_retries = 0
   while (exit_event is None or not exit_event.is_set()) and sunnylink_ready(params):
@@ -216,9 +214,8 @@ def main(exit_event: threading.Event = None):
 
       cloudlog.event("sunnylinkd.main.connecting_ws", ws_uri=ws_uri, retries=conn_retries)
       ws = create_connection(ws_uri,
-                             header={"Authorization": f"Bearer {sunnylink_api.get_token()}"},
+                             cookie="jwt=" + sunnylink_api.get_token(),
                              enable_multithread=True,
-                             sslopt={"cert_reqs": ssl.CERT_NONE if "localhost" in ws_uri else ssl.CERT_REQUIRED},
                              timeout=SUNNYLINK_RECONNECT_TIMEOUT_S)
       cloudlog.event("sunnylinkd.main.connected_ws", ws_uri=ws_uri, retries=conn_retries,
                      duration=time.monotonic() - conn_start)
