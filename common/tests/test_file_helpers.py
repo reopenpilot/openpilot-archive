@@ -1,19 +1,17 @@
+import bz2
 import os
-from uuid import uuid4
 
-from openpilot.common.file_helpers import atomic_write_in_dir
+from openpilot.common.file_helpers import get_upload_stream
 
 
-class TestFileHelpers:
-  def run_atomic_write_func(self, atomic_write_func):
-    path = f"/tmp/tmp{uuid4()}"
-    with atomic_write_func(path) as f:
-      f.write("test")
-      assert not os.path.exists(path)
+def test_get_upload_stream(tmp_path):
+  # more than one of the chunks it's read in
+  data = os.urandom(1024 * 1024)
+  path = tmp_path / "rlog"
+  path.write_bytes(data)
 
-    with open(path) as f:
-      assert f.read() == "test"
-    os.remove(path)
+  stream, size = get_upload_stream(str(path), True)
+  content = stream.read()
 
-  def test_atomic_write_in_dir(self):
-    self.run_atomic_write_func(atomic_write_in_dir)
+  assert len(content) == size
+  assert bz2.decompress(content) == data

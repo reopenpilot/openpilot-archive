@@ -1,3 +1,4 @@
+from cereal import log
 from openpilot.selfdrive.car.interfaces import get_interface_attr
 from openpilot.selfdrive.car.body.values import CAR as BODY
 from openpilot.selfdrive.car.chrysler.values import CAR as CHRYSLER
@@ -8,13 +9,16 @@ from openpilot.selfdrive.car.hyundai.values import CAR as HYUNDAI
 from openpilot.selfdrive.car.mazda.values import CAR as MAZDA
 from openpilot.selfdrive.car.mock.values import CAR as MOCK
 from openpilot.selfdrive.car.nissan.values import CAR as NISSAN
+from openpilot.selfdrive.car.rivian.values import CAR as RIVIAN
 from openpilot.selfdrive.car.subaru.values import CAR as SUBARU
-from openpilot.selfdrive.car.tesla.values import CAR as TESLA
 from openpilot.selfdrive.car.toyota.values import CAR as TOYOTA
 from openpilot.selfdrive.car.volkswagen.values import CAR as VW
 
 FW_VERSIONS = get_interface_attr('FW_VERSIONS', combine_brands=True, ignore_none=True)
 _FINGERPRINTS = get_interface_attr('FINGERPRINTS', combine_brands=True, ignore_none=True)
+
+# OPGM variables
+FALLBACK_FINGERPRINTS = get_interface_attr("FALLBACK_FINGERPRINTS", combine_brands=True, ignore_none=True)
 
 _DEBUG_ADDRESS = {1880: 8}   # reserved for debug purposes
 
@@ -47,6 +51,13 @@ def eliminate_incompatible_cars(msg, candidate_cars):
         break
 
   return compatible_cars
+
+
+def fits_messages(car, finger):
+  """Whether everything a car sends is on one of the lists we have for it"""
+  # Ignore VIN query response, as can_fingerprint does
+  return all(address in (0x7df, 0x7e0, 0x7e8) or eliminate_incompatible_cars(log.CanData.new_message(address=address, dat=bytes(length)), [car])
+             for address, length in finger.items())
 
 
 def all_known_cars():
@@ -141,7 +152,6 @@ MIGRATION = {
   "RAM 1500 5TH GEN": CHRYSLER.RAM_1500_5TH_GEN,
   "RAM HD 5TH GEN": CHRYSLER.RAM_HD_5TH_GEN,
   "FORD BRONCO SPORT 1ST GEN": FORD.FORD_BRONCO_SPORT_MK1,
-  "FORD EDGE 2022": FORD.FORD_EDGE_MK2,
   "FORD ESCAPE 4TH GEN": FORD.FORD_ESCAPE_MK4,
   "FORD EXPLORER 6TH GEN": FORD.FORD_EXPLORER_MK6,
   "FORD F-150 14TH GEN": FORD.FORD_F_150_MK14,
@@ -276,9 +286,6 @@ MIGRATION = {
   "SUBARU FORESTER 2022": SUBARU.SUBARU_FORESTER_2022,
   "SUBARU OUTBACK 7TH GEN": SUBARU.SUBARU_OUTBACK_2023,
   "SUBARU ASCENT 2023": SUBARU.SUBARU_ASCENT_2023,
-  'TESLA AP1 MODEL S': TESLA.TESLA_AP1_MODELS,
-  'TESLA AP2 MODEL S': TESLA.TESLA_AP2_MODELS,
-  'TESLA MODEL S RAVEN': TESLA.TESLA_MODELS_RAVEN,
   "TOYOTA ALPHARD 2020": TOYOTA.TOYOTA_ALPHARD_TSS2,
   "TOYOTA AVALON 2016": TOYOTA.TOYOTA_AVALON,
   "TOYOTA AVALON 2019": TOYOTA.TOYOTA_AVALON_2019,
@@ -343,6 +350,32 @@ MIGRATION = {
   "SKODA SCALA 1ST GEN": VW.SKODA_KAMIQ_MK1,
   "SKODA_SCALA_MK1": VW.SKODA_KAMIQ_MK1,
   "SKODA SUPERB 3RD GEN": VW.SKODA_SUPERB_MK3,
+  "RIVIAN_R1_GEN1": RIVIAN.RIVIAN_R1,
+  "RIVIAN_R1_GEN2": RIVIAN.RIVIAN_R1,
 
   "mock": MOCK.MOCK,
 }
+
+
+# OPGM variables
+def fallback_fingerprint(finger):
+  # A stock car's messages can fit these lists too, so they only count when stock's lists don't settle on one car
+  messages = {}
+  for address, length in finger.items():
+    # Ignore extended messages and VIN query response.
+    if address < 0x800 and address not in (0x7df, 0x7e0, 0x7e8):
+      messages[address] = length
+
+  cars = []
+  for car, fingerprints in FALLBACK_FINGERPRINTS.items():
+    known_messages = set(_DEBUG_ADDRESS.items())
+    for fingerprint in fingerprints:
+      known_messages.update(fingerprint.items())
+
+    if messages.items() <= known_messages:
+      cars.append(car)
+
+  if len(cars) == 1:
+    return cars[0]
+
+  return None

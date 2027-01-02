@@ -19,6 +19,12 @@ protected:
   QVBoxLayout *scrollable_layout;
   Params params;
 
+  // OPGM variables
+  QPushButton *pedal_long_btn;
+
+  // FrogPilot variables
+  QPushButton *pedal_missing_btn;
+
 signals:
   void dismiss();
 };
@@ -40,6 +46,8 @@ class OffroadAlert : public AbstractAlert {
 public:
   explicit OffroadAlert(QWidget *parent = 0) : AbstractAlert(false, parent) {}
   int refresh();
+
+  bool new_alert = false;
 
 private:
   std::map<std::string, QLabel*> alerts;

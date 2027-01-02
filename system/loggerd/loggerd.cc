@@ -13,11 +13,6 @@
 
 ExitHandler do_exit;
 
-// Cap encoder message queue to prevent unbounded memory growth during rotation stalls.
-// At 20 FPS with ~75 KB per frame across 3 streams, 600 messages ≈ 45 MB — enough to
-// buffer a full segment rotation timeout (72s) without risking OOM.
-constexpr size_t MAX_ENCODER_QUEUE_SIZE = 600;
-
 struct LoggerdState {
   LoggerState logger;
   std::atomic<double> last_camera_seen_tms;
@@ -29,14 +24,29 @@ struct LoggerdState {
 void logger_rotate(LoggerdState *s) {
   bool ret =s->logger.next();
   assert(ret);
+  s->max_waiting = 0;
   s->ready_to_rotate = 0;
   s->last_rotate_tms = millis_since_boot();
   LOGW((s->logger.segment() == 0) ? "logging to %s" : "rotated to %s", s->logger.segmentPath().c_str());
+
+  // FrogPilot variables
+  Params params;
+
+  if (params.getBool("ShareFrogPilotData") && (!params.getBool("NoUploads") || params.getBool("DisableOnroadUploads"))) {
+#ifdef __APPLE__
+    int share_ret = setxattr(s->logger.segmentPath().c_str(), SHARE_ATTR_NAME, &SHARE_ATTR_VALUE, 1, 0, 0);
+#else
+    int share_ret = setxattr(s->logger.segmentPath().c_str(), SHARE_ATTR_NAME, &SHARE_ATTR_VALUE, 1, 0);
+#endif
+    if (share_ret) {
+      LOGE("setxattr %s failed for %s: %s", SHARE_ATTR_NAME, s->logger.segmentPath().c_str(), strerror(errno));
+    }
+  }
 }
 
 void rotate_if_needed(LoggerdState *s) {
   // all encoders ready, trigger rotation
-  bool all_ready = s->ready_to_rotate == s->max_waiting;
+  bool all_ready = s->max_waiting > 0 && s->ready_to_rotate == s->max_waiting;
 
   // fallback logic to prevent extremely long segments in the case of camera, encoder, etc. malfunctions
   bool timed_out = false;
@@ -69,6 +79,58 @@ struct RemoteEncoder {
   bool seen_first_packet = false;
 };
 
+size_t write_encode_data(LoggerdState *s, cereal::Event::Reader event, RemoteEncoder &re, const EncoderInfo &encoder_info) {
+  auto edata = (event.*(encoder_info.get_encode_data_func))();
+  auto idx = edata.getIdx();
+  auto flags = idx.getFlags();
+
+  // if we aren't recording yet, try to start, since we are in the correct segment
+  if (!re.recording) {
+    if (flags & V4L2_BUF_FLAG_KEYFRAME) {
+      // only create on iframe
+      if (re.dropped_frames) {
+        // this should only happen for the first segment, maybe
+        LOGW("%s: dropped %d non iframe packets before init", encoder_info.publish_name, re.dropped_frames);
+        re.dropped_frames = 0;
+      }
+      // if we aren't actually recording, don't create the writer
+      if (encoder_info.record) {
+        assert(encoder_info.filename != NULL);
+        re.writer.reset(new VideoWriter(s->logger.segmentPath().c_str(),
+                                        encoder_info.filename, idx.getType() != cereal::EncodeIndex::Type::FULL_H_E_V_C,
+                                        edata.getWidth(), edata.getHeight(), encoder_info.fps, idx.getType()));
+        // write the header
+        auto header = edata.getHeader();
+        re.writer->write((uint8_t *)header.begin(), header.size(), idx.getTimestampEof() / 1000, true, false);
+      }
+      re.recording = true;
+    } else {
+      // this is a sad case when we aren't recording, but don't have an iframe
+      // nothing we can do but drop the frame
+      ++re.dropped_frames;
+      return 0;
+    }
+  }
+
+  // we have to be recording if we are here
+  assert(re.recording);
+
+  // if we are actually writing the video file, do so
+  if (re.writer) {
+    auto data = edata.getData();
+    re.writer->write((uint8_t *)data.begin(), data.size(), idx.getTimestampEof() / 1000, false, flags & V4L2_BUF_FLAG_KEYFRAME);
+  }
+
+  // put it in log stream as the idx packet
+  MessageBuilder bmsg;
+  auto evt = bmsg.initEvent(event.getValid());
+  evt.setLogMonoTime(event.getLogMonoTime());
+  (evt.*(encoder_info.set_encode_idx_func))(idx);
+  auto new_msg = bmsg.toBytes();
+  s->logger.write((uint8_t *)new_msg.begin(), new_msg.size(), true);  // always in qlog?
+  return new_msg.size();
+}
+
 int handle_encoder_msg(LoggerdState *s, Message *msg, std::string &name, struct RemoteEncoder &re, const EncoderInfo &encoder_info) {
   int bytes_count = 0;
 
@@ -77,7 +139,6 @@ int handle_encoder_msg(LoggerdState *s, Message *msg, std::string &name, struct 
   auto event = cmsg.getRoot<cereal::Event>();
   auto edata = (event.*(encoder_info.get_encode_data_func))();
   auto idx = edata.getIdx();
-  auto flags = idx.getFlags();
 
   // encoderd can have started long before loggerd
   if (!re.seen_first_packet) {
@@ -98,66 +159,18 @@ int handle_encoder_msg(LoggerdState *s, Message *msg, std::string &name, struct 
       }
       re.current_segment = s->logger.segment();
       re.marked_ready_to_rotate = false;
-      // we are in this segment now, process any queued messages before this one
-      if (!re.q.empty()) {
-        // Swap the queue out before iterating — recursive handle_encoder_msg can push_back
-        // into re.q, which would invalidate iterators if done during a range-for loop.
-        std::vector<Message *> pending;
-        std::swap(pending, re.q);
-        for (auto &qmsg : pending) {
-          bytes_count += handle_encoder_msg(s, qmsg, name, re, encoder_info);
-        }
+      ++s->max_waiting;  // only count encoders that publish so a disabled/missing camera doesn't stall rotation
+    }
+    // we are in this segment now, process any queued messages before this one
+    if (!re.q.empty()) {
+      for (auto qmsg : re.q) {
+        capnp::FlatArrayMessageReader reader({(capnp::word *)qmsg->getData(), qmsg->getSize() / sizeof(capnp::word)});
+        bytes_count += write_encode_data(s, reader.getRoot<cereal::Event>(), re, encoder_info);
+        delete qmsg;
       }
+      re.q.clear();
     }
-
-    // if we aren't recording yet, try to start, since we are in the correct segment
-    if (!re.recording) {
-      if (flags & V4L2_BUF_FLAG_KEYFRAME) {
-        // only create on iframe
-        if (re.dropped_frames) {
-          // this should only happen for the first segment, maybe
-          LOGW("%s: dropped %d non iframe packets before init", name.c_str(), re.dropped_frames);
-          re.dropped_frames = 0;
-        }
-        // if we aren't actually recording, don't create the writer
-        if (encoder_info.record) {
-          assert(encoder_info.filename != NULL);
-          re.writer.reset(new VideoWriter(s->logger.segmentPath().c_str(),
-            encoder_info.filename, idx.getType() != cereal::EncodeIndex::Type::FULL_H_E_V_C,
-            edata.getWidth(), edata.getHeight(), encoder_info.fps, idx.getType()));
-          // write the header
-          auto header = edata.getHeader();
-          re.writer->write((uint8_t *)header.begin(), header.size(), idx.getTimestampEof()/1000, true, false);
-        }
-        re.recording = true;
-      } else {
-        // this is a sad case when we aren't recording, but don't have an iframe
-        // nothing we can do but drop the frame
-        delete msg;
-        ++re.dropped_frames;
-        return bytes_count;
-      }
-    }
-
-    // we have to be recording if we are here
-    assert(re.recording);
-
-    // if we are actually writing the video file, do so
-    if (re.writer) {
-      auto data = edata.getData();
-      re.writer->write((uint8_t *)data.begin(), data.size(), idx.getTimestampEof()/1000, false, flags & V4L2_BUF_FLAG_KEYFRAME);
-    }
-
-    // put it in log stream as the idx packet
-    MessageBuilder bmsg;
-    auto evt = bmsg.initEvent(event.getValid());
-    evt.setLogMonoTime(event.getLogMonoTime());
-    (evt.*(encoder_info.set_encode_idx_func))(idx);
-    auto new_msg = bmsg.toBytes();
-    s->logger.write((uint8_t *)new_msg.begin(), new_msg.size(), true);   // always in qlog?
-    bytes_count += new_msg.size();
-
-    // free the message, we used it
+    bytes_count += write_encode_data(s, event, re, encoder_info);
     delete msg;
   } else if (offset_segment_num > s->logger.segment()) {
     // encoderd packet has a newer segment, this means encoderd has rolled over
@@ -168,19 +181,30 @@ int handle_encoder_msg(LoggerdState *s, Message *msg, std::string &name, struct 
         s->logger.segment(), offset_segment_num,
         s->ready_to_rotate.load(), s->max_waiting, name.c_str());
     }
-    // queue up all the new segment messages, they go in after the rotate
-    if (re.q.size() >= MAX_ENCODER_QUEUE_SIZE) {
-      LOGE("%s: encoder queue overflow (%zu msgs), dropping oldest to prevent OOM", name.c_str(), re.q.size());
-      delete re.q.front();
-      re.q.erase(re.q.begin());
+
+    if (idx.getSegmentId() >= MAIN_FPS*10) {
+      if (s->ready_to_rotate*2 > s->max_waiting) {
+        s->max_waiting = s->ready_to_rotate;  // the other encoders have stopped, don't wait for them
+      } else {
+        re.encoderd_segment_offset = idx.getSegmentNum() - s->logger.segment();  // out of step, stay in this segment
+      }
     }
-    re.q.push_back(msg);
+
+    // TODO: define this behavior, but for now don't leak
+    if (re.q.size() > MAIN_FPS*10) {
+      LOGE_100("%s: dropping frame, queue is too large", name.c_str());
+      delete msg;
+    } else {
+      // queue up all the new segment messages, they go in after the rotate
+      re.q.push_back(msg);
+    }
   } else {
     LOGE("%s: encoderd packet has a older segment!!! idx.getSegmentNum():%d s->logger.segment():%d re.encoderd_segment_offset:%d",
       name.c_str(), idx.getSegmentNum(), s->logger.segment(), re.encoderd_segment_offset);
     // free the message, it's useless. this should never happen
     // actually, this can happen if you restart encoderd
-    re.encoderd_segment_offset = -s->logger.segment();
+    // an encoder that's catching up sends one packet per segment, so wait for its second
+    if (idx.getSegmentId() > 0) re.encoderd_segment_offset = idx.getSegmentNum() - s->logger.segment();
     delete msg;
   }
 
@@ -230,7 +254,7 @@ void loggerd_thread() {
     if (!it.should_log && (!encoder || livestream_encoder)) continue;
     LOGD("logging %s", it.name.c_str());
 
-    SubSocket * sock = SubSocket::create(ctx.get(), it.name);
+    SubSocket * sock = SubSocket::create(ctx.get(), it.name, "127.0.0.1", false, true, it.queue_size);
     assert(sock != NULL);
     poller->registerSocket(sock);
     service_state[sock] = {
@@ -251,7 +275,6 @@ void loggerd_thread() {
   for (const auto &cam : cameras_logged) {
     for (const auto &encoder_info : cam.encoder_infos) {
       encoder_infos_dict[encoder_info.publish_name] = encoder_info;
-      s.max_waiting++;
     }
   }
 

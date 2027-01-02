@@ -4,6 +4,9 @@
 
 #include "system/hardware/hw.h"
 
+// FrogPilot variables
+const int SHARE_DATA_TIMEOUT = 300;  // s, what comma gives its own first start on the comma four
+
 MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
   main_layout = new QStackedLayout(this);
   main_layout->setMargin(0);
@@ -63,6 +66,20 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent) {
     }
   )");
   setAttribute(Qt::WA_NoSystemBackground);
+
+  // FrogPilot variables
+  share_data_page = new FrogPilotShareDataPage(this);
+  main_layout->addWidget(share_data_page);
+  QObject::connect(share_data_page, &FrogPilotShareDataPage::answered, [=]() {
+    closeSettings();
+
+    device()->resetInteractiveTimeout();
+  });
+
+  QObject::connect(onboardingWindow, &OnboardingWindow::onboardingDone, this, &MainWindow::askToShareData);
+  QObject::connect(uiState(), &UIState::offroadTransition, this, &MainWindow::askToShareData, Qt::QueuedConnection);
+
+  askToShareData();
 }
 
 void MainWindow::openSettings(int index, const QString &param) {
@@ -74,20 +91,11 @@ void MainWindow::closeSettings() {
   main_layout->setCurrentWidget(homeWindow);
 
   if (uiState()->scene.started) {
-    // Map is always shown when using navigate on openpilot
-    if (uiState()->scene.navigate_on_openpilot) {
-      homeWindow->showMapPanel(true);
-    } else {
-      homeWindow->showSidebar(params.getBool("Sidebar") || frogpilotUIState()->frogpilot_toggles.value("debug_mode").toBool());
-    }
+    homeWindow->showSidebar(false);
   }
 }
 
 bool MainWindow::eventFilter(QObject *obj, QEvent *event) {
-  FrogPilotUIState &fs = *frogpilotUIState();
-  FrogPilotUIScene &frogpilot_scene = fs.frogpilot_scene;
-  QJsonObject &frogpilot_toggles = fs.frogpilot_toggles;
-
   bool ignore = false;
   switch (event->type()) {
     case QEvent::TouchBegin:
@@ -96,12 +104,27 @@ bool MainWindow::eventFilter(QObject *obj, QEvent *event) {
     case QEvent::MouseButtonPress:
     case QEvent::MouseMove: {
       // ignore events when device is awakened by resetInteractiveTimeout
-      ignore = !device()->isAwake() || frogpilot_scene.driver_camera_timer >= UI_FREQ / 2;
-      device()->resetInteractiveTimeout(frogpilot_toggles.value("screen_timeout").toInt(), frogpilot_toggles.value("screen_timeout_onroad").toInt());
+      ignore = !device()->isAwake();
+      device()->resetInteractiveTimeout();
+
+      // FrogPilot variables
+      if (main_layout->currentWidget() == share_data_page) {
+        device()->resetInteractiveTimeout(SHARE_DATA_TIMEOUT);
+      }
+
       break;
     }
     default:
       break;
   }
   return ignore;
+}
+
+// FrogPilot variables
+void MainWindow::askToShareData() {
+  if (onboardingWindow->completed() && !uiState()->scene.started && Params().get("ShareFrogPilotData").empty()) {
+    main_layout->setCurrentWidget(share_data_page);
+
+    device()->resetInteractiveTimeout(SHARE_DATA_TIMEOUT);
+  }
 }

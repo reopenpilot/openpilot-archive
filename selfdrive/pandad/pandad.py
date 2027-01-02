@@ -3,8 +3,8 @@
 import os
 import usb1
 import time
+import signal
 import subprocess
-from typing import NoReturn
 
 from panda import Panda, PandaDFU, PandaProtocolMismatch, FW_PATH
 from openpilot.common.basedir import BASEDIR
@@ -22,13 +22,7 @@ def get_expected_signature(panda: Panda) -> bytes:
     return b""
 
 def flash_panda(panda_serial: str) -> Panda:
-  try:
-    panda = Panda(panda_serial)
-  except PandaProtocolMismatch:
-    cloudlog.warning("detected protocol mismatch, reflashing panda")
-    HARDWARE.recover_internal_panda()
-    raise
-
+  panda = Panda(panda_serial)
   fw_signature = get_expected_signature(panda)
   internal_panda = panda.is_internal()
 
@@ -61,13 +55,25 @@ def flash_panda(panda_serial: str) -> Panda:
   return panda
 
 
-def main() -> NoReturn:
+def main() -> None:
+  # signal pandad to close the relay and exit
+  def signal_handler(signum, frame):
+    cloudlog.info(f"Caught signal {signum}, exiting")
+    nonlocal do_exit
+    do_exit = True
+    if process is not None:
+      process.send_signal(signal.SIGINT)
+
+  process = None
+  do_exit = False
+  signal.signal(signal.SIGINT, signal_handler)
+
   count = 0
   first_run = True
   params = Params()
   no_internal_panda_count = 0
 
-  while True:
+  while not do_exit:
     try:
       count += 1
       cloudlog.event("pandad.flash_and_connect", count=count)
@@ -75,12 +81,12 @@ def main() -> NoReturn:
 
       # TODO: remove this in the next AGNOS
       # wait until USB is up before counting
-      if time.monotonic() < 25.:
+      if HARDWARE.get_device_type() == "tici" and time.monotonic() < 60.:
         no_internal_panda_count = 0
 
       # Handle missing internal panda
       if no_internal_panda_count > 0:
-        if no_internal_panda_count == 3:
+        if no_internal_panda_count % 3 == 0:
           cloudlog.info("No pandas found, putting internal panda into DFU")
           HARDWARE.recover_internal_panda()
         else:
@@ -150,6 +156,7 @@ def main() -> NoReturn:
       continue
     except PandaProtocolMismatch:
       cloudlog.exception("pandad.protocol_mismatch")
+      no_internal_panda_count += 1
       continue
     except Exception:
       cloudlog.exception("pandad.uncaught_exception")
@@ -159,8 +166,10 @@ def main() -> NoReturn:
 
     # run pandad with all connected serials as arguments
     os.environ['MANAGER_DAEMON'] = 'pandad'
-    os.chdir(os.path.join(BASEDIR, "selfdrive/pandad"))
-    subprocess.run(["./pandad", *panda_serials], check=True)
+    if not do_exit:
+      process = subprocess.Popen(["./pandad", *panda_serials], cwd=os.path.join(BASEDIR, "selfdrive/pandad"))
+      process.wait()
+
 
 if __name__ == "__main__":
   main()

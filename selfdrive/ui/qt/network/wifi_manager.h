@@ -22,6 +22,11 @@ enum class NetworkType {
   CELL,
   ETHERNET
 };
+enum class MeteredType {
+  UNKNOWN,
+  YES,
+  NO
+};
 
 typedef QMap<QString, QVariantMap> Connection;
 typedef QVector<QVariantMap> IpConfig;
@@ -31,6 +36,7 @@ struct Network {
   unsigned int strength;
   ConnectedType connected;
   SecurityType security_type;
+  bool saved = false;
 };
 bool compare_by_strength(const Network &a, const Network &b);
 inline int strengthLevel(unsigned int strength) { return std::clamp((int)round(strength / 33.), 0, 3); }
@@ -51,6 +57,8 @@ public:
   bool isKnownConnection(const QString &ssid);
   std::optional<QDBusPendingCall> activateWifiConnection(const QString &ssid);
   NetworkType currentNetworkType();
+  MeteredType currentNetworkMetered();
+  std::optional<QDBusPendingCall> setCurrentNetworkMetered(MeteredType metered);
   void updateGsmSettings(bool roaming, QString apn, bool metered);
   void connect(const Network &ssid, const bool is_hidden = false, const QString &password = {}, const QString &username = {});
 
@@ -58,7 +66,6 @@ public:
   void setTetheringEnabled(bool enabled);
   bool isTetheringEnabled();
   void changeTetheringPassword(const QString &newPassword);
-  QString getIp4Address();
   QString getTetheringPassword();
 
 private:
@@ -66,6 +73,7 @@ private:
   QTimer timer;
   unsigned int raw_adapter_state = NM_DEVICE_STATE_UNKNOWN;  // Connection status https://developer.gnome.org/NetworkManager/1.26/nm-dbus-types.html#NMDeviceState
   QString connecting_to_network;
+  QString new_network;  // password just typed in, and nothing has connected since
   QString tethering_ssid;
   const QString defaultTetheringPassword = "swagswagcomma";
   QString activeAp;
@@ -73,9 +81,11 @@ private:
 
   QString getAdapter(const uint = NM_DEVICE_TYPE_WIFI);
   uint getAdapterType(const QDBusObjectPath &path);
+  QString getIp4Address();
   void deactivateConnectionBySsid(const QString &ssid);
   void deactivateConnection(const QDBusObjectPath &path);
   QVector<QDBusObjectPath> getActiveConnections();
+  QDBusObjectPath getActiveWifiConnection();
   QByteArray get_property(const QString &network_path, const QString &property);
   SecurityType getSecurityType(const QVariantMap &properties);
   QDBusObjectPath getConnectionPath(const QString &ssid);
@@ -86,6 +96,7 @@ private:
   void activateModemConnection(const QDBusObjectPath &path);
   void addTetheringConnection();
   void setCurrentConnecting(const QString &ssid);
+  void forgetNewNetwork();
 
 signals:
   void wrongPassword(const QString &ssid);

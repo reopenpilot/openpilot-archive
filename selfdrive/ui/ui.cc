@@ -13,6 +13,8 @@
 #include "common/watchdog.h"
 #include "system/hardware/hw.h"
 
+#include "frogpilot/selfdrive/ui/frogpilot_ui.h"
+
 #define BACKLIGHT_DT 0.05
 #define BACKLIGHT_TS 10.00
 
@@ -46,62 +48,35 @@ int get_path_length_idx(const cereal::XYZTData::Reader &line, const float path_h
 
 void update_leads(UIState *s, const cereal::RadarState::Reader &radar_state, const cereal::XYZTData::Reader &line) {
   for (int i = 0; i < 2; ++i) {
-    const auto &lead_data = (i == 0) ? radar_state.getLeadOne() : radar_state.getLeadTwo();
+    auto lead_data = (i == 0) ? radar_state.getLeadOne() : radar_state.getLeadTwo();
     if (lead_data.getStatus()) {
       float z = line.getZ()[get_path_length_idx(line, lead_data.getDRel())];
-      calib_frame_to_full_frame(s, lead_data.getDRel(), -lead_data.getYRel(), z + 1.22, &s->scene.lead_vertices[i]);
-    }
-  }
-}
-
-void update_leads_frogpilot(UIState *s, FrogPilotUIState *fs, const cereal::FrogPilotRadarState::Reader &frogpilot_radar_state, const cereal::XYZTData::Reader &line) {
-  for (int i = 0; i < 2; ++i) {
-    auto lead_data = (i == 0) ? frogpilot_radar_state.getLeadLeft() : frogpilot_radar_state.getLeadRight();
-    if (lead_data.getStatus()) {
-      float z = line.getZ()[get_path_length_idx(line, lead_data.getDRel())];
-      calib_frame_to_full_frame(s, lead_data.getDRel(), -lead_data.getYRel(), z + 1.22, &fs->frogpilot_scene.lead_vertices[i]);
-    }
-  }
-}
-
-void update_radar_tracks(capnp::List<cereal::LiveTracks>::Reader &tracks_msg, cereal::XYZTData::Reader line, const UIState &s, const SubMaster &sm) {
-  FrogPilotUIState *fs = frogpilotUIState();
-  FrogPilotUIScene &frogpilot_scene = fs->frogpilot_scene;
-
-  frogpilot_scene.live_radar_tracks.clear();
-
-  float path_offset_z = sm["liveCalibration"].getLiveCalibration().getHeight()[0];
-
-  std::size_t num_tracks = tracks_msg.size();
-  frogpilot_scene.live_radar_tracks.reserve(num_tracks);
-
-  for (std::size_t i = 0; i < num_tracks; i++) {
-    cereal::LiveTracks::Reader track_msg = tracks_msg[i];
-
-    float dRel = track_msg.getDRel();
-    float yRel = track_msg.getYRel();
-    float z = line.getZ()[get_path_length_idx(line, dRel)];
-
-    QPointF calibrated_point;
-    if (calib_frame_to_full_frame(&s, dRel, -yRel, z + path_offset_z, &calibrated_point)) {
-      RadarTrackData track;
-      track.calibrated_point = calibrated_point;
-      frogpilot_scene.live_radar_tracks.push_back(track);
+      calib_frame_to_full_frame(s, lead_data.getDRel(), -lead_data.getYRel(), z + s->scene.path_offset_z, &s->scene.lead_vertices[i]);
     }
   }
 }
 
 void update_line_data(const UIState *s, const cereal::XYZTData::Reader &line,
-                      float y_off, float z_off, QPolygonF *pvd, int max_idx, bool allow_invert=true) {
+                      float y_off, float z_off, QPolygonF *pvd, int max_idx, float max_distance, bool allow_invert=true) {
   const auto line_x = line.getX(), line_y = line.getY(), line_z = line.getZ();
   QPointF left, right;
   pvd->clear();
-  for (int i = 0; i <= max_idx; i++) {
-    // highly negative x positions  are drawn above the frame and cause flickering, clip to zy plane of camera
-    if (line_x[i] < 0) continue;
+  bool interp = max_idx > 0 && max_idx + 1 < line_x.size();
+  for (int i = 0; i <= max_idx + interp; i++) {
+    float x = line_x[i], y = line_y[i], z = line_z[i];
 
-    bool l = calib_frame_to_full_frame(s, line_x[i], line_y[i] - y_off, line_z[i] + z_off, &left);
-    bool r = calib_frame_to_full_frame(s, line_x[i], line_y[i] + y_off, line_z[i] + z_off, &right);
+    // Interpolate around max_idx so path end is smooth (max_distance is always >= line_x[max_idx])
+    if (i > max_idx) {
+      x = max_distance;
+      y = util::map_val(max_distance, line_x[max_idx], line_x[i], line_y[max_idx], line_y[i]);
+      z = util::map_val(max_distance, line_x[max_idx], line_x[i], line_z[max_idx], line_z[i]);
+    }
+
+    // highly negative x positions  are drawn above the frame and cause flickering, clip to zy plane of camera
+    if (x < 0) continue;
+
+    bool l = calib_frame_to_full_frame(s, x, y - y_off, z + z_off, &left);
+    bool r = calib_frame_to_full_frame(s, x, y + y_off, z + z_off, &right);
     if (l && r) {
       // For wider lines the drawn polygon will "invert" when going over a hill and cause artifacts
       if (!allow_invert && pvd->size() && left.y() > pvd->back().y()) {
@@ -113,19 +88,15 @@ void update_line_data(const UIState *s, const cereal::XYZTData::Reader &line,
   }
 }
 
-void update_model(UIState *s, FrogPilotUIState *fs,
+void update_model(UIState *s,
                   const cereal::ModelDataV2::Reader &model,
-                  const cereal::UiPlan::Reader &plan,
-                  const QJsonObject &frogpilot_toggles) {
+                  const cereal::UiPlan::Reader &plan) {
   UIScene &scene = s->scene;
-  FrogPilotUIScene &frogpilot_scene = fs->frogpilot_scene;
-  frogpilot_scene.model_length = model.getPosition().getX()[33 - 1];
   auto plan_position = plan.getPosition();
   if (plan_position.getX().size() < model.getPosition().getX().size()) {
     plan_position = model.getPosition();
   }
-  float max_distance = frogpilot_toggles.value("unlimited_road_ui_length").toBool() ? *(plan_position.getX().end() - 1) :
-                       std::clamp(*(plan_position.getX().end() - 1),
+  float max_distance = std::clamp(*(plan_position.getX().end() - 1),
                                   MIN_DRAW_DISTANCE, MAX_DRAW_DISTANCE);
 
   // update lane lines
@@ -134,7 +105,7 @@ void update_model(UIState *s, FrogPilotUIState *fs,
   int max_idx = get_path_length_idx(lane_lines[0], max_distance);
   for (int i = 0; i < std::size(scene.lane_line_vertices); i++) {
     scene.lane_line_probs[i] = lane_line_probs[i];
-    update_line_data(s, lane_lines[i], frogpilot_toggles.value("model_ui").toBool() ? frogpilot_toggles.value("lane_line_width").toDouble() : 0.025 * scene.lane_line_probs[i], 0, &scene.lane_line_vertices[i], max_idx);
+    update_line_data(s, lane_lines[i], 0.025 * scene.lane_line_probs[i], 0, &scene.lane_line_vertices[i], max_idx, max_distance);
   }
 
   // update road edges
@@ -142,31 +113,17 @@ void update_model(UIState *s, FrogPilotUIState *fs,
   const auto road_edge_stds = model.getRoadEdgeStds();
   for (int i = 0; i < std::size(scene.road_edge_vertices); i++) {
     scene.road_edge_stds[i] = road_edge_stds[i];
-    update_line_data(s, road_edges[i], frogpilot_toggles.value("model_ui").toBool() ? frogpilot_toggles.value("road_edge_width").toDouble() : 0.025, 0, &scene.road_edge_vertices[i], max_idx);
+    update_line_data(s, road_edges[i], 0.025, 0, &scene.road_edge_vertices[i], max_idx, max_distance);
   }
 
   // update path
-  float path_width = frogpilot_toggles.value("path_width").toDouble();
-  if (frogpilot_toggles.value("dynamic_path_width").toBool()) {
-    path_width *= s->status == STATUS_ENGAGED ? 1.0f : s->status == STATUS_ALWAYS_ON_LATERAL_ACTIVE ? 0.75f : 0.50f;
-  }
-
   auto lead_one = (*s->sm)["radarState"].getRadarState().getLeadOne();
   if (lead_one.getStatus()) {
     const float lead_d = lead_one.getDRel() * 2.;
     max_distance = std::clamp((float)(lead_d - fmin(lead_d * 0.35, 10.)), 0.0f, max_distance);
   }
   max_idx = get_path_length_idx(plan_position, max_distance);
-  update_line_data(s, plan_position, frogpilot_toggles.value("model_ui").toBool() ? path_width * (1 - (frogpilot_toggles.value("path_edge_width").toDouble() / 100.0f)) : 0.9, 1.22, &scene.track_vertices, max_idx, false);
-
-  // Update path edges
-  update_line_data(s, plan_position, frogpilot_toggles.value("model_ui").toBool() ? path_width : 0, 1.22, &frogpilot_scene.track_edge_vertices, max_idx, false);
-
-  // Update adjacent lanes
-  update_line_data(s, lane_lines[4], frogpilot_scene.lane_width_left / 2.0f, 0, &frogpilot_scene.track_adjacent_vertices[0], max_idx, false);
-  update_line_data(s, lane_lines[5], frogpilot_scene.lane_width_right / 2.0f, 0, &frogpilot_scene.track_adjacent_vertices[1], max_idx, false);
-
-  frogpilot_scene.model_length = model.getPosition().getX()[33 - 1];
+  update_line_data(s, plan_position, 0.9, scene.path_offset_z, &scene.track_vertices, max_idx, max_distance, false);
 }
 
 void update_dmonitoring(UIState *s, const cereal::DriverStateV2::Reader &driverstate, float dm_fade_state, bool is_rhd) {
@@ -208,7 +165,7 @@ static void update_sockets(UIState *s) {
   s->sm->update(0);
 }
 
-static void update_state(UIState *s, FrogPilotUIState *fs) {
+static void update_state(UIState *s) {
   SubMaster &sm = *(s->sm);
   UIScene &scene = s->scene;
 
@@ -216,6 +173,7 @@ static void update_state(UIState *s, FrogPilotUIState *fs) {
     auto live_calib = sm["liveCalibration"].getLiveCalibration();
     auto rpy_list = live_calib.getRpyCalib();
     auto wfde_list = live_calib.getWideFromDeviceEuler();
+    auto height_list = live_calib.getHeight();
     Eigen::Vector3d rpy;
     Eigen::Vector3d wfde;
     if (rpy_list.size() == 3) rpy << rpy_list[0], rpy_list[1], rpy_list[2];
@@ -236,6 +194,7 @@ static void update_state(UIState *s, FrogPilotUIState *fs) {
     }
     scene.calibration_valid = live_calib.getCalStatus() == cereal::LiveCalibrationData::Status::CALIBRATED;
     scene.calibration_wide_valid = wfde_list.size() == 3;
+    if (height_list.size() == 1) scene.path_offset_z = height_list[0];
   }
   if (sm.updated("pandaStates")) {
     auto pandaStates = sm["pandaStates"].getPandaStates();
@@ -263,46 +222,45 @@ static void update_state(UIState *s, FrogPilotUIState *fs) {
     scene.light_sensor = -1;
   }
   scene.started = sm["deviceState"].getDeviceState().getStarted() && scene.ignition;
-  if (scene.started) {
-    fs->frogpilot_scene.started_timer += 1;
-  }
-  scene.started |= fs->frogpilot_toggles.value("force_onroad").toBool();
-  scene.started &= !fs->frogpilot_toggles.value("force_offroad").toBool();
 
   scene.world_objects_visible = scene.world_objects_visible ||
                                 (scene.started &&
                                  sm.rcv_frame("liveCalibration") > scene.started_frame &&
                                  sm.rcv_frame("modelV2") > scene.started_frame &&
                                  sm.rcv_frame("uiPlan") > scene.started_frame);
+
+  // FrogPilot variables
+  frogpilot_update_state(s);
 }
 
 void ui_update_params(UIState *s) {
   auto params = Params();
   s->scene.is_metric = params.getBool("IsMetric");
   s->scene.map_on_left = params.getBool("NavSettingLeftSide");
+
+  // Get longitudinal control setting from car parameters
+  auto cp_bytes = params.get("CarParams");
+  if (!cp_bytes.empty()) {
+    AlignedBuffer aligned_buf;
+    capnp::FlatArrayMessageReader cmsg(aligned_buf.align(cp_bytes.data(), cp_bytes.size()));
+    s->scene.longitudinal_control = cmsg.getRoot<cereal::CarParams>().getOpenpilotLongitudinalControl();
+  }
 }
 
-void UIState::updateStatus(FrogPilotUIState *fs) {
-  FrogPilotUIScene &frogpilot_scene = fs->frogpilot_scene;
-  QJsonObject &frogpilot_toggles = fs->frogpilot_toggles;
-
+void UIState::updateStatus() {
   if (scene.started && sm->updated("controlsState")) {
     auto controls_state = (*sm)["controlsState"].getControlsState();
     auto state = controls_state.getState();
-
-    const UIStatus previous_status = status;
-
     if (state == cereal::ControlsState::OpenpilotState::PRE_ENABLED || state == cereal::ControlsState::OpenpilotState::OVERRIDING) {
       status = STATUS_OVERRIDE;
-    } else if (frogpilot_scene.always_on_lateral_active) {
-      status = STATUS_ALWAYS_ON_LATERAL_ACTIVE;
-    } else if (frogpilot_scene.traffic_mode_enabled && controls_state.getEnabled()) {
-      status = STATUS_TRAFFIC_MODE_ENABLED;
     } else {
       status = controls_state.getEnabled() ? STATUS_ENGAGED : STATUS_DISENGAGED;
     }
+  }
 
-    fs->frogpilot_scene.wake_up_screen = controls_state.getAlertStatus() != cereal::ControlsState::AlertStatus::NORMAL || (status != previous_status && status != STATUS_OVERRIDE);
+  if (engaged() != engaged_prev) {
+    engaged_prev = engaged();
+    emit engagedChanged(engaged());
   }
 
   // Handle onroad/offroad transition
@@ -314,12 +272,6 @@ void UIState::updateStatus(FrogPilotUIState *fs) {
     started_prev = scene.started;
     scene.world_objects_visible = false;
     emit offroadTransition(!scene.started);
-
-    fs->frogpilot_scene.started_timer = 0;
-
-    if (frogpilot_toggles.value("tethering_config").toInt() == 2) {
-      fs->wifi->setTetheringEnabled(scene.started);
-    }
   }
 }
 
@@ -327,7 +279,10 @@ UIState::UIState(QObject *parent) : QObject(parent) {
   sm = std::make_unique<SubMaster, const std::initializer_list<const char *>>({
     "modelV2", "controlsState", "liveCalibration", "radarState", "deviceState",
     "pandaStates", "carParams", "driverMonitoringState", "carState", "liveLocationKalman", "driverStateV2",
-    "wideRoadCameraState", "managerState", "navInstruction", "navRoute", "uiPlan", "clocks",
+    "wideRoadCameraState", "managerState", "navInstruction", "navRoute", "uiPlan", "clocks", "carControl", "realfastCarState",
+
+    // FrogPilot variables
+    "frogpilotToggles",
   });
 
   Params params;
@@ -341,28 +296,20 @@ UIState::UIState(QObject *parent) : QObject(parent) {
   timer = new QTimer(this);
   QObject::connect(timer, &QTimer::timeout, this, &UIState::update);
   timer->start(1000 / UI_FREQ);
+
+  // FrogPilot variables
+  fppm = std::make_unique<PubMaster, const std::initializer_list<const char *>>({"frogpilotUIRequest"});
 }
 
 void UIState::update() {
   update_sockets(this);
-  update_state(this, frogpilotUIState());
-  updateStatus(frogpilotUIState());
+  update_state(this);
+  updateStatus();
 
   if (sm->frame % UI_FREQ == 0) {
     watchdog_kick(nanos_since_boot());
   }
-  emit uiUpdate(*this, *frogpilotUIState());
-
-  // Update the FrogPilot UI
-  FrogPilotUIState *fs = frogpilotUIState();
-  FrogPilotUIScene &frogpilot_scene = fs->frogpilot_scene;
-  QJsonObject &frogpilot_toggles = fs->frogpilot_toggles;
-
-  fs->update();
-
-  if (frogpilot_scene.downloading_update || frogpilot_scene.frogpilot_panel_active) {
-    device()->resetInteractiveTimeout(frogpilot_toggles.value("screen_timeout").toInt(), frogpilot_toggles.value("screen_timeout_onroad").toInt());
-  }
+  emit uiUpdate(*this);
 }
 
 void UIState::setPrimeType(PrimeType type) {
@@ -387,9 +334,9 @@ Device::Device(QObject *parent) : brightness_filter(BACKLIGHT_OFFROAD, BACKLIGHT
   QObject::connect(uiState(), &UIState::uiUpdate, this, &Device::update);
 }
 
-void Device::update(const UIState &s, const FrogPilotUIState &fs) {
-  updateBrightness(s, fs);
-  updateWakefulness(s, fs);
+void Device::update(const UIState &s) {
+  updateBrightness(s);
+  updateWakefulness(s);
 }
 
 void Device::setAwake(bool on) {
@@ -401,20 +348,14 @@ void Device::setAwake(bool on) {
   }
 }
 
-void Device::resetInteractiveTimeout(int timeout, int timeout_onroad) {
+void Device::resetInteractiveTimeout(int timeout) {
   if (timeout == -1) {
-    timeout = (ignition_on ? 10 : 30);
-  } else {
-    // FrogPilot variables
-    timeout = (ignition_on ? timeout_onroad : timeout);
+    timeout = 30;
   }
   interactive_timeout = timeout * UI_FREQ;
 }
 
-void Device::updateBrightness(const UIState &s, const FrogPilotUIState &fs) {
-  const FrogPilotUIScene &frogpilot_scene = fs.frogpilot_scene;
-  const QJsonObject &frogpilot_toggles = fs.frogpilot_toggles;
-
+void Device::updateBrightness(const UIState &s) {
   float clipped_brightness = offroad_brightness;
   if (s.scene.started && s.scene.light_sensor >= 0) {
     clipped_brightness = s.scene.light_sensor;
@@ -433,14 +374,6 @@ void Device::updateBrightness(const UIState &s, const FrogPilotUIState &fs) {
   int brightness = brightness_filter.update(clipped_brightness);
   if (!awake) {
     brightness = 0;
-  } else if (s.scene.started && frogpilot_toggles.value("force_onroad").toBool()) {
-    brightness = 100;
-  } else if (s.scene.started && frogpilot_toggles.value("standby_mode").toBool() && !frogpilot_scene.wake_up_screen && interactive_timeout == 0) {
-    brightness = 0;
-  } else if (s.scene.started && frogpilot_toggles.value("screen_brightness_onroad").toInt() != 101) {
-    brightness = interactive_timeout > 0 ? fmax(5, frogpilot_toggles.value("screen_brightness_onroad").toInt()) : frogpilot_toggles.value("screen_brightness_onroad").toInt();
-  } else if (frogpilot_toggles.value("screen_brightness").toInt() != 101) {
-    brightness = frogpilot_toggles.value("screen_brightness").toInt();
   }
 
   if (brightness != last_brightness) {
@@ -451,30 +384,17 @@ void Device::updateBrightness(const UIState &s, const FrogPilotUIState &fs) {
   }
 }
 
-void Device::updateWakefulness(const UIState &s, const FrogPilotUIState &fs) {
-  const FrogPilotUIScene &frogpilot_scene = fs.frogpilot_scene;
-  const QJsonObject &frogpilot_toggles = fs.frogpilot_toggles;
-
-  bool ignition_state_changed = s.scene.ignition != ignition_on;
+void Device::updateWakefulness(const UIState &s) {
+  bool ignition_just_turned_off = !s.scene.ignition && ignition_on;
   ignition_on = s.scene.ignition;
 
-  if (ignition_on && frogpilot_toggles.value("standby_mode").toBool()) {
-    if (frogpilot_scene.wake_up_screen) {
-      resetInteractiveTimeout(frogpilot_toggles.value("screen_timeout").toInt(), frogpilot_toggles.value("screen_timeout_onroad").toInt());
-    }
-  }
-
-  if (ignition_state_changed) {
-    if (ignition_on && frogpilot_toggles.value("screen_brightness_onroad").toInt() == 0 && !frogpilot_toggles.value("standby_mode").toBool()) {
-      resetInteractiveTimeout(0, 0);
-    } else {
-      resetInteractiveTimeout(frogpilot_toggles.value("screen_timeout").toInt(), frogpilot_toggles.value("screen_timeout_onroad").toInt());
-    }
+  if (ignition_just_turned_off) {
+    resetInteractiveTimeout();
   } else if (interactive_timeout > 0 && --interactive_timeout == 0) {
     emit interactiveTimeout();
   }
 
-  setAwake(s.scene.started || interactive_timeout > 0);
+  setAwake(s.scene.ignition || interactive_timeout > 0);
 }
 
 UIState *uiState() {

@@ -1,22 +1,19 @@
 #!/usr/bin/env python3
 import importlib
 import math
+import numpy as np
 from collections import deque
-from types import SimpleNamespace
 from typing import Any
 
 import capnp
-from cereal import messaging, log, car, custom
+from cereal import messaging, log, car
 from openpilot.common.filter_simple import FirstOrderFilter
-from openpilot.common.numpy_fast import interp
 from openpilot.common.params import Params
-from openpilot.common.realtime import DT_CTRL, DT_MDL, Ratekeeper, Priority, config_realtime_process
+from openpilot.common.realtime import DT_CTRL, Ratekeeper, Priority, config_realtime_process
 from openpilot.common.swaglog import cloudlog
 
 from openpilot.common.simple_kalman import KF1D
-from openpilot.selfdrive.controls.controlsd import LaneChangeDirection, LaneChangeState
 
-from openpilot.frogpilot.common import frogpilot_variables
 
 # Default lead acceleration decay set to 50% at 1s
 _LEAD_ACCEL_TAU = 1.5
@@ -29,9 +26,6 @@ V_EGO_STATIONARY = 4.   # no stationary object flag below this speed
 
 RADAR_TO_CENTER = 2.7   # (deprecated) RADAR is ~ 2.7m ahead from center of car
 RADAR_TO_CAMERA = 1.52  # RADAR is ~ 1.5m ahead from center of mesh frame
-
-# FrogPilot variables
-LEAD_REFLECTION_DISTANCE = 1.5
 
 
 class KalmanParams:
@@ -53,24 +47,18 @@ class KalmanParams:
           0.28144091, 0.27958406, 0.27783249, 0.27617149, 0.27458948, 0.27307714,
           0.27162685, 0.27023228, 0.26888809, 0.26758976, 0.26633338, 0.26511557,
           0.26393339, 0.26278425]
-    self.K = [[interp(dt, dts, K0)], [interp(dt, dts, K1)]]
+    self.K = [[np.interp(dt, dts, K0)], [np.interp(dt, dts, K1)]]
 
 
 class Track:
   def __init__(self, identifier: int, v_lead: float, kalman_params: KalmanParams):
     self.identifier = identifier
     self.cnt = 0
-    self.aLeadTau = FirstOrderFilter(_LEAD_ACCEL_TAU, 0.45, DT_MDL)
+    self.aLeadTau = _LEAD_ACCEL_TAU
     self.K_A = kalman_params.A
     self.K_C = kalman_params.C
     self.K_K = kalman_params.K
     self.kf = KF1D([[v_lead], [0.0]], self.K_A, self.K_C, self.K_K)
-
-    # FrogPilot variables
-    self.leadLeft = False
-    self.leadRight = False
-
-    self.radarfulFilter = FirstOrderFilter(0, 1, self.K_A[0][1])
 
   def update(self, d_rel: float, y_rel: float, v_rel: float, v_lead: float, measured: float):
     # relative values, copy
@@ -89,11 +77,20 @@ class Track:
 
     # Learn if constant acceleration
     if abs(self.aLeadK) < 0.5:
-      self.aLeadTau.x = _LEAD_ACCEL_TAU
+      self.aLeadTau = _LEAD_ACCEL_TAU
     else:
-      self.aLeadTau.update(0.0)
+      self.aLeadTau *= 0.9
 
     self.cnt += 1
+
+  def get_key_for_cluster(self):
+    # Weigh y higher since radar is inaccurate in this dimension
+    return [self.dRel, self.yRel*2, self.vRel]
+
+  def reset_a_lead(self, aLeadK: float, aLeadTau: float):
+    self.kf = KF1D([[self.vLead], [aLeadK]], self.K_A, self.K_C, self.K_K)
+    self.aLeadK = aLeadK
+    self.aLeadTau = aLeadTau
 
   def get_RadarState(self, model_prob: float = 0.0):
     return {
@@ -103,26 +100,13 @@ class Track:
       "vLead": float(self.vLead),
       "vLeadK": float(self.vLeadK),
       "aLeadK": float(self.aLeadK),
-      "aLeadTau": float(self.aLeadTau.x),
+      "aLeadTau": float(self.aLeadTau),
       "status": True,
       "fcw": self.is_potential_fcw(model_prob),
       "modelProb": model_prob,
       "radar": True,
       "radarTrackId": self.identifier,
     }
-
-  def potential_far_lead(self, left_lane_line: tuple[list[float], list[float]], right_lane_line: tuple[list[float], list[float]], max_distance: float):
-    model_distance = self.dRel + RADAR_TO_CAMERA
-
-    left_lane = interp(model_distance, left_lane_line[0], left_lane_line[1])
-    right_lane = interp(model_distance, right_lane_line[0], right_lane_line[1])
-
-    if left_lane < -self.yRel < right_lane and model_distance < max_distance and self.vLeadK > 1:
-      self.radarfulFilter.update(1)
-      return True
-    else:
-      self.radarfulFilter.update(0)
-      return False
 
   def potential_low_speed_lead(self, v_ego: float):
     # stop for stuff in front of you and low speed, even without model confirmation
@@ -165,7 +149,7 @@ def match_vision_to_track(v_ego: float, lead: capnp._DynamicStructReader, tracks
     return None
 
 
-def get_RadarState_from_vision(lead_msg: capnp._DynamicStructReader, v_ego: float, model_v_ego: float):
+def get_RadarState_from_vision(lead_msg: capnp._DynamicStructReader, v_ego: float, model_v_ego: float, lead_prob: float):
   lead_v_rel_pred = lead_msg.v[0] - model_v_ego
   return {
     "dRel": float(lead_msg.x[0] - RADAR_TO_CAMERA),
@@ -176,7 +160,7 @@ def get_RadarState_from_vision(lead_msg: capnp._DynamicStructReader, v_ego: floa
     "aLeadK": float(lead_msg.a[0]),
     "aLeadTau": 0.3,
     "fcw": False,
-    "modelProb": float(lead_msg.prob),
+    "modelProb": float(lead_prob),
     "status": True,
     "radar": False,
     "radarTrackId": -1,
@@ -184,20 +168,18 @@ def get_RadarState_from_vision(lead_msg: capnp._DynamicStructReader, v_ego: floa
 
 
 def get_lead(v_ego: float, ready: bool, tracks: dict[int, Track], lead_msg: capnp._DynamicStructReader,
-             model_v_ego: float, model_data: capnp._DynamicStructReader,
-             frogpilot_plan: capnp._DynamicStructReader, frogpilot_toggles: SimpleNamespace,
-             low_speed_override: bool = True) -> dict[str, Any]:
+             model_v_ego: float, lead_prob: float, low_speed_override: bool = True) -> dict[str, Any]:
   # Determine leads, this is where the essential logic happens
-  if len(tracks) > 0 and ready and lead_msg.prob > frogpilot_toggles.lead_detection_probability:
+  if len(tracks) > 0 and ready and lead_prob > .5:
     track = match_vision_to_track(v_ego, lead_msg, tracks)
   else:
     track = None
 
   lead_dict = {'status': False}
   if track is not None:
-    lead_dict = track.get_RadarState(lead_msg.prob)
-  elif (track is None) and ready and (lead_msg.prob > frogpilot_toggles.lead_detection_probability):
-    lead_dict = get_RadarState_from_vision(lead_msg, v_ego, model_v_ego)
+    lead_dict = track.get_RadarState(lead_prob)
+  elif (track is None) and ready and (lead_prob > .5):
+    lead_dict = get_RadarState_from_vision(lead_msg, v_ego, model_v_ego, lead_prob)
 
   if low_speed_override:
     low_speed_tracks = [c for c in tracks.values() if c.potential_low_speed_lead(v_ego)]
@@ -206,66 +188,9 @@ def get_lead(v_ego: float, ready: bool, tracks: dict[int, Track], lead_msg: capn
 
       # Only choose new track if it is actually closer than the previous one
       if (not lead_dict['status']) or (closest_track.dRel < lead_dict['dRel']):
-        # FrogPilot variables
-        if lead_dict['status'] and lead_dict['dRel'] - closest_track.dRel < LEAD_REFLECTION_DISTANCE:
-          lead_dict = closest_track.get_RadarState(lead_dict['modelProb'])
-        else:
-          lead_dict = closest_track.get_RadarState()
-
-    if not lead_dict['status'] and len(tracks) > 0:
-      left_lane_line = (list(model_data.laneLines[1].x), list(model_data.laneLines[1].y))
-      right_lane_line = (list(model_data.laneLines[2].x), list(model_data.laneLines[2].y))
-      max_distance = model_data.position.x[-1]
-
-      far_lead_tracks = [c for c in tracks.values()
-                         if c.potential_far_lead(left_lane_line, right_lane_line, max_distance) and c.radarfulFilter.x >= frogpilot_variables.THRESHOLD]
-      if len(far_lead_tracks) > 0:
-        closest_track = min(far_lead_tracks, key=lambda c: c.dRel)
         lead_dict = closest_track.get_RadarState()
 
-  if 'dRel' in lead_dict:
-    lead_dict['dRel'] -= frogpilot_plan.increasedStoppedDistance
-
   return lead_dict
-
-
-# FrogPilot variables
-def get_adjacent_leads(tracks: dict[int, Track], model_data: capnp._DynamicStructReader, lead_track_id: int) -> tuple[dict[str, Any], dict[str, Any]]:
-  lane_lines = [(list(lane_line.x), list(lane_line.y)) for lane_line in model_data.laneLines]
-  max_distance = model_data.position.x[-1]
-  update_cached_leads = model_data.meta.laneChangeState != LaneChangeState.laneChangeStarting
-
-  left_tracks = []
-  right_tracks = []
-  for track in tracks.values():
-    lead_left = False
-    lead_right = False
-
-    model_distance = track.dRel + RADAR_TO_CAMERA
-    if track.vLeadK >= 1 and track.identifier != lead_track_id and model_distance < max_distance:
-      far_left_lane, left_lane, right_lane, far_right_lane = (interp(model_distance, x, y) for x, y in lane_lines)
-
-      lead_left = far_left_lane < -track.yRel < left_lane
-      lead_right = right_lane < -track.yRel < far_right_lane
-
-    if update_cached_leads:
-      track.leadLeft = lead_left
-      track.leadRight = lead_right
-
-    if lead_left:
-      left_tracks.append(track)
-    if lead_right:
-      right_tracks.append(track)
-
-  left_lead = {'status': False}
-  if len(left_tracks) > 0:
-    left_lead = min(left_tracks, key=lambda c: c.dRel).get_RadarState()
-
-  right_lead = {'status': False}
-  if len(right_tracks) > 0:
-    right_lead = min(right_tracks, key=lambda c: c.dRel).get_RadarState()
-
-  return left_lead, right_lead
 
 
 class RadarD:
@@ -274,6 +199,7 @@ class RadarD:
 
     self.tracks: dict[int, Track] = {}
     self.kalman_params = KalmanParams(radar_ts)
+    self.lead_prob_filters = [FirstOrderFilter(0.0, 0.2, radar_ts) for _ in range(2)]
 
     self.v_ego = 0.0
     self.v_ego_hist = deque([0.0], maxlen=delay+1)
@@ -283,11 +209,6 @@ class RadarD:
     self.radar_state_valid = False
 
     self.ready = False
-
-    # FrogPilot variables
-    self.frogpilot_radar_state: capnp._DynamicStructBuilder | None = None
-
-    self.frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles()
 
   def update(self, sm: messaging.SubMaster, rr):
     self.ready = sm.seen['modelV2']
@@ -326,13 +247,11 @@ class RadarD:
       self.tracks[ids].update(rpt[0], rpt[1], rpt[2], v_lead, rpt[3])
 
     # *** publish radarState ***
-    self.radar_state_valid = sm.all_checks() and len(radar_errors) == 0
+    self.radar_state_valid = sm.all_checks() and car.RadarData.Error.canError not in radar_errors
     self.radar_state = log.RadarState.new_message()
     self.radar_state.mdMonoTime = sm.logMonoTime['modelV2']
     self.radar_state.radarErrors = list(radar_errors)
     self.radar_state.carStateMonoTime = sm.logMonoTime['carState']
-
-    self.frogpilot_radar_state = custom.FrogPilotRadarState.new_message()
 
     if len(sm['modelV2'].velocity.x):
       model_v_ego = sm['modelV2'].velocity.x[0]
@@ -340,31 +259,16 @@ class RadarD:
       model_v_ego = self.v_ego
     leads_v3 = sm['modelV2'].leadsV3
     if len(leads_v3) > 1:
-      self.radar_state.leadOne = get_lead(self.v_ego, self.ready, self.tracks, leads_v3[0], model_v_ego, sm['modelV2'], sm['frogpilotPlan'], self.frogpilot_toggles, low_speed_override=True)
-      self.radar_state.leadTwo = get_lead(self.v_ego, self.ready, self.tracks, leads_v3[1], model_v_ego, sm['modelV2'], sm['frogpilotPlan'], self.frogpilot_toggles, low_speed_override=False)
-
-      # FrogPilot variables
-      model_meta = sm['modelV2'].meta
-      if self.radar_state.leadOne.status and model_meta.laneChangeState == LaneChangeState.laneChangeStarting and self.frogpilot_toggles.human_lane_changes:
-        if model_meta.laneChangeDirection == LaneChangeDirection.left:
-          adjacent_tracks = [c for c in self.tracks.values() if c.leadLeft]
+      for i in range(2):
+        # Asymmetric filter on lead prob to keep lead when uncertain
+        lead_prob = leads_v3[i].prob
+        if lead_prob > self.lead_prob_filters[i].x:
+          self.lead_prob_filters[i].x = lead_prob
         else:
-          adjacent_tracks = [c for c in self.tracks.values() if c.leadRight]
+          self.lead_prob_filters[i].update(lead_prob)
 
-        if len(adjacent_tracks) > 0:
-          closest_track = min(adjacent_tracks, key=lambda c: c.dRel)
-          if closest_track.identifier != self.radar_state.leadOne.radarTrackId:
-            lead_two = closest_track.get_RadarState()
-            lead_two['dRel'] -= sm['frogpilotPlan'].increasedStoppedDistance
-            self.radar_state.leadTwo = lead_two
-
-    if self.ready and (self.frogpilot_toggles.adjacent_lead_tracking or self.frogpilot_toggles.human_lane_changes):
-      lead_left, lead_right = get_adjacent_leads(self.tracks, sm['modelV2'], self.radar_state.leadOne.radarTrackId)
-      self.frogpilot_radar_state.leadLeft = lead_left
-      self.frogpilot_radar_state.leadRight = lead_right
-
-    # Update FrogPilot variables
-    self.frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles(sm)
+      self.radar_state.leadOne = get_lead(self.v_ego, self.ready, self.tracks, leads_v3[0], model_v_ego, self.lead_prob_filters[0].x, low_speed_override=True)
+      self.radar_state.leadTwo = get_lead(self.v_ego, self.ready, self.tracks, leads_v3[1], model_v_ego, self.lead_prob_filters[1].x, low_speed_override=False)
 
   def publish(self, pm: messaging.PubMaster, lag_ms: float):
     assert self.radar_state is not None
@@ -374,11 +278,6 @@ class RadarD:
     radar_msg.radarState = self.radar_state
     radar_msg.radarState.cumLagMs = lag_ms
     pm.send("radarState", radar_msg)
-
-    frogpilot_radar_msg = messaging.new_message("frogpilotRadarState")
-    frogpilot_radar_msg.valid = self.radar_state_valid
-    frogpilot_radar_msg.frogpilotRadarState = self.frogpilot_radar_state
-    pm.send("frogpilotRadarState", frogpilot_radar_msg)
 
     # publish tracks for UI debugging (keep last)
     tracks_msg = messaging.new_message('liveTracks', len(self.tracks))
@@ -395,7 +294,7 @@ class RadarD:
 
 # fuses camera and radar data for best lead detection
 def main():
-  config_realtime_process(5, Priority.CTRL_LOW)
+  config_realtime_process(6, Priority.CTRL_LOW)
 
   # wait for stats about the car to come in from controls
   cloudlog.info("radard is waiting for CarParams")
@@ -409,8 +308,8 @@ def main():
 
   # *** setup messaging
   can_sock = messaging.sub_sock('can')
-  sm = messaging.SubMaster(['modelV2', 'carState', 'frogpilotPlan'], frequency=int(1./DT_CTRL), ignore_alive=['frogpilotPlan'], ignore_valid=['frogpilotPlan'])
-  pm = messaging.PubMaster(['radarState', 'liveTracks', 'frogpilotRadarState'])
+  sm = messaging.SubMaster(['modelV2', 'carState'], frequency=int(1./DT_CTRL))
+  pm = messaging.PubMaster(['radarState', 'liveTracks'])
 
   RI = RadarInterface(CP)
 

@@ -1,248 +1,134 @@
-import dataclasses
 import fcntl
 import gzip
 import hashlib
 import json
 import jwt
-import os
 import requests
-import secrets
-import threading
 import time
-import xml.etree.ElementTree as ET
 
-from contextlib import contextmanager
-from email.utils import parsedate_to_datetime
+from cryptography.hazmat.primitives.serialization import load_pem_private_key
+from dataclasses import asdict
+from jwt.utils import base64url_encode
 
-from openpilot.common.api import get_key_pair
 from openpilot.common.time import system_time_valid
-from openpilot.system import sentry
 from openpilot.system.hardware import HARDWARE
 from openpilot.system.version import get_build_metadata
 
-API_VERSION = 1
+from openpilot.frogpilot.common import frogpilot_paths
 
-FROGPILOT_API = "https://api.frogpilot.com"
+API_HOST = "https://api.frogpilot.com"
+API_VERSION = "v2"
 
-ACCOUNT_URLS = {"delete": "https://frogpilot.com/delete/#d=", "pair": "https://frogpilot.com/account/devices/pair/#t="}
+MAX_PLAIN_BYTES = 500
 
-
-class FrogPilotAPIError(RuntimeError):
-  pass
+REQUEST_TIMEOUT = 25
+RETRY_DELAY = 60
+RETRY_DELAY_MAX = 60 * 60
 
 
 class FrogPilotAPI:
   def __init__(self, params):
+    self.next_sign_up = 0.0
+
     self.params = params
 
-  @contextmanager
-  def credential_lock(self):
-    lock_fd = os.open(f"{self.params.get_param_path()}.frogpilot_api.lock", os.O_CREAT | os.O_RDWR, 0o600)
-    try:
-      fcntl.flock(lock_fd, fcntl.LOCK_EX)
-      yield
-    finally:
-      os.close(lock_fd)
+    self.session = requests.Session()
+    del self.session.headers["Accept"]
+    del self.session.headers["Connection"]
 
-  def generate_token(self):
-    return secrets.token_urlsafe(32)
+  def register(self):
+    with open(frogpilot_paths.api_lock_path(), "w") as lock:
+      fcntl.flock(lock, fcntl.LOCK_EX)
 
-  def get_token(self):
-    return self.params.get("FrogPilotApiToken", encoding="utf-8")
+      return self.sign_up()
 
-  def account_link(self):
-    response = self.get("/v1/account-link")
-    if not self.succeeded(response):
-      return {}
-    return response.json()
+  def request(self, method, endpoint, body=None):
+    token = self.params.get("FrogPilotApiToken", encoding="utf-8")
 
-  def account_url(self, purpose):
-    algorithm, private_key, _ = get_key_pair()
-    device_id = self.params.get("FrogPilotDongleId", encoding="utf-8")
-    if not private_key or not device_id:
-      return ""
+    if token is None:
+      raise RuntimeError("This device isn't signed up with FrogPilot.")
 
-    now = int(time.time())
-    token = jwt.encode({
-      "aud": f"frogpilot.com/{purpose}",
-      "device_id": device_id,
-      "exp": now + 5 * 60,
-      "iat": now,
-      "jti": secrets.token_urlsafe(16),
-      purpose: True,
-    }, private_key, algorithm=algorithm)
-    return ACCOUNT_URLS[purpose] + token
+    response = self.send(method, endpoint, f"Bearer {token}", body)
 
-  def unlink_account(self):
-    return self.succeeded(self.post("/v1/account-link/unlink", json={}))
-
-  def regenerate_token(self, failed_token, session=requests):
-    with self.credential_lock():
-      current_token = self.get_token()
-
-      if current_token != failed_token:
-        return current_token
-
-      api_token = self.generate_token()
-      response = self.signed_post("/v1/token", {"api_token_hash": hashlib.sha256(api_token.encode()).hexdigest()}, session=session)
-
-      if response is not None and 200 <= response.status_code < 300 and self.params.put("FrogPilotApiToken", api_token) == 0:
-        return api_token
-
-      self.params.remove("FrogPilotRegistration")
-
-      if response is not None and response.status_code == 403:
-        self.params.remove("FrogPilotApiToken")
-        self.register_device(get_build_metadata())
-
-      return None
-
-  def register_device(self, build_metadata):
-    def register_thread():
-      build_details = dataclasses.asdict(build_metadata)
-      software = build_details["openpilot"]
-      software["release_notes_sha256"] = hashlib.sha256(software.pop("release_notes").encode()).hexdigest()
-
-      profile = {
-        "build_metadata": build_details,
-        "device_type": HARDWARE.get_device_type(),
-        "os_version": HARDWARE.get_os_version(),
-      }
-
-      digest = self.body_digest(profile)
-
-      save_failed = False
-      while True:
-        while not system_time_valid():
-          time.sleep(1)
-
-        with self.credential_lock():
-          if self.get_token() and not save_failed:
-            if self.params.get("FrogPilotDongleId", encoding="utf-8") and self.params.get("FrogPilotRegistration", encoding="utf-8") == digest:
-              return
-
-          api_token = self.generate_token()
-          payload = {**profile, "api_token_hash": hashlib.sha256(api_token.encode()).hexdigest()}
-
-          response = self.signed_post("/v1/register", payload)
-          if response is not None:
-            if 200 <= response.status_code < 300:
-              frogpilot_dongle_id = response.json()["frogpilot_dongle_id"]
-              for key, value in (("FrogPilotApiToken", api_token), ("FrogPilotDongleId", frogpilot_dongle_id), ("FrogPilotRegistration", digest)):
-                if self.params.put(key, value) != 0:
-                  save_failed = True
-                  break
-              else:
-                return
-            elif response.status_code not in (408, 409, 429) and response.status_code < 500:
-              raise FrogPilotAPIError(f"FrogPilot registration rejected ({response.status_code})")
-
-        time.sleep(60)
-
-    threading.Thread(target=register_thread, daemon=True).start()
-
-  def _request(self, method, path, session=requests, timeout=10, **kwargs):
-    try:
-      return session.request(method, f"{FROGPILOT_API}{path}", timeout=timeout, allow_redirects=False, **kwargs)
-    except requests.exceptions.RequestException:
-      return None
-
-  def get(self, path, headers=None, session=requests, **kwargs):
-    return self.request("GET", path, headers=headers, session=session, **kwargs)
-
-  def post(self, path, headers=None, session=requests, **kwargs):
-    return self.request("POST", path, headers=headers, session=session, **kwargs)
-
-  def post_gzip(self, path, body, timeout):
-    headers = {"Content-Encoding": "gzip", "Content-Type": "application/json"}
-    return self.post(path, data=gzip.compress(body, compresslevel=9, mtime=0), headers=headers, timeout=timeout)
-
-  def request(self, method, path, headers=None, session=requests, **kwargs):
-    def send(token):
-      return self._request(method, path, session=session, headers={**(headers or {}), "Authorization": f"Bearer {token}"}, **kwargs)
-
-    token = self.get_token()
-    if not token:
-      return None
-
-    response = send(token)
-    if response is None or response.status_code != 401:
+    if response.status_code != 401:
       return response
 
-    new_token = self.regenerate_token(token, session=session)
-    if not new_token:
+    with open(frogpilot_paths.api_lock_path(), "w") as lock:
+      fcntl.flock(lock, fcntl.LOCK_EX)
+
+      if self.params.get("FrogPilotApiToken", encoding="utf-8") == token:
+        self.params.remove("FrogPilotRegistration")
+
+        if self.sign_up() and self.params.get("FrogPilotApiToken", encoding="utf-8") == token:
+          self.params.remove("FrogPilotApiToken")
+
+      new_token = self.params.get("FrogPilotApiToken", encoding="utf-8")
+
+    if new_token in (None, token):
       return response
 
-    return send(new_token)
+    return self.send(method, endpoint, f"Bearer {new_token}", body)
 
-  def post_json(self, path, payload, session=requests, timeout=30):
-    response = self.post(path, json=payload, timeout=timeout, session=session)
+  def send(self, method, endpoint, authorization, body):
+    headers = {"Authorization": authorization}
 
-    if response is None:
-      raise FrogPilotAPIError(f"POST {path} failed (no response)")
+    if body is not None and len(body) > MAX_PLAIN_BYTES:
+      body = gzip.compress(body)
+      headers["Content-Encoding"] = "gzip"
 
-    if not 200 <= response.status_code < 300:
-      raise FrogPilotAPIError(f"POST {path} failed ({response.status_code})")
+    url = f"{API_HOST}/{API_VERSION}/{endpoint}"
 
-    return response.json()
+    # requests' own certificate file takes a C3X 130 ms of processor time to read for every new connection
+    return self.session.request(method, url, data=body, headers=headers, timeout=REQUEST_TIMEOUT, verify=frogpilot_paths.SSL_CERTS_DIR)
 
-  def body_digest(self, payload):
-    return hashlib.sha256(json.dumps({**payload, "public_key": get_key_pair()[2]}, separators=(",", ":"), sort_keys=True).encode()).hexdigest()
+  def sign_up(self):
+    key_path = frogpilot_paths.private_key_path()
+    public_key_path = key_path.with_suffix(".pub")
 
-  def signed_post(self, path, payload, session=requests):
-    algorithm, private_key, public_key = get_key_pair()
-    if not private_key:
-      return None
+    if not (key_path.is_file() and public_key_path.is_file()):
+      return True
 
-    body = json.dumps({**payload, "public_key": public_key}, separators=(",", ":"), sort_keys=True)
-    body_sha256 = hashlib.sha256(body.encode()).hexdigest()
+    build_metadata = asdict(get_build_metadata())
+    release_notes = build_metadata["openpilot"].pop("release_notes")
+    build_metadata["openpilot"]["release_notes_sha256"] = hashlib.sha256(release_notes.encode()).hexdigest()
 
-    def send(now):
-      token = jwt.encode({
-        "aud": "api.frogpilot.com",
-        "auth_version": API_VERSION,
-        "body_sha256": body_sha256,
-        "exp": now + 2 * 60,
-        "iat": now,
-        "method": "POST",
-        "path": path,
-      }, private_key, algorithm=algorithm)
+    payload = {
+      "build_metadata": build_metadata,
+      "device_type": HARDWARE.get_device_type(),
+      "os_version": HARDWARE.get_os_version(),
+      "public_key": public_key_path.read_text(),
+    }
 
-      return self._request("POST", path, session=session, timeout=20, data=body, headers={"Authorization": f"JWT {token}", "Content-Type": "application/json"})
+    registration_hash = hashlib.sha256(json.dumps(payload).encode()).hexdigest()
 
-    now = int(time.time())
-    signed_at = time.monotonic()
+    if self.params.get("FrogPilotApiToken") is not None and self.params.get("FrogPilotRegistration", encoding="utf-8") == registration_hash:
+      return True
 
-    response = send(now)
-    received_at = time.monotonic()
-    if response is None or response.status_code != 403:
-      return response
+    if not system_time_valid():
+      raise RuntimeError("The system time isn't valid.")
 
-    server_time = parsedate_to_datetime(response.headers["Date"]).timestamp()
-    if abs(server_time - (now + received_at - signed_at)) <= 5:
-      return response
+    body = json.dumps(payload, separators=(",", ":"), sort_keys=True).encode()
 
-    return send(int(server_time + time.monotonic() - received_at))
+    key = load_pem_private_key(key_path.read_bytes(), password=None, unsafe_skip_rsa_key_validation=True)
 
-  def put_upload(self, upload, data, description, upload_kind, session=requests):
-    response = session.put(upload["url"], data=data, headers=upload.get("headers"), timeout=60, allow_redirects=False)
+    timestamp = int(time.time())
 
-    if not 200 <= response.status_code < 300:
-      try:
-        error = ET.fromstring(response.content)
-      except ET.ParseError:
-        error = ET.Element("Error")
+    signature = jwt.get_algorithm_by_name("RS256").sign(f"/{API_VERSION}/register\n{timestamp}\n".encode() + body, key)
 
-      code = error.findtext("Code")
+    response = self.send("POST", "register", f"FrogPilot {timestamp}.{base64url_encode(signature).decode()}", body)
 
-      if response.status_code < 500:
-        sentry.capture_message(f"B2 upload PUT failed ({response.status_code} {code})", level="error",
-                               fingerprint=[str(response.status_code), str(code)],
-                               extras={"message": error.findtext("Message")},
-                               tags={"upload_kind": upload_kind})
+    if response.status_code != 200:
+      if "Retry-After" in response.headers:
+        self.next_sign_up = time.monotonic() + int(response.headers["Retry-After"])
 
-      raise FrogPilotAPIError(f"{description} upload failed ({response.status_code})")
+        return False
 
-  @staticmethod
-  def succeeded(response):
-    return response is not None and 200 <= response.status_code < 300
+      return 400 <= response.status_code < 500 and response.status_code not in (408, 429)
+
+    answer = response.json()
+
+    self.params.put("FrogPilotApiToken", answer["pass"])
+    self.params.put("FrogPilotDongleId", answer["device_id"])
+    self.params.put("FrogPilotRegistration", registration_hash)
+
+    return True

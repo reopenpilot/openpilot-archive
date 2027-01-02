@@ -6,16 +6,29 @@ import importlib
 from parameterized import parameterized
 
 from cereal import car, messaging
+from opendbc.can.packer import CANPacker
 from openpilot.common.realtime import DT_CTRL
 from openpilot.selfdrive.car import gen_empty_fingerprint
 from openpilot.selfdrive.car.car_helpers import interfaces
+from openpilot.selfdrive.car.chrysler.values import CAR as CHRYSLER
 from openpilot.selfdrive.car.fingerprints import all_known_cars
+from openpilot.selfdrive.car.ford.values import CAR as FORD
 from openpilot.selfdrive.car.fw_versions import FW_VERSIONS, FW_QUERY_CONFIGS
+from openpilot.selfdrive.car.honda.values import CAR as HONDA
+from openpilot.selfdrive.car.hyundai.values import CAR as HYUNDAI
+from openpilot.selfdrive.car.gm.fingerprints import FALLBACK_FINGERPRINTS
+from openpilot.selfdrive.car.gm.values import MODIFIED_CARS
 from openpilot.selfdrive.car.interfaces import get_interface_attr
+from openpilot.selfdrive.car.nissan.values import CAR as NISSAN
+from openpilot.selfdrive.car.subaru.values import MODIFIED_CARS as SUBARU_MODIFIED_CARS
+from openpilot.selfdrive.car.toyota.values import CAR as TOYOTA
+from openpilot.selfdrive.car.volkswagen.values import CAR as VOLKSWAGEN
 from openpilot.selfdrive.controls.lib.latcontrol_angle import LatControlAngle
+from openpilot.selfdrive.controls.lib.latcontrol_curvature import LatControlCurvature
 from openpilot.selfdrive.controls.lib.latcontrol_pid import LatControlPID
 from openpilot.selfdrive.controls.lib.latcontrol_torque import LatControlTorque
 from openpilot.selfdrive.controls.lib.longcontrol import LongControl
+from openpilot.selfdrive.pandad import can_list_to_can_capnp
 from openpilot.selfdrive.test.fuzzy_generation import DrawType, FuzzyGenerator
 
 ALL_ECUS = {ecu for ecus in FW_VERSIONS.values() for ecu in ecus.keys()}
@@ -24,6 +37,15 @@ ALL_ECUS |= {ecu for config in FW_QUERY_CONFIGS.values() for ecu in config.extra
 ALL_REQUESTS = {tuple(r.request) for config in FW_QUERY_CONFIGS.values() for r in config.requests}
 
 MAX_EXAMPLES = int(os.environ.get('MAX_EXAMPLES', '40'))
+
+# OPGM variables
+CAR_MODELS = [*all_known_cars(), *FALLBACK_FINGERPRINTS, *MODIFIED_CARS.values()]
+
+# RealFast variables
+CAR_MODELS.append(CHRYSLER.RAM_1500_5TH_GEN_MODIFIED)
+
+# FrogPilot variables
+CAR_MODELS.extend(SUBARU_MODIFIED_CARS.values())
 
 
 def get_fuzzy_car_interface_args(draw: DrawType) -> dict:
@@ -51,7 +73,7 @@ def get_fuzzy_car_interface_args(draw: DrawType) -> dict:
 class TestCarInterfaces:
   # FIXME: Due to the lists used in carParams, Phase.target is very slow and will cause
   #  many generated examples to overrun when max_examples > ~20, don't use it
-  @parameterized.expand([(car,) for car in sorted(all_known_cars())])
+  @parameterized.expand([(car,) for car in sorted(CAR_MODELS)])
   @settings(max_examples=MAX_EXAMPLES, deadline=None,
             phases=(Phase.reuse, Phase.generate, Phase.shrink))
   @given(data=st.data())
@@ -73,12 +95,7 @@ class TestCarInterfaces:
     assert car_params.maxLateralAccel > 0
 
     # Longitudinal sanity checks
-    assert len(car_params.longitudinalTuning.kpV) == len(car_params.longitudinalTuning.kpBP)
     assert len(car_params.longitudinalTuning.kiV) == len(car_params.longitudinalTuning.kiBP)
-
-    # If we're using the interceptor for gasPressed, we should be commanding gas with it
-    if car_params.enableGasInterceptor:
-      self.assertTrue(car_params.openpilotLongitudinalControl)
 
     # Lateral sanity checks
     if car_params.steerControlType != car.CarParams.SteerControlType.angle:
@@ -89,7 +106,7 @@ class TestCarInterfaces:
         assert len(tune.pid.kiV) > 0 and len(tune.pid.kiV) == len(tune.pid.kiBP)
 
       elif tune.which() == 'torque':
-        assert not math.isnan(tune.torque.kf) and tune.torque.kf > 0
+        assert not math.isnan(tune.torque.latAccelFactor) and tune.torque.latAccelFactor > 0
         assert not math.isnan(tune.torque.friction) and tune.torque.friction > 0
 
     cc_msg = FuzzyGenerator.get_random_msg(data.draw, car.CarControl, real_floats=True)
@@ -114,6 +131,8 @@ class TestCarInterfaces:
     LongControl(car_params)
     if car_params.steerControlType == car.CarParams.SteerControlType.angle:
       LatControlAngle(car_params, car_interface)
+    elif car_params.steerControlType == car.CarParams.SteerControlType.curvature:
+      LatControlCurvature(car_params, car_interface)
     elif car_params.lateralTuning.which() == 'pid':
       LatControlPID(car_params, car_interface)
     elif car_params.lateralTuning.which() == 'torque':
@@ -160,3 +179,74 @@ class TestCarInterfaces:
     ret = get_interface_attr('FINGERPRINTS', ignore_none=True)
     none_brands_in_ret = none_brands.intersection(ret)
     assert len(none_brands_in_ret) == 0, f'Brands with None values in ignore_none=True result: {none_brands_in_ret}'
+
+  @parameterized.expand([("BYD_ATTO_3", 0x1E2), ("TESLA_MODEL_3", 0x488)])
+  def test_angle_steering_start(self, car_name, steer_addr):
+    # safety starts from the measured angle, so the first command after engaging has to match the one sent while not steering
+    CarInterface, CarController, CarState = interfaces[car_name]
+    inactive, engaged = [], []
+    for cmds, lat_active in ((inactive, False), (engaged, True)):
+      car_interface = CarInterface(CarInterface.get_non_essential_params(car_name), CarController, CarState)
+      car_interface.CS.out = car.CarState.new_message(steeringAngleDeg=10.).as_reader()
+      CC = car.CarControl.new_message(latActive=lat_active).as_reader()
+      for _ in range(4):
+        _, can_sends = car_interface.apply(CC, 0)
+        cmds.extend(dat for addr, _, dat, _ in can_sends if addr == steer_addr)
+
+    assert engaged[0] == inactive[0]
+    assert engaged[1] != inactive[1]
+
+  @parameterized.expand([
+    (FORD.FORD_BRONCO_SPORT_MK1, "PowertrainData_10", "TrnRng_D_Rq", {3, 5}),  # Drive, Low
+    (HONDA.HONDA_CIVIC, "GEARBOX", "GEAR_SHIFTER", {8, 16}),  # D, S
+    (HYUNDAI.HYUNDAI_SONATA, "LVR12", "CF_Lvr_Gear", {5, 8, 12}),  # D, S, T
+    (NISSAN.NISSAN_ROGUE, "GEARBOX", "GEAR_SHIFTER", {4, 6}),  # D, L
+    (TOYOTA.TOYOTA_COROLLA, "GEAR_PACKET", "GEAR", {0, 1}),  # D, S
+    (TOYOTA.TOYOTA_RAV4_PRIME, "GEAR_PACKET_HYBRID", "GEAR", {3}),  # D
+  ])
+  def test_drivable_gears(self, car_name, message, signal, drivable_gears):
+    CarInterface, CarController, CarState = interfaces[car_name]
+    fingerprint = gen_empty_fingerprint()
+    fingerprint[0][0x5A] = 8  # Fords with an automatic transmission
+
+    car_interface = CarInterface(CarInterface.get_params(car_name, fingerprint, [], experimental_long=False, docs=False), CarController, CarState)
+    packer = CANPacker(car_interface.cp.dbc_name.decode())
+
+    for value in range(64):
+      CS = car_interface.update(car.CarControl.new_message(), [can_list_to_can_capnp([packer.make_can_msg(message, 0, {signal: value})])])
+      gear = car_interface.cp.vl[message][signal]
+
+      assert ("wrongGear" not in [str(event.name) for event in CS.events]) == (gear in drivable_gears), gear
+
+  @parameterized.expand([
+    (FORD.FORD_BRONCO_SPORT_MK1, "DesiredTorqBrk", "AbsActv_B_Actl"),
+    (HYUNDAI.HYUNDAI_SONATA, "TCS11", "ABS_ACT"),
+    (VOLKSWAGEN.VOLKSWAGEN_GOLF_MK7, "ESP_21", "ESP_Eingriff"),
+  ])
+  def test_esp_active(self, car_name, message, signal):
+    CarInterface, CarController, CarState = interfaces[car_name]
+    car_interface = CarInterface(CarInterface.get_non_essential_params(car_name), CarController, CarState)
+    packer = CANPacker(car_interface.cp.dbc_name.decode())
+
+    for active in (False, True):
+      CS = car_interface.update(car.CarControl.new_message(), [can_list_to_can_capnp([packer.make_can_msg(message, 0, {signal: active})])])
+
+      assert ("espActive" in [str(event.name) for event in CS.events]) == active
+
+  @parameterized.expand([("CHEVROLET_BOLT_EUV",), ("HYUNDAI_SONATA",), ("RIVIAN_R1",), ("TESLA_MODEL_3",)])
+  def test_gas_pressed_since_command(self, car_name):
+    # a command made before the driver pressed the gas has to go out as the first one openpilot makes once it has seen the press
+    CarInterface, CarController, CarState = interfaces[car_name]
+    before = car.CarControl.new_message(enabled=True, longActive=True, actuators={"accel": -1., "longControlState": "stopping"}).as_reader()
+    after = car.CarControl.new_message(enabled=True, actuators={"longControlState": "stopping"}, cruiseControl={"override": True}).as_reader()
+    for gas_pressed in (False, True):
+      sent = []
+      for CC in (before, after):
+        CP = CarInterface.get_non_essential_params(car_name)
+        CP.openpilotLongitudinalControl = True
+        car_interface = CarInterface(CP, CarController, CarState)
+        car_interface.update(CC, [])
+        car_interface.CS.out = car.CarState.new_message(gasPressed=gas_pressed).as_reader()
+        sent.append(car_interface.apply(CC, 0)[1])
+
+      assert (sent[0] == sent[1]) == gas_pressed

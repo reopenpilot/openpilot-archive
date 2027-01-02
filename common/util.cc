@@ -272,9 +272,8 @@ std::string check_output(const std::string& command) {
 }
 
 bool system_time_valid() {
-  // Default to March 30, 2024
-  tm min_tm = {.tm_year = 2024 - 1900, .tm_mon = 2, .tm_mday = 30};
-
+  // Default to August 26, 2024
+  tm min_tm = {.tm_year = 2024 - 1900, .tm_mon = 7, .tm_mday = 26};
   time_t min_date = mktime(&min_tm);
 
   struct stat st;

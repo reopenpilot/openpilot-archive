@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import bz2
-import io
 import json
 import os
 import random
@@ -9,19 +7,17 @@ import threading
 import time
 import traceback
 import datetime
-from typing import BinaryIO
 from collections.abc import Iterator
 
 from cereal import log
 import cereal.messaging as messaging
 from openpilot.common.api import Api
+from openpilot.common.file_helpers import get_upload_stream
 from openpilot.common.params import Params
 from openpilot.common.realtime import set_core_affinity
 from openpilot.system.hardware.hw import Paths
 from openpilot.system.loggerd.xattr_cache import getxattr, setxattr
 from openpilot.common.swaglog import cloudlog
-
-from openpilot.frogpilot.common import frogpilot_variables
 
 NetworkType = log.DeviceState.NetworkType
 UPLOAD_ATTR_NAME = 'user.upload'
@@ -30,7 +26,7 @@ UPLOAD_ATTR_VALUE = b'1'
 MAX_UPLOAD_SIZES = {
   "qlog": 25*1e6,  # can't be too restrictive here since we use qlogs to find
                    # bugs, including ones that can cause massive log sizes
-  "qcam": 5*1e6,
+  "qcamera.ts": 5*1e6,
 }
 
 allow_sleep = bool(os.getenv("UPLOADER_SLEEP", "1"))
@@ -67,7 +63,7 @@ def listdir_by_creation(d: str) -> list[str]:
     return []
 
 def clear_locks(root: str) -> None:
-  for logdir in os.listdir(root):
+  for logdir in listdir_by_creation(root):
     path = os.path.join(root, logdir)
     try:
       for fname in os.listdir(path):
@@ -93,7 +89,7 @@ class Uploader:
 
   def list_upload_files(self, metered: bool) -> Iterator[tuple[str, str, str]]:
     r = self.params.get("AthenadRecentlyViewedRoutes", encoding="utf8")
-    requested_routes = [] if r is None else r.split(",")
+    requested_routes = [] if r is None else [route for route in r.split(",") if route]
 
     for logdir in listdir_by_creation(self.root):
       path = os.path.join(self.root, logdir)
@@ -156,15 +152,15 @@ class Uploader:
     if fake_upload:
       return FakeResponse()
 
-    with open(fn, "rb") as f:
-      data: BinaryIO
-      if key.endswith('.bz2') and not fn.endswith('.bz2'):
-        compressed = bz2.compress(f.read())
-        data = io.BytesIO(compressed)
-      else:
-        data = f
-
-      return requests.put(url, data=data, headers=headers, timeout=10)
+    stream = None
+    try:
+      compress = key.endswith('.bz2') and not fn.endswith('.bz2')
+      stream, _ = get_upload_stream(fn, compress)
+      response = requests.put(url, data=stream, headers=headers, timeout=30)
+      return response
+    finally:
+      if stream:
+        stream.close()
 
   def upload(self, name: str, key: str, fn: str, network_type: int, metered: bool) -> bool:
     try:
@@ -175,6 +171,7 @@ class Uploader:
 
     cloudlog.event("upload_start", key=key, fn=fn, sz=sz, network_type=network_type, metered=metered)
 
+    last_exc = None
     if sz == 0:
       # tag files of 0 size as uploaded
       success = True
@@ -185,7 +182,6 @@ class Uploader:
       start_time = time.monotonic()
 
       stat = None
-      last_exc = None
       try:
         stat = self.do_upload(key, fn)
       except Exception as e:
@@ -248,23 +244,20 @@ def main(exit_event: threading.Event = None) -> None:
     cloudlog.info("uploader missing dongle_id")
     raise Exception("uploader can't start without dongle id")
 
-  sm = messaging.SubMaster(['deviceState', 'frogpilotPlan'])
+  sm = messaging.SubMaster(['deviceState'])
   uploader = Uploader(dongle_id, Paths.log_root())
 
   backoff = 0.1
   while not exit_event.is_set():
     sm.update(0)
-
-    # Update FrogPilot variables
-    frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles(sm)
-
     offroad = params.get_bool("IsOffroad")
     network_type = sm['deviceState'].networkType if not force_wifi else NetworkType.wifi
 
     # FrogPilot variables
-    at_home = offroad and network_type in (NetworkType.ethernet, NetworkType.wifi) or not frogpilot_toggles.no_onroad_uploads
+    on_wifi_or_ethernet = network_type in (NetworkType.ethernet, NetworkType.wifi)
+    uploads_paused = params.get_bool("NoUploads") and not (offroad and on_wifi_or_ethernet and params.get_bool("DisableOnroadUploads"))
 
-    if network_type == NetworkType.none or not at_home:
+    if network_type == NetworkType.none or uploads_paused:
       if allow_sleep:
         time.sleep(60 if offroad else 5)
       continue

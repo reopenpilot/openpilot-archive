@@ -1,5 +1,6 @@
 # python library to interface with panda
 import os
+import math
 import sys
 import time
 import usb1
@@ -14,7 +15,7 @@ from .base import BaseHandle
 from .constants import FW_PATH, McuType
 from .dfu import PandaDFU
 from .isotp import isotp_send, isotp_recv
-from .spi import PandaSpiHandle, PandaSpiException, PandaProtocolMismatch
+from .spi import PandaSpiHandle, PandaSpiException, PandaSpiNackResponse, PandaProtocolMismatch
 from .usb import PandaUsbHandle
 
 __version__ = '0.0.10'
@@ -112,10 +113,6 @@ class ALTERNATIVE_EXPERIENCE:
   RAISE_LONGITUDINAL_LIMITS_TO_ISO_MAX = 8
   ALLOW_AEB = 16
 
-  # FrogPilot variables
-  ALWAYS_ON_LATERAL = 32
-  ALWAYS_ON_LATERAL_LKAS_BUTTON = 64
-
 class Panda:
 
   # matches cereal.car.CarParams.SafetyModel
@@ -145,6 +142,10 @@ class Panda:
   SAFETY_FAW = 26
   SAFETY_BODY = 27
   SAFETY_HYUNDAI_CANFD = 28
+  SAFETY_PSA = 31
+  SAFETY_RIVIAN = 33
+  SAFETY_VOLKSWAGEN_MEB = 34
+  SAFETY_BYD = 35
 
   SERIAL_DEBUG = 0
   SERIAL_ESP = 1
@@ -152,6 +153,7 @@ class Panda:
   SERIAL_LIN2 = 3
   SERIAL_SOM_DEBUG = 4
 
+  USB_VIDS = (0xbbaa, 0x3801)  # 0x3801 is comma's registered VID
   USB_PIDS = (0xddee, 0xddcc)
   REQUEST_IN = usb1.ENDPOINT_IN | usb1.TYPE_VENDOR | usb1.RECIPIENT_DEVICE
   REQUEST_OUT = usb1.ENDPOINT_OUT | usb1.TYPE_VENDOR | usb1.RECIPIENT_DEVICE
@@ -195,20 +197,21 @@ class Panda:
   FLAG_TOYOTA_ALT_BRAKE = (1 << 8)
   FLAG_TOYOTA_STOCK_LONGITUDINAL = (2 << 8)
   FLAG_TOYOTA_LTA = (4 << 8)
+  FLAG_TOYOTA_SECOC = (16 << 8)
 
   # FrogPilot variables
   FLAG_TOYOTA_GAS_INTERCEPTOR = (8 << 8)
-  FLAG_TOYOTA_SECOC = (16 << 8)
-  FLAG_TOYOTA_UNSUPPORTED_DSU = (32 << 8)
 
   FLAG_HONDA_ALT_BRAKE = 1
   FLAG_HONDA_BOSCH_LONG = 2
   FLAG_HONDA_NIDEC_ALT = 4
   FLAG_HONDA_RADARLESS = 8
+  FLAG_HONDA_NIDEC_HYBRID = 16
+  FLAG_HONDA_BOSCH_CANFD = 64
+  FLAG_HONDA_NO_ENGINE_DATA = 128
 
   # FrogPilot variables
-  FLAG_HONDA_GAS_INTERCEPTOR = 16
-  FLAG_HONDA_CLARITY = 32
+  FLAG_HONDA_GAS_INTERCEPTOR = 32
 
   FLAG_HYUNDAI_EV_GAS = 1
   FLAG_HYUNDAI_HYBRID_GAS = 2
@@ -218,46 +221,51 @@ class Panda:
   FLAG_HYUNDAI_CANFD_ALT_BUTTONS = 32
   FLAG_HYUNDAI_ALT_LIMITS = 64
   FLAG_HYUNDAI_CANFD_HDA2_ALT_STEERING = 128
+  FLAG_HYUNDAI_FCEV_GAS = 256
+  FLAG_HYUNDAI_ALT_LIMITS_2 = 512
+  FLAG_HYUNDAI_CAN_REFRESH_MSGS = 1024
+  FLAG_HYUNDAI_CANFD_CCNC = 2048
+  FLAG_HYUNDAI_CAN_CANFD_BLENDED = 4096
+  FLAG_HYUNDAI_CANFD_ANGLE_STEERING = 8192
+  FLAG_HYUNDAI_SEND_MDPS12 = 32768
 
   # FrogPilot variables
-  FLAG_HYUNDAI_LFA_BUTTON = 256
-  FLAG_HYUNDAI_TACO_TUNE_HACK = 512
+  FLAG_HYUNDAI_CANFD_TACO_TORQUE_HACK = 16384
 
-  FLAG_TESLA_POWERTRAIN = 1
-  FLAG_TESLA_LONG_CONTROL = 2
-  FLAG_TESLA_RAVEN = 4
+  FLAG_TESLA_LONG_CONTROL = 1
+  FLAG_TESLA_HW1 = 4
 
   FLAG_VOLKSWAGEN_LONG_CONTROL = 1
+  FLAG_VOLKSWAGEN_MEB_ALT_CRC = 2
+  FLAG_VOLKSWAGEN_MEB_TRAVEL_ASSIST_BUTTON = 4
 
   FLAG_CHRYSLER_RAM_DT = 1
   FLAG_CHRYSLER_RAM_HD = 2
 
   FLAG_SUBARU_GEN2 = 1
   FLAG_SUBARU_LONG = 2
+  FLAG_SUBARU_LKAS_ANGLE = 4
+
+  # FrogPilot variables
+  FLAG_SUBARU_RAISED_TORQUE = 8
+  FLAG_SUBARU_SNG = 16
 
   FLAG_SUBARU_PREGLOBAL_REVERSED_DRIVER_TORQUE = 1
 
-  # FrogPilot variables
-  FLAG_SUBARU_SNG = 1024
-  FLAG_SUBARU_RAISED_STEER_LIMIT = 2048
-
   FLAG_NISSAN_ALT_EPS_BUS = 1
-
-  # FrogPilot variables
-  FLAG_NISSAN_LEAF = 2
 
   FLAG_GM_HW_CAM = 1
   FLAG_GM_HW_CAM_LONG = 2
-  FLAG_GM_HW_SDGM = 4
-  FLAG_GM_CC_LONG = 8
-  FLAG_GM_HW_ASCM_LONG = 16
-  FLAG_GM_NO_CAMERA = 32
-  FLAG_GM_NO_ACC = 64
-  FLAG_GM_PEDAL_LONG = 128  # TODO: This can be inferred
-  FLAG_GM_GAS_INTERCEPTOR = 256
+
+  # OPGM variables
+  FLAG_GM_GAS_INTERCEPTOR = 4
+  FLAG_GM_HW_ASCM_LONG = 8
+  FLAG_GM_NO_ACC = 16
+  FLAG_GM_NO_ACC_PCM_CRUISE = 32
 
   FLAG_FORD_LONG_CONTROL = 1
   FLAG_FORD_CANFD = 2
+  FLAG_FORD_TRON = 4
 
   def __init__(self, serial: str | None = None, claim: bool = True, disable_checks: bool = True, can_speed_kbps: int = 500):
     self._connect_serial = serial
@@ -340,45 +348,24 @@ class Panda:
     return isinstance(self._handle, PandaSpiHandle)
 
   @classmethod
-  def spi_connect(cls, serial, ignore_version=False):
-    # get UID to confirm slave is present and up
-    handle = None
-    spi_serial = None
-    bootstub = None
-    spi_version = None
+  def spi_connect(cls, serial):
     try:
       handle = PandaSpiHandle()
-
-      # connect by protcol version
-      try:
-        dat = handle.get_protocol_version()
-        spi_serial = binascii.hexlify(dat[:12]).decode()
-        pid = dat[13]
-        if pid not in (0xcc, 0xee):
-          raise PandaSpiException("invalid bootstub status")
-        bootstub = pid == 0xee
-        spi_version = dat[14]
-      except PandaSpiException:
-        # fallback, we'll raise a protocol mismatch below
-        dat = handle.controlRead(Panda.REQUEST_IN, 0xc3, 0, 0, 12, timeout=100)
-        spi_serial = binascii.hexlify(dat).decode()
-        bootstub = Panda.flasher_present(handle)
-        spi_version = 0
+      dat = handle.get_info()
     except PandaSpiException:
-      pass
+      return None, None, None, False, None
 
-    # no connection or wrong panda
-    if None in (spi_serial, bootstub) or (serial is not None and (spi_serial != serial)):
-      handle = None
-      spi_serial = None
-      bootstub = False
+    spi_serial = binascii.hexlify(dat[:12]).decode()
+    pid = dat[13]
+    if pid not in (0xcc, 0xee):
+      raise PandaProtocolMismatch(f"invalid bootstub status ({pid=}). reflash panda")
+    bootstub = pid == 0xee
 
-    # ensure our protocol version matches the panda
-    if handle is not None and not ignore_version:
-      if spi_version != handle.PROTOCOL_VERSION:
-        err = f"panda protocol mismatch: expected {handle.PROTOCOL_VERSION}, got {spi_version}. reflash panda"
-        raise PandaProtocolMismatch(err)
+    # did we get the right panda?
+    if serial is not None and spi_serial != serial:
+      return None, None, None, False, None
 
+    # got a device and all good
     return None, handle, spi_serial, bootstub, None
 
   @classmethod
@@ -388,7 +375,7 @@ class Panda:
     context.open()
     try:
       for device in context.getDeviceList(skip_on_error=True):
-        if device.getVendorID() == 0xbbaa and device.getProductID() in cls.USB_PIDS:
+        if device.getVendorID() in cls.USB_VIDS and device.getProductID() in cls.USB_PIDS:
           try:
             this_serial = device.getSerialNumber()
           except Exception:
@@ -436,7 +423,7 @@ class Panda:
     try:
       with usb1.USBContext() as context:
         for device in context.getDeviceList(skip_on_error=True):
-          if device.getVendorID() == 0xbbaa and device.getProductID() in cls.USB_PIDS:
+          if device.getVendorID() in cls.USB_VIDS and device.getProductID() in cls.USB_PIDS:
             try:
               serial = device.getSerialNumber()
               if len(serial) == 24:
@@ -451,7 +438,7 @@ class Panda:
 
   @classmethod
   def spi_list(cls):
-    _, _, serial, _, _ = cls.spi_connect(None, ignore_version=True)
+    _, _, serial, _, _ = cls.spi_connect(None)
     if serial is not None:
       return [serial, ]
     return []
@@ -535,8 +522,8 @@ class Panda:
     except Exception:
       pass
 
-  def flash(self, fn=None, code=None, reconnect=True, force=False):
-    if not force and self.up_to_date(fn=fn):
+  def flash(self, fn=None, code=None, reconnect=True):
+    if self.up_to_date(fn=fn):
       logging.debug("flash: already up to date")
       return
 
@@ -822,18 +809,29 @@ class Panda:
   # libusb will try to send it again, with a max timeout.
   # Timeout is in ms. If set to 0, the timeout is infinite.
   CAN_SEND_TIMEOUT_MS = 10
+  # over SPI, a NACK comes back right away. this is how long we wait before trying that chunk again
+  CAN_SEND_RETRY_S = 1e-3
 
   def can_reset_communications(self):
     self._handle.controlWrite(Panda.REQUEST_OUT, 0xc0, 0, 0, b'')
 
   @ensure_can_packet_version
   def can_send_many(self, arr, timeout=CAN_SEND_TIMEOUT_MS):
+    deadline = time.monotonic() + (timeout * 1e-3 if timeout != 0 else math.inf)
     snds = pack_can_buffer(arr)
     while True:
       try:
         for tx in snds:
           while True:
-            bs = self._handle.bulkWrite(3, tx, timeout=timeout)
+            try:
+              bs = self._handle.bulkWrite(3, tx, timeout=timeout)
+            except PandaSpiNackResponse:
+              # the panda's CAN TX buffers are full. try this chunk again if there's time for it,
+              # so a timeout of one retry period or less means a single attempt
+              if time.monotonic() + self.CAN_SEND_RETRY_S > deadline:
+                raise
+              time.sleep(self.CAN_SEND_RETRY_S)
+              continue
             tx = tx[bs:]
             if len(tx) == 0:
               break

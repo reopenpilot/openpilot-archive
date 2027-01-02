@@ -9,13 +9,12 @@ from panda.tests.libpanda import libpanda_py
 import panda.tests.safety.common as common
 from panda.tests.safety.common import CANPackerPanda
 
-TOYOTA_COMMON_TX_MSGS = [[0x2E4, 0], [0x191, 0], [0x412, 0], [0x343, 0], [0x1D2, 0], [0x1D3, 0]]  # LKAS + LTA + ACC & PCM cancel cmds
-TOYOTA_SECOC_TX_MSGS = [[0x131, 0]] + TOYOTA_COMMON_TX_MSGS
+TOYOTA_COMMON_TX_MSGS = [[0x2E4, 0], [0x191, 0], [0x412, 0], [0x343, 0], [0x1D2, 0]]  # LKAS + LTA + ACC & PCM cancel cmds
+TOYOTA_SECOC_TX_MSGS = [[0x131, 0], [0x183, 0]] + TOYOTA_COMMON_TX_MSGS
 TOYOTA_COMMON_LONG_TX_MSGS = [[0x283, 0], [0x2E6, 0], [0x2E7, 0], [0x33E, 0], [0x344, 0], [0x365, 0], [0x366, 0], [0x4CB, 0],  # DSU bus 0
                               [0x128, 1], [0x141, 1], [0x160, 1], [0x161, 1], [0x470, 1],  # DSU bus 1
                               [0x411, 0],  # PCS_HUD
                               [0x750, 0]]  # radar diagnostic address
-GAS_INTERCEPTOR_TX_MSGS = [[0x200, 0]]
 
 
 class TestToyotaSafetyBase(common.PandaCarSafetyTest, common.LongitudinalAccelSafetyTest):
@@ -26,6 +25,7 @@ class TestToyotaSafetyBase(common.PandaCarSafetyTest, common.LongitudinalAccelSa
   FWD_BLACKLISTED_ADDRS = {2: [0x2E4, 0x412, 0x191, 0x343]}
   FWD_BUS_LOOKUP = {0: 2, 2: 0}
   EPS_SCALE = 73
+  OTHER_BRAKE_ADDR = 0x224
 
   packer: CANPackerPanda
   safety: libpanda_py.Panda
@@ -61,9 +61,12 @@ class TestToyotaSafetyBase(common.PandaCarSafetyTest, common.LongitudinalAccelSa
     values = {"STEER_REQUEST": req, "STEER_REQUEST_2": req2, "STEER_ANGLE_CMD": angle_cmd, "TORQUE_WIND_DOWN": torque_wind_down}
     return self.packer.make_can_msg_panda("STEERING_LTA", 0, values)
 
-  def _accel_msg(self, accel, cancel_req=0):
+  def _accel_msg_343(self, accel, cancel_req=0):
     values = {"ACCEL_CMD": accel, "CANCEL_REQ": cancel_req}
     return self.packer.make_can_msg_panda("ACC_CONTROL", 0, values)
+
+  def _accel_msg(self, accel, cancel_req=0):
+    return self._accel_msg_343(accel, cancel_req)
 
   def _speed_msg(self, speed):
     values = {("WHEEL_SPEED_%s" % n): speed * 3.6 for n in ["FR", "FL", "RR", "RL"]}
@@ -82,12 +85,15 @@ class TestToyotaSafetyBase(common.PandaCarSafetyTest, common.LongitudinalAccelSa
     values = {"CRUISE_ACTIVE": enable}
     return self.packer.make_can_msg_panda("PCM_CRUISE", 0, values)
 
+  def _required_msgs(self):
+    return [self._pcm_status_msg(False), self._speed_msg(0), self._torque_meas_msg(0), self._user_brake_msg(False)]
+
   def test_diagnostics(self, stock_longitudinal: bool = False):
     for should_tx, msg in ((False, b"\x6D\x02\x3E\x00\x00\x00\x00\x00"),  # fwdCamera tester present
                            (False, b"\x0F\x03\xAA\xAA\x00\x00\x00\x00"),  # non-tester present
                            (True, b"\x0F\x02\x3E\x00\x00\x00\x00\x00")):
       tester_present = libpanda_py.make_CANPacket(0x750, 0, msg)
-      self.assertEqual(should_tx, self._tx(tester_present))
+      self.assertEqual(should_tx and not stock_longitudinal, self._tx(tester_present))
 
   def test_block_aeb(self, stock_longitudinal: bool = False):
     for controls_allowed in (True, False):
@@ -109,8 +115,7 @@ class TestToyotaSafetyBase(common.PandaCarSafetyTest, common.LongitudinalAccelSa
       self.safety.set_controls_allowed(engaged)
 
       should_tx = not req and not req2 and angle == 0 and torque_wind_down == 0
-      self.assertEqual(should_tx, self._tx(self._lta_msg(req, req2, angle, torque_wind_down)),
-                       f"{req=} {req2=} {angle=} {torque_wind_down=}")
+      self.assertEqual(should_tx, self._tx(self._lta_msg(req, req2, angle, torque_wind_down)))
 
   def test_rx_hook(self):
     # checksum checks
@@ -128,37 +133,43 @@ class TestToyotaSafetyBase(common.PandaCarSafetyTest, common.LongitudinalAccelSa
       self.assertFalse(self._rx(to_push))
       self.assertFalse(self.safety.get_controls_allowed())
 
-  # FrogPilot tests
-  def _toggle_aol(self, toggle_on):
-    # pcm_cruise_2, bit 15 is toggle_on
-    values = {"MAIN_ON": 1 if toggle_on else 0}
-    return self.packer.make_can_msg_panda("PCM_CRUISE_2", 0, values)
+  def test_required_messages(self):
+    self._check_required_msgs(self._required_msgs(), ignored_msgs=[common.make_msg(0, self.OTHER_BRAKE_ADDR, 8)])
 
+  def test_vehicle_moving_any_wheel(self):
+    # one wheel turning either way is moving, even when the wheel speeds sum to zero
+    for wheel_speeds in ({"FL": 0.01}, {"RR": -0.01}, {"FR": 0.01, "RL": -0.01}):
+      self._rx(self._speed_msg(0))
+      self.assertFalse(self.safety.get_vehicle_moving())
+      values = {f"WHEEL_SPEED_{wheel}": wheel_speeds.get(wheel, 0) for wheel in ("FR", "FL", "RR", "RL")}
+      self.assertTrue(self._rx(self.packer.make_can_msg_panda("WHEEL_SPEEDS", 0, values)))
+      self.assertTrue(self.safety.get_vehicle_moving(), wheel_speeds)
 
-class TestToyotaSafetyGasInterceptorBase(common.GasInterceptorSafetyTest, TestToyotaSafetyBase):
+  def test_wheel_speed_fault(self):
+    for byte in (0, 2, 4, 6):
+      self.safety.set_controls_allowed(True)
+      self.assertTrue(self._rx(self._speed_msg(10)), byte)
+      self.assertTrue(self.safety.get_controls_allowed(), byte)
 
-  TX_MSGS = TOYOTA_COMMON_TX_MSGS + TOYOTA_COMMON_LONG_TX_MSGS + GAS_INTERCEPTOR_TX_MSGS
-  INTERCEPTOR_THRESHOLD = 805
+      msg = self._speed_msg(10)
+      msg[0].data[byte] |= 0x80
 
-  def setUp(self):
-    super().setUp()
-    self.safety.set_safety_hooks(Panda.SAFETY_TOYOTA, self.safety.get_current_safety_param() |
-                                 Panda.FLAG_TOYOTA_GAS_INTERCEPTOR)
-    self.safety.init_tests()
+      self.assertFalse(self._rx(msg), byte)
+      self.assertFalse(self.safety.get_controls_allowed(), byte)
 
-  def test_stock_longitudinal(self):
-    # If stock longitudinal is set, the gas interceptor safety param should not be respected
-    self.safety.set_safety_hooks(Panda.SAFETY_TOYOTA, self.safety.get_current_safety_param() |
-                                 Panda.FLAG_TOYOTA_STOCK_LONGITUDINAL)
-    self.safety.init_tests()
+  # FrogPilot variables
+  def test_door_messages(self):
+    for controls_allowed, msg in itertools.product((True, False), (b"\x40\x05\x30\x11\x00\x40\x00\x00", b"\x40\x05\x30\x11\x00\x80\x00\x00")):
+      self.safety.set_controls_allowed(controls_allowed)
 
-    # Spot check a few gas interceptor tests: (1) reading interceptor,
-    # (2) behavior around interceptor, and (3) txing interceptor msgs
-    for test in (self.test_prev_gas_interceptor, self.test_disengage_on_gas_interceptor,
-                 self.test_gas_interceptor_safety_check):
-      with self.subTest(test=test.__name__):
-        with self.assertRaises(AssertionError):
-          test()
+      for bit in range(64):
+        changed = bytearray(msg)
+        changed[bit // 8] ^= 1 << (bit % 8)
+
+        self.assertFalse(self._tx(libpanda_py.make_CANPacket(0x750, 0, bytes(changed))), changed)
+
+      for bus in range(4):
+        self.assertEqual(bus == 0, self._tx(libpanda_py.make_CANPacket(0x750, bus, msg)), (bus, msg))
 
 
 class TestToyotaSafetyTorque(TestToyotaSafetyBase, common.MotorTorqueSteeringSafetyTest, common.SteerRequestCutSafetyTest):
@@ -183,10 +194,6 @@ class TestToyotaSafetyTorque(TestToyotaSafetyBase, common.MotorTorqueSteeringSaf
     self.safety.init_tests()
 
 
-class TestToyotaSafetyTorqueGasInterceptor(TestToyotaSafetyGasInterceptorBase, TestToyotaSafetyTorque):
-  pass
-
-
 class TestToyotaSafetyAngle(TestToyotaSafetyBase, common.AngleSteeringSafetyTest):
 
   # Angle control limits
@@ -197,6 +204,7 @@ class TestToyotaSafetyAngle(TestToyotaSafetyBase, common.AngleSteeringSafetyTest
   ANGLE_RATE_DOWN = [0.36, 0.26, 0.26]  # unwind limit
 
   MAX_LTA_ANGLE = 94.9461  # PCS faults if commanding above this, deg
+  STEER_ANGLE_MAX = MAX_LTA_ANGLE
   MAX_MEAS_TORQUE = 1500  # max allowed measured EPS torque before wind down
   MAX_LTA_DRIVER_TORQUE = 150  # max allowed driver torque before wind down
 
@@ -274,6 +282,11 @@ class TestToyotaSafetyAngle(TestToyotaSafetyBase, common.AngleSteeringSafetyTest
   def test_angle_cmd_when_enabled(self, max_angle=None):
     super().test_angle_cmd_when_enabled(max_angle=self.MAX_LTA_ANGLE)
 
+  def test_vehicle_speed_measurements(self):
+    # OVERRIDDEN: 72.22_ is the max speed in m/s
+    self._common_measurement_test(self._speed_msg, 0, 259 / 3.6, common.VEHICLE_SPEED_FACTOR,
+                                  self.safety.get_vehicle_speed_min, self.safety.get_vehicle_speed_max)
+
   def test_angle_measurements(self):
     """
     * Tests angle meas quality flag dictates whether angle measurement is parsed, and if rx is valid
@@ -300,11 +313,8 @@ class TestToyotaSafetyAngle(TestToyotaSafetyBase, common.AngleSteeringSafetyTest
         self.assertEqual(self.safety.get_angle_meas_max(), 0)
 
 
-class TestToyotaSafetyAngleGasInterceptor(TestToyotaSafetyGasInterceptorBase, TestToyotaSafetyAngle):
-  pass
-
-
 class TestToyotaAltBrakeSafety(TestToyotaSafetyTorque):
+  OTHER_BRAKE_ADDR = 0x226
 
   def setUp(self):
     self.packer = CANPackerPanda("toyota_new_mc_pt_generated")
@@ -319,10 +329,6 @@ class TestToyotaAltBrakeSafety(TestToyotaSafetyTorque):
   # No LTA message in the DBC
   def test_lta_steer_cmd(self):
     pass
-
-
-class TestToyotaAltBrakeSafetyGasInterceptor(TestToyotaSafetyGasInterceptorBase, TestToyotaAltBrakeSafety):
-  pass
 
 
 class TestToyotaStockLongitudinalBase(TestToyotaSafetyBase):
@@ -348,9 +354,9 @@ class TestToyotaStockLongitudinalBase(TestToyotaSafetyBase):
     for controls_allowed in [True, False]:
       self.safety.set_controls_allowed(controls_allowed)
       for accel in np.arange(self.MIN_ACCEL - 1, self.MAX_ACCEL + 1, 0.1):
-        self.assertFalse(self._tx(self._accel_msg(accel)))
+        self.assertFalse(self._tx(self._accel_msg_343(accel)))
         should_tx = np.isclose(accel, 0, atol=0.0001)
-        self.assertEqual(should_tx, self._tx(self._accel_msg(accel, cancel_req=1)))
+        self.assertEqual(should_tx, self._tx(self._accel_msg_343(accel, cancel_req=1)))
 
 
 class TestToyotaStockLongitudinalTorque(TestToyotaStockLongitudinalBase, TestToyotaSafetyTorque):
@@ -371,17 +377,22 @@ class TestToyotaStockLongitudinalAngle(TestToyotaStockLongitudinalBase, TestToyo
     self.safety.init_tests()
 
 
-class TestToyotaSecOcSafety(TestToyotaStockLongitudinalBase):
+class TestToyotaSecOcSafetyBase(TestToyotaSafetyTorque):
 
   TX_MSGS = TOYOTA_SECOC_TX_MSGS
-  RELAY_MALFUNCTION_ADDRS = {0: (0x2E4,)}
-  FWD_BLACKLISTED_ADDRS = {2: [0x2E4, 0x412, 0x191, 0x131]}
+  RELAY_MALFUNCTION_ADDRS = {0: (0x2E4, 0x191, 0x412, 0x131)}
+  FWD_BLACKLISTED_ADDRS = {2: [0x2E4, 0x191, 0x412, 0x131]}
 
   def setUp(self):
-    self.packer = CANPackerPanda("toyota_rav4_prime_generated")
+    self.packer = CANPackerPanda("toyota_secoc_pt_generated")
     self.safety = libpanda_py.libpanda
-    self.safety.set_safety_hooks(Panda.SAFETY_TOYOTA, self.EPS_SCALE | Panda.FLAG_TOYOTA_STOCK_LONGITUDINAL | Panda.FLAG_TOYOTA_SECOC)
+    self.safety.set_safety_hooks(Panda.SAFETY_TOYOTA, self.EPS_SCALE | Panda.FLAG_TOYOTA_SECOC)
     self.safety.init_tests()
+
+  def test_angle_meas_initializing(self):
+    # SecOC doesn't check the STEER_TORQUE_SENSOR quality flag, so the rx hook drops initializing angles itself
+    self.assertTrue(self._rx(self._angle_meas_msg(10, steer_angle_initializing=True)))
+    self.assertEqual(0, self.safety.get_angle_meas_max())
 
   # This platform also has alternate brake and PCM messages, but same naming in the DBC, so same packers work
 
@@ -389,10 +400,13 @@ class TestToyotaSecOcSafety(TestToyotaStockLongitudinalBase):
     values = {"GAS_PEDAL_USER": gas}
     return self.packer.make_can_msg_panda("GAS_PEDAL", 0, values)
 
+  def _required_msgs(self):
+    return [*super()._required_msgs(), self._user_gas_msg(0)]
+
   # This platform sends both STEERING_LTA (same as other Toyota) and STEERING_LTA_2 (SecOC signed)
   # STEERING_LTA is checked for no-actuation by the base class, STEERING_LTA_2 is checked for no-actuation below
 
-  def _lta_2_msg(self, req, req2, angle_cmd, torque_wind_down=100):
+  def _lta_2_msg(self, req, req2, angle_cmd):
     values = {"STEER_REQUEST": req, "STEER_REQUEST_2": req2, "STEER_ANGLE_CMD": angle_cmd}
     return self.packer.make_can_msg_panda("STEERING_LTA_2", 0, values)
 
@@ -402,6 +416,114 @@ class TestToyotaSecOcSafety(TestToyotaStockLongitudinalBase):
 
       should_tx = not req and not req2 and angle == 0
       self.assertEqual(should_tx, self._tx(self._lta_2_msg(req, req2, angle)), f"{req=} {req2=} {angle=}")
+
+  def _accel_msg_183(self, accel):
+    values = {"ACCEL_CMD": accel}
+    return self.packer.make_can_msg_panda("ACC_CONTROL_2", 0, values)
+
+  def _accel_msg(self, accel):
+    return self._accel_msg_183(accel)
+
+  # The radar is never disabled and there's no DSU on this platform, so neither message is ever allowed
+
+  def test_diagnostics(self, stock_longitudinal: bool = True):
+    super().test_diagnostics(stock_longitudinal=stock_longitudinal)
+
+  def test_block_aeb(self, stock_longitudinal: bool = True):
+    super().test_block_aeb(stock_longitudinal=stock_longitudinal)
+
+
+class TestToyotaSecOcSafetyStockLongitudinal(TestToyotaSecOcSafetyBase, TestToyotaStockLongitudinalBase):
+
+  def setUp(self):
+    super().setUp()
+    self.safety.set_safety_hooks(Panda.SAFETY_TOYOTA, self.EPS_SCALE | Panda.FLAG_TOYOTA_STOCK_LONGITUDINAL | Panda.FLAG_TOYOTA_SECOC)
+    self.safety.init_tests()
+
+
+class TestToyotaSecOcSafety(TestToyotaSecOcSafetyBase):
+
+  RELAY_MALFUNCTION_ADDRS = {0: (0x2E4, 0x191, 0x412, 0x131, 0x343, 0x183)}
+  FWD_BLACKLISTED_ADDRS = {2: [0x2E4, 0x191, 0x412, 0x131, 0x343, 0x183]}
+
+  def test_343_actuation_blocked(self):
+    """
+    For SecOC cars, longitudinal acceleration must be sent in ACC_CONTROL_2, but all other ACC
+    data remains in ACC_CONTROL. Verify no actuation is sent via ACC_CONTROL.
+    """
+    for controls_allowed in [True, False]:
+      self.safety.set_controls_allowed(controls_allowed)
+      for accel in np.arange(self.MIN_ACCEL - 1, self.MAX_ACCEL + 1, 0.1):
+        should_tx = np.isclose(accel, self.INACTIVE_ACCEL, atol=0.0001)
+        self.assertEqual(should_tx, self._tx(self._accel_msg_343(accel)))
+        self.assertEqual(should_tx, self._tx(self._accel_msg_343(accel, cancel_req=1)))
+
+
+# FrogPilot variables
+class TestToyotaInterceptorParams(common.PandaSafetyTestBase):
+  # Every mix of the other flags
+  PARAMS = range(0, 2 * Panda.FLAG_TOYOTA_SECOC, Panda.FLAG_TOYOTA_ALT_BRAKE)
+
+  def setUp(self):
+    self.safety = libpanda_py.libpanda
+
+  def _setup(self, param):
+    # The flag must not carry over from a car with a pedal either
+    self.safety.set_safety_hooks(Panda.SAFETY_TOYOTA, Panda.FLAG_TOYOTA_GAS_INTERCEPTOR)
+    self.safety.set_safety_hooks(Panda.SAFETY_TOYOTA, param)
+
+    return self.safety.enable_gas_interceptor, common.safety_config_lists(self.safety)
+
+  def test_flag_ignored(self):
+    for param in self.PARAMS:
+      if param & (Panda.FLAG_TOYOTA_SECOC | Panda.FLAG_TOYOTA_STOCK_LONGITUDINAL):
+        setup = self._setup(param | Panda.FLAG_TOYOTA_GAS_INTERCEPTOR)
+
+        self.assertFalse(setup[0], param)
+        self.assertEqual(self._setup(param & ~Panda.FLAG_TOYOTA_GAS_INTERCEPTOR), setup, param)
+
+  def test_no_flag(self):
+    for param, data in itertools.product(self.PARAMS, (b"\x00" * 6, b"\x01" * 6)):
+      self.safety.set_safety_hooks(Panda.SAFETY_TOYOTA, param & ~Panda.FLAG_TOYOTA_GAS_INTERCEPTOR)
+      self.safety.set_controls_allowed(True)
+
+      self.assertFalse(self._tx(common.make_msg(0, 0x200, 6, data)), (param, data))
+
+
+class TestToyotaInterceptorSafetyBase(common.GasInterceptorSafetyTest, TestToyotaSafetyBase):
+  GAS_PRESSED_THRESHOLD = 805
+
+  TX_MSGS = [*TestToyotaSafetyBase.TX_MSGS, [0x200, 0]]
+
+  def setUp(self):
+    super().setUp()
+
+    self.safety.set_safety_hooks(Panda.SAFETY_TOYOTA, self.safety.get_current_safety_param() | Panda.FLAG_TOYOTA_GAS_INTERCEPTOR)
+    self.safety.init_tests()
+
+  def _required_msgs(self):
+    return [*super()._required_msgs(), self._user_gas_msg(0)]
+
+  def test_gas_source(self):
+    for pressed in (False, True):
+      self._rx(self._user_gas_msg((self.GAS_PRESSED_THRESHOLD + 1) * pressed))
+
+      for car_gas in (False, True):
+        self._rx(TestToyotaSafetyBase._user_gas_msg(self, car_gas))
+
+        self.assertEqual(pressed, self.safety.get_gas_pressed_prev(), car_gas)
+
+
+class TestToyotaInterceptorAltBrakeSafety(TestToyotaInterceptorSafetyBase, TestToyotaAltBrakeSafety):
+  pass
+
+
+class TestToyotaInterceptorSafetyAngle(TestToyotaInterceptorSafetyBase, TestToyotaSafetyAngle):
+  pass
+
+
+class TestToyotaInterceptorSafetyTorque(TestToyotaInterceptorSafetyBase, TestToyotaSafetyTorque):
+  pass
 
 
 if __name__ == "__main__":

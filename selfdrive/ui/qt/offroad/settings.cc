@@ -15,16 +15,96 @@
 #include "selfdrive/ui/qt/widgets/scrollview.h"
 #include "selfdrive/ui/qt/widgets/ssh_keys.h"
 
-#include "frogpilot/ui/qt/offroad/frogpilot_settings.h"
+#include "frogpilot/selfdrive/ui/qt/offroad/frogpilot_settings.h"
+
+// kph, the same as in drive_helpers.py
+const int V_CRUISE_INITIAL = 40;
+const int V_CRUISE_MAX = 145;
+
+InitialCruiseSpeedControl::InitialCruiseSpeedControl(const QString &title, const QString &desc, const QString &icon) : AbstractControl(title, desc, icon) {
+  decrease_btn.setText(tr("-"));
+  increase_btn.setText(tr("+"));
+  for (QPushButton *btn : {&decrease_btn, &increase_btn}) {
+    btn->setAutoRepeat(true);
+    btn->setAutoRepeatDelay(500);
+    btn->setAutoRepeatInterval(200);
+    btn->setFixedSize(100, 100);
+    btn->setStyleSheet(R"(
+      QPushButton {
+        padding: 0;
+        border-radius: 50px;
+        font-size: 50px;
+        font-weight: 500;
+        color: #E4E4E4;
+        background-color: #393939;
+      }
+      QPushButton:pressed {
+        background-color: #4a4a4a;
+      }
+      QPushButton:disabled {
+        color: #33E4E4E4;
+      }
+    )");
+  }
+
+  speed_label.setAlignment(Qt::AlignCenter);
+  speed_label.setFixedWidth(300);
+  speed_label.setStyleSheet("font-size: 50px; font-weight: 500;");
+
+  hlayout->addWidget(&decrease_btn);
+  hlayout->addWidget(&speed_label);
+  hlayout->addWidget(&increase_btn);
+
+  QObject::connect(&decrease_btn, &QPushButton::clicked, [=]() {
+    adjustSpeed(-5);
+  });
+  QObject::connect(&increase_btn, &QPushButton::clicked, [=]() {
+    adjustSpeed(5);
+  });
+
+  refresh();
+}
+
+void InitialCruiseSpeedControl::adjustSpeed(int delta) {
+  if (delta > 0) {
+    speed = std::floor(speed / 5.) * 5 + delta;
+  } else {
+    speed = std::ceil(speed / 5.) * 5 + delta;
+  }
+
+  params.put("InitialCruiseSpeedKph", std::to_string(std::lround(speed / conversion)));
+
+  refresh();
+}
+
+void InitialCruiseSpeedControl::refresh() {
+  QString unit;
+  if (params.getBool("IsMetric")) {
+    conversion = 1.;
+    unit = tr("km/h");
+  } else {
+    conversion = KM_TO_MILE;
+    unit = tr("mph");
+  }
+
+  const int minimum = std::lround(V_CRUISE_INITIAL * conversion);
+
+  speed = std::max<int>(minimum, std::lround(std::atoi(params.get("InitialCruiseSpeedKph").c_str()) * conversion));
+
+  decrease_btn.setEnabled(speed > minimum);
+  increase_btn.setEnabled(speed < std::lround(V_CRUISE_MAX * conversion));
+  speed_label.setText(QString("%1 %2").arg(speed).arg(unit));
+}
 
 TogglesPanel::TogglesPanel(SettingsWindow *parent) : ListWidget(parent) {
-  // param, title, desc, icon
-  std::vector<std::tuple<QString, QString, QString, QString>> toggle_defs{
+  // param, title, desc, icon, restart needed
+  std::vector<std::tuple<QString, QString, QString, QString, bool>> toggle_defs{
     {
       "OpenpilotEnabledToggle",
       tr("Enable openpilot"),
-      tr("Use the openpilot system for adaptive cruise control and lane keep driver assistance. Your attention is required at all times to use this feature. Changing this setting takes effect when the car is powered off."),
+      tr("Use the openpilot system for adaptive cruise control and lane keep driver assistance. Your attention is required at all times to use this feature."),
       "../assets/offroad/icon_openpilot.png",
+      true,
     },
     {
       "ExperimentalLongitudinalEnabled",
@@ -34,42 +114,42 @@ TogglesPanel::TogglesPanel(SettingsWindow *parent) : ListWidget(parent) {
       .arg(tr("On this car, openpilot defaults to the car's built-in ACC instead of openpilot's longitudinal control. "
               "Enable this to switch to openpilot longitudinal control. Enabling Experimental mode is recommended when enabling openpilot longitudinal control alpha.")),
       "../assets/offroad/icon_speed_limit.png",
+      false,
     },
     {
       "ExperimentalMode",
       tr("Experimental Mode"),
       "",
       "../assets/img_experimental_white.svg",
+      false,
     },
     {
       "DisengageOnAccelerator",
       tr("Disengage on Accelerator Pedal"),
       tr("When enabled, pressing the accelerator pedal will disengage openpilot."),
       "../assets/offroad/icon_disengage_on_accelerator.svg",
+      true,
     },
     {
       "IsLdwEnabled",
       tr("Enable Lane Departure Warnings"),
       tr("Receive alerts to steer back into the lane when your vehicle drifts over a detected lane line without a turn signal activated while driving over 31 mph (50 km/h)."),
       "../assets/offroad/icon_warning.png",
-    },
-    {
-      "AlwaysOnDM",
-      tr("Always-On Driver Monitoring"),
-      tr("Enable driver monitoring even when openpilot is not engaged."),
-      "../assets/offroad/icon_monitoring.png",
+      false,
     },
     {
       "RecordFront",
       tr("Record and Upload Driver Camera"),
       tr("Upload data from the driver facing camera and help improve the driver monitoring algorithm."),
       "../assets/offroad/icon_monitoring.png",
+      true,
     },
     {
       "IsMetric",
       tr("Use Metric System"),
       tr("Display speed in km/h instead of mph."),
       "../assets/offroad/icon_metric.png",
+      false,
     },
 #ifdef ENABLE_MAPS
     {
@@ -77,12 +157,14 @@ TogglesPanel::TogglesPanel(SettingsWindow *parent) : ListWidget(parent) {
       tr("Show ETA in 24h Format"),
       tr("Use 24h format instead of am/pm"),
       "../assets/offroad/icon_metric.png",
+      false,
     },
     {
       "NavSettingLeftSide",
       tr("Show Map on Left Side of UI"),
       tr("Show map on left side when in split screen view."),
       "../assets/offroad/icon_road.png",
+      false,
     },
 #endif
   };
@@ -96,14 +178,31 @@ TogglesPanel::TogglesPanel(SettingsWindow *parent) : ListWidget(parent) {
                                           "../assets/offroad/icon_speed_limit.png",
                                           longi_button_texts);
 
+  initial_cruise_speed = new InitialCruiseSpeedControl(tr("Initial Max Speed"),
+                                          tr("Max speed when engaging openpilot. If you are already driving faster, your current speed is used. "
+                                             "Resume restores the previous max speed. Changes apply the next time you engage."),
+                                          "../assets/offroad/icon_speed_limit.png");
+
   // set up uiState update for personality setting
   QObject::connect(uiState(), &UIState::uiUpdate, this, &TogglesPanel::updateState);
 
-  for (auto &[param, title, desc, icon] : toggle_defs) {
+  for (auto &[param, title, desc, icon, needs_restart] : toggle_defs) {
     auto toggle = new ParamControl(param, title, desc, icon, this);
 
     bool locked = params.getBool((param + "Lock").toStdString());
     toggle->setEnabled(!locked);
+
+    if (needs_restart && !locked) {
+      toggle->setDescription(toggle->getDescription() + tr(" Changing this setting will restart openpilot if the car is powered on."));
+
+      QObject::connect(uiState(), &UIState::engagedChanged, [toggle](bool engaged) {
+        toggle->setEnabled(!engaged);
+      });
+
+      QObject::connect(toggle, &ParamControl::toggleFlipped, [=](bool state) {
+        params.putBool("OnroadCycleRequested", true);
+      });
+    }
 
     addItem(toggle);
     toggles[param.toStdString()] = toggle;
@@ -111,6 +210,7 @@ TogglesPanel::TogglesPanel(SettingsWindow *parent) : ListWidget(parent) {
     // insert longitudinal personality after NDOG toggle
     if (param == "DisengageOnAccelerator") {
       addItem(long_personality_setting);
+      addItem(initial_cruise_speed);
     }
   }
 
@@ -122,12 +222,7 @@ TogglesPanel::TogglesPanel(SettingsWindow *parent) : ListWidget(parent) {
   connect(toggles["ExperimentalLongitudinalEnabled"], &ToggleControl::toggleFlipped, [=]() {
     updateToggles();
   });
-
-  // FrogPilot signals
-  connect(toggles["IsMetric"], &ToggleControl::toggleFlipped, [=](bool metric) {
-    updateMetric(metric);
-  });
-  connect(frogpilotUIState(), &FrogPilotUIState::togglesUpdated, this, &TogglesPanel::updateToggles);
+  QObject::connect(toggles["IsMetric"], &ToggleControl::toggleFlipped, initial_cruise_speed, &InitialCruiseSpeedControl::refresh);
 }
 
 void TogglesPanel::updateState(const UIState &s) {
@@ -150,27 +245,10 @@ void TogglesPanel::showEvent(QShowEvent *event) {
   updateToggles();
 }
 
-// FrogPilot variables
-void TogglesPanel::refreshMetric(bool metric) {
-  uiState()->scene.is_metric = metric;
-  toggles["IsMetric"]->refresh();
-}
-
 void TogglesPanel::updateToggles() {
-  // FrogPilot variables
-  FrogPilotUIState &fs = *frogpilotUIState();
-  QJsonObject &frogpilot_toggles = fs.frogpilot_toggles;
-
-  toggles["RecordFront"]->setVisible(!(frogpilot_toggles.value("no_logging").toBool() && frogpilot_toggles.value("no_uploads").toBool()));
-#ifdef ENABLE_MAPS
-  toggles["NavSettingLeftSide"]->setVisible(!frogpilot_toggles.value("full_map").toBool());
-#endif
+  initial_cruise_speed->refresh();
 
   auto experimental_mode_toggle = toggles["ExperimentalMode"];
-
-  // FrogPilot variables
-  experimental_mode_toggle->setVisible(!frogpilot_toggles.value("conditional_experimental_mode").toBool());
-
   auto op_long_toggle = toggles["ExperimentalLongitudinalEnabled"];
   const QString e2e_description = QString("%1<br>"
                                           "<h4>%2</h4><br>"
@@ -185,16 +263,18 @@ void TogglesPanel::updateToggles() {
                                   .arg(tr("New Driving Visualization"))
                                   .arg(tr("The driving visualization will transition to the road-facing wide-angle camera at low speeds to better show some turns. The Experimental mode logo will also be shown in the top right corner."));
 
+  const bool is_release = false;
   auto cp_bytes = params.get("CarParamsPersistent");
   if (!cp_bytes.empty()) {
     AlignedBuffer aligned_buf;
     capnp::FlatArrayMessageReader cmsg(aligned_buf.align(cp_bytes.data(), cp_bytes.size()));
     cereal::CarParams::Reader CP = cmsg.getRoot<cereal::CarParams>();
 
-    if (!CP.getExperimentalLongitudinalAvailable()) {
+    if (!CP.getExperimentalLongitudinalAvailable() || is_release) {
       params.remove("ExperimentalLongitudinalEnabled");
     }
-    op_long_toggle->setVisible(CP.getExperimentalLongitudinalAvailable());
+    op_long_toggle->setVisible(CP.getExperimentalLongitudinalAvailable() && !is_release);
+    initial_cruise_speed->setVisible(hasLongitudinalControl(CP) && !CP.getPcmCruise());
     if (hasLongitudinalControl(CP)) {
       // normal description and toggle
       experimental_mode_toggle->setEnabled(true);
@@ -206,20 +286,56 @@ void TogglesPanel::updateToggles() {
       long_personality_setting->setEnabled(false);
       params.remove("ExperimentalMode");
 
-      const QString unavailable = tr("Experimental mode is currently unavailable on this car since the car's stock ACC is used for longitudinal control.");
+      QString unavailable = tr("Experimental mode is currently unavailable on this car since the car's stock ACC is used for longitudinal control.");
+
+      // FrogPilot variables
+      if (uiState()->frogpilot_toggles["holds_one_speed"].toBool()) {
+        unavailable = tr("Experimental Mode is not available because openpilot cannot control this car's speed. The car's own cruise control holds the speed "
+                         "you set, and it does not slow for traffic.");
+      }
 
       QString long_desc = unavailable + " " + \
                           tr("openpilot longitudinal control may come in a future update.");
       if (CP.getExperimentalLongitudinalAvailable()) {
-        long_desc = tr("Enable the openpilot longitudinal control (alpha) toggle to allow Experimental mode.");
+        if (is_release) {
+          long_desc = unavailable + " " + tr("An alpha version of openpilot longitudinal control can be tested, along with Experimental mode, on non-release branches.");
+        } else {
+          long_desc = tr("Enable the openpilot longitudinal control (alpha) toggle to allow Experimental mode.");
+        }
       }
       experimental_mode_toggle->setDescription("<b>" + long_desc + "</b><br><br>" + e2e_description);
     }
 
     experimental_mode_toggle->refresh();
+
+    // OPGM variables
+    const QStringList cc_long_cars = {"CADILLAC_CT6_CC", "CADILLAC_XT5_CC", "CHEVROLET_BOLT_2017", "CHEVROLET_BOLT_2018", "CHEVROLET_BOLT_CC",
+                                      "CHEVROLET_EQUINOX_CC", "CHEVROLET_MALIBU_CC", "CHEVROLET_SUBURBAN_CC", "CHEVROLET_TRAILBLAZER_CC", "CHEVROLET_VOLT_CC"};
+    if (cc_long_cars.contains(CP.getCarFingerprint().cStr())) {
+      initial_cruise_speed->setVisible(hasLongitudinalControl(CP));
+      op_long_toggle->setDescription(tr("<b>WARNING: openpilot cannot stop this car or slow it quickly, so you must brake for sharp curves, red lights, stop "
+                                        "signs, and stopped, braking, or much slower traffic.</b><br><br>"
+                                        "When this is on, openpilot steers and also controls your speed, by raising and lowering your cruise control's speed. "
+                                        "It slows gradually for slower traffic ahead, without using the brakes. You could hit stopped traffic while openpilot "
+                                        "is still on, so brake as soon as you see it. When the traffic ahead is gone, openpilot speeds back up to the speed "
+                                        "you set.<br><br>"
+                                        "When \"Experimental Mode\" is also on, openpilot tries to slow for curves, red lights, and stop signs too. It can "
+                                        "miss them, and it slows just as gradually, so you must still brake for them.<br><br>"
+                                        "openpilot turns off, steering included, when you brake, when you use the regen paddle, or below about 25 mph "
+                                        "(40 km/h). A chime usually plays, and you must then steer and control your speed. To turn openpilot back on, "
+                                        "press SET above about 25 mph (40 km/h), with cruise control switched on.<br><br>"
+                                        "When this is off, openpilot only steers. Your cruise control holds the speed you set and does not slow for "
+                                        "traffic.<br><br>"
+                                        "If this car has automatic emergency braking (AEB), this setting does not change it. Turn this setting off before you "
+                                        "move the device to another car. If it stays on, openpilot may control that car's gas and brakes and turn off its "
+                                        "AEB.<br><br>"
+                                        "Alpha means this is an early version that is not fully tested.<br><br>"
+                                        "A change to this setting takes effect the next time you start the car."));
+    }
   } else {
     experimental_mode_toggle->setDescription(e2e_description);
     op_long_toggle->setVisible(false);
+    initial_cruise_speed->setVisible(false);
   }
 }
 
@@ -229,7 +345,7 @@ DevicePanel::DevicePanel(SettingsWindow *parent) : ListWidget(parent) {
   addItem(new LabelControl(tr("Serial"), params.get("HardwareSerial").c_str()));
 
   pair_device = new ButtonControl(tr("Pair Device"), tr("PAIR"),
-                                  useKonikServer() ? tr("Pair your device with Konik connect (stable.konik.ai).") : tr("Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer."));
+                                  tr("Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer."));
   connect(pair_device, &ButtonControl::clicked, [=]() {
     PairingPopup popup(this);
     popup.exec();
@@ -243,16 +359,21 @@ DevicePanel::DevicePanel(SettingsWindow *parent) : ListWidget(parent) {
   connect(dcamBtn, &ButtonControl::clicked, [=]() { emit showDriverView(); });
   addItem(dcamBtn);
 
-  auto resetCalibBtn = new ButtonControl(tr("Reset Calibration"), tr("RESET"), "");
+  resetCalibBtn = new ButtonControl(tr("Reset Calibration"), tr("RESET"), "");
   connect(resetCalibBtn, &ButtonControl::showDescriptionEvent, this, &DevicePanel::updateCalibDescription);
   connect(resetCalibBtn, &ButtonControl::clicked, [&]() {
-    if (ConfirmationDialog::confirm(tr("Are you sure you want to reset calibration?"), tr("Reset"), this)) {
-      params.remove("CalibrationParams");
-      params.remove("LiveTorqueParameters");
-
-      // FrogPilot variables
-      params.remove("LiveParameters");
-      params.remove("LiveDelay");
+    if (!uiState()->engaged()) {
+      if (ConfirmationDialog::confirm(tr("Are you sure you want to reset calibration?"), tr("Reset"), this)) {
+        // Check engaged again in case it changed while the dialog was open
+        if (!uiState()->engaged()) {
+          resetCalibration();
+          reset_onroad = uiState()->scene.started;
+          params.putBool("OnroadCycleRequested", true);
+          updateCalibDescription();
+        }
+      }
+    } else {
+      ConfirmationDialog::alert(tr("Disengage to Reset Calibration"), this);
     }
   });
   addItem(resetCalibBtn);
@@ -292,9 +413,15 @@ DevicePanel::DevicePanel(SettingsWindow *parent) : ListWidget(parent) {
   });
   QObject::connect(uiState(), &UIState::offroadTransition, [=](bool offroad) {
     for (auto btn : findChildren<ButtonControl *>()) {
-      if (btn != pair_device) {
+      if (btn != pair_device && btn != resetCalibBtn) {
         btn->setEnabled(offroad);
       }
+    }
+
+    // the restart waits for a stop, and until then the running processes save what they learned again
+    if (offroad && reset_onroad) {
+      resetCalibration();
+      reset_onroad = false;
     }
   });
 
@@ -325,10 +452,15 @@ DevicePanel::DevicePanel(SettingsWindow *parent) : ListWidget(parent) {
   addItem(power_layout);
 }
 
+void DevicePanel::resetCalibration() {
+  params.remove("CalibrationParams");
+  params.remove("LiveTorqueParameters");
+  params.remove("LiveParameters");
+  params.remove("LiveDelay");
+}
+
 void DevicePanel::updateCalibDescription() {
-  QString desc =
-      tr("openpilot requires the device to be mounted within 4° left or right and "
-         "within 5° up or 9° down. openpilot is continuously calibrating, resetting is rarely required.");
+  QString desc = tr("openpilot requires the device to be mounted within 4° left or right and within 5° up or 9° down.");
   std::string calib_bytes = params.get("CalibrationParams");
   if (!calib_bytes.empty()) {
     try {
@@ -346,14 +478,55 @@ void DevicePanel::updateCalibDescription() {
       qInfo() << "invalid CalibrationParams";
     }
   }
-  qobject_cast<ButtonControl *>(sender())->setDescription(desc);
+
+  int lag_perc = 0;
+  std::string lag_bytes = params.get("LiveDelay");
+  if (!lag_bytes.empty()) {
+    try {
+      AlignedBuffer aligned_buf;
+      capnp::FlatArrayMessageReader cmsg(aligned_buf.align(lag_bytes.data(), lag_bytes.size()));
+      lag_perc = cmsg.getRoot<cereal::Event>().getLiveDelay().getCalPerc();
+    } catch (kj::Exception) {
+      qInfo() << "invalid LiveDelay";
+    }
+  }
+  if (lag_perc < 100) {
+    desc += tr("\n\nSteering lag calibration is %1% complete.").arg(lag_perc);
+  } else {
+    desc += tr("\n\nSteering lag calibration is complete.");
+  }
+
+  std::string torque_bytes = params.get("LiveTorqueParameters");
+  if (!torque_bytes.empty()) {
+    try {
+      AlignedBuffer aligned_buf;
+      capnp::FlatArrayMessageReader cmsg(aligned_buf.align(torque_bytes.data(), torque_bytes.size()));
+      auto torque = cmsg.getRoot<cereal::Event>().getLiveTorqueParameters();
+      int torque_perc = torque.getCalPerc();
+      // don't add for non-torque cars, or for values saved before there was a percent
+      if (torque.getUseParams() && (torque.getTotalBucketPoints() == 0 || torque_perc > 0)) {
+        if (torque_perc < 100) {
+          desc += tr(" Steering torque response calibration is %1% complete.").arg(torque_perc);
+        } else {
+          desc += tr(" Steering torque response calibration is complete.");
+        }
+      }
+    } catch (kj::Exception) {
+      qInfo() << "invalid LiveTorqueParameters";
+    }
+  }
+
+  desc += "\n\n";
+  desc += tr("openpilot is continuously calibrating, resetting is rarely required. "
+             "Resetting calibration will restart openpilot if the car is powered on.");
+  resetCalibBtn->setDescription(desc);
 }
 
 void DevicePanel::reboot() {
-  if (!isOpenpilotSteering()) {
+  if (!uiState()->engaged()) {
     if (ConfirmationDialog::confirm(tr("Are you sure you want to reboot?"), tr("Reboot"), this)) {
       // Check engaged again in case it changed while the dialog was open
-      if (!isOpenpilotSteering()) {
+      if (!uiState()->engaged()) {
         params.putBool("DoReboot", true);
       }
     }
@@ -378,24 +551,7 @@ void DevicePanel::poweroff() {
 void DevicePanel::showEvent(QShowEvent *event) {
   pair_device->setVisible(uiState()->primeType() == PrimeType::UNPAIRED);
   ListWidget::showEvent(event);
-}
-
-// FrogPilot variables
-void SettingsWindow::hideEvent(QHideEvent *event) {
-  closeAllPanels();
-
-  frogpilotUIState()->updateToggles();
-}
-
-// FrogPilot variables
-void SettingsWindow::closeAllPanels() {
-  closePanel();
-  closeSubPanel();
-
-  panelOpen = false;
-  subPanelOpen = false;
-  subSubPanelOpen = false;
-  subSubSubPanelOpen = false;
+  emit uiState()->devicePanelShown();
 }
 
 void SettingsWindow::showEvent(QShowEvent *event) {
@@ -411,24 +567,11 @@ void SettingsWindow::setCurrentPanel(int index, const QString &param) {
 }
 
 SettingsWindow::SettingsWindow(QWidget *parent) : QFrame(parent) {
-  setStyleSheet(R"(
-    * {
-      color: white;
-      font-size: 50px;
-    }
-    SettingsWindow {
-      background-color: black;
-    }
-    QStackedWidget, ScrollView {
-      background-color: #292929;
-      border-radius: 30px;
-    }
-  )");
 
   // setup two main layouts
   sidebar_widget = new QWidget;
   QVBoxLayout *sidebar_layout = new QVBoxLayout(sidebar_widget);
-  panel_widget = new QStackedWidget(this);
+  panel_widget = new QStackedWidget();
 
   // close button
   QPushButton *close_btn = new QPushButton(tr("← Back"));
@@ -444,26 +587,8 @@ SettingsWindow::SettingsWindow(QWidget *parent) : QFrame(parent) {
     }
   )");
   close_btn->setFixedSize(300, 125);
-  sidebar_layout->addSpacing(10);
+  sidebar_layout->addSpacing(1);
   sidebar_layout->addWidget(close_btn, 0, Qt::AlignRight);
-  QObject::connect(close_btn, &QPushButton::clicked, [this]() {
-    // FrogPilot variables
-    if (subSubSubPanelOpen) {
-      closeSubSubSubPanel();
-      subSubSubPanelOpen = false;
-    } else if (subSubPanelOpen) {
-      closeSubSubPanel();
-      subSubPanelOpen = false;
-    } else if (subPanelOpen) {
-      closeSubPanel();
-      subPanelOpen = false;
-    } else if (panelOpen) {
-      closePanel();
-      panelOpen = false;
-    } else {
-      closeSettings();
-    }
-  });
 
   // setup panels
   DevicePanel *device = new DevicePanel(this);
@@ -473,35 +598,22 @@ SettingsWindow::SettingsWindow(QWidget *parent) : QFrame(parent) {
   TogglesPanel *toggles = new TogglesPanel(this);
   QObject::connect(this, &SettingsWindow::expandToggleDescription, toggles, &TogglesPanel::expandToggleDescription);
 
-  // FrogPilot panels
-  FrogPilotSettingsWindow *frogpilotSettingsWindow = new FrogPilotSettingsWindow(this);
-  QObject::connect(toggles, &TogglesPanel::updateMetric, frogpilotSettingsWindow, &FrogPilotSettingsWindow::updateMetric);
-  QObject::connect(frogpilotSettingsWindow, &FrogPilotSettingsWindow::updateMetric, toggles, &TogglesPanel::refreshMetric);
-  QObject::connect(frogpilotSettingsWindow, &FrogPilotSettingsWindow::openPanel, [this]() {
-    panelOpen = true;
-  });
-  QObject::connect(frogpilotSettingsWindow, &FrogPilotSettingsWindow::openSubPanel, [this]() {
-    subPanelOpen = true;
-  });
-  QObject::connect(frogpilotSettingsWindow, &FrogPilotSettingsWindow::closeSubPanel, [this]() {
-    subPanelOpen = false;
-  });
-  QObject::connect(frogpilotSettingsWindow, &FrogPilotSettingsWindow::openSubSubPanel, [this]() {
-    subSubPanelOpen = true;
-  });
-  QObject::connect(frogpilotSettingsWindow, &FrogPilotSettingsWindow::openSubSubSubPanel, [this]() {
-    subSubSubPanelOpen = true;
-  });
-
   QList<QPair<QString, QWidget *>> panels = {
     {tr("Device"), device},
     {tr("Network"), new Networking(this)},
     {tr("Toggles"), toggles},
     {tr("Software"), new SoftwarePanel(this)},
-
-    // FrogPilot variables
-    {tr("FrogPilot"), frogpilotSettingsWindow},
   };
+
+  // FrogPilot variables
+  FrogPilotPanel *frogpilot_panel = new FrogPilotPanel(this);
+  panels.append({tr("FrogPilot"), frogpilot_panel});
+
+  QObject::connect(close_btn, &QPushButton::clicked, [=]() {
+    if (!frogpilot_panel->goBack()) {
+      emit closeSettings();
+    }
+  });
 
   nav_btns = new QButtonGroup(this);
   for (auto &[name, panel] : panels) {
@@ -530,20 +642,19 @@ SettingsWindow::SettingsWindow(QWidget *parent) : QFrame(parent) {
     const int lr_margin = name != tr("Network") ? 50 : 0;  // Network panel handles its own margins
     panel->setContentsMargins(lr_margin, 25, lr_margin, 25);
 
-    ScrollView *panel_frame = new ScrollView(panel, panel_widget);
+    ScrollView *panel_frame = new ScrollView(panel, this);
     panel_widget->addWidget(panel_frame);
 
     QObject::connect(btn, &QPushButton::clicked, [=, w = panel_frame]() {
-      // FrogPilot variables
-      if (w->widget() == frogpilotSettingsWindow && !params.getBool("TuningLevelConfirmed")) {
-        frogpilotSettingsWindow->confirmTuningLevel(this);
-      }
-
-      if (panelOpen || subPanelOpen) {
-        closeAllPanels();
-      }
-
       btn->setChecked(true);
+
+      // FrogPilot variables
+      // Tapping the open panel's name goes back to its top
+      if (w->isVisible()) {
+        w->hide();
+        w->show();
+      }
+
       panel_widget->setCurrentWidget(w);
     });
   }
@@ -555,4 +666,23 @@ SettingsWindow::SettingsWindow(QWidget *parent) : QFrame(parent) {
   sidebar_widget->setFixedWidth(500);
   main_layout->addWidget(sidebar_widget);
   main_layout->addWidget(panel_widget);
+
+  setStyleSheet(R"(
+    * {
+      color: white;
+      font-size: 50px;
+    }
+    SettingsWindow {
+      background-color: black;
+    }
+    QStackedWidget, ScrollView {
+      background-color: #292929;
+      border-radius: 30px;
+    }
+  )");
+}
+
+// FrogPilot variables
+void SettingsWindow::hideEvent(QHideEvent *event) {
+  request_toggles_update();
 }

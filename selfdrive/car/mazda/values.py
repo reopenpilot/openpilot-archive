@@ -71,7 +71,7 @@ class CAR(Platforms):
     MAZDA_CX9.specs
   )
   MAZDA_CX5_2022 = MazdaPlatformConfig(
-    [MazdaCarDocs("Mazda CX-5 2022-24")],
+    [MazdaCarDocs("Mazda CX-5 2022-25")],
     MAZDA_CX5.specs,
   )
 
@@ -80,6 +80,7 @@ class LKAS_LIMITS:
   STEER_THRESHOLD = 15
   DISABLE_SPEED = 45    # kph
   ENABLE_SPEED = 52     # kph
+  STOP_BLOCK_FRAMES = 500  # 5 s after moving off, measured blocks end by 3.2 s
 
 
 class Buttons:

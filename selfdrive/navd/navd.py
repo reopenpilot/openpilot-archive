@@ -9,7 +9,6 @@ import requests
 import cereal.messaging as messaging
 from cereal import log
 from openpilot.common.api import Api
-from openpilot.common.numpy_fast import interp
 from openpilot.common.params import Params
 from openpilot.common.realtime import Ratekeeper
 from openpilot.selfdrive.navd.helpers import (Coordinate, coordinate_from_param,
@@ -18,7 +17,7 @@ from openpilot.selfdrive.navd.helpers import (Coordinate, coordinate_from_param,
                                     parse_banner_instructions)
 from openpilot.common.swaglog import cloudlog
 
-from openpilot.frogpilot.common import frogpilot_variables
+from openpilot.frogpilot.common import frogpilot_utilities
 
 REROUTE_DISTANCE = 25
 MANEUVER_TRANSITION_THRESHOLD = 10
@@ -57,26 +56,9 @@ class RouteEngine:
     if "MAPBOX_TOKEN" in os.environ:
       self.mapbox_token = os.environ["MAPBOX_TOKEN"]
       self.mapbox_host = "https://api.mapbox.com"
-    # FrogPilot variables
-    elif self.params.get("MapboxSecretKey"):
-      self.mapbox_token = self.params.get("MapboxSecretKey", encoding='utf8')
-      self.mapbox_host = "https://api.mapbox.com"
     else:
       self.api = Api(self.params.get("DongleId", encoding='utf8'))
       self.mapbox_host = "https://maps.comma.ai"
-
-    # FrogPilot variables
-    self.approaching_intersection = False
-    self.approaching_turn = False
-
-    self.nav_speed_limit = 0
-
-    self.off_route_counter = 0
-
-    self.stop_coord = []
-    self.stop_signal = []
-
-    self.frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles()
 
   def update(self):
     self.sm.update(0)
@@ -95,9 +77,6 @@ class RouteEngine:
       self.send_instruction()
     except Exception:
       cloudlog.exception("navd.failed_to_compute")
-
-    # Update FrogPilot variables
-    self.frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles(self.sm)
 
   def update_location(self):
     location = self.sm['liveLocationKalman']
@@ -121,7 +100,10 @@ class RouteEngine:
 
     should_recompute = self.should_recompute()
     if new_destination != self.nav_destination:
-      cloudlog.warning(f"Got new destination from NavDestination param {new_destination}")
+      # FrogPilot variables
+      if not frogpilot_utilities.are_uploads_paused(self.params):
+        cloudlog.warning(f"Got new destination from NavDestination param {new_destination}")
+
       should_recompute = True
 
     # Don't recompute when GPS drifts in tunnels
@@ -138,13 +120,12 @@ class RouteEngine:
 
   def calculate_route(self, destination):
     # FrogPilot variables
-    self.nav_speed_limit = 0
+    uploads_paused = frogpilot_utilities.are_uploads_paused(self.params)
 
-    fp_msg = messaging.new_message('frogpilotNavigation', valid=False)
-    fp_msg.frogpilotNavigation.navigationSpeedLimit = self.nav_speed_limit
-    self.pm.send('frogpilotNavigation', fp_msg)
+    if not uploads_paused:
+      cloudlog.warning(f"Calculating route {self.last_position} -> {destination}")
 
-    cloudlog.warning(f"Calculating route {self.last_position} -> {destination}")
+    self.nav_destination = destination
 
     lang = self.params.get('LanguageSetting', encoding='utf8')
     if lang is not None:
@@ -184,26 +165,14 @@ class RouteEngine:
     url = self.mapbox_host + '/directions/v5/mapbox/driving-traffic/' + coords_str
     try:
       resp = requests.get(url, params=params, timeout=10)
-      if resp.status_code != 200:
+      if resp.status_code != 200 and not uploads_paused:
         cloudlog.event("API request failed", status_code=resp.status_code, text=resp.text, error=True)
       resp.raise_for_status()
-
-      # FrogPilot variables
-      self.clear_route()
-      self.nav_destination = destination
 
       r = resp.json()
       if len(r['routes']):
         self.route = r['routes'][0]['legs'][0]['steps']
         self.route_geometry = []
-
-        # FrogPilot variables
-        # Iterate through the steps in self.route to find "stop_sign" and "traffic_signal"
-        for step in self.route:
-          for intersection in step["intersections"]:
-            if intersection.get("stop_sign") or intersection.get("traffic_signal"):
-              self.stop_signal.append(intersection["geometry_index"])
-              self.stop_coord.append(Coordinate.from_mapbox_tuple(intersection["location"]))
 
         maxspeed_idx = 0
         maxspeeds = r['routes'][0]['legs'][0]['annotation']['maxspeed']
@@ -237,7 +206,7 @@ class RouteEngine:
       self.params.remove('NavDestinationWaypoints')
 
     except requests.exceptions.RequestException:
-      cloudlog.error("failed to get route")
+      cloudlog.exception("failed to get route", exc_info=not uploads_paused)
       self.clear_route()
 
     self.send_route()
@@ -245,17 +214,9 @@ class RouteEngine:
   def send_instruction(self):
     msg = messaging.new_message('navInstruction', valid=True)
 
-    # FrogPilot variables
-    fp_msg = messaging.new_message('frogpilotNavigation', valid=False)
-
     if self.step_idx is None:
       msg.valid = False
       self.pm.send('navInstruction', msg)
-
-      # FrogPilot variables
-      fp_msg.frogpilotNavigation.navigationSpeedLimit = 0
-      self.pm.send('frogpilotNavigation', fp_msg)
-
       return
 
     step = self.route[self.step_idx]
@@ -327,19 +288,8 @@ class RouteEngine:
       if along_geometry < distance_along_geometry(geometry, geometry[closest_idx]):
         closest = geometry[closest_idx - 1]
 
-    # FrogPilot variables
-    closest_leg_idx = closest_idx + sum(len(path) - 1 for path in self.route_geometry[:self.step_idx])
-    route_valid = self.localizer_valid and self.sm.all_checks(service_list=["liveLocationKalman"]) and not self.off_route()
-
     if ('maxspeed' in closest.annotations) and self.localizer_valid:
       msg.navInstruction.speedLimit = closest.annotations['maxspeed']
-
-      # FrogPilot variables
-      self.nav_speed_limit = closest.annotations['maxspeed']
-
-    # FrogPilot variables
-    if not route_valid or ('maxspeed' not in closest.annotations):
-      self.nav_speed_limit = 0
 
     # Speed limit sign type
     if 'speedLimitSign' in step:
@@ -364,36 +314,6 @@ class RouteEngine:
           self.params.remove("NavDestination")
           self.clear_route()
 
-    # FrogPilot variables
-    fp_msg.valid = self.step_idx is not None and route_valid
-    if fp_msg.valid and self.frogpilot_toggles.conditional_navigation:
-      v_ego = self.sm['carState'].vEgo
-      seconds_to_stop = interp(v_ego, [0, 22.5, 45], [5, 10, 10])
-
-      closest_condition_indices = [idx for idx in self.stop_signal if idx >= closest_leg_idx]
-      if closest_condition_indices:
-        closest_condition_index = min(closest_condition_indices)
-        index = self.stop_signal.index(closest_condition_index)
-
-        distance_to_condition = self.last_position.distance_to(self.stop_coord[index])
-        self.approaching_intersection = self.frogpilot_toggles.conditional_navigation_intersections and distance_to_condition < max((seconds_to_stop * v_ego), 25)
-      else:
-        self.approaching_intersection = False
-
-      turning = (msg.navInstruction.maneuverType not in ("arrive", "depart") and
-                 msg.navInstruction.maneuverModifier in ("left", "right", "sharp left", "sharp right", "slight left", "slight right", "uturn"))
-      self.approaching_turn = (self.frogpilot_toggles.conditional_navigation_turns and turning and
-                              distance_to_maneuver_along_geometry < max((seconds_to_stop * v_ego), 25))
-    else:
-      self.approaching_intersection = False
-      self.approaching_turn = False
-
-    fp_msg.frogpilotNavigation.approachingIntersection = self.approaching_intersection
-    fp_msg.frogpilotNavigation.approachingTurn = self.approaching_turn
-    fp_msg.frogpilotNavigation.navigationSpeedLimit = self.nav_speed_limit
-
-    self.pm.send('frogpilotNavigation', fp_msg)
-
   def send_route(self):
     coords = []
 
@@ -411,47 +331,9 @@ class RouteEngine:
     self.step_idx = None
     self.nav_destination = None
 
-    # FrogPilot variables
-    self.approaching_intersection = False
-    self.approaching_turn = False
-    self.nav_speed_limit = 0
-    self.stop_coord = []
-    self.stop_signal = []
-
   def reset_recompute_limits(self):
     self.recompute_backoff = 0
     self.recompute_countdown = 0
-
-  # FrogPilot variables
-  def distance_to_route(self, step_idx=None):
-    # Compute closest distance to all line segments in the given step's path
-    min_d = REROUTE_DISTANCE + 1
-    path = self.route_geometry[self.step_idx if step_idx is None else step_idx]
-    for i in range(len(path) - 1):
-      a = path[i]
-      b = path[i + 1]
-
-      if a.distance_to(b) < 1.0:
-        continue
-
-      min_d = min(min_d, minimum_distance(a, b, self.last_position))
-    return min_d
-
-  # FrogPilot variables
-  def off_route(self):
-    # Don't trust the distance check when GPS drifts in tunnels
-    if not self.gps_ok:
-      self.off_route_counter = 0
-      return False
-
-    far = self.distance_to_route() > REROUTE_DISTANCE
-    if far and self.step_idx + 1 < len(self.route_geometry):
-      # The step index lags the car after a maneuver, so check the next step's geometry too
-      far = self.distance_to_route(self.step_idx + 1) > REROUTE_DISTANCE
-
-    # Debounce like the reroute logic so GPS reacquisition drift can't blip the limit
-    self.off_route_counter = self.off_route_counter + 1 if far else 0
-    return self.off_route_counter > REROUTE_COUNTER_MIN
 
   def should_recompute(self):
     if self.step_idx is None or self.route is None:
@@ -461,7 +343,19 @@ class RouteEngine:
     if self.step_idx == len(self.route) - 1:
       return False
 
-    if self.distance_to_route() > REROUTE_DISTANCE:
+    # Compute closest distance to all line segments in the current path
+    min_d = REROUTE_DISTANCE + 1
+    path = self.route_geometry[self.step_idx]
+    for i in range(len(path) - 1):
+      a = path[i]
+      b = path[i + 1]
+
+      if a.distance_to(b) < 1.0:
+        continue
+
+      min_d = min(min_d, minimum_distance(a, b, self.last_position))
+
+    if min_d > REROUTE_DISTANCE:
       self.reroute_counter += 1
     else:
       self.reroute_counter = 0
@@ -470,8 +364,8 @@ class RouteEngine:
 
 
 def main():
-  pm = messaging.PubMaster(['navInstruction', 'navRoute', 'frogpilotNavigation'])
-  sm = messaging.SubMaster(['carState', 'liveLocationKalman', 'managerState', 'frogpilotPlan'], frequency=1.0)
+  pm = messaging.PubMaster(['navInstruction', 'navRoute'])
+  sm = messaging.SubMaster(['liveLocationKalman', 'managerState'])
 
   rk = Ratekeeper(1.0)
   route_engine = RouteEngine(sm, pm)

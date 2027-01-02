@@ -2,19 +2,12 @@
 import argparse
 import json
 import os
-import xml.etree.ElementTree as ET
 
-# FrogPilot variables
-if "BASEDIR" in os.environ:
-  BASEDIR = os.environ.get("BASEDIR")
-else:
-  from openpilot.common.basedir import BASEDIR
+from openpilot.common.basedir import BASEDIR
+
+from openpilot.frogpilot.common import frogpilot_paths, frogpilot_stats
 
 UI_DIR = os.path.join(BASEDIR, "selfdrive", "ui")
-
-# FrogPilot variables
-FROGPILOT_UI_DIR = os.path.join(BASEDIR, "frogpilot", "ui")
-
 TRANSLATIONS_DIR = os.path.join(UI_DIR, "translations")
 LANGUAGES_FILE = os.path.join(TRANSLATIONS_DIR, "languages.json")
 TRANSLATIONS_INCLUDE_FILE = os.path.join(TRANSLATIONS_DIR, "alerts_generated.h")
@@ -29,51 +22,13 @@ def generate_translations_include():
     for alert in json.load(f).values():
       content += f'QT_TRANSLATE_NOOP("OffroadAlert", R"({alert["text"]})");\n'
 
+  # FrogPilot variables
+  with open(frogpilot_paths.FROGPILOT_MENU_PATH) as f:
+    for text in get_menu_texts(json.load(f) + frogpilot_stats.get_rows()):
+      content += f'QT_TRANSLATE_NOOP("FrogPilotPanel", {json.dumps(text, ensure_ascii=False)});\n'
+
   with open(TRANSLATIONS_INCLUDE_FILE, "w") as f:
     f.write(content)
-
-
-# FrogPilot variables
-def backup_translation_types(root):
-  backup = {}
-  for context in root.findall("context"):
-    context_name = context.findtext("name")
-    if not context_name:
-      continue
-
-    for message in context.findall("message"):
-      source_text = message.findtext("source")
-      translation = message.find("translation")
-
-      if not source_text or translation is None:
-        continue
-
-      type_attr = translation.attrib.get("type", "")
-      if type_attr.endswith("-generated"):
-        backup[(context_name, source_text)] = type_attr
-
-  return backup
-
-
-# FrogPilot variables
-def restore_translation_types(root, backup):
-  for context in root.findall("context"):
-    context_name = context.findtext("name")
-    if not context_name:
-      continue
-
-    for message in context.findall("message"):
-      source_text = message.findtext("source")
-      if not source_text:
-        continue
-
-      key = (context_name, source_text)
-      if key not in backup:
-        continue
-
-      translation = message.find("translation")
-      if translation is not None and translation.attrib.get("type") not in ("vanished", "obsolete"):
-        translation.attrib["type"] = backup[key]
 
 
 def update_translations(vanish: bool = False, translation_files: None | list[str] = None, translations_dir: str = TRANSLATIONS_DIR):
@@ -85,13 +40,7 @@ def update_translations(vanish: bool = False, translation_files: None | list[str
 
   for file in translation_files:
     tr_file = os.path.join(translations_dir, f"{file}.ts")
-
-    # FrogPilot variables
-    tree = ET.parse(tr_file)
-    root = tree.getroot()
-    backup = backup_translation_types(root)
-
-    args = f"lupdate -locations none -recursive {UI_DIR} {FROGPILOT_UI_DIR} -ts {tr_file} -I {BASEDIR}"
+    args = f"lupdate -locations none -recursive {UI_DIR} {frogpilot_paths.FROGPILOT_UI_DIR} -ts {tr_file} -I {BASEDIR}"
     if vanish:
       args += " -no-obsolete"
     if file in PLURAL_ONLY:
@@ -99,16 +48,19 @@ def update_translations(vanish: bool = False, translation_files: None | list[str
     ret = os.system(args)
     assert ret == 0
 
-    # FrogPilot variables
-    tree = ET.parse(tr_file)
-    root = tree.getroot()
-    restore_translation_types(root, backup)
 
-    with open(tr_file, "w", encoding="utf-8") as fp:
-      fp.write('<?xml version="1.0" encoding="utf-8"?>\n' +
-               '<!DOCTYPE TS>\n' +
-               ET.tostring(root, encoding="utf-8", short_empty_elements=False).decode() +
-               "\n")
+# FrogPilot variables
+def get_menu_texts(entries):
+  texts = []
+  for entry in entries:
+    for field in ("button", "confirm_text", "description", "group_title", "heading", "no_pick", "options_title", "question", "title", "unit", "warning",
+                  "zero_text"):
+      if field in entry:
+        texts.append(entry[field])
+
+    texts += get_menu_texts(entry.get("buttons", []) + entry.get("pages", []) + entry.get("rows", []) + entry.get("toggles", []))
+
+  return texts
 
 
 if __name__ == "__main__":

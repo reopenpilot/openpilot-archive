@@ -4,6 +4,7 @@ from panda import Panda
 from panda.tests.libpanda import libpanda_py
 import panda.tests.safety.common as common
 from panda.tests.safety.common import CANPackerPanda
+from unittest import mock
 
 
 class TestChryslerSafety(common.PandaCarSafetyTest, common.MotorTorqueSteeringSafetyTest):
@@ -72,12 +73,6 @@ class TestChryslerSafety(common.PandaCarSafetyTest, common.MotorTorqueSteeringSa
       self.assertFalse(self._tx(self._button_msg(cancel=True, resume=True)))
       self.assertFalse(self._tx(self._button_msg(cancel=False, resume=False)))
 
-  # FrogPilot tests
-  def _toggle_aol(self, toggle_on):
-    # DAS_3, bit 20 is ACC_AVAILABLE
-    values = {"ACC_AVAILABLE": 1 if toggle_on else 0}
-    return self.packer.make_can_msg_panda("DAS_3", self.DAS_BUS, values)
-
 
 class TestChryslerRamDTSafety(TestChryslerSafety):
   TX_MSGS = [[0xB1, 2], [0xA6, 0], [0xFA, 0]]
@@ -103,7 +98,7 @@ class TestChryslerRamDTSafety(TestChryslerSafety):
     return self.packer.make_can_msg_panda("ESP_8", 0, values)
 
 class TestChryslerRamHDSafety(TestChryslerSafety):
-  TX_MSGS = [[0x275, 0], [0x276, 0], [0x23A, 2]]
+  TX_MSGS = [[0x275, 0], [0x276, 0], [0x23A, 2], [0x23B, 2]]
   RELAY_MALFUNCTION_ADDRS = {0: (0x276,)}
   FWD_BLACKLISTED_ADDRS = {2: [0x275, 0x276]}
 
@@ -125,6 +120,16 @@ class TestChryslerRamHDSafety(TestChryslerSafety):
   def _speed_msg(self, speed):
     values = {"Vehicle_Speed": speed}
     return self.packer.make_can_msg_panda("ESP_8", 0, values)
+
+  # RealFast variables
+  def test_buttons_alt(self):
+    def button_alt_msg(cancel=False, resume=False):
+      values = {"ACC_Cancel": cancel, "ACC_Resume": resume}
+
+      return self.packer.make_can_msg_panda("CRUISE_BUTTONS_ALT", self.DAS_BUS, values)
+
+    with mock.patch.object(self, "_button_msg", button_alt_msg):
+      self.test_buttons()
 
 
 if __name__ == "__main__":

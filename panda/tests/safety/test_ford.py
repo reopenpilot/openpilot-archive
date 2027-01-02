@@ -5,6 +5,7 @@ import unittest
 
 import panda.tests.safety.common as common
 
+from openpilot.selfdrive.car.lateral import MAX_LATERAL_ACCEL
 from panda import Panda
 from panda.tests.libpanda import libpanda_py
 from panda.tests.safety.common import CANPackerPanda
@@ -59,11 +60,12 @@ class Buttons:
   TJA_TOGGLE = 2
 
 
-# Ford safety has four different configurations tested here:
+# Ford safety has five different configurations tested here:
 #  * CAN with stock longitudinal
 #  * CAN with openpilot longitudinal
 #  * CAN FD with stock longitudinal
 #  * CAN FD with openpilot longitudinal
+#  * CAN FD with stock longitudinal on TRON platforms, where most messages are 16 bytes
 
 class TestFordSafetyBase(common.PandaCarSafetyTest):
   STANDSTILL_THRESHOLD = 1
@@ -100,6 +102,13 @@ class TestFordSafetyBase(common.PandaCarSafetyTest):
   def setUpClass(cls):
     if cls.__name__ == "TestFordSafetyBase":
       raise unittest.SkipTest
+
+  def get_curvature_limits(self, speed):
+    # Round it in accordance with the safety
+    curvature_accel_limit = MAX_LATERAL_ACCEL / (max(speed, 1) ** 2)
+    curvature_accel_limit_lower = int(curvature_accel_limit * self.DEG_TO_CAN - 1) / self.DEG_TO_CAN
+    curvature_accel_limit_upper = int(curvature_accel_limit * self.DEG_TO_CAN + 1) / self.DEG_TO_CAN
+    return curvature_accel_limit_lower, curvature_accel_limit_upper
 
   def _set_prev_desired_angle(self, t):
     t = round(t * self.DEG_TO_CAN)
@@ -253,6 +262,41 @@ class TestFordSafetyBase(common.PandaCarSafetyTest):
         self.assertEqual(self.safety.get_angle_meas_min(), 0)
         self.assertEqual(self.safety.get_angle_meas_max(), 0)
 
+  def test_max_lateral_acceleration(self):
+    for speed in np.arange(0, 40, 0.5):
+      # Clip so we test curvature limiting at low speed due to low max curvature
+      _, curvature_accel_limit_upper = self.get_curvature_limits(speed)
+      curvature_accel_limit_upper = np.clip(curvature_accel_limit_upper, -self.MAX_CURVATURE, self.MAX_CURVATURE)
+
+      for sign in (-1, 1):
+        # Test above and below the lateral by 20%, max is clipped since
+        # max curvature at low speed is higher than the signal max
+        for curvature in np.arange(curvature_accel_limit_upper * 0.8, min(curvature_accel_limit_upper * 1.2, self.MAX_CURVATURE), 1 / self.DEG_TO_CAN):
+          curvature = sign * round(curvature * self.DEG_TO_CAN) / self.DEG_TO_CAN  # fix np rounding errors
+          self.safety.set_controls_allowed(True)
+          self._set_prev_desired_angle(curvature)
+          self._reset_curvature_measurement(curvature, speed)
+
+          should_tx = abs(curvature) <= curvature_accel_limit_upper
+          self.assertEqual(should_tx, self._tx(self._lat_ctl_msg(True, 0, 0, curvature, 0)))
+
+  def test_max_lateral_acceleration_speed_change(self):
+    for speed in np.arange(15, 39, 0.5):
+      _, limit_at_lowest_speed = self.get_curvature_limits(speed)
+      limit_at_highest_speed, _ = self.get_curvature_limits(speed + 1)
+
+      for sign in (-1, 1):
+        # A command can go up to the limit for the lowest recent speed, and a sharper turn by the driver only asks for the limit for the highest
+        for measured, limit, step in ((limit_at_lowest_speed, limit_at_lowest_speed, 1), (self.MAX_CURVATURE, limit_at_highest_speed, -1)):
+          self._reset_curvature_measurement(sign * measured, speed)
+          self._rx(self._speed_msg(speed + 1))
+          self._rx(self._yaw_rate_msg(sign * measured, speed + 1))
+          self.safety.set_controls_allowed(True)
+
+          for should_tx, curvature in ((True, limit), (False, limit + step / self.DEG_TO_CAN)):
+            self._set_prev_desired_angle(sign * limit)
+            self.assertEqual(should_tx, self._tx(self._lat_ctl_msg(True, 0, 0, sign * curvature, 0)))
+
   def test_steer_allowed(self):
     path_offsets = np.arange(-5.12, 5.11, 1).round()
     path_angles = np.arange(-0.5, 0.5235, 0.1).round(1)
@@ -261,6 +305,7 @@ class TestFordSafetyBase(common.PandaCarSafetyTest):
 
     for speed in (self.CURVATURE_ERROR_MIN_SPEED - 1,
                   self.CURVATURE_ERROR_MIN_SPEED + 1):
+      _, curvature_accel_limit_upper = self.get_curvature_limits(speed)
       for controls_allowed in (True, False):
         for steer_control_enabled in (True, False):
           for path_offset in path_offsets:
@@ -275,6 +320,10 @@ class TestFordSafetyBase(common.PandaCarSafetyTest):
                   # when request bit is 0, only allow curvature of 0 since the signal range
                   # is not large enough to enforce it tracking measured
                   should_tx = should_tx and (controls_allowed if steer_control_enabled else curvature == 0)
+
+                  # curvature is limited by max lateral acceleration
+                  should_tx = should_tx and abs(curvature) <= curvature_accel_limit_upper
+
                   with self.subTest(controls_allowed=controls_allowed, steer_control_enabled=steer_control_enabled,
                                     path_offset=path_offset, path_angle=path_angle, curvature_rate=curvature_rate,
                                     curvature=curvature):
@@ -289,6 +338,7 @@ class TestFordSafetyBase(common.PandaCarSafetyTest):
     small_curvature = 2 / self.DEG_TO_CAN  # significant small amount of curvature to cross boundary
 
     for speed in np.arange(0, 40, 0.5):
+      curvature_accel_limit_lower, curvature_accel_limit_upper = self.get_curvature_limits(speed)
       limit_command = speed > self.CURVATURE_ERROR_MIN_SPEED
       max_delta_up = np.interp(speed, self.ANGLE_RATE_BP, self.ANGLE_RATE_UP)
       max_delta_up_lower = np.interp(speed + 1, self.ANGLE_RATE_BP, self.ANGLE_RATE_UP)
@@ -304,6 +354,14 @@ class TestFordSafetyBase(common.PandaCarSafetyTest):
       for sign in (-1, 1):
         self._reset_curvature_measurement(sign * (self.MAX_CURVATURE_ERROR + 1e-3), speed)
         for should_tx, curvature in cases:
+          if should_tx:
+            # can not send if the curvature is above the max lateral acceleration
+            should_tx = should_tx and abs(small_curvature + curvature) <= curvature_accel_limit_upper
+          else:
+            # if desired curvature violates driver curvature error, it can only send if
+            # the curvature is being limited by max lateral acceleration
+            should_tx = should_tx or curvature_accel_limit_lower <= abs(small_curvature + curvature) <= curvature_accel_limit_upper
+
           self._set_prev_desired_angle(sign * small_curvature)
           self.assertEqual(should_tx, self._tx(self._lat_ctl_msg(True, 0, 0, sign * (small_curvature + curvature), 0)))
 
@@ -312,6 +370,7 @@ class TestFordSafetyBase(common.PandaCarSafetyTest):
     small_curvature = 2 / self.DEG_TO_CAN  # significant small amount of curvature to cross boundary
 
     for speed in np.arange(0, 40, 0.5):
+      curvature_accel_limit_lower, curvature_accel_limit_upper = self.get_curvature_limits(speed)
       limit_command = speed > self.CURVATURE_ERROR_MIN_SPEED
       max_delta_down = np.interp(speed, self.ANGLE_RATE_BP, self.ANGLE_RATE_DOWN)
       max_delta_down_lower = np.interp(speed + 1, self.ANGLE_RATE_BP, self.ANGLE_RATE_DOWN)
@@ -327,8 +386,27 @@ class TestFordSafetyBase(common.PandaCarSafetyTest):
       for sign in (-1, 1):
         self._reset_curvature_measurement(sign * (self.MAX_CURVATURE - self.MAX_CURVATURE_ERROR - 1e-3), speed)
         for should_tx, curvature in cases:
+          if should_tx:
+            # can not send if the curvature is above the max lateral acceleration
+            should_tx = should_tx and abs(curvature) <= curvature_accel_limit_upper
+          else:
+            # if desired curvature violates driver curvature error, it can only send if
+            # the curvature is being limited by max lateral acceleration
+            should_tx = should_tx or curvature_accel_limit_lower <= abs(curvature) <= curvature_accel_limit_upper
+
           self._set_prev_desired_angle(sign * self.MAX_CURVATURE)
           self.assertEqual(should_tx, self._tx(self._lat_ctl_msg(True, 0, 0, sign * curvature, 0)))
+
+  def test_start_steering_in_curve(self):
+    # openpilot sends zero while not steering, so its first command starts there and not at the measured curvature
+    for curvature in (-self.MAX_CURVATURE_ERROR / 2, self.MAX_CURVATURE_ERROR / 2):
+      self._reset_curvature_measurement(curvature, self.CURVATURE_ERROR_MIN_SPEED + 5)
+
+      self.safety.set_controls_allowed(False)
+      self.assertTrue(self._tx(self._lat_ctl_msg(False, 0, 0, 0, 0)))
+
+      self.safety.set_controls_allowed(True)
+      self.assertTrue(self._tx(self._lat_ctl_msg(True, 0, 0, 0, 0)))
 
   def test_prevent_lkas_action(self):
     self.safety.set_controls_allowed(1)
@@ -354,16 +432,9 @@ class TestFordSafetyBase(common.PandaCarSafetyTest):
       for bus in (0, 2):
         self.assertEqual(enabled, self._tx(self._acc_button_msg(Buttons.CANCEL, bus)))
 
-  # FrogPilot tests
-  def _toggle_aol(self, toggle_on):
-    # EngBrakeData, CcStat_D_Actl is the cruise state
-    # 3 is standby (main on), 5 is active (engaged)
-    brake = self.safety.get_brake_pressed_prev()
-    values = {
-      "BpedDrvAppl_D_Actl": 2 if brake else 1,
-      "CcStat_D_Actl": 3 if toggle_on else 0,
-    }
-    return self.packer.make_can_msg_panda("EngBrakeData", 0, values)
+  def test_required_messages(self):
+    self._check_required_msgs([self._pcm_status_msg(False), self._speed_msg(0), self._speed_msg_2(0), self._user_gas_msg(0), self._vehicle_moving_msg(0),
+                               self._yaw_rate_msg(0, 0)])
 
 
 class TestFordStockSafety(TestFordSafetyBase):
@@ -396,6 +467,37 @@ class TestFordCANFDStockSafety(TestFordSafetyBase):
     self.safety.init_tests()
 
 
+class TestFordCANFDTronSafety(TestFordCANFDStockSafety):
+  # ACCDATA_3 and IPMA_Data stay the camera's
+  TX_MSGS = [
+    [MSG_Steering_Data_FD1, 0], [MSG_Steering_Data_FD1, 2], [MSG_Lane_Assist_Data1, 0], [MSG_LateralMotionControl2, 0],
+  ]
+  RELAY_MALFUNCTION_ADDRS = {0: (MSG_Lane_Assist_Data1, MSG_LateralMotionControl2)}
+
+  FWD_BLACKLISTED_ADDRS = {2: [MSG_Lane_Assist_Data1, MSG_LateralMotionControl2]}
+
+  def setUp(self):
+    self.packer = CANPackerPanda("ford_lincoln_base_pt_tron_generated")
+    self.safety = libpanda_py.libpanda
+    self.safety.set_safety_hooks(Panda.SAFETY_FORD, Panda.FLAG_FORD_CANFD | Panda.FLAG_FORD_TRON)
+    self.safety.init_tests()
+
+  def test_signature_bytes(self):
+    # only zeros go where the signature would be
+    for make_msg in (lambda: self._lat_ctl_msg(False, 0, 0, 0, 0), lambda: self._lkas_command_msg(0)):
+      self.assertTrue(self._tx(make_msg()))
+      for byte in range(8, 16):
+        msg = make_msg()
+        msg[0].data[byte] = 1
+        self.assertFalse(self._tx(msg))
+
+  def test_short_messages(self):
+    # the lengths of the other CAN FD platforms
+    self.packer = CANPackerPanda("ford_lincoln_base_pt")
+    self.assertFalse(self._tx(self._lat_ctl_msg(False, 0, 0, 0, 0)))
+    self.assertFalse(self._tx(self._lkas_command_msg(0)))
+
+
 class TestFordLongitudinalSafetyBase(TestFordSafetyBase):
   RELAY_MALFUNCTION_ADDRS = {0: (MSG_ACCDATA, MSG_ACCDATA_3, MSG_Lane_Assist_Data1, MSG_LateralMotionControl,
                                  MSG_LateralMotionControl2, MSG_IPMA_Data)}
@@ -417,12 +519,14 @@ class TestFordLongitudinalSafetyBase(TestFordSafetyBase):
       raise unittest.SkipTest
 
   # ACC command
-  def _acc_command_msg(self, gas: float, brake: float, cmbb_deny: bool = False):
+  def _acc_command_msg(self, gas: float, brake: float, brake_actuation: bool, cmbb_deny: bool = False, brake_decel: bool | None = None):
     values = {
-      "AccPrpl_A_Rq": gas,                       # [-5|5.23] m/s^2
-      "AccPrpl_A_Pred": gas,                     # [-5|5.23] m/s^2
-      "AccBrkTot_A_Rq": brake,                   # [-20|11.9449] m/s^2
-      "CmbbDeny_B_Actl": 1 if cmbb_deny else 0,  # [0|1] deny AEB actuation
+      "AccPrpl_A_Rq": gas,                              # [-5|5.23] m/s^2
+      "AccPrpl_A_Pred": gas,                            # [-5|5.23] m/s^2
+      "AccBrkTot_A_Rq": brake,                          # [-20|11.9449] m/s^2
+      "AccBrkPrchg_B_Rq": 1 if brake_actuation else 0,  # Pre-charge brake request: 0=No, 1=Yes
+      "AccBrkDecel_B_Rq": 1 if (brake_actuation if brake_decel is None else brake_decel) else 0,  # Deceleration request: 0=Inactive, 1=Active
+      "CmbbDeny_B_Actl": 1 if cmbb_deny else 0,         # [0|1] deny AEB actuation
     }
     return self.packer.make_can_msg_panda("ACCDATA", 0, values)
 
@@ -432,9 +536,9 @@ class TestFordLongitudinalSafetyBase(TestFordSafetyBase):
       self.safety.set_controls_allowed(controls_allowed)
       for cmbb_deny in (True, False):
         should_tx = not cmbb_deny
-        self.assertEqual(should_tx, self._tx(self._acc_command_msg(self.INACTIVE_GAS, self.INACTIVE_ACCEL, cmbb_deny)))
+        self.assertEqual(should_tx, self._tx(self._acc_command_msg(self.INACTIVE_GAS, self.INACTIVE_ACCEL, controls_allowed, cmbb_deny)))
         should_tx = controls_allowed and not cmbb_deny
-        self.assertEqual(should_tx, self._tx(self._acc_command_msg(self.MAX_GAS, self.MAX_ACCEL, cmbb_deny)))
+        self.assertEqual(should_tx, self._tx(self._acc_command_msg(self.MAX_GAS, self.MAX_ACCEL, controls_allowed, cmbb_deny)))
 
   def test_gas_safety_check(self):
     for controls_allowed in (True, False):
@@ -442,15 +546,20 @@ class TestFordLongitudinalSafetyBase(TestFordSafetyBase):
       for gas in np.concatenate((np.arange(self.MIN_GAS - 2, self.MAX_GAS + 2, 0.05), [self.INACTIVE_GAS])):
         gas = round(gas, 2)  # floats might not hit exact boundary conditions without rounding
         should_tx = (controls_allowed and self.MIN_GAS <= gas <= self.MAX_GAS) or gas == self.INACTIVE_GAS
-        self.assertEqual(should_tx, self._tx(self._acc_command_msg(gas, self.INACTIVE_ACCEL)))
+        self.assertEqual(should_tx, self._tx(self._acc_command_msg(gas, self.INACTIVE_ACCEL, controls_allowed)))
 
   def test_brake_safety_check(self):
     for controls_allowed in (True, False):
       self.safety.set_controls_allowed(controls_allowed)
-      for brake in np.arange(self.MIN_ACCEL - 2, self.MAX_ACCEL + 2, 0.05):
-        brake = round(brake, 2)  # floats might not hit exact boundary conditions without rounding
-        should_tx = (controls_allowed and self.MIN_ACCEL <= brake <= self.MAX_ACCEL) or brake == self.INACTIVE_ACCEL
-        self.assertEqual(should_tx, self._tx(self._acc_command_msg(self.INACTIVE_GAS, brake)))
+      for brake_actuation in (True, False):
+        for brake in np.arange(self.MIN_ACCEL - 2, self.MAX_ACCEL + 2, 0.05):
+          brake = round(brake, 2)  # floats might not hit exact boundary conditions without rounding
+          should_tx = (controls_allowed and self.MIN_ACCEL <= brake <= self.MAX_ACCEL) or brake == self.INACTIVE_ACCEL
+          should_tx = should_tx and (controls_allowed or not brake_actuation)
+          self.assertEqual(should_tx, self._tx(self._acc_command_msg(self.INACTIVE_GAS, brake, brake_actuation)))
+          # both brake requests are checked on their own
+          self.assertEqual(should_tx, self._tx(self._acc_command_msg(self.INACTIVE_GAS, brake, brake_actuation, brake_decel=False)))
+          self.assertEqual(should_tx, self._tx(self._acc_command_msg(self.INACTIVE_GAS, brake, False, brake_decel=brake_actuation)))
 
 
 class TestFordLongitudinalSafety(TestFordLongitudinalSafetyBase):

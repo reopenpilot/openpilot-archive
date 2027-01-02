@@ -149,6 +149,12 @@ uint8_t loop_counter = 0U;
 uint8_t prev_harness_status = HARNESS_STATUS_NC;
 void tick_handler(void) {
   if (TICK_TIMER->SR != 0U) {
+    heartbeat_tick_counter += 1U;
+
+    // start the siren early on power loss while engaged
+    if (heartbeat_engaged && (heartbeat_tick_counter > 2U) && (current_board->read_voltage_mV() < 6000U)) {
+      siren_countdown = 3U;
+    }
 
     // siren
     current_board->set_siren((loop_counter & 1U) && (siren_enabled || (siren_countdown > 0U)));
@@ -214,14 +220,6 @@ void tick_handler(void) {
         siren_countdown -= 1U;
       }
 
-      if (controls_allowed || heartbeat_engaged) {
-        controls_allowed_countdown = 30U;
-      } else if (controls_allowed_countdown > 0U) {
-        controls_allowed_countdown -= 1U;
-      } else {
-
-      }
-
       // exit controls allowed if unused by openpilot for a few seconds
       if (controls_allowed && !heartbeat_engaged) {
         heartbeat_engaged_mismatches += 1U;
@@ -239,9 +237,8 @@ void tick_handler(void) {
           puth(heartbeat_counter);
           print(" seconds. Safety is set to SILENT mode.\n");
 
-          if (controls_allowed_countdown > 0U) {
-            siren_countdown = 5U;
-            controls_allowed_countdown = 0U;
+          if (heartbeat_engaged) {
+            siren_countdown = 3U;
           }
 
           // set flag to indicate the heartbeat was lost
@@ -267,7 +264,7 @@ void tick_handler(void) {
           // * bootloader enables the SOM GPIO on boot
           // * fallback to USB enumerated where supported
           bool enabled = usb_enumerated || current_board->read_som_gpio();
-          fan_set_power(enabled ? 50U : 0U);
+          fan_set_power(enabled ? 30U : 0U);
         }
       }
 
@@ -328,11 +325,12 @@ int main(void) {
   // panda has an FPU, let's use it!
   enable_fpu();
 
+  microsecond_timer_init();
+
+  current_board->set_siren(false);
   if (current_board->fan_max_rpm > 0U) {
     fan_init();
   }
-
-  microsecond_timer_init();
 
   // init to SILENT and can silent
   set_safety_mode(SAFETY_SILENT, 0U);

@@ -1,13 +1,15 @@
 import re
 from dataclasses import dataclass, field
-from enum import Enum, IntFlag
+from enum import IntFlag
 
 from cereal import car
+from panda import Panda
 from panda.python import uds
 from openpilot.common.conversions import Conversions as CV
 from openpilot.selfdrive.car import CarSpecs, DbcDict, PlatformConfig, Platforms, dbc_dict
-from openpilot.selfdrive.car.docs_definitions import CarFootnote, CarHarness, CarDocs, CarParts, Column
+from openpilot.selfdrive.car.docs_definitions import CarHarness, CarDocs, CarParts, CommonFootnote
 from openpilot.selfdrive.car.fw_query_definitions import FwQueryConfig, Request, p16
+from openpilot.selfdrive.car.lateral import AngleSteeringLimitsVM
 
 Ecu = car.CarParams.Ecu
 
@@ -16,7 +18,15 @@ class CarControllerParams:
   ACCEL_MIN = -3.5 # m/s
   ACCEL_MAX = 2.0 # m/s
 
-  def __init__(self, CP, vEgoRaw=100., frogpilot_toggles=None):
+  ANGLE_LIMITS: AngleSteeringLimitsVM = AngleSteeringLimitsVM(
+    176.7,  # deg, the most the stock LKAS will request
+    MAX_ANGLE_RATE=1,  # deg/frame, comfort rate limit
+  )
+
+  # FrogPilot variables
+  TACO_TORQUE_HACK_LOW_SPEED = 11.  # m/s, 2 below where safety lowers its limits
+
+  def __init__(self, CP):
     self.STEER_DELTA_UP = 3
     self.STEER_DELTA_DOWN = 7
     self.STEER_DRIVER_ALLOWANCE = 50
@@ -25,21 +35,7 @@ class CarControllerParams:
     self.STEER_THRESHOLD = 150
     self.STEER_STEP = 1  # 100 Hz
 
-    if CP.carFingerprint in CANFD_CAR and frogpilot_toggles and frogpilot_toggles.taco_tune_hacks:
-      if vEgoRaw < 11.:
-        self.STEER_MAX = 384
-        self.STEER_DRIVER_ALLOWANCE = 350
-        self.STEER_THRESHOLD = 350
-        self.STEER_DELTA_UP = 10
-        self.STEER_DELTA_DOWN = 10
-      else:
-        self.STEER_MAX = 330
-        self.STEER_DRIVER_ALLOWANCE = 350
-        self.STEER_THRESHOLD = 350
-        self.STEER_DELTA_UP = 2
-        self.STEER_DELTA_DOWN = 3
-      self.STEER_DRIVER_MULTIPLIER = 2
-    elif CP.carFingerprint in CANFD_CAR:
+    if CP.carFingerprint in CANFD_CAR:
       self.STEER_MAX = 270
       self.STEER_DRIVER_ALLOWANCE = 250
       self.STEER_DRIVER_MULTIPLIER = 2
@@ -47,11 +43,23 @@ class CarControllerParams:
       self.STEER_DELTA_UP = 2
       self.STEER_DELTA_DOWN = 3
 
+      # these cars turn significantly more for the same torque than most CAN FD cars
+      if CP.flags & HyundaiFlags.ALT_LIMITS_2:
+        self.STEER_MAX = 170
+        self.STEER_DELTA_UP = 1
+        self.STEER_DELTA_DOWN = 2
+
+      if CP.flags & HyundaiFlags.CANFD_ANGLE_STEERING and CP.flags & HyundaiFlags.CCNC:
+        # the most the ADAS ECU sends the MDPS in the same message on the HDA2 cars
+        self.ANGLE_LIMITS = AngleSteeringLimitsVM(119.9, MAX_ANGLE_RATE=1)
+
     # To determine the limit for your car, find the maximum value that the stock LKAS will request.
     # If the max stock LKAS request is <384, add your car to this list.
-    elif CP.carFingerprint in (CAR.GENESIS_G80, CAR.HYUNDAI_ELANTRA, CAR.HYUNDAI_ELANTRA_GT_I30, CAR.HYUNDAI_IONIQ,
-                               CAR.HYUNDAI_IONIQ_EV_LTD, CAR.HYUNDAI_SANTA_FE_PHEV_2022, CAR.HYUNDAI_SONATA_LF, CAR.KIA_FORTE, CAR.KIA_NIRO_PHEV,
-                               CAR.KIA_OPTIMA_H, CAR.KIA_OPTIMA_H_G4_FL, CAR.KIA_SORENTO):
+    elif CP.carFingerprint in (CAR.GENESIS_G80, CAR.HYUNDAI_ELANTRA, CAR.HYUNDAI_ELANTRA_GT_I30, CAR.HYUNDAI_ELANTRA_GT_I30_MODIFIED,
+                               CAR.HYUNDAI_ELANTRA_MODIFIED, CAR.HYUNDAI_IONIQ, CAR.HYUNDAI_IONIQ_EV_LTD, CAR.HYUNDAI_IONIQ_EV_LTD_MODIFIED,
+                               CAR.HYUNDAI_IONIQ_MODIFIED, CAR.HYUNDAI_SANTA_FE_PHEV_2022, CAR.HYUNDAI_SONATA_LF, CAR.HYUNDAI_SONATA_LF_HYBRID,
+                               CAR.KIA_CEED_SPORTSWAGON, CAR.KIA_FORTE, CAR.KIA_K7_2017, CAR.KIA_NIRO_PHEV, CAR.KIA_NIRO_PHEV_2020,
+                               CAR.KIA_NIRO_PHEV_MODIFIED, CAR.KIA_OPTIMA_H, CAR.KIA_OPTIMA_H_G4_FL, CAR.KIA_SORENTO):
       self.STEER_MAX = 255
 
     # these cars have significantly more torque than most HKG; limit to 70% of max
@@ -63,6 +71,24 @@ class CarControllerParams:
     # Default for most HKG
     else:
       self.STEER_MAX = 384
+
+    # FrogPilot variables
+    self.TACO_TORQUE_HACK = bool(CP.safetyConfigs[-1].safetyParam & Panda.FLAG_HYUNDAI_CANFD_TACO_TORQUE_HACK)
+
+    if self.TACO_TORQUE_HACK:
+      self.STEER_DRIVER_ALLOWANCE = 350
+      self.STEER_THRESHOLD = 350
+
+  # FrogPilot variables
+  def update_taco_torque_hack(self, v_ego_raw):
+    if v_ego_raw < self.TACO_TORQUE_HACK_LOW_SPEED:
+      self.STEER_DELTA_DOWN = 10
+      self.STEER_DELTA_UP = 10
+      self.STEER_MAX = 384
+    else:
+      self.STEER_DELTA_DOWN = 3
+      self.STEER_DELTA_UP = 2
+      self.STEER_MAX = 330
 
 
 class HyundaiFlags(IntFlag):
@@ -109,16 +135,22 @@ class HyundaiFlags(IntFlag):
 
   MIN_STEER_32_MPH = 2 ** 23
 
-class HyundaiFrogPilotFlags(IntFlag):
-  CAN_LFA_BTN = 1
-  LKAS12 = 2
-  NAV_MSG = 2 ** 2
+  FCEV = 2 ** 25
 
-class Footnote(Enum):
-  CANFD = CarFootnote(
-    "Requires a <a href=\"https://comma.ai/shop/can-fd-panda-kit\" target=\"_blank\">CAN FD panda kit</a> if not using " +
-    "comma 3X for this <a href=\"https://en.wikipedia.org/wiki/CAN_FD\" target=\"_blank\">CAN FD car</a>.",
-    Column.MODEL, shop_footnote=False)
+  ALT_LIMITS_2 = 2 ** 26
+
+  # these cars take LFAHDA_MFC at 8 bytes
+  CAN_REFRESH_MSGS = 2 ** 28
+
+  # ccNC (connected car Navigation Cockpit) cars without HDA II: the camera sends the cluster's HUD in
+  # CCNC_0x161/CCNC_0x162, and faults if it sees the MDPS torque interface active for another controller
+  CCNC = 2 ** 29
+
+  # these cars have both CAN and CAN FD message definitions
+  CAN_CANFD_BLENDED = 2 ** 30
+
+  # these cars are steered by angle instead of torque, only supported with LKAS_ALT, or with LFA_ALT on the ccNC cars
+  CANFD_ANGLE_STEERING = 2 ** 31
 
 
 @dataclass
@@ -126,8 +158,8 @@ class HyundaiCarDocs(CarDocs):
   package: str = "Smart Cruise Control (SCC)"
 
   def init_make(self, CP: car.CarParams):
-    if CP.flags & HyundaiFlags.CANFD:
-      self.footnotes.insert(0, Footnote.CANFD)
+    if CP.flags & (HyundaiFlags.CANFD | HyundaiFlags.CAN_CANFD_BLENDED):
+      self.footnotes.insert(0, CommonFootnote.CANFD)
 
 
 @dataclass
@@ -140,6 +172,9 @@ class HyundaiPlatformConfig(PlatformConfig):
 
     if self.flags & HyundaiFlags.MIN_STEER_32_MPH:
       self.specs = self.specs.override(minSteerSpeed=32 * CV.MPH_TO_MS)
+
+    if self.flags & HyundaiFlags.CAN_CANFD_BLENDED:
+      self.dbc_dict = dbc_dict("hyundai_palisade_2023_generated", None)
 
 
 @dataclass
@@ -155,11 +190,6 @@ class CAR(Platforms):
   HYUNDAI_AZERA_6TH_GEN = HyundaiPlatformConfig(
     [HyundaiCarDocs("Hyundai Azera 2022", "All", car_parts=CarParts.common([CarHarness.hyundai_k]))],
     CarSpecs(mass=1600, wheelbase=2.885, steerRatio=14.5),
-  )
-  HYUNDAI_AZERA_DIESEL_6TH_GEN = HyundaiPlatformConfig(
-    [HyundaiCarDocs("Hyundai Azera Diesel 2019", "All", car_parts=CarParts.common([CarHarness.hyundai_c]))],
-    CarSpecs(mass=1675, wheelbase=2.845, steerRatio=14.5),
-    flags=HyundaiFlags.CLUSTER_GEARS | HyundaiFlags.MANDO_RADAR,
   )
   HYUNDAI_AZERA_HEV_6TH_GEN = HyundaiPlatformConfig(
     [
@@ -181,7 +211,7 @@ class CAR(Platforms):
   )
   HYUNDAI_ELANTRA_GT_I30 = HyundaiPlatformConfig(
     [
-      HyundaiCarDocs("Hyundai Elantra GT 2017-19", car_parts=CarParts.common([CarHarness.hyundai_e])),
+      HyundaiCarDocs("Hyundai Elantra GT 2017-20", car_parts=CarParts.common([CarHarness.hyundai_e])),
       HyundaiCarDocs("Hyundai i30 2017-19", car_parts=CarParts.common([CarHarness.hyundai_e])),
     ],
     HYUNDAI_ELANTRA.specs,
@@ -192,11 +222,26 @@ class CAR(Platforms):
     CarSpecs(mass=2800 * CV.LB_TO_KG, wheelbase=2.72, steerRatio=12.9, tireStiffnessFactor=0.65),
     flags=HyundaiFlags.CHECKSUM_CRC8,
   )
+  HYUNDAI_ELANTRA_2024 = HyundaiPlatformConfig(
+    [HyundaiCarDocs("Hyundai Elantra 2024-25", car_parts=CarParts.common([CarHarness.hyundai_k]))],
+    # mass: average from https://www.hyundainews.com/assets/documents/original/62818-2025ElantraSpecsFeatures072624.pdf
+    CarSpecs(mass=2797 * CV.LB_TO_KG, wheelbase=2.72, steerRatio=14.9, tireStiffnessFactor=0.65),
+    flags=HyundaiFlags.CHECKSUM_CRC8 | HyundaiFlags.CAMERA_SCC | HyundaiFlags.CAN_REFRESH_MSGS | HyundaiFlags.UNSUPPORTED_LONGITUDINAL,
+  )
   HYUNDAI_ELANTRA_HEV_2021 = HyundaiPlatformConfig(
     [HyundaiCarDocs("Hyundai Elantra Hybrid 2021-23", video_link="https://youtu.be/_EdYQtV52-c",
                     car_parts=CarParts.common([CarHarness.hyundai_k]))],
     CarSpecs(mass=3017 * CV.LB_TO_KG, wheelbase=2.72, steerRatio=12.9, tireStiffnessFactor=0.65),
     flags=HyundaiFlags.CHECKSUM_CRC8 | HyundaiFlags.HYBRID,
+  )
+  HYUNDAI_ELANTRA_HEV_2024 = HyundaiPlatformConfig(
+    [
+      HyundaiCarDocs("Hyundai Elantra Hybrid 2024-25", car_parts=CarParts.common([CarHarness.hyundai_k])),
+      HyundaiCarDocs("Hyundai i30 Hybrid 2024", car_parts=CarParts.common([CarHarness.hyundai_k])),
+    ],
+    # mass: average from https://www.hyundainews.com/assets/documents/original/62818-2025ElantraSpecsFeatures072624.pdf
+    CarSpecs(mass=3017 * CV.LB_TO_KG, wheelbase=2.72, steerRatio=14.9, tireStiffnessFactor=0.65),
+    flags=HyundaiFlags.CHECKSUM_CRC8 | HyundaiFlags.CAMERA_SCC | HyundaiFlags.HYBRID | HyundaiFlags.CAN_REFRESH_MSGS | HyundaiFlags.UNSUPPORTED_LONGITUDINAL,
   )
   HYUNDAI_GENESIS = HyundaiPlatformConfig(
     [
@@ -215,7 +260,7 @@ class CAR(Platforms):
   HYUNDAI_IONIQ_HEV_2022 = HyundaiPlatformConfig(
     [HyundaiCarDocs("Hyundai Ioniq Hybrid 2020-22", car_parts=CarParts.common([CarHarness.hyundai_h]))],  # TODO: confirm 2020-21 harness,
     CarSpecs(mass=1490, wheelbase=2.7, steerRatio=13.73, tireStiffnessFactor=0.385),
-    flags=HyundaiFlags.HYBRID | HyundaiFlags.LEGACY,
+    flags=HyundaiFlags.HYBRID,
   )
   HYUNDAI_IONIQ_EV_LTD = HyundaiPlatformConfig(
     [HyundaiCarDocs("Hyundai Ioniq Electric 2019", car_parts=CarParts.common([CarHarness.hyundai_c]))],
@@ -242,6 +287,18 @@ class CAR(Platforms):
     CarSpecs(mass=1275, wheelbase=2.6, steerRatio=13.42, tireStiffnessFactor=0.385),
     flags=HyundaiFlags.CLUSTER_GEARS,
   )
+  HYUNDAI_KONA_2ND_GEN = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Hyundai Kona (without HDA II) 2024-25", car_parts=CarParts.common([CarHarness.hyundai_l]))],
+    # mass: average from https://www.hyundaiusa.com/us/en/vehicles/kona/compare-specs
+    CarSpecs(mass=3255 * CV.LB_TO_KG, wheelbase=2.66, steerRatio=13.6, tireStiffnessFactor=0.385),
+    flags=HyundaiFlags.CANFD_NO_RADAR_DISABLE,
+  )
+  HYUNDAI_KONA_HEV_2ND_GEN = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Hyundai Kona Hybrid (without HDA II) 2024", car_parts=CarParts.common([CarHarness.hyundai_l]))],
+    # mass: average from https://www.hyundai.com/kr/ko/e/vehicles/kona-hybrid/intro
+    HYUNDAI_KONA_2ND_GEN.specs.override(mass=1442),
+    flags=HyundaiFlags.CANFD_NO_RADAR_DISABLE,
+  )
   HYUNDAI_KONA_EV = HyundaiPlatformConfig(
     [HyundaiCarDocs("Hyundai Kona Electric 2018-21", car_parts=CarParts.common([CarHarness.hyundai_g]))],
     CarSpecs(mass=1685, wheelbase=2.6, steerRatio=13.42, tireStiffnessFactor=0.385),
@@ -262,6 +319,11 @@ class CAR(Platforms):
     [HyundaiCarDocs("Hyundai Kona Hybrid 2020", car_parts=CarParts.common([CarHarness.hyundai_i]))],  # TODO: check packages,
     CarSpecs(mass=1425, wheelbase=2.6, steerRatio=13.42, tireStiffnessFactor=0.385),
     flags=HyundaiFlags.HYBRID,
+  )
+  HYUNDAI_NEXO_1ST_GEN = HyundaiPlatformConfig(
+    [HyundaiCarDocs("Hyundai Nexo 2021", "All", car_parts=CarParts.common([CarHarness.hyundai_h]))],
+    CarSpecs(mass=3990 * CV.LB_TO_KG, wheelbase=2.79, steerRatio=14.19 * 1.15),  # 15% higher at the center, https://www.hyundainews.com/assets/documents/original/42768-2021NEXOProductGuideSpecs.pdf
+    flags=HyundaiFlags.FCEV,
   )
   HYUNDAI_SANTA_FE = HyundaiPlatformConfig(
     [HyundaiCarDocs("Hyundai Santa Fe 2019-20", "All", video_link="https://youtu.be/bjDR0YjM__s",
@@ -285,17 +347,46 @@ class CAR(Platforms):
     HYUNDAI_SANTA_FE.specs,
     flags=HyundaiFlags.CHECKSUM_CRC8 | HyundaiFlags.HYBRID,
   )
+  HYUNDAI_SANTA_FE_5TH_GEN = HyundaiCanFDPlatformConfig(
+    [
+      HyundaiCarDocs("Hyundai Santa Fe (with HDA II) 2024-25", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_p])),
+      HyundaiCarDocs("Hyundai Santa Fe (without HDA II) 2024-25", "Highway Driving Assist", car_parts=CarParts.common([CarHarness.hyundai_l])),
+    ],
+    # mass: average from https://www.hyundainews.com/assets/documents/original/62996-2025SantaFeSpecsandFeatures20240809.pdf
+    CarSpecs(mass=4414 * CV.LB_TO_KG, wheelbase=2.815, steerRatio=13.72),
+    flags=HyundaiFlags.CANFD_ANGLE_STEERING,
+  )
+  HYUNDAI_SANTA_FE_HEV_5TH_GEN = HyundaiCanFDPlatformConfig(
+    [
+      HyundaiCarDocs("Hyundai Santa Fe Hybrid (with HDA II) 2024-25", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_p])),
+      HyundaiCarDocs("Hyundai Santa Fe Hybrid (without HDA II) 2024-25", "Highway Driving Assist", car_parts=CarParts.common([CarHarness.hyundai_l])),
+    ],
+    # mass: average from https://www.hyundainews.com/assets/documents/original/62996-2025SantaFeSpecsandFeatures20240809.pdf
+    HYUNDAI_SANTA_FE_5TH_GEN.specs.override(mass=4503 * CV.LB_TO_KG),
+    flags=HyundaiFlags.CANFD_ANGLE_STEERING,
+  )
   HYUNDAI_SONATA = HyundaiPlatformConfig(
     [HyundaiCarDocs("Hyundai Sonata 2020-23", "All", video_link="https://www.youtube.com/watch?v=ix63r9kE3Fw",
                    car_parts=CarParts.common([CarHarness.hyundai_a]))],
     CarSpecs(mass=1513, wheelbase=2.84, steerRatio=13.27 * 1.15, tireStiffnessFactor=0.65),  # 15% higher at the center seems reasonable
     flags=HyundaiFlags.MANDO_RADAR | HyundaiFlags.CHECKSUM_CRC8,
   )
+  HYUNDAI_SONATA_2024 = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Hyundai Sonata (without HDA II) 2024-25", car_parts=CarParts.common([CarHarness.hyundai_a]))],
+    # mass: average from https://www.hyundaiusa.com/us/en/vehicles/sonata/compare-specs
+    HYUNDAI_SONATA.specs.override(mass=3383 * CV.LB_TO_KG),
+    flags=HyundaiFlags.CANFD_NO_RADAR_DISABLE,
+  )
   HYUNDAI_SONATA_LF = HyundaiPlatformConfig(
     [HyundaiCarDocs("Hyundai Sonata 2018-19", car_parts=CarParts.common([CarHarness.hyundai_e]))],
     CarSpecs(mass=1536, wheelbase=2.804, steerRatio=13.27 * 1.15),  # 15% higher at the center seems reasonable
 
     flags=HyundaiFlags.UNSUPPORTED_LONGITUDINAL | HyundaiFlags.TCU_GEARS,
+  )
+  HYUNDAI_SONATA_LF_HYBRID = HyundaiPlatformConfig(
+    [HyundaiCarDocs("Hyundai Sonata Hybrid 2018-19", car_parts=CarParts.common([CarHarness.hyundai_h]))],
+    HYUNDAI_SONATA_LF.specs.override(mass=1585),
+    flags=HyundaiFlags.HYBRID | HyundaiFlags.LEGACY,
   )
   HYUNDAI_STARIA_4TH_GEN = HyundaiCanFDPlatformConfig(
     [HyundaiCarDocs("Hyundai Staria 2023", "All", car_parts=CarParts.common([CarHarness.hyundai_k]))],
@@ -317,6 +408,17 @@ class CAR(Platforms):
     CarSpecs(mass=1999, wheelbase=2.9, steerRatio=15.6 * 1.15, tireStiffnessFactor=0.63),
     flags=HyundaiFlags.MANDO_RADAR | HyundaiFlags.CHECKSUM_CRC8,
   )
+  HYUNDAI_PALISADE_2023 = HyundaiPlatformConfig(
+    [
+      HyundaiCarDocs("Hyundai Palisade (with HDA II) 2023-25", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_r])),
+      HyundaiCarDocs("Hyundai Palisade (without HDA II) 2023-25", "Highway Driving Assist", car_parts=CarParts.common([CarHarness.hyundai_a])),
+      HyundaiCarDocs("Kia Telluride (with HDA II) 2023-24", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_p])),
+      HyundaiCarDocs("Kia Telluride (without HDA II) 2023-25", "Highway Driving Assist", car_parts=CarParts.common([CarHarness.hyundai_l])),
+    ],
+    # mass: average from https://www.kia.ca/en/vehicles/telluride/specs
+    HYUNDAI_PALISADE.specs.override(mass=4412 * CV.LB_TO_KG),
+    flags=HyundaiFlags.CAN_CANFD_BLENDED | HyundaiFlags.UNSUPPORTED_LONGITUDINAL,
+  )
   HYUNDAI_VELOSTER = HyundaiPlatformConfig(
     [HyundaiCarDocs("Hyundai Veloster 2019-20", min_enable_speed=5. * CV.MPH_TO_MS, car_parts=CarParts.common([CarHarness.hyundai_e]))],
     CarSpecs(mass=2917 * CV.LB_TO_KG, wheelbase=2.8, steerRatio=13.75 * 1.15, tireStiffnessFactor=0.5),
@@ -327,19 +429,40 @@ class CAR(Platforms):
     HYUNDAI_SONATA.specs,
     flags=HyundaiFlags.MANDO_RADAR | HyundaiFlags.CHECKSUM_CRC8 | HyundaiFlags.HYBRID,
   )
+  HYUNDAI_SONATA_HEV_2024 = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Hyundai Sonata Hybrid (without HDA II) 2024-25", car_parts=CarParts.common([CarHarness.hyundai_a]))],
+    # mass: average from https://www.hyundaiusa.com/us/en/vehicles/sonata-hybrid/compare-specs
+    HYUNDAI_SONATA.specs.override(mass=3563 * CV.LB_TO_KG),
+    flags=HyundaiFlags.CANFD_NO_RADAR_DISABLE,
+  )
   HYUNDAI_IONIQ_5 = HyundaiCanFDPlatformConfig(
     [
-      HyundaiCarDocs("Hyundai Ioniq 5 (Non-US only) 2022-24", "All", car_parts=CarParts.common([CarHarness.hyundai_q])),
+      HyundaiCarDocs("Hyundai Ioniq 5 (Southeast Asia and Europe only) 2022-24", "All", car_parts=CarParts.common([CarHarness.hyundai_q])),
       HyundaiCarDocs("Hyundai Ioniq 5 (without HDA II) 2022-24", "Highway Driving Assist", car_parts=CarParts.common([CarHarness.hyundai_k])),
       HyundaiCarDocs("Hyundai Ioniq 5 (with HDA II) 2022-24", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_q])),
     ],
     CarSpecs(mass=1948, wheelbase=2.97, steerRatio=14.26, tireStiffnessFactor=0.65),
     flags=HyundaiFlags.EV,
   )
+  HYUNDAI_IONIQ_5_PE = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Hyundai Ioniq 5 (with HDA II) 2025", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_q]))],
+    # mass: average from https://www.hyundainews.com/assets/documents/original/64493-2025IONIQ5SpecsFeatures121124.pdf
+    HYUNDAI_IONIQ_5.specs.override(mass=4497 * CV.LB_TO_KG),
+    flags=HyundaiFlags.EV | HyundaiFlags.CANFD_ANGLE_STEERING,
+  )
   HYUNDAI_IONIQ_6 = HyundaiCanFDPlatformConfig(
-    [HyundaiCarDocs("Hyundai Ioniq 6 (with HDA II) 2023-24", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_p]))],
+    [
+        HyundaiCarDocs("Hyundai Ioniq 6 (without HDA II) 2023-24", "Highway Driving Assist", car_parts=CarParts.common([CarHarness.hyundai_l])),
+        HyundaiCarDocs("Hyundai Ioniq 6 (with HDA II) 2023-24", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_p])),
+    ],
     HYUNDAI_IONIQ_5.specs,
     flags=HyundaiFlags.EV | HyundaiFlags.CANFD_NO_RADAR_DISABLE,
+  )
+  HYUNDAI_IONIQ_9 = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Hyundai Ioniq 9 (with HDA II) 2025-26", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_m]))],
+    # mass: average from https://www.hyundainews.com/assets/applications/original/70555-2026-ioniq-9-specs-features-20250706a.pdf
+    CarSpecs(mass=5831 * CV.LB_TO_KG, wheelbase=3.13, steerRatio=16.02),
+    flags=HyundaiFlags.EV | HyundaiFlags.CANFD_ANGLE_STEERING,
   )
   HYUNDAI_TUCSON_4TH_GEN = HyundaiCanFDPlatformConfig(
     [
@@ -350,13 +473,43 @@ class CAR(Platforms):
     ],
     CarSpecs(mass=1630, wheelbase=2.756, steerRatio=13.7, tireStiffnessFactor=0.385),
   )
+  HYUNDAI_TUCSON_4TH_GEN_US = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Hyundai Tucson (built in Alabama) 2022-24", car_parts=CarParts.common([CarHarness.hyundai_n]))],
+    HYUNDAI_TUCSON_4TH_GEN.specs,
+    # openpilot longitudinal hasn't been tried on this car
+    flags=HyundaiFlags.ALT_LIMITS_2 | HyundaiFlags.CANFD_NO_RADAR_DISABLE,
+  )
+  HYUNDAI_TUCSON_2025 = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Hyundai Tucson (without HDA II) 2025-26", car_parts=CarParts.common([CarHarness.hyundai_n]))],
+    # mass: average from https://www.hyundaiusa.com/us/en/vehicles/tucson/compare-specs
+    HYUNDAI_TUCSON_4TH_GEN.specs.override(mass=3614 * CV.LB_TO_KG),
+    flags=HyundaiFlags.CANFD_NO_RADAR_DISABLE,
+  )
+  HYUNDAI_TUCSON_HEV_2025 = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Hyundai Tucson Hybrid (without HDA II) 2025-26", car_parts=CarParts.common([CarHarness.hyundai_n]))],
+    # mass: average from https://www.hyundaiusa.com/us/en/vehicles/tucson-hybrid/compare-specs
+    HYUNDAI_TUCSON_4TH_GEN.specs.override(mass=3756 * CV.LB_TO_KG),
+    flags=HyundaiFlags.CANFD_NO_RADAR_DISABLE,
+  )
+  HYUNDAI_TUCSON_PHEV_2025 = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Hyundai Tucson Plug-in Hybrid (without HDA II) 2025", car_parts=CarParts.common([CarHarness.hyundai_n]))],
+    # mass: average from https://www.hyundaiusa.com/us/en/vehicles/tucson-plug-in-hybrid/compare-specs
+    HYUNDAI_TUCSON_4TH_GEN.specs.override(mass=4193 * CV.LB_TO_KG),
+    flags=HyundaiFlags.CANFD_NO_RADAR_DISABLE,
+  )
   HYUNDAI_SANTA_CRUZ_1ST_GEN = HyundaiCanFDPlatformConfig(
     [HyundaiCarDocs("Hyundai Santa Cruz 2022-24", car_parts=CarParts.common([CarHarness.hyundai_n]))],
     # weight from Limited trim - the only supported trim, steering ratio according to Hyundai News https://www.hyundainews.com/assets/documents/original/48035-2022SantaCruzProductGuideSpecsv2081521.pdf
     CarSpecs(mass=1870, wheelbase=3, steerRatio=14.2),
   )
+  HYUNDAI_SANTA_CRUZ_2025 = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Hyundai Santa Cruz (without HDA II) 2025", car_parts=CarParts.common([CarHarness.hyundai_n]))],
+    # mass: average from https://www.hyundaiusa.com/us/en/vehicles/santa-cruz/compare-specs
+    CarSpecs(mass=3972 * CV.LB_TO_KG, wheelbase=3, steerRatio=16, tireStiffnessFactor=0.5),  # steerRatio: measured on a drive
+    flags=HyundaiFlags.CANFD_NO_RADAR_DISABLE,
+  )
   HYUNDAI_CUSTIN_1ST_GEN = HyundaiPlatformConfig(
-    [HyundaiCarDocs("Hyundai Custin 2023", "All", car_parts=CarParts.common([CarHarness.hyundai_k]))],
+    [HyundaiCarDocs("Hyundai Custin 2023, 2025", "All", car_parts=CarParts.common([CarHarness.hyundai_k]))],
     CarSpecs(mass=1690, wheelbase=3.055, steerRatio=17),  # mass: from https://www.hyundai-motor.com.tw/clicktobuy/custin#spec_0, steerRatio: from learner
     flags=HyundaiFlags.CHECKSUM_CRC8,
   )
@@ -365,19 +518,42 @@ class CAR(Platforms):
   KIA_FORTE = HyundaiPlatformConfig(
     [
       HyundaiCarDocs("Kia Forte 2019-21", min_enable_speed=6 * CV.MPH_TO_MS, car_parts=CarParts.common([CarHarness.hyundai_g])),
-      HyundaiCarDocs("Kia Forte 2022-23", car_parts=CarParts.common([CarHarness.hyundai_e])),
+      HyundaiCarDocs("Kia Forte 2022-24", car_parts=CarParts.common([CarHarness.hyundai_e])),
     ],
     CarSpecs(mass=2878 * CV.LB_TO_KG, wheelbase=2.8, steerRatio=13.75, tireStiffnessFactor=0.5)
+  )
+  KIA_K4_2025 = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Kia K4 (without HDA II) 2025-26", car_parts=CarParts.common([CarHarness.hyundai_a]))],
+    # mass: average from https://www.kia.com/us/en/k4/specs-compare
+    CarSpecs(mass=3106 * CV.LB_TO_KG, wheelbase=2.72, steerRatio=14, tireStiffnessFactor=0.5),  # steerRatio: measured on a drive
+    flags=HyundaiFlags.CANFD_NO_RADAR_DISABLE,
   )
   KIA_K5_2021 = HyundaiPlatformConfig(
     [HyundaiCarDocs("Kia K5 2021-24", car_parts=CarParts.common([CarHarness.hyundai_a]))],
     CarSpecs(mass=3381 * CV.LB_TO_KG, wheelbase=2.85, steerRatio=13.27, tireStiffnessFactor=0.5),  # 2021 Kia K5 Steering Ratio (all trims)
     flags=HyundaiFlags.CHECKSUM_CRC8,
   )
+  KIA_K5_2025 = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Kia K5 (without HDA II) 2025", car_parts=CarParts.common([CarHarness.hyundai_m]))],
+    # mass: average from https://www.kia.com/us/en/k5/specs-compare
+    CarSpecs(mass=3413 * CV.LB_TO_KG, wheelbase=2.85, steerRatio=15.5, tireStiffnessFactor=0.5),  # steerRatio: measured on a drive
+    flags=HyundaiFlags.CANFD_NO_RADAR_DISABLE,
+  )
   KIA_K5_HEV_2020 = HyundaiPlatformConfig(
     [HyundaiCarDocs("Kia K5 Hybrid 2020-22", car_parts=CarParts.common([CarHarness.hyundai_a]))],
     KIA_K5_2021.specs,
     flags=HyundaiFlags.MANDO_RADAR | HyundaiFlags.CHECKSUM_CRC8 | HyundaiFlags.HYBRID,
+  )
+  KIA_K5_HEV_2024 = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Kia K5 Hybrid (without HDA II, Korea only) 2024", car_parts=CarParts.common([CarHarness.hyundai_m]))],
+    # mass: average from https://www.kia.com/kr/vehicles/k5/specification
+    KIA_K5_2025.specs.override(mass=1527),
+    flags=HyundaiFlags.CANFD_NO_RADAR_DISABLE,
+  )
+  KIA_K7_2017 = HyundaiPlatformConfig(
+    [HyundaiCarDocs("Kia K7 2017", car_parts=CarParts.common([CarHarness.hyundai_c]))],
+    CarSpecs(mass=1648, wheelbase=2.86, steerRatio=16.8),
+    flags=HyundaiFlags.UNSUPPORTED_LONGITUDINAL,
   )
   KIA_K8_HEV_1ST_GEN = HyundaiCanFDPlatformConfig(
     [HyundaiCarDocs("Kia K8 Hybrid (with HDA II) 2023", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_q]))],
@@ -395,7 +571,10 @@ class CAR(Platforms):
     flags=HyundaiFlags.MANDO_RADAR | HyundaiFlags.EV,
   )
   KIA_NIRO_EV_2ND_GEN = HyundaiCanFDPlatformConfig(
-    [HyundaiCarDocs("Kia Niro EV 2023", "All", car_parts=CarParts.common([CarHarness.hyundai_a]))],
+    [
+      HyundaiCarDocs("Kia Niro EV (without HDA II) 2023-25", "All", car_parts=CarParts.common([CarHarness.hyundai_a])),
+      HyundaiCarDocs("Kia Niro EV (with HDA II) 2024-25", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_r])),
+    ],
     KIA_NIRO_EV.specs,
     flags=HyundaiFlags.EV,
   )
@@ -403,10 +582,14 @@ class CAR(Platforms):
     [
       HyundaiCarDocs("Kia Niro Hybrid 2018", "All", min_enable_speed=10. * CV.MPH_TO_MS, car_parts=CarParts.common([CarHarness.hyundai_c])),
       HyundaiCarDocs("Kia Niro Plug-in Hybrid 2018-19", "All", min_enable_speed=10. * CV.MPH_TO_MS, car_parts=CarParts.common([CarHarness.hyundai_c])),
-      HyundaiCarDocs("Kia Niro Plug-in Hybrid 2020", car_parts=CarParts.common([CarHarness.hyundai_d])),
     ],
     KIA_NIRO_EV.specs,
     flags=HyundaiFlags.MANDO_RADAR | HyundaiFlags.HYBRID | HyundaiFlags.UNSUPPORTED_LONGITUDINAL | HyundaiFlags.MIN_STEER_32_MPH,
+  )
+  KIA_NIRO_PHEV_2020 = HyundaiPlatformConfig(
+    [HyundaiCarDocs("Kia Niro Plug-in Hybrid 2020", car_parts=CarParts.common([CarHarness.hyundai_d]))],
+    KIA_NIRO_EV.specs,
+    flags=HyundaiFlags.MANDO_RADAR | HyundaiFlags.HYBRID | HyundaiFlags.UNSUPPORTED_LONGITUDINAL,
   )
   KIA_NIRO_PHEV_2022 = HyundaiPlatformConfig(
     [
@@ -425,8 +608,16 @@ class CAR(Platforms):
     flags=HyundaiFlags.HYBRID,
   )
   KIA_NIRO_HEV_2ND_GEN = HyundaiCanFDPlatformConfig(
-    [HyundaiCarDocs("Kia Niro Hybrid 2023", car_parts=CarParts.common([CarHarness.hyundai_a]))],
+    [HyundaiCarDocs("Kia Niro Hybrid 2023-24", car_parts=CarParts.common([CarHarness.hyundai_a]))],
     KIA_NIRO_EV.specs,
+  )
+  KIA_NIRO_PLUS_EV = HyundaiPlatformConfig(
+    [
+      HyundaiCarDocs("Kia Niro Plus EV 2023-24", "Advanced Smart Cruise Control", car_parts=CarParts.common([CarHarness.hyundai_h])),
+    ],
+    # mass: https://rental.kia.com/rentfile/carseries/sg_catalog_niropbv.pdf
+    KIA_NIRO_EV.specs.override(mass=1760),
+    flags=HyundaiFlags.MANDO_RADAR | HyundaiFlags.EV | HyundaiFlags.UNSUPPORTED_LONGITUDINAL,
   )
   KIA_OPTIMA_G4 = HyundaiPlatformConfig(
     [HyundaiCarDocs("Kia Optima 2017", "Advanced Smart Cruise Control",
@@ -455,10 +646,17 @@ class CAR(Platforms):
     CarSpecs(mass=1337, wheelbase=2.63, steerRatio=14.56),
     flags=HyundaiFlags.CHECKSUM_CRC8,
   )
+  KIA_SELTOS_2023 = HyundaiPlatformConfig(
+    [HyundaiCarDocs("Kia Seltos (Australia only) 2023", car_parts=CarParts.common([CarHarness.hyundai_a]))],
+    # mass: average from https://www.kia.com/content/dam/kwcms/au/en/images/pdf/seltos/kia-seltos-brochure.pdf
+    KIA_SELTOS.specs.override(mass=1435),
+    flags=HyundaiFlags.CHECKSUM_CRC8 | HyundaiFlags.UNSUPPORTED_LONGITUDINAL,
+  )
   KIA_SPORTAGE_5TH_GEN = HyundaiCanFDPlatformConfig(
     [
       HyundaiCarDocs("Kia Sportage 2023-24", car_parts=CarParts.common([CarHarness.hyundai_n])),
       HyundaiCarDocs("Kia Sportage Hybrid 2023", car_parts=CarParts.common([CarHarness.hyundai_n])),
+      HyundaiCarDocs("Kia Sportage Plug-in Hybrid 2023", car_parts=CarParts.common([CarHarness.hyundai_n])),
     ],
     # weight from SX and above trims, average of FWD and AWD version, steering ratio according to Kia News https://www.kiamedia.com/us/en/models/sportage/2023/specifications
     CarSpecs(mass=1725, wheelbase=2.756, steerRatio=13.6),
@@ -477,9 +675,15 @@ class CAR(Platforms):
     CarSpecs(mass=3957 * CV.LB_TO_KG, wheelbase=2.81, steerRatio=13.5),  # average of the platforms
     flags=HyundaiFlags.RADAR_SCC,
   )
+  KIA_SORENTO_2024 = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Kia Sorento (without HDA II) 2024-25", car_parts=CarParts.common([CarHarness.hyundai_a]))],
+    # mass: average from https://www.kia.com/us/en/sorento/specs-compare
+    CarSpecs(mass=4077 * CV.LB_TO_KG, wheelbase=2.81, steerRatio=16, tireStiffnessFactor=0.385),  # steerRatio: measured on a drive
+    flags=HyundaiFlags.CANFD_NO_RADAR_DISABLE,
+  )
   KIA_SORENTO_HEV_4TH_GEN = HyundaiCanFDPlatformConfig(
     [
-      HyundaiCarDocs("Kia Sorento Hybrid 2021-23", "All", car_parts=CarParts.common([CarHarness.hyundai_a])),
+      HyundaiCarDocs("Kia Sorento Hybrid 2021-24", "All", car_parts=CarParts.common([CarHarness.hyundai_a])),
       HyundaiCarDocs("Kia Sorento Plug-in Hybrid 2022-23", "All", car_parts=CarParts.common([CarHarness.hyundai_a])),
     ],
     CarSpecs(mass=4395 * CV.LB_TO_KG, wheelbase=2.81, steerRatio=13.5),  # average of the platforms
@@ -495,18 +699,44 @@ class CAR(Platforms):
     KIA_STINGER.specs,
   )
   KIA_CEED = HyundaiPlatformConfig(
-    [HyundaiCarDocs("Kia Ceed 2019", car_parts=CarParts.common([CarHarness.hyundai_e]))],
+    [
+      HyundaiCarDocs("Kia Ceed 2019-21", car_parts=CarParts.common([CarHarness.hyundai_e])),
+      HyundaiCarDocs("Kia XCeed 2021", car_parts=CarParts.common([CarHarness.hyundai_e])),
+    ],
     CarSpecs(mass=1450, wheelbase=2.65, steerRatio=13.75, tireStiffnessFactor=0.5),
     flags=HyundaiFlags.LEGACY,
   )
+  KIA_CEED_PHEV = HyundaiPlatformConfig(
+    [HyundaiCarDocs("Kia Ceed Plug-in Hybrid 2021", car_parts=CarParts.common([CarHarness.hyundai_b]))],
+    CarSpecs(mass=1450, wheelbase=2.65, steerRatio=13.75, tireStiffnessFactor=0.5),
+    flags=HyundaiFlags.LEGACY | HyundaiFlags.HYBRID,
+  )
+  KIA_CEED_SPORTSWAGON = HyundaiPlatformConfig(
+    [HyundaiCarDocs("Kia Ceed Sportswagon 2023", car_parts=CarParts.common([CarHarness.hyundai_g]))],
+    # mass: average from https://www.kia.com/content/dam/kwcms/kme/sk/sk/assets/contents/utility/cennik_2023/q4/Kia_Cennik_Ceed_SW_MY23_4Q2023.pdf
+    KIA_CEED.specs.override(mass=1396),
+    flags=HyundaiFlags.UNSUPPORTED_LONGITUDINAL,
+  )
   KIA_EV6 = HyundaiCanFDPlatformConfig(
     [
-      HyundaiCarDocs("Kia EV6 (Non-US only) 2022-24", "All", car_parts=CarParts.common([CarHarness.hyundai_p])),
+      HyundaiCarDocs("Kia EV6 (Southeast Asia only) 2022-24", "All", car_parts=CarParts.common([CarHarness.hyundai_p])),
       HyundaiCarDocs("Kia EV6 (without HDA II) 2022-24", "Highway Driving Assist", car_parts=CarParts.common([CarHarness.hyundai_l])),
       HyundaiCarDocs("Kia EV6 (with HDA II) 2022-24", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_p]))
     ],
     CarSpecs(mass=2055, wheelbase=2.9, steerRatio=16, tireStiffnessFactor=0.65),
     flags=HyundaiFlags.EV,
+  )
+  KIA_EV6_2025 = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Kia EV6 (with HDA II, US and Canada only) 2025-26", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_p]))],
+    # mass: average from https://www.kiamedia.com/us/en/models/ev6/2025/specifications
+    KIA_EV6.specs.override(mass=4512 * CV.LB_TO_KG),
+    flags=HyundaiFlags.EV | HyundaiFlags.CANFD_ANGLE_STEERING,
+  )
+  KIA_EV9 = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Kia EV9 (with HDA II) 2024-26", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_r]))],
+    # mass: average from https://www.kiamedia.com/us/en/models/ev9/2025/specifications
+    CarSpecs(mass=5547 * CV.LB_TO_KG, wheelbase=3.1, steerRatio=17.2),
+    flags=HyundaiFlags.EV | HyundaiFlags.CANFD_ANGLE_STEERING,
   )
   KIA_CARNIVAL_4TH_GEN = HyundaiCanFDPlatformConfig(
     [
@@ -516,12 +746,23 @@ class CAR(Platforms):
     CarSpecs(mass=2087, wheelbase=3.09, steerRatio=14.23),
     flags=HyundaiFlags.RADAR_SCC,
   )
+  # 2025 refresh with ccNC, SCC moved from the radar to the camera
+  KIA_CARNIVAL_2025 = HyundaiCanFDPlatformConfig(
+    [
+      HyundaiCarDocs("Kia Carnival (without HDA II) 2026", "Highway Driving Assist", car_parts=CarParts.common([CarHarness.hyundai_k])),
+      HyundaiCarDocs("Kia Carnival Hybrid (with HDA II) 2026", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_q])),
+    ],
+    # mass: average from https://www.kiamedia.com/us/en/models/carnival/2026/specifications
+    CarSpecs(mass=4683 * CV.LB_TO_KG, wheelbase=3.09, steerRatio=17.5),
+    # openpilot longitudinal isn't offered, since the cruise HUD in the ccNC messages doesn't follow openpilot
+    flags=HyundaiFlags.CANFD_NO_RADAR_DISABLE,
+  )
 
   # Genesis
   GENESIS_GV60_EV_1ST_GEN = HyundaiCanFDPlatformConfig(
     [
       HyundaiCarDocs("Genesis GV60 (Advanced Trim) 2023", "All", car_parts=CarParts.common([CarHarness.hyundai_a])),
-      HyundaiCarDocs("Genesis GV60 (Performance Trim) 2023", "All", car_parts=CarParts.common([CarHarness.hyundai_k])),
+      HyundaiCarDocs("Genesis GV60 (Performance Trim) 2022-23", "All", car_parts=CarParts.common([CarHarness.hyundai_k])),
     ],
     CarSpecs(mass=2205, wheelbase=2.9, steerRatio=12.6),  # steerRatio: https://www.motor1.com/reviews/586376/2023-genesis-gv60-first-drive/#:~:text=Relative%20to%20the%20related%20Ioniq,5%2FEV6%27s%2014.3%3A1.
     flags=HyundaiFlags.EV,
@@ -541,18 +782,44 @@ class CAR(Platforms):
     GENESIS_G70.specs,
     flags=HyundaiFlags.MANDO_RADAR,
   )
+  GENESIS_G70_2026 = HyundaiPlatformConfig(
+    [
+      HyundaiCarDocs("Genesis G70 2026", "All", car_parts=CarParts.common([CarHarness.hyundai_l])),
+    ],
+    # mass: average from https://www.genesisnewsusa.com/assets/documents/original/5348-2026G70FeaturesandSpecs050725.pdf
+    CarSpecs(mass=3877 * CV.LB_TO_KG, wheelbase=2.835, steerRatio=14.84),
+    flags=HyundaiFlags.CHECKSUM_CRC8 | HyundaiFlags.CAMERA_SCC | HyundaiFlags.CAN_REFRESH_MSGS | HyundaiFlags.UNSUPPORTED_LONGITUDINAL,
+  )
   GENESIS_GV70_1ST_GEN = HyundaiCanFDPlatformConfig(
     [
-      HyundaiCarDocs("Genesis GV70 (2.5T Trim) 2022-23", "All", car_parts=CarParts.common([CarHarness.hyundai_l])),
-      HyundaiCarDocs("Genesis GV70 (3.5T Trim) 2022-23", "All", car_parts=CarParts.common([CarHarness.hyundai_m])),
+      HyundaiCarDocs("Genesis GV70 (2.5T Trim, without HDA II) 2022-24", "All", car_parts=CarParts.common([CarHarness.hyundai_l])),
+      HyundaiCarDocs("Genesis GV70 (3.5T Trim, without HDA II) 2022-23", "All", car_parts=CarParts.common([CarHarness.hyundai_m])),
     ],
     CarSpecs(mass=1950, wheelbase=2.87, steerRatio=14.6),
     flags=HyundaiFlags.RADAR_SCC,
   )
+  GENESIS_GV70_ELECTRIFIED_1ST_GEN = HyundaiCanFDPlatformConfig(
+    [
+      HyundaiCarDocs("Genesis GV70 Electrified (Australia Only) 2022", "All", car_parts=CarParts.common([CarHarness.hyundai_q])),
+      HyundaiCarDocs("Genesis GV70 Electrified (with HDA II) 2023-24", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_q])),
+    ],
+    CarSpecs(mass=2260, wheelbase=2.87, steerRatio=17.1),
+    flags=HyundaiFlags.EV,
+  )
   GENESIS_G80 = HyundaiPlatformConfig(
     [HyundaiCarDocs("Genesis G80 2018-19", "All", car_parts=CarParts.common([CarHarness.hyundai_h]))],
     CarSpecs(mass=2060, wheelbase=3.01, steerRatio=16.5),
-    flags=HyundaiFlags.LEGACY,
+  )
+  GENESIS_G80_2ND_GEN = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Genesis G80 (with HDA I) 2022", "Highway Driving Assist I", car_parts=CarParts.common([CarHarness.hyundai_m]))],
+    # mass: average from https://www.genesisnewsusa.com/assets/documents/original/3411-MY22G80TechSpecs1.pdf
+    CarSpecs(mass=4233 * CV.LB_TO_KG, wheelbase=3.01, steerRatio=13.0),
+    # openpilot longitudinal hasn't been tried on this car
+    flags=HyundaiFlags.RADAR_SCC | HyundaiFlags.CANFD_NO_RADAR_DISABLE,
+  )
+  GENESIS_G80_2ND_GEN_FL = HyundaiCanFDPlatformConfig(
+    [HyundaiCarDocs("Genesis G80 (2.5T Advanced Trim, with HDA II) 2024", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_p]))],
+    CarSpecs(mass=2060, wheelbase=3.00, steerRatio=14.0),
   )
   GENESIS_G90 = HyundaiPlatformConfig(
     [HyundaiCarDocs("Genesis G90 2017-20", "All", car_parts=CarParts.common([CarHarness.hyundai_c]))],
@@ -563,6 +830,48 @@ class CAR(Platforms):
     CarSpecs(mass=2258, wheelbase=2.95, steerRatio=14.14),
     flags=HyundaiFlags.RADAR_SCC,
   )
+  GENESIS_GV80_2025 = HyundaiCanFDPlatformConfig(
+    [
+      HyundaiCarDocs("Genesis GV80 (2.5T Trim, with HDA II) 2025-26", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_r])),
+      HyundaiCarDocs("Genesis GV80 (3.5T Trim, with HDA II) 2025-26", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_q])),
+      HyundaiCarDocs("Genesis GV80 Coupe (3.5T Trim, with HDA II) 2025-26", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_q])),
+    ],
+    # mass: average from https://www.genesisnewsusa.com/assets/documents/original/4556-2025GV80TechSpecs053124.pdf
+    GENESIS_GV80.specs.override(mass=5019 * CV.LB_TO_KG),
+    flags=HyundaiFlags.CANFD_ANGLE_STEERING,
+  )
+
+  # FrogPilot variables
+  GENESIS_GV60_EV_1ST_GEN_MODIFIED = GENESIS_GV60_EV_1ST_GEN.override(car_docs=[])
+  GENESIS_GV70_1ST_GEN_MODIFIED = GENESIS_GV70_1ST_GEN.override(car_docs=[])
+  GENESIS_GV80_MODIFIED = GENESIS_GV80.override(car_docs=[])
+  HYUNDAI_AZERA_DIESEL_6TH_GEN = HyundaiPlatformConfig(
+    [HyundaiCarDocs("Hyundai Azera Diesel 2018", "All", car_parts=CarParts.common([CarHarness.hyundai_c]))],
+    CarSpecs(mass=1690, wheelbase=2.845, steerRatio=15.4, tireStiffnessFactor=0.3),  # wheelbase from Hyundai, the rest measured on its two public drives
+    flags=HyundaiFlags.CLUSTER_GEARS | HyundaiFlags.MANDO_RADAR,
+  )
+  HYUNDAI_ELANTRA_GT_I30_MODIFIED = HYUNDAI_ELANTRA_GT_I30.override(car_docs=[])
+  HYUNDAI_ELANTRA_MODIFIED = HYUNDAI_ELANTRA.override(car_docs=[])
+  HYUNDAI_GENESIS_MODIFIED = HYUNDAI_GENESIS.override(car_docs=[])
+  HYUNDAI_IONIQ_5_MODIFIED = HYUNDAI_IONIQ_5.override(car_docs=[])
+  HYUNDAI_IONIQ_6_MODIFIED = HYUNDAI_IONIQ_6.override(car_docs=[])
+  HYUNDAI_IONIQ_EV_LTD_MODIFIED = HYUNDAI_IONIQ_EV_LTD.override(car_docs=[])
+  HYUNDAI_IONIQ_MODIFIED = HYUNDAI_IONIQ.override(car_docs=[])
+  HYUNDAI_IONIQ_PHEV_2019_MODIFIED = HYUNDAI_IONIQ_PHEV_2019.override(car_docs=[])
+  HYUNDAI_KONA_EV_2ND_GEN_MODIFIED = HYUNDAI_KONA_EV_2ND_GEN.override(car_docs=[])
+  HYUNDAI_SANTA_CRUZ_1ST_GEN_MODIFIED = HYUNDAI_SANTA_CRUZ_1ST_GEN.override(car_docs=[])
+  HYUNDAI_STARIA_4TH_GEN_MODIFIED = HYUNDAI_STARIA_4TH_GEN.override(car_docs=[])
+  HYUNDAI_TUCSON_4TH_GEN_MODIFIED = HYUNDAI_TUCSON_4TH_GEN.override(car_docs=[])
+  KIA_CARNIVAL_4TH_GEN_MODIFIED = KIA_CARNIVAL_4TH_GEN.override(car_docs=[])
+  KIA_EV6_MODIFIED = KIA_EV6.override(car_docs=[])
+  KIA_K8_HEV_1ST_GEN_MODIFIED = KIA_K8_HEV_1ST_GEN.override(car_docs=[])
+  KIA_NIRO_EV_2ND_GEN_MODIFIED = KIA_NIRO_EV_2ND_GEN.override(car_docs=[])
+  KIA_NIRO_HEV_2ND_GEN_MODIFIED = KIA_NIRO_HEV_2ND_GEN.override(car_docs=[])
+  KIA_NIRO_PHEV_MODIFIED = KIA_NIRO_PHEV.override(car_docs=[])
+  KIA_OPTIMA_G4_MODIFIED = KIA_OPTIMA_G4.override(car_docs=[])
+  KIA_SORENTO_4TH_GEN_MODIFIED = KIA_SORENTO_4TH_GEN.override(car_docs=[])
+  KIA_SORENTO_HEV_4TH_GEN_MODIFIED = KIA_SORENTO_HEV_4TH_GEN.override(car_docs=[])
+  KIA_SPORTAGE_5TH_GEN_MODIFIED = KIA_SPORTAGE_5TH_GEN.override(car_docs=[])
 
 
 class Buttons:
@@ -629,8 +938,14 @@ def match_fw_to_car_fuzzy(live_fw_versions, vin, offline_fw_versions) -> set[str
         if not len(expected_dates) or not len(found_dates):
           break
 
-        # Check any date within range in the database, format is %y%m%d
-        if not any(min(expected_dates) <= found_date <= max(expected_dates) for found_date in found_dates):
+        # Check any date within range in the database, format is %y%m%d or a three character code, which don't compare with each other
+        date_in_range = False
+        for found_date in found_dates:
+          comparable_dates = [date for date in expected_dates if len(date) == len(found_date)]
+          if len(comparable_dates) and min(comparable_dates) <= found_date <= max(comparable_dates):
+            date_in_range = True
+
+        if not date_in_range:
           break
 
       valid_found_ecus.add(addr)
@@ -656,7 +971,7 @@ HYUNDAI_VERSION_RESPONSE = bytes([uds.SERVICE_TYPE.READ_DATA_BY_IDENTIFIER + 0x4
 # Regex patterns for parsing platform code, FW date, and part number from FW versions
 PLATFORM_CODE_FW_PATTERN = re.compile(b'((?<=' + HYUNDAI_VERSION_REQUEST_LONG[1:] +
                                       b')[A-Z]{2}[A-Za-z0-9]{0,2})')
-DATE_FW_PATTERN = re.compile(b'(?<=[ -])([0-9]{6}$)')
+DATE_FW_PATTERN = re.compile(b'(?<=[ -])([0-9]{6}|[0-9A-Za-z]{3})$')  # either a date or a three character code, such as 14E
 PART_NUMBER_FW_PATTERN = re.compile(b'(?<=[0-9][.,][0-9]{2} )([0-9]{5}[-/]?[A-Z][A-Z0-9]{3}[0-9])')
 
 # We've seen both ICE and hybrid for these platforms, and they have hybrid descriptors (e.g. MQ4 vs MQ4H)
@@ -664,12 +979,22 @@ CANFD_FUZZY_WHITELIST = {CAR.KIA_SORENTO_4TH_GEN, CAR.KIA_SORENTO_HEV_4TH_GEN, C
                          # TODO: the hybrid variant is not out yet
                          CAR.KIA_CARNIVAL_4TH_GEN}
 
+# Cars with ccNC, with or without HDA II
+CCNC_CAR = {CAR.HYUNDAI_KONA_2ND_GEN, CAR.HYUNDAI_KONA_EV_2ND_GEN, CAR.HYUNDAI_KONA_HEV_2ND_GEN, CAR.HYUNDAI_SANTA_CRUZ_2025, CAR.HYUNDAI_SANTA_FE_5TH_GEN,
+            CAR.HYUNDAI_SANTA_FE_HEV_5TH_GEN, CAR.HYUNDAI_SONATA_2024, CAR.HYUNDAI_SONATA_HEV_2024, CAR.HYUNDAI_TUCSON_2025, CAR.HYUNDAI_TUCSON_HEV_2025,
+            CAR.HYUNDAI_TUCSON_PHEV_2025, CAR.KIA_CARNIVAL_2025, CAR.KIA_K4_2025, CAR.KIA_K5_2025, CAR.KIA_K5_HEV_2024, CAR.KIA_SORENTO_2024}
+
 # List of ECUs expected to have platform codes, camera and radar should exist on all cars
 # TODO: use abs, it has the platform code and part number on many platforms
 PLATFORM_CODE_ECUS = [Ecu.fwdRadar, Ecu.fwdCamera, Ecu.eps]
 # So far we've only seen dates in fwdCamera
 # TODO: there are date codes in the ABS firmware versions in hex
 DATE_FW_ECUS = [Ecu.fwdCamera]
+
+# Versions of models and model years that are dashcam only on release branches, see car_helpers.py
+UNTESTED_PARTS = (b"57700-S1190", b"99110-DS100", b"99110-S1200", b"99110-T6000", b"99211-CG000 210819", b"99211-T6010", b"USA LHD 1.00 1.04 99211-AR100")
+# These also match on any camera date between two listed ones, so every camera newer than this one is held
+UNTESTED_CAMERAS_AFTER = {CAR.GENESIS_GV70_ELECTRIFIED_1ST_GEN: b"230628", CAR.HYUNDAI_KONA_EV_2ND_GEN: b"230410"}
 
 # Note: an ECU on CAN FD cars may sometimes send 0x30080aaaaaaaaaaa (flow control continue) while we
 # are attempting to query ECUs. This currently does not seem to affect fingerprinting from the camera
@@ -771,7 +1096,12 @@ LEGACY_SAFETY_MODE_CAR = CAR.with_flags(HyundaiFlags.LEGACY)
 
 UNSUPPORTED_LONGITUDINAL_CAR = CAR.with_flags(HyundaiFlags.LEGACY) | CAR.with_flags(HyundaiFlags.UNSUPPORTED_LONGITUDINAL)
 
-# FrogPilot variables
-CRUISE_STANDBY_LFA_BUTTON_CAR = {CAR.HYUNDAI_SONATA, CAR.HYUNDAI_SONATA_HYBRID}
-
 DBC = CAR.create_dbc_map()
+
+# FrogPilot variables
+# comma's names mean stock hardware and comma's limits, so a modified car, such as one with a smartMDPS, goes by another name
+STOCK_CARS = {car: CAR[car.removesuffix("_MODIFIED")] for car in CAR if car.endswith("_MODIFIED")}
+MODIFIED_CARS = {stock: modified for modified, stock in STOCK_CARS.items() if stock not in CANFD_CAR}
+TACO_TORQUE_HACK_CARS = {stock: modified for modified, stock in STOCK_CARS.items() if stock in CANFD_CAR}
+
+CCNC_CAR.add(CAR.HYUNDAI_KONA_EV_2ND_GEN_MODIFIED)

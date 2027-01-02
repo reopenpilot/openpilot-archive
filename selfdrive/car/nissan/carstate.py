@@ -1,6 +1,6 @@
 import copy
 from collections import deque
-from cereal import car, custom
+from cereal import car
 from opendbc.can.can_define import CANDefine
 from openpilot.selfdrive.car.interfaces import CarStateBase
 from openpilot.common.conversions import Conversions as CV
@@ -10,8 +10,8 @@ from openpilot.selfdrive.car.nissan.values import CAR, DBC, CarControllerParams
 TORQUE_SAMPLES = 12
 
 class CarState(CarStateBase):
-  def __init__(self, CP, FPCP):
-    super().__init__(CP, FPCP)
+  def __init__(self, CP):
+    super().__init__(CP)
     can_define = CANDefine(DBC[CP.carFingerprint]["pt"])
 
     self.lkas_hud_msg = {}
@@ -23,24 +23,16 @@ class CarState(CarStateBase):
     self.prev_distance_button = 0
     self.distance_button = 0
 
-    # FrogPilot variables
-    self.lkas_button = None
-    self.lkas_pressed = False
-    self.lkas_previously_pressed = False
-
-  def update(self, cp, cp_adas, cp_cam, frogpilot_toggles):
+  def update(self, cp, cp_adas, cp_cam):
     ret = car.CarState.new_message()
-    fp_ret = custom.FrogPilotCarState.new_message()
 
     self.prev_distance_button = self.distance_button
     self.distance_button = cp.vl["CRUISE_THROTTLE"]["FOLLOW_DISTANCE_BUTTON"]
 
     if self.CP.carFingerprint in (CAR.NISSAN_ROGUE, CAR.NISSAN_XTRAIL, CAR.NISSAN_ALTIMA):
-      ret.gas = cp.vl["GAS_PEDAL"]["GAS_PEDAL"]
+      ret.gasPressed = bool(cp.vl["GAS_PEDAL"]["GAS_PEDAL"] > 3)
     elif self.CP.carFingerprint in (CAR.NISSAN_LEAF, CAR.NISSAN_LEAF_IC):
-      ret.gas = cp.vl["CRUISE_THROTTLE"]["GAS_PEDAL"]
-
-    ret.gasPressed = bool(ret.gas > 3)
+      ret.gasPressed = bool(cp.vl["CRUISE_THROTTLE"]["GAS_PEDAL"] > 3)
 
     if self.CP.carFingerprint in (CAR.NISSAN_ROGUE, CAR.NISSAN_XTRAIL, CAR.NISSAN_ALTIMA):
       ret.brakePressed = bool(cp.vl["DOORS_LIGHTS"]["USER_BRAKE_PRESSED"])
@@ -89,10 +81,14 @@ class CarState(CarStateBase):
       ret.cruiseState.speed = speed * conversion
       ret.cruiseState.speedCluster = (speed - 1) * conversion  # Speed on HUD is always 1 lower than actually sent on can bus
 
+    # Altima EPS faults when user overrides above a certain torque.
+    # It also faults on sharp curves, although the threshold is unknown at this time
     if self.CP.carFingerprint == CAR.NISSAN_ALTIMA:
       ret.steeringTorque = cp_cam.vl["STEER_TORQUE_SENSOR"]["STEER_TORQUE_DRIVER"]
+      ret.steerFaultTemporary = cp_cam.vl["STEER_TORQUE_SENSOR"]["LKAS_STATUS"] == 9
     else:
       ret.steeringTorque = cp.vl["STEER_TORQUE_SENSOR"]["STEER_TORQUE_DRIVER"]
+      ret.steerFaultTemporary = cp.vl["STEER_TORQUE_SENSOR"]["LKAS_STATUS"] == 9
 
     self.steeringTorqueSamples.append(ret.steeringTorque)
     # Filtering driver torque to prevent steeringPressed false positives
@@ -115,22 +111,8 @@ class CarState(CarStateBase):
 
     if self.CP.carFingerprint == CAR.NISSAN_ALTIMA:
       self.lkas_enabled = bool(cp.vl["LKAS_SETTINGS"]["LKAS_ENABLED"])
-
-      # FrogPilot variables
-      lkas_settings_seen = cp.ts_nanos["LKAS_SETTINGS"]["LKAS_ENABLED"] > 0
     else:
       self.lkas_enabled = bool(cp_adas.vl["LKAS_SETTINGS"]["LKAS_ENABLED"])
-
-      # FrogPilot variables
-      lkas_settings_seen = cp_adas.ts_nanos["LKAS_SETTINGS"]["LKAS_ENABLED"] > 0
-
-    # FrogPilot variables
-    self.lkas_previously_pressed = self.lkas_pressed
-    self.lkas_pressed = False
-    if lkas_settings_seen:
-      prev_lkas_button = self.lkas_button
-      self.lkas_button = self.lkas_enabled
-      self.lkas_pressed = prev_lkas_button is not None and self.lkas_button != prev_lkas_button
 
     self.cruise_throttle_msg = copy.copy(cp.vl["CRUISE_THROTTLE"])
 
@@ -141,10 +123,10 @@ class CarState(CarStateBase):
       self.lkas_hud_msg = copy.copy(cp_adas.vl["PROPILOT_HUD"])
       self.lkas_hud_info_msg = copy.copy(cp_adas.vl["PROPILOT_HUD_INFO_MSG"])
 
-    return ret, fp_ret
+    return ret
 
   @staticmethod
-  def get_can_parser(CP, FPCP):
+  def get_can_parser(CP):
     messages = [
       # sig_address, frequency
       ("STEER_ANGLE_SENSOR", 100),
@@ -205,7 +187,7 @@ class CarState(CarStateBase):
     return CANParser(DBC[CP.carFingerprint]["pt"], messages, 2)
 
   @staticmethod
-  def get_cam_can_parser(CP, FPCP):
+  def get_cam_can_parser(CP):
     messages = []
 
     if CP.carFingerprint in (CAR.NISSAN_ROGUE, CAR.NISSAN_XTRAIL):

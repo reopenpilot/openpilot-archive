@@ -36,6 +36,7 @@ struct CarEvent @0x9b1657f34caf3ad3 {
     preEnableStandstill @73;  # added during pre-enable state with brake
     gasPressedOverride @108;  # added when user is pressing gas with no disengage on gas
     steerOverride @114;
+    steerDisengage @128;  # exits active state
     cruiseDisabled @14;
     speedTooLow @17;
     outOfSpace @18;
@@ -47,6 +48,7 @@ struct CarEvent @0x9b1657f34caf3ad3 {
     pcmEnable @23;
     pcmDisable @24;
     radarFault @26;
+    radarTempUnavailable @132;
     brakeHold @28;
     parkBrake @29;
     manualRestart @30;
@@ -74,6 +76,8 @@ struct CarEvent @0x9b1657f34caf3ad3 {
     laneChange @59;
     lowMemory @63;
     stockAeb @64;
+    stockLkas @129;
+    invalidAutosteerSetting @130;
     ldw @65;
     carUnrecognized @66;
     invalidLkasSetting @69;
@@ -84,8 +88,9 @@ struct CarEvent @0x9b1657f34caf3ad3 {
     startup @75;
     startupNoCar @76;
     startupNoControl @77;
-    startupNoSecOcKey @121;
+    startupNoSecOcKey @125;
     startupMaster @78;
+    startupCruiseCanceled @126;
     startupNoFw @104;
     fcw @79;
     steerSaturated @80;
@@ -110,6 +115,7 @@ struct CarEvent @0x9b1657f34caf3ad3 {
     canBusMissing @111;
     controlsdLagging @112;
     resumeBlocked @113;
+    carNotReady @131;
     steerTimeLimit @115;
     vehicleSensorsInvalid @116;
     locationdTemporaryError @103;
@@ -117,6 +123,10 @@ struct CarEvent @0x9b1657f34caf3ad3 {
     paramsdTemporaryError @50;
     paramsdPermanentError @119;
     actuatorsApiUnavailable @120;
+    espActive @121;
+    personalityChanged @122;
+    userFlag @127;
+    userBookmarkNotPaired @133;
 
     radarCanErrorDEPRECATED @15;
     communityFeatureDisallowedDEPRECATED @62;
@@ -144,6 +154,8 @@ struct CarEvent @0x9b1657f34caf3ad3 {
     brakeUnavailableDEPRECATED @2;
     plannerErrorDEPRECATED @32;
     gpsMalfunctionDEPRECATED @94;
+    aebDEPRECATED @123;
+    longitudinalManeuverDEPRECATED @124;
   }
 }
 
@@ -188,13 +200,19 @@ struct CarState {
   steeringTorque @8 :Float32;      # TODO: standardize units
   steeringTorqueEps @27 :Float32;  # TODO: standardize units
   steeringPressed @9 :Bool;        # if the user is using the steering wheel
+  steeringDisengage @58 :Bool;     # more force than steeringPressed, disengages for applicable brands
   steerFaultTemporary @35 :Bool;   # temporary EPS fault
   steerFaultPermanent @36 :Bool;   # permanent EPS fault
+  invalidLkasSetting @55 :Bool;    # stock LKAS is incorrectly configured (i.e. on or off)
   stockAeb @30 :Bool;
+  stockLkas @59 :Bool;
   stockFcw @31 :Bool;
   espDisabled @32 :Bool;
+  espActive @51 :Bool;
+  vehicleSensorsInvalid @52 :Bool;  # invalid steering angle readings, etc.
   accFaulted @42 :Bool;
   carFaultedNonCritical @47 :Bool;  # some ECU is faulted, but car remains controllable
+  carNotReady @61 :Bool;  # car is transiently refusing engagement, used to prevent a fault if engaged
 
   # cruise state
   cruiseState @10 :CruiseState;
@@ -274,7 +292,6 @@ struct CarState {
       setCruise @9;
       resumeCruise @10;
       gapAdjustCruise @11;
-      lkas @12;
     }
   }
 
@@ -284,6 +301,13 @@ struct CarState {
   steeringRateLimitedDEPRECATED @29 :Bool;
   canMonoTimesDEPRECATED @12: List(UInt64);
   canRcvTimeoutDEPRECATED @49 :Bool;
+
+  # Where newer openpilot has fields 0.9.7 doesn't fill, so the ones after them stay in the same place in a log
+  reserved53 @53 :Float32;
+  reserved54 @54 :Float32;
+  reserved56 @56 :Bool;
+  reserved57 @57 :Bool;
+  reserved60 @60 :Bool;
 }
 
 # ******* radar state @ 20hz *******
@@ -296,6 +320,7 @@ struct RadarData @0x888ad6581cf0aacb {
     canError @0;
     fault @1;
     wrongConfig @2;
+    radarUnavailableTemporary @3;  # radar data is temporarily unavailable due to conditions the car sets
   }
 
   # similar to LiveTracks
@@ -339,6 +364,8 @@ struct CarControl {
 
   orientationNED @13 :List(Float32);
   angularVelocity @14 :List(Float32);
+  currentCurvature @17 :Float32;  # From vehicle model
+  driverMonitoringEscalation @18 :Bool;  # trigger the car's stock driver monitoring escalation
 
   cruiseControl @4 :CruiseControl;
   hudControl @5 :HUDControl;
@@ -449,10 +476,11 @@ struct CarParams {
 
   minEnableSpeed @7 :Float32;
   minSteerSpeed @8 :Float32;
+  steerAtStandstill @77 :Bool;  # is steering available at standstill? just check if it faults
   safetyConfigs @62 :List(SafetyConfig);
   alternativeExperience @65 :Int16;      # panda flag for features like no disengage on gas
 
-  # Car docs fields
+  # Car docs fields, not used for control
   maxLateralAccel @68 :Float32;
   autoResumeSng @69 :Bool;               # describes whether car can resume from a stop automatically
 
@@ -481,15 +509,9 @@ struct CarParams {
   steerLimitAlert @28 :Bool;
   steerLimitTimer @47 :Float32;  # time before steerLimitAlert is issued
 
-  vEgoStopping @29 :Float32; # Speed at which the car goes into stopping state
-  vEgoStarting @59 :Float32; # Speed at which the car goes into starting state
-  stoppingControl @31 :Bool; # Does the car allow full control even at lows speeds when stopping
   steerControlType @34 :SteerControlType;
   radarUnavailable @35 :Bool; # True when radar objects aren't visible on CAN or aren't parsed out
   stopAccel @60 :Float32; # Required acceleration to keep vehicle stationary
-  stoppingDecelRate @52 :Float32; # m/s^2/s while trying to stop
-  startAccel @32 :Float32; # Required acceleration to get car moving
-  startingState @70 :Bool; # Does this car make use of special starting state
 
   steerActuatorDelay @36 :Float32; # Steering wheel actuator delay in seconds
   longitudinalActuatorDelay @58 :Float32; # Gas/Brake actuator delay in seconds
@@ -506,8 +528,8 @@ struct CarParams {
 
   wheelSpeedFactor @63 :Float32; # Multiplier on wheels speeds to computer actual speeds
 
-  secOcRequired @74 :Bool;  # Car requires SecOC message authentication to operate
-  secOcKeyAvailable @75 :Bool;  # Stored SecOC key loaded from params
+  secOcRequired @75 :Bool;  # Car requires SecOC message authentication to operate
+  secOcKeyAvailable @76 :Bool;  # Stored SecOC key loaded from params
 
   struct SafetyConfig {
     safetyModel @0 :SafetyModel;
@@ -530,25 +552,25 @@ struct CarParams {
   }
 
   struct LateralTorqueTuning {
-    useSteeringAngle @0 :Bool;
-    kp @1 :Float32;
-    ki @2 :Float32;
-    kd @8 : Float32;
     friction @3 :Float32;
     steeringAngleDeadzoneDeg @5 :Float32;
     latAccelFactor @6 :Float32;
     latAccelOffset @7 :Float32;
+
+    useSteeringAngleDEPRECATED @0 :Bool;
+    kpDEPRECATED @1 :Float32;
+    kiDEPRECATED @2 :Float32;
     kfDEPRECATED @4 :Float32;
   }
 
   struct LongitudinalPIDTuning {
-    kpBP @0 :List(Float32);
-    kpV @1 :List(Float32);
     kiBP @2 :List(Float32);
     kiV @3 :List(Float32);
+    kpBPDEPRECATED @0 :List(Float32);
+    kpVDEPRECATED @1 :List(Float32);
     kfDEPRECATED @6 :Float32;
-    deadzoneBP @4 :List(Float32);
-    deadzoneV @5 :List(Float32);
+    deadzoneBPDEPRECATED @4 :List(Float32);
+    deadzoneVDEPRECATED @5 :List(Float32);
   }
 
   struct LateralINDITuning {
@@ -614,13 +636,16 @@ struct CarParams {
     volkswagenMqbEvo @29;
     chryslerCusw @30;
     psa @31;
+    fcaGiorgio @32;
+    rivian @33;
+    volkswagenMeb @34;
+    byd @35;
   }
 
   enum SteerControlType {
     torque @0;
     angle @1;
-
-    curvatureDEPRECATED @2;
+    curvature @2;
   }
 
   enum TransmissionType {
@@ -688,7 +713,7 @@ struct CarParams {
     gateway @1;    # Integration at vehicle's CAN gateway
   }
 
-  enableGasInterceptor @2 :Bool;
+  enableGasInterceptorDEPRECATED @2 :Bool;
   enableCameraDEPRECATED @4 :Bool;
   enableApgsDEPRECATED @6 :Bool;
   steerRateCostDEPRECATED @33 :Float32;
@@ -709,4 +734,12 @@ struct CarParams {
   directAccelControlDEPRECATED @30 :Bool;
   maxSteeringAngleDegDEPRECATED @54 :Float32;
   longitudinalActuatorDelayLowerBoundDEPRECATED @61 :Float32;
+  stoppingControlDEPRECATED @31 :Bool;
+  vEgoStartingDEPRECATED @59 :Float32;
+  startAccelDEPRECATED @32 :Float32;
+  startingStateDEPRECATED @70 :Bool;
+  vEgoStoppingDEPRECATED @29 :Float32;
+  stoppingDecelRateDEPRECATED @52 :Float32;
+
+  reserved74 @74 :Float32;
 }

@@ -49,13 +49,16 @@ AbstractControl::AbstractControl(const QString &title, const QString &desc, cons
     }
 
     if (!description->text().isEmpty()) {
-      if (description->isVisible()) {
-        emit hideDescriptionEvent();
+      description->setVisible(!description->isVisible());
+    }
 
-        description->setVisible(false);
-      } else {
-        description->setVisible(true);
-      }
+    // FrogPilot variables
+    // The first tap on a row that only shows the start opens the rest
+    if (!whole_description.isEmpty()) {
+      setDescription(whole_description);
+      showDescription();
+
+      whole_description.clear();
     }
   });
 
@@ -144,4 +147,18 @@ void ParamControl::toggleClicked(bool state) {
   } else {
     toggle.togglePosition();
   }
+}
+
+// FrogPilot variables
+void AbstractControl::showDescriptionStart() {
+  const QString text = getDescription();
+  const QString start = text.section("</b>", 0, 0, QString::SectionIncludeTrailingSep);
+
+  if (start != text) {
+    setDescription(start);
+
+    whole_description = text;
+  }
+
+  showDescription();
 }

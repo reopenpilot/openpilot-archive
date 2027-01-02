@@ -142,7 +142,19 @@ enum class EventName_baa8c5d505f727de: uint16_t {
   LOCATIOND_PERMANENT_ERROR,
   PARAMSD_PERMANENT_ERROR,
   ACTUATORS_API_UNAVAILABLE,
+  ESP_ACTIVE,
+  PERSONALITY_CHANGED,
+  AEB_D_E_P_R_E_C_A_T_E_D,
+  LONGITUDINAL_MANEUVER_D_E_P_R_E_C_A_T_E_D,
   STARTUP_NO_SEC_OC_KEY,
+  STARTUP_CRUISE_CANCELED,
+  USER_FLAG,
+  STEER_DISENGAGE,
+  STOCK_LKAS,
+  INVALID_AUTOSTEER_SETTING,
+  CAR_NOT_READY,
+  RADAR_TEMP_UNAVAILABLE,
+  USER_BOOKMARK_NOT_PAIRED,
 };
 CAPNP_DECLARE_ENUM(EventName, baa8c5d505f727de);
 CAPNP_DECLARE_SCHEMA(9da4fa09e052903c);
@@ -185,6 +197,7 @@ enum class Error_e8a86679ebba76ad: uint16_t {
   CAN_ERROR,
   FAULT,
   WRONG_CONFIG,
+  RADAR_UNAVAILABLE_TEMPORARY,
 };
 CAPNP_DECLARE_ENUM(Error, e8a86679ebba76ad);
 CAPNP_DECLARE_SCHEMA(8ff333ebac1fdf36);
@@ -268,13 +281,17 @@ enum class SafetyModel_95551e5b1edaf451: uint16_t {
   VOLKSWAGEN_MQB_EVO,
   CHRYSLER_CUSW,
   PSA,
+  FCA_GIORGIO,
+  RIVIAN,
+  VOLKSWAGEN_MEB,
+  BYD,
 };
 CAPNP_DECLARE_ENUM(SafetyModel, 95551e5b1edaf451);
 CAPNP_DECLARE_SCHEMA(d661512be2def77f);
 enum class SteerControlType_d661512be2def77f: uint16_t {
   TORQUE,
   ANGLE,
-  CURVATURE_D_E_P_R_E_C_A_T_E_D,
+  CURVATURE,
 };
 CAPNP_DECLARE_ENUM(SteerControlType, d661512be2def77f);
 CAPNP_DECLARE_SCHEMA(8f162eeb14bfc0ec);
@@ -366,7 +383,7 @@ struct CarState {
   struct ButtonEvent;
 
   struct _capnpPrivate {
-    CAPNP_DECLARE_STRUCT_HEADER(9da4fa09e052903c, 9, 6)
+    CAPNP_DECLARE_STRUCT_HEADER(9da4fa09e052903c, 10, 6)
     #if !CAPNP_LITE
     static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
     #endif  // !CAPNP_LITE
@@ -464,7 +481,7 @@ struct CarControl {
   struct HUDControl;
 
   struct _capnpPrivate {
-    CAPNP_DECLARE_STRUCT_HEADER(f78829049ab814af, 3, 6)
+    CAPNP_DECLARE_STRUCT_HEADER(f78829049ab814af, 4, 6)
     #if !CAPNP_LITE
     static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
     #endif  // !CAPNP_LITE
@@ -566,7 +583,7 @@ struct CarParams {
   struct LateralTuning;
 
   struct _capnpPrivate {
-    CAPNP_DECLARE_STRUCT_HEADER(8c69372490aaa9da, 17, 14)
+    CAPNP_DECLARE_STRUCT_HEADER(8c69372490aaa9da, 18, 14)
     #if !CAPNP_LITE
     static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
     #endif  // !CAPNP_LITE
@@ -626,7 +643,7 @@ struct CarParams::LateralTorqueTuning {
   class Pipeline;
 
   struct _capnpPrivate {
-    CAPNP_DECLARE_STRUCT_HEADER(80366e0e804ecc1d, 5, 0)
+    CAPNP_DECLARE_STRUCT_HEADER(80366e0e804ecc1d, 4, 0)
     #if !CAPNP_LITE
     static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
     #endif  // !CAPNP_LITE
@@ -707,7 +724,7 @@ struct CarParams::LateralTuning {
   };
 
   struct _capnpPrivate {
-    CAPNP_DECLARE_STRUCT_HEADER(93fc580a35339568, 17, 14)
+    CAPNP_DECLARE_STRUCT_HEADER(93fc580a35339568, 18, 14)
     #if !CAPNP_LITE
     static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
     #endif  // !CAPNP_LITE
@@ -967,6 +984,28 @@ public:
 
   inline float getCumLagMs() const;
 
+  inline bool getEspActive() const;
+
+  inline bool getVehicleSensorsInvalid() const;
+
+  inline float getReserved53() const;
+
+  inline float getReserved54() const;
+
+  inline bool getInvalidLkasSetting() const;
+
+  inline bool getReserved56() const;
+
+  inline bool getReserved57() const;
+
+  inline bool getSteeringDisengage() const;
+
+  inline bool getStockLkas() const;
+
+  inline bool getReserved60() const;
+
+  inline bool getCarNotReady() const;
+
 private:
   ::capnp::_::StructReader _reader;
   template <typename, ::capnp::Kind>
@@ -1173,6 +1212,39 @@ public:
 
   inline float getCumLagMs();
   inline void setCumLagMs(float value);
+
+  inline bool getEspActive();
+  inline void setEspActive(bool value);
+
+  inline bool getVehicleSensorsInvalid();
+  inline void setVehicleSensorsInvalid(bool value);
+
+  inline float getReserved53();
+  inline void setReserved53(float value);
+
+  inline float getReserved54();
+  inline void setReserved54(float value);
+
+  inline bool getInvalidLkasSetting();
+  inline void setInvalidLkasSetting(bool value);
+
+  inline bool getReserved56();
+  inline void setReserved56(bool value);
+
+  inline bool getReserved57();
+  inline void setReserved57(bool value);
+
+  inline bool getSteeringDisengage();
+  inline void setSteeringDisengage(bool value);
+
+  inline bool getStockLkas();
+  inline void setStockLkas(bool value);
+
+  inline bool getReserved60();
+  inline void setReserved60(bool value);
+
+  inline bool getCarNotReady();
+  inline void setCarNotReady(bool value);
 
 private:
   ::capnp::_::StructBuilder _builder;
@@ -1746,6 +1818,10 @@ public:
 
   inline bool getRightBlinker() const;
 
+  inline float getCurrentCurvature() const;
+
+  inline bool getDriverMonitoringEscalation() const;
+
 private:
   ::capnp::_::StructReader _reader;
   template <typename, ::capnp::Kind>
@@ -1850,6 +1926,12 @@ public:
 
   inline bool getRightBlinker();
   inline void setRightBlinker(bool value);
+
+  inline float getCurrentCurvature();
+  inline void setCurrentCurvature(float value);
+
+  inline bool getDriverMonitoringEscalation();
+  inline void setDriverMonitoringEscalation(bool value);
 
 private:
   ::capnp::_::StructBuilder _builder;
@@ -2324,7 +2406,7 @@ public:
   inline bool hasCarFingerprint() const;
   inline  ::capnp::Text::Reader getCarFingerprint() const;
 
-  inline bool getEnableGasInterceptor() const;
+  inline bool getEnableGasInterceptorDEPRECATED() const;
 
   inline bool getPcmCruise() const;
 
@@ -2383,13 +2465,13 @@ public:
 
   inline bool getSteerLimitAlert() const;
 
-  inline float getVEgoStopping() const;
+  inline float getVEgoStoppingDEPRECATED() const;
 
   inline bool getDirectAccelControlDEPRECATED() const;
 
-  inline bool getStoppingControl() const;
+  inline bool getStoppingControlDEPRECATED() const;
 
-  inline float getStartAccel() const;
+  inline float getStartAccelDEPRECATED() const;
 
   inline float getSteerRateCostDEPRECATED() const;
 
@@ -2430,7 +2512,7 @@ public:
 
   inline float getMinSpeedCanDEPRECATED() const;
 
-  inline float getStoppingDecelRate() const;
+  inline float getStoppingDecelRateDEPRECATED() const;
 
   inline float getStartingAccelRateDEPRECATED() const;
 
@@ -2444,11 +2526,11 @@ public:
 
   inline float getLongitudinalActuatorDelay() const;
 
-  inline float getVEgoStarting() const;
+  inline float getVEgoStartingDEPRECATED() const;
 
   inline float getStopAccel() const;
 
-  inline float getLongitudinalActuatorDelayLowerBoundDEPRECATEDDEPRECATED() const;
+  inline float getLongitudinalActuatorDelayLowerBoundDEPRECATED() const;
 
   inline bool hasSafetyConfigs() const;
   inline  ::capnp::List< ::cereal::CarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Reader getSafetyConfigs() const;
@@ -2465,7 +2547,7 @@ public:
 
   inline bool getAutoResumeSng() const;
 
-  inline bool getStartingState() const;
+  inline bool getStartingStateDEPRECATED() const;
 
   inline bool getExperimentalLongitudinalAvailable() const;
 
@@ -2473,9 +2555,13 @@ public:
 
   inline bool getPassive() const;
 
+  inline float getReserved74() const;
+
   inline bool getSecOcRequired() const;
 
   inline bool getSecOcKeyAvailable() const;
+
+  inline bool getSteerAtStandstill() const;
 
 private:
   ::capnp::_::StructReader _reader;
@@ -2519,8 +2605,8 @@ public:
   inline void adoptCarFingerprint(::capnp::Orphan< ::capnp::Text>&& value);
   inline ::capnp::Orphan< ::capnp::Text> disownCarFingerprint();
 
-  inline bool getEnableGasInterceptor();
-  inline void setEnableGasInterceptor(bool value);
+  inline bool getEnableGasInterceptorDEPRECATED();
+  inline void setEnableGasInterceptorDEPRECATED(bool value);
 
   inline bool getPcmCruise();
   inline void setPcmCruise(bool value);
@@ -2631,17 +2717,17 @@ public:
   inline bool getSteerLimitAlert();
   inline void setSteerLimitAlert(bool value);
 
-  inline float getVEgoStopping();
-  inline void setVEgoStopping(float value);
+  inline float getVEgoStoppingDEPRECATED();
+  inline void setVEgoStoppingDEPRECATED(float value);
 
   inline bool getDirectAccelControlDEPRECATED();
   inline void setDirectAccelControlDEPRECATED(bool value);
 
-  inline bool getStoppingControl();
-  inline void setStoppingControl(bool value);
+  inline bool getStoppingControlDEPRECATED();
+  inline void setStoppingControlDEPRECATED(bool value);
 
-  inline float getStartAccel();
-  inline void setStartAccel(float value);
+  inline float getStartAccelDEPRECATED();
+  inline void setStartAccelDEPRECATED(float value);
 
   inline float getSteerRateCostDEPRECATED();
   inline void setSteerRateCostDEPRECATED(float value);
@@ -2709,8 +2795,8 @@ public:
   inline float getMinSpeedCanDEPRECATED();
   inline void setMinSpeedCanDEPRECATED(float value);
 
-  inline float getStoppingDecelRate();
-  inline void setStoppingDecelRate(float value);
+  inline float getStoppingDecelRateDEPRECATED();
+  inline void setStoppingDecelRateDEPRECATED(float value);
 
   inline float getStartingAccelRateDEPRECATED();
   inline void setStartingAccelRateDEPRECATED(float value);
@@ -2730,14 +2816,14 @@ public:
   inline float getLongitudinalActuatorDelay();
   inline void setLongitudinalActuatorDelay(float value);
 
-  inline float getVEgoStarting();
-  inline void setVEgoStarting(float value);
+  inline float getVEgoStartingDEPRECATED();
+  inline void setVEgoStartingDEPRECATED(float value);
 
   inline float getStopAccel();
   inline void setStopAccel(float value);
 
-  inline float getLongitudinalActuatorDelayLowerBoundDEPRECATEDDEPRECATED();
-  inline void setLongitudinalActuatorDelayLowerBoundDEPRECATEDDEPRECATED(float value);
+  inline float getLongitudinalActuatorDelayLowerBoundDEPRECATED();
+  inline void setLongitudinalActuatorDelayLowerBoundDEPRECATED(float value);
 
   inline bool hasSafetyConfigs();
   inline  ::capnp::List< ::cereal::CarParams::SafetyConfig,  ::capnp::Kind::STRUCT>::Builder getSafetyConfigs();
@@ -2764,8 +2850,8 @@ public:
   inline bool getAutoResumeSng();
   inline void setAutoResumeSng(bool value);
 
-  inline bool getStartingState();
-  inline void setStartingState(bool value);
+  inline bool getStartingStateDEPRECATED();
+  inline void setStartingStateDEPRECATED(bool value);
 
   inline bool getExperimentalLongitudinalAvailable();
   inline void setExperimentalLongitudinalAvailable(bool value);
@@ -2776,11 +2862,17 @@ public:
   inline bool getPassive();
   inline void setPassive(bool value);
 
+  inline float getReserved74();
+  inline void setReserved74(float value);
+
   inline bool getSecOcRequired();
   inline void setSecOcRequired(bool value);
 
   inline bool getSecOcKeyAvailable();
   inline void setSecOcKeyAvailable(bool value);
+
+  inline bool getSteerAtStandstill();
+  inline void setSteerAtStandstill(bool value);
 
 private:
   ::capnp::_::StructBuilder _builder;
@@ -3132,11 +3224,11 @@ public:
   }
 #endif  // !CAPNP_LITE
 
-  inline bool getUseSteeringAngle() const;
+  inline bool getUseSteeringAngleDEPRECATED() const;
 
-  inline float getKp() const;
+  inline float getKpDEPRECATED() const;
 
-  inline float getKi() const;
+  inline float getKiDEPRECATED() const;
 
   inline float getFriction() const;
 
@@ -3147,8 +3239,6 @@ public:
   inline float getLatAccelFactor() const;
 
   inline float getLatAccelOffset() const;
-
-  inline float getKd() const;
 
 private:
   ::capnp::_::StructReader _reader;
@@ -3178,14 +3268,14 @@ public:
   inline ::kj::StringTree toString() const { return asReader().toString(); }
 #endif  // !CAPNP_LITE
 
-  inline bool getUseSteeringAngle();
-  inline void setUseSteeringAngle(bool value);
+  inline bool getUseSteeringAngleDEPRECATED();
+  inline void setUseSteeringAngleDEPRECATED(bool value);
 
-  inline float getKp();
-  inline void setKp(float value);
+  inline float getKpDEPRECATED();
+  inline void setKpDEPRECATED(float value);
 
-  inline float getKi();
-  inline void setKi(float value);
+  inline float getKiDEPRECATED();
+  inline void setKiDEPRECATED(float value);
 
   inline float getFriction();
   inline void setFriction(float value);
@@ -3201,9 +3291,6 @@ public:
 
   inline float getLatAccelOffset();
   inline void setLatAccelOffset(float value);
-
-  inline float getKd();
-  inline void setKd(float value);
 
 private:
   ::capnp::_::StructBuilder _builder;
@@ -3248,11 +3335,11 @@ public:
   }
 #endif  // !CAPNP_LITE
 
-  inline bool hasKpBP() const;
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader getKpBP() const;
+  inline bool hasKpBPDEPRECATED() const;
+  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader getKpBPDEPRECATED() const;
 
-  inline bool hasKpV() const;
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader getKpV() const;
+  inline bool hasKpVDEPRECATED() const;
+  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader getKpVDEPRECATED() const;
 
   inline bool hasKiBP() const;
   inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader getKiBP() const;
@@ -3260,11 +3347,11 @@ public:
   inline bool hasKiV() const;
   inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader getKiV() const;
 
-  inline bool hasDeadzoneBP() const;
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader getDeadzoneBP() const;
+  inline bool hasDeadzoneBPDEPRECATED() const;
+  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader getDeadzoneBPDEPRECATED() const;
 
-  inline bool hasDeadzoneV() const;
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader getDeadzoneV() const;
+  inline bool hasDeadzoneVDEPRECATED() const;
+  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader getDeadzoneVDEPRECATED() const;
 
   inline float getKfDEPRECATED() const;
 
@@ -3296,21 +3383,21 @@ public:
   inline ::kj::StringTree toString() const { return asReader().toString(); }
 #endif  // !CAPNP_LITE
 
-  inline bool hasKpBP();
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder getKpBP();
-  inline void setKpBP( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value);
-  inline void setKpBP(::kj::ArrayPtr<const float> value);
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder initKpBP(unsigned int size);
-  inline void adoptKpBP(::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value);
-  inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> disownKpBP();
+  inline bool hasKpBPDEPRECATED();
+  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder getKpBPDEPRECATED();
+  inline void setKpBPDEPRECATED( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value);
+  inline void setKpBPDEPRECATED(::kj::ArrayPtr<const float> value);
+  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder initKpBPDEPRECATED(unsigned int size);
+  inline void adoptKpBPDEPRECATED(::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value);
+  inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> disownKpBPDEPRECATED();
 
-  inline bool hasKpV();
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder getKpV();
-  inline void setKpV( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value);
-  inline void setKpV(::kj::ArrayPtr<const float> value);
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder initKpV(unsigned int size);
-  inline void adoptKpV(::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value);
-  inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> disownKpV();
+  inline bool hasKpVDEPRECATED();
+  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder getKpVDEPRECATED();
+  inline void setKpVDEPRECATED( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value);
+  inline void setKpVDEPRECATED(::kj::ArrayPtr<const float> value);
+  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder initKpVDEPRECATED(unsigned int size);
+  inline void adoptKpVDEPRECATED(::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value);
+  inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> disownKpVDEPRECATED();
 
   inline bool hasKiBP();
   inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder getKiBP();
@@ -3328,21 +3415,21 @@ public:
   inline void adoptKiV(::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value);
   inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> disownKiV();
 
-  inline bool hasDeadzoneBP();
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder getDeadzoneBP();
-  inline void setDeadzoneBP( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value);
-  inline void setDeadzoneBP(::kj::ArrayPtr<const float> value);
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder initDeadzoneBP(unsigned int size);
-  inline void adoptDeadzoneBP(::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value);
-  inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> disownDeadzoneBP();
+  inline bool hasDeadzoneBPDEPRECATED();
+  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder getDeadzoneBPDEPRECATED();
+  inline void setDeadzoneBPDEPRECATED( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value);
+  inline void setDeadzoneBPDEPRECATED(::kj::ArrayPtr<const float> value);
+  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder initDeadzoneBPDEPRECATED(unsigned int size);
+  inline void adoptDeadzoneBPDEPRECATED(::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value);
+  inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> disownDeadzoneBPDEPRECATED();
 
-  inline bool hasDeadzoneV();
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder getDeadzoneV();
-  inline void setDeadzoneV( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value);
-  inline void setDeadzoneV(::kj::ArrayPtr<const float> value);
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder initDeadzoneV(unsigned int size);
-  inline void adoptDeadzoneV(::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value);
-  inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> disownDeadzoneV();
+  inline bool hasDeadzoneVDEPRECATED();
+  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder getDeadzoneVDEPRECATED();
+  inline void setDeadzoneVDEPRECATED( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value);
+  inline void setDeadzoneVDEPRECATED(::kj::ArrayPtr<const float> value);
+  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder initDeadzoneVDEPRECATED(unsigned int size);
+  inline void adoptDeadzoneVDEPRECATED(::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value);
+  inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> disownDeadzoneVDEPRECATED();
 
   inline float getKfDEPRECATED();
   inline void setKfDEPRECATED(float value);
@@ -4959,6 +5046,160 @@ inline void CarState::Builder::setCumLagMs(float value) {
       ::capnp::bounded<17>() * ::capnp::ELEMENTS, value);
 }
 
+inline bool CarState::Reader::getEspActive() const {
+  return _reader.getDataField<bool>(
+      ::capnp::bounded<364>() * ::capnp::ELEMENTS);
+}
+
+inline bool CarState::Builder::getEspActive() {
+  return _builder.getDataField<bool>(
+      ::capnp::bounded<364>() * ::capnp::ELEMENTS);
+}
+inline void CarState::Builder::setEspActive(bool value) {
+  _builder.setDataField<bool>(
+      ::capnp::bounded<364>() * ::capnp::ELEMENTS, value);
+}
+
+inline bool CarState::Reader::getVehicleSensorsInvalid() const {
+  return _reader.getDataField<bool>(
+      ::capnp::bounded<365>() * ::capnp::ELEMENTS);
+}
+
+inline bool CarState::Builder::getVehicleSensorsInvalid() {
+  return _builder.getDataField<bool>(
+      ::capnp::bounded<365>() * ::capnp::ELEMENTS);
+}
+inline void CarState::Builder::setVehicleSensorsInvalid(bool value) {
+  _builder.setDataField<bool>(
+      ::capnp::bounded<365>() * ::capnp::ELEMENTS, value);
+}
+
+inline float CarState::Reader::getReserved53() const {
+  return _reader.getDataField<float>(
+      ::capnp::bounded<18>() * ::capnp::ELEMENTS);
+}
+
+inline float CarState::Builder::getReserved53() {
+  return _builder.getDataField<float>(
+      ::capnp::bounded<18>() * ::capnp::ELEMENTS);
+}
+inline void CarState::Builder::setReserved53(float value) {
+  _builder.setDataField<float>(
+      ::capnp::bounded<18>() * ::capnp::ELEMENTS, value);
+}
+
+inline float CarState::Reader::getReserved54() const {
+  return _reader.getDataField<float>(
+      ::capnp::bounded<19>() * ::capnp::ELEMENTS);
+}
+
+inline float CarState::Builder::getReserved54() {
+  return _builder.getDataField<float>(
+      ::capnp::bounded<19>() * ::capnp::ELEMENTS);
+}
+inline void CarState::Builder::setReserved54(float value) {
+  _builder.setDataField<float>(
+      ::capnp::bounded<19>() * ::capnp::ELEMENTS, value);
+}
+
+inline bool CarState::Reader::getInvalidLkasSetting() const {
+  return _reader.getDataField<bool>(
+      ::capnp::bounded<366>() * ::capnp::ELEMENTS);
+}
+
+inline bool CarState::Builder::getInvalidLkasSetting() {
+  return _builder.getDataField<bool>(
+      ::capnp::bounded<366>() * ::capnp::ELEMENTS);
+}
+inline void CarState::Builder::setInvalidLkasSetting(bool value) {
+  _builder.setDataField<bool>(
+      ::capnp::bounded<366>() * ::capnp::ELEMENTS, value);
+}
+
+inline bool CarState::Reader::getReserved56() const {
+  return _reader.getDataField<bool>(
+      ::capnp::bounded<367>() * ::capnp::ELEMENTS);
+}
+
+inline bool CarState::Builder::getReserved56() {
+  return _builder.getDataField<bool>(
+      ::capnp::bounded<367>() * ::capnp::ELEMENTS);
+}
+inline void CarState::Builder::setReserved56(bool value) {
+  _builder.setDataField<bool>(
+      ::capnp::bounded<367>() * ::capnp::ELEMENTS, value);
+}
+
+inline bool CarState::Reader::getReserved57() const {
+  return _reader.getDataField<bool>(
+      ::capnp::bounded<368>() * ::capnp::ELEMENTS);
+}
+
+inline bool CarState::Builder::getReserved57() {
+  return _builder.getDataField<bool>(
+      ::capnp::bounded<368>() * ::capnp::ELEMENTS);
+}
+inline void CarState::Builder::setReserved57(bool value) {
+  _builder.setDataField<bool>(
+      ::capnp::bounded<368>() * ::capnp::ELEMENTS, value);
+}
+
+inline bool CarState::Reader::getSteeringDisengage() const {
+  return _reader.getDataField<bool>(
+      ::capnp::bounded<369>() * ::capnp::ELEMENTS);
+}
+
+inline bool CarState::Builder::getSteeringDisengage() {
+  return _builder.getDataField<bool>(
+      ::capnp::bounded<369>() * ::capnp::ELEMENTS);
+}
+inline void CarState::Builder::setSteeringDisengage(bool value) {
+  _builder.setDataField<bool>(
+      ::capnp::bounded<369>() * ::capnp::ELEMENTS, value);
+}
+
+inline bool CarState::Reader::getStockLkas() const {
+  return _reader.getDataField<bool>(
+      ::capnp::bounded<370>() * ::capnp::ELEMENTS);
+}
+
+inline bool CarState::Builder::getStockLkas() {
+  return _builder.getDataField<bool>(
+      ::capnp::bounded<370>() * ::capnp::ELEMENTS);
+}
+inline void CarState::Builder::setStockLkas(bool value) {
+  _builder.setDataField<bool>(
+      ::capnp::bounded<370>() * ::capnp::ELEMENTS, value);
+}
+
+inline bool CarState::Reader::getReserved60() const {
+  return _reader.getDataField<bool>(
+      ::capnp::bounded<371>() * ::capnp::ELEMENTS);
+}
+
+inline bool CarState::Builder::getReserved60() {
+  return _builder.getDataField<bool>(
+      ::capnp::bounded<371>() * ::capnp::ELEMENTS);
+}
+inline void CarState::Builder::setReserved60(bool value) {
+  _builder.setDataField<bool>(
+      ::capnp::bounded<371>() * ::capnp::ELEMENTS, value);
+}
+
+inline bool CarState::Reader::getCarNotReady() const {
+  return _reader.getDataField<bool>(
+      ::capnp::bounded<372>() * ::capnp::ELEMENTS);
+}
+
+inline bool CarState::Builder::getCarNotReady() {
+  return _builder.getDataField<bool>(
+      ::capnp::bounded<372>() * ::capnp::ELEMENTS);
+}
+inline void CarState::Builder::setCarNotReady(bool value) {
+  _builder.setDataField<bool>(
+      ::capnp::bounded<372>() * ::capnp::ELEMENTS, value);
+}
+
 inline float CarState::WheelSpeeds::Reader::getFl() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
@@ -5735,6 +5976,34 @@ inline void CarControl::Builder::setRightBlinker(bool value) {
       ::capnp::bounded<5>() * ::capnp::ELEMENTS, value);
 }
 
+inline float CarControl::Reader::getCurrentCurvature() const {
+  return _reader.getDataField<float>(
+      ::capnp::bounded<6>() * ::capnp::ELEMENTS);
+}
+
+inline float CarControl::Builder::getCurrentCurvature() {
+  return _builder.getDataField<float>(
+      ::capnp::bounded<6>() * ::capnp::ELEMENTS);
+}
+inline void CarControl::Builder::setCurrentCurvature(float value) {
+  _builder.setDataField<float>(
+      ::capnp::bounded<6>() * ::capnp::ELEMENTS, value);
+}
+
+inline bool CarControl::Reader::getDriverMonitoringEscalation() const {
+  return _reader.getDataField<bool>(
+      ::capnp::bounded<6>() * ::capnp::ELEMENTS);
+}
+
+inline bool CarControl::Builder::getDriverMonitoringEscalation() {
+  return _builder.getDataField<bool>(
+      ::capnp::bounded<6>() * ::capnp::ELEMENTS);
+}
+inline void CarControl::Builder::setDriverMonitoringEscalation(bool value) {
+  _builder.setDataField<bool>(
+      ::capnp::bounded<6>() * ::capnp::ELEMENTS, value);
+}
+
 inline float CarControl::Actuators::Reader::getGas() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
@@ -6192,16 +6461,16 @@ inline ::capnp::Orphan< ::capnp::Text> CarParams::Builder::disownCarFingerprint(
       ::capnp::bounded<1>() * ::capnp::POINTERS));
 }
 
-inline bool CarParams::Reader::getEnableGasInterceptor() const {
+inline bool CarParams::Reader::getEnableGasInterceptorDEPRECATED() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
 
-inline bool CarParams::Builder::getEnableGasInterceptor() {
+inline bool CarParams::Builder::getEnableGasInterceptorDEPRECATED() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
-inline void CarParams::Builder::setEnableGasInterceptor(bool value) {
+inline void CarParams::Builder::setEnableGasInterceptorDEPRECATED(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
 }
@@ -6727,16 +6996,16 @@ inline void CarParams::Builder::setSteerLimitAlert(bool value) {
       ::capnp::bounded<5>() * ::capnp::ELEMENTS, value);
 }
 
-inline float CarParams::Reader::getVEgoStopping() const {
+inline float CarParams::Reader::getVEgoStoppingDEPRECATED() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<12>() * ::capnp::ELEMENTS);
 }
 
-inline float CarParams::Builder::getVEgoStopping() {
+inline float CarParams::Builder::getVEgoStoppingDEPRECATED() {
   return _builder.getDataField<float>(
       ::capnp::bounded<12>() * ::capnp::ELEMENTS);
 }
-inline void CarParams::Builder::setVEgoStopping(float value) {
+inline void CarParams::Builder::setVEgoStoppingDEPRECATED(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<12>() * ::capnp::ELEMENTS, value);
 }
@@ -6755,30 +7024,30 @@ inline void CarParams::Builder::setDirectAccelControlDEPRECATED(bool value) {
       ::capnp::bounded<6>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool CarParams::Reader::getStoppingControl() const {
+inline bool CarParams::Reader::getStoppingControlDEPRECATED() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<7>() * ::capnp::ELEMENTS);
 }
 
-inline bool CarParams::Builder::getStoppingControl() {
+inline bool CarParams::Builder::getStoppingControlDEPRECATED() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<7>() * ::capnp::ELEMENTS);
 }
-inline void CarParams::Builder::setStoppingControl(bool value) {
+inline void CarParams::Builder::setStoppingControlDEPRECATED(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<7>() * ::capnp::ELEMENTS, value);
 }
 
-inline float CarParams::Reader::getStartAccel() const {
+inline float CarParams::Reader::getStartAccelDEPRECATED() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<13>() * ::capnp::ELEMENTS);
 }
 
-inline float CarParams::Builder::getStartAccel() {
+inline float CarParams::Builder::getStartAccelDEPRECATED() {
   return _builder.getDataField<float>(
       ::capnp::bounded<13>() * ::capnp::ELEMENTS);
 }
-inline void CarParams::Builder::setStartAccel(float value) {
+inline void CarParams::Builder::setStartAccelDEPRECATED(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<13>() * ::capnp::ELEMENTS, value);
 }
@@ -7100,16 +7369,16 @@ inline void CarParams::Builder::setMinSpeedCanDEPRECATED(float value) {
       ::capnp::bounded<21>() * ::capnp::ELEMENTS, value);
 }
 
-inline float CarParams::Reader::getStoppingDecelRate() const {
+inline float CarParams::Reader::getStoppingDecelRateDEPRECATED() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<22>() * ::capnp::ELEMENTS);
 }
 
-inline float CarParams::Builder::getStoppingDecelRate() {
+inline float CarParams::Builder::getStoppingDecelRateDEPRECATED() {
   return _builder.getDataField<float>(
       ::capnp::bounded<22>() * ::capnp::ELEMENTS);
 }
-inline void CarParams::Builder::setStoppingDecelRate(float value) {
+inline void CarParams::Builder::setStoppingDecelRateDEPRECATED(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<22>() * ::capnp::ELEMENTS, value);
 }
@@ -7198,16 +7467,16 @@ inline void CarParams::Builder::setLongitudinalActuatorDelay(float value) {
       ::capnp::bounded<25>() * ::capnp::ELEMENTS, value);
 }
 
-inline float CarParams::Reader::getVEgoStarting() const {
+inline float CarParams::Reader::getVEgoStartingDEPRECATED() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<26>() * ::capnp::ELEMENTS);
 }
 
-inline float CarParams::Builder::getVEgoStarting() {
+inline float CarParams::Builder::getVEgoStartingDEPRECATED() {
   return _builder.getDataField<float>(
       ::capnp::bounded<26>() * ::capnp::ELEMENTS);
 }
-inline void CarParams::Builder::setVEgoStarting(float value) {
+inline void CarParams::Builder::setVEgoStartingDEPRECATED(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<26>() * ::capnp::ELEMENTS, value);
 }
@@ -7226,16 +7495,16 @@ inline void CarParams::Builder::setStopAccel(float value) {
       ::capnp::bounded<27>() * ::capnp::ELEMENTS, value);
 }
 
-inline float CarParams::Reader::getLongitudinalActuatorDelayLowerBoundDEPRECATEDDEPRECATED() const {
+inline float CarParams::Reader::getLongitudinalActuatorDelayLowerBoundDEPRECATED() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<28>() * ::capnp::ELEMENTS);
 }
 
-inline float CarParams::Builder::getLongitudinalActuatorDelayLowerBoundDEPRECATEDDEPRECATED() {
+inline float CarParams::Builder::getLongitudinalActuatorDelayLowerBoundDEPRECATED() {
   return _builder.getDataField<float>(
       ::capnp::bounded<28>() * ::capnp::ELEMENTS);
 }
-inline void CarParams::Builder::setLongitudinalActuatorDelayLowerBoundDEPRECATEDDEPRECATED(float value) {
+inline void CarParams::Builder::setLongitudinalActuatorDelayLowerBoundDEPRECATED(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<28>() * ::capnp::ELEMENTS, value);
 }
@@ -7358,16 +7627,16 @@ inline void CarParams::Builder::setAutoResumeSng(bool value) {
       ::capnp::bounded<993>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool CarParams::Reader::getStartingState() const {
+inline bool CarParams::Reader::getStartingStateDEPRECATED() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<994>() * ::capnp::ELEMENTS);
 }
 
-inline bool CarParams::Builder::getStartingState() {
+inline bool CarParams::Builder::getStartingStateDEPRECATED() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<994>() * ::capnp::ELEMENTS);
 }
-inline void CarParams::Builder::setStartingState(bool value) {
+inline void CarParams::Builder::setStartingStateDEPRECATED(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<994>() * ::capnp::ELEMENTS, value);
 }
@@ -7414,6 +7683,20 @@ inline void CarParams::Builder::setPassive(bool value) {
       ::capnp::bounded<996>() * ::capnp::ELEMENTS, value);
 }
 
+inline float CarParams::Reader::getReserved74() const {
+  return _reader.getDataField<float>(
+      ::capnp::bounded<34>() * ::capnp::ELEMENTS);
+}
+
+inline float CarParams::Builder::getReserved74() {
+  return _builder.getDataField<float>(
+      ::capnp::bounded<34>() * ::capnp::ELEMENTS);
+}
+inline void CarParams::Builder::setReserved74(float value) {
+  _builder.setDataField<float>(
+      ::capnp::bounded<34>() * ::capnp::ELEMENTS, value);
+}
+
 inline bool CarParams::Reader::getSecOcRequired() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<997>() * ::capnp::ELEMENTS);
@@ -7440,6 +7723,20 @@ inline bool CarParams::Builder::getSecOcKeyAvailable() {
 inline void CarParams::Builder::setSecOcKeyAvailable(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<998>() * ::capnp::ELEMENTS, value);
+}
+
+inline bool CarParams::Reader::getSteerAtStandstill() const {
+  return _reader.getDataField<bool>(
+      ::capnp::bounded<999>() * ::capnp::ELEMENTS);
+}
+
+inline bool CarParams::Builder::getSteerAtStandstill() {
+  return _builder.getDataField<bool>(
+      ::capnp::bounded<999>() * ::capnp::ELEMENTS);
+}
+inline void CarParams::Builder::setSteerAtStandstill(bool value) {
+  _builder.setDataField<bool>(
+      ::capnp::bounded<999>() * ::capnp::ELEMENTS, value);
 }
 
 inline  ::cereal::CarParams::SafetyModel CarParams::SafetyConfig::Reader::getSafetyModel() const {
@@ -7740,44 +8037,44 @@ inline void CarParams::LateralPIDTuning::Builder::setKf(float value) {
       ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
 }
 
-inline bool CarParams::LateralTorqueTuning::Reader::getUseSteeringAngle() const {
+inline bool CarParams::LateralTorqueTuning::Reader::getUseSteeringAngleDEPRECATED() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
 
-inline bool CarParams::LateralTorqueTuning::Builder::getUseSteeringAngle() {
+inline bool CarParams::LateralTorqueTuning::Builder::getUseSteeringAngleDEPRECATED() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
-inline void CarParams::LateralTorqueTuning::Builder::setUseSteeringAngle(bool value) {
+inline void CarParams::LateralTorqueTuning::Builder::setUseSteeringAngleDEPRECATED(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
 }
 
-inline float CarParams::LateralTorqueTuning::Reader::getKp() const {
+inline float CarParams::LateralTorqueTuning::Reader::getKpDEPRECATED() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
 
-inline float CarParams::LateralTorqueTuning::Builder::getKp() {
+inline float CarParams::LateralTorqueTuning::Builder::getKpDEPRECATED() {
   return _builder.getDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS);
 }
-inline void CarParams::LateralTorqueTuning::Builder::setKp(float value) {
+inline void CarParams::LateralTorqueTuning::Builder::setKpDEPRECATED(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
 }
 
-inline float CarParams::LateralTorqueTuning::Reader::getKi() const {
+inline float CarParams::LateralTorqueTuning::Reader::getKiDEPRECATED() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<2>() * ::capnp::ELEMENTS);
 }
 
-inline float CarParams::LateralTorqueTuning::Builder::getKi() {
+inline float CarParams::LateralTorqueTuning::Builder::getKiDEPRECATED() {
   return _builder.getDataField<float>(
       ::capnp::bounded<2>() * ::capnp::ELEMENTS);
 }
-inline void CarParams::LateralTorqueTuning::Builder::setKi(float value) {
+inline void CarParams::LateralTorqueTuning::Builder::setKiDEPRECATED(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<2>() * ::capnp::ELEMENTS, value);
 }
@@ -7852,92 +8149,78 @@ inline void CarParams::LateralTorqueTuning::Builder::setLatAccelOffset(float val
       ::capnp::bounded<7>() * ::capnp::ELEMENTS, value);
 }
 
-inline float CarParams::LateralTorqueTuning::Reader::getKd() const {
-  return _reader.getDataField<float>(
-      ::capnp::bounded<8>() * ::capnp::ELEMENTS);
-}
-
-inline float CarParams::LateralTorqueTuning::Builder::getKd() {
-  return _builder.getDataField<float>(
-      ::capnp::bounded<8>() * ::capnp::ELEMENTS);
-}
-inline void CarParams::LateralTorqueTuning::Builder::setKd(float value) {
-  _builder.setDataField<float>(
-      ::capnp::bounded<8>() * ::capnp::ELEMENTS, value);
-}
-
-inline bool CarParams::LongitudinalPIDTuning::Reader::hasKpBP() const {
+inline bool CarParams::LongitudinalPIDTuning::Reader::hasKpBPDEPRECATED() const {
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool CarParams::LongitudinalPIDTuning::Builder::hasKpBP() {
+inline bool CarParams::LongitudinalPIDTuning::Builder::hasKpBPDEPRECATED() {
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader CarParams::LongitudinalPIDTuning::Reader::getKpBP() const {
+inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader CarParams::LongitudinalPIDTuning::Reader::getKpBPDEPRECATED() const {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::getKpBP() {
+inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::getKpBPDEPRECATED() {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void CarParams::LongitudinalPIDTuning::Builder::setKpBP( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value) {
+inline void CarParams::LongitudinalPIDTuning::Builder::setKpBPDEPRECATED( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value) {
   ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline void CarParams::LongitudinalPIDTuning::Builder::setKpBP(::kj::ArrayPtr<const float> value) {
+inline void CarParams::LongitudinalPIDTuning::Builder::setKpBPDEPRECATED(::kj::ArrayPtr<const float> value) {
   ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::initKpBP(unsigned int size) {
+inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::initKpBPDEPRECATED(unsigned int size) {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), size);
 }
-inline void CarParams::LongitudinalPIDTuning::Builder::adoptKpBP(
+inline void CarParams::LongitudinalPIDTuning::Builder::adoptKpBPDEPRECATED(
     ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value) {
   ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> CarParams::LongitudinalPIDTuning::Builder::disownKpBP() {
+inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> CarParams::LongitudinalPIDTuning::Builder::disownKpBPDEPRECATED() {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool CarParams::LongitudinalPIDTuning::Reader::hasKpV() const {
+inline bool CarParams::LongitudinalPIDTuning::Reader::hasKpVDEPRECATED() const {
   return !_reader.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
 }
-inline bool CarParams::LongitudinalPIDTuning::Builder::hasKpV() {
+inline bool CarParams::LongitudinalPIDTuning::Builder::hasKpVDEPRECATED() {
   return !_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
 }
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader CarParams::LongitudinalPIDTuning::Reader::getKpV() const {
+inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader CarParams::LongitudinalPIDTuning::Reader::getKpVDEPRECATED() const {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_reader.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS));
 }
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::getKpV() {
+inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::getKpVDEPRECATED() {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS));
 }
-inline void CarParams::LongitudinalPIDTuning::Builder::setKpV( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value) {
+inline void CarParams::LongitudinalPIDTuning::Builder::setKpVDEPRECATED( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value) {
   ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS), value);
 }
-inline void CarParams::LongitudinalPIDTuning::Builder::setKpV(::kj::ArrayPtr<const float> value) {
+inline void CarParams::LongitudinalPIDTuning::Builder::setKpVDEPRECATED(::kj::ArrayPtr<const float> value) {
   ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS), value);
 }
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::initKpV(unsigned int size) {
+inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::initKpVDEPRECATED(unsigned int size) {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::init(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS), size);
 }
-inline void CarParams::LongitudinalPIDTuning::Builder::adoptKpV(
+inline void CarParams::LongitudinalPIDTuning::Builder::adoptKpVDEPRECATED(
     ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value) {
   ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::adopt(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> CarParams::LongitudinalPIDTuning::Builder::disownKpV() {
+inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> CarParams::LongitudinalPIDTuning::Builder::disownKpVDEPRECATED() {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::disown(_builder.getPointerField(
       ::capnp::bounded<1>() * ::capnp::POINTERS));
 }
@@ -8018,78 +8301,78 @@ inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> CarPara
       ::capnp::bounded<3>() * ::capnp::POINTERS));
 }
 
-inline bool CarParams::LongitudinalPIDTuning::Reader::hasDeadzoneBP() const {
+inline bool CarParams::LongitudinalPIDTuning::Reader::hasDeadzoneBPDEPRECATED() const {
   return !_reader.getPointerField(
       ::capnp::bounded<4>() * ::capnp::POINTERS).isNull();
 }
-inline bool CarParams::LongitudinalPIDTuning::Builder::hasDeadzoneBP() {
+inline bool CarParams::LongitudinalPIDTuning::Builder::hasDeadzoneBPDEPRECATED() {
   return !_builder.getPointerField(
       ::capnp::bounded<4>() * ::capnp::POINTERS).isNull();
 }
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader CarParams::LongitudinalPIDTuning::Reader::getDeadzoneBP() const {
+inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader CarParams::LongitudinalPIDTuning::Reader::getDeadzoneBPDEPRECATED() const {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_reader.getPointerField(
       ::capnp::bounded<4>() * ::capnp::POINTERS));
 }
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::getDeadzoneBP() {
+inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::getDeadzoneBPDEPRECATED() {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_builder.getPointerField(
       ::capnp::bounded<4>() * ::capnp::POINTERS));
 }
-inline void CarParams::LongitudinalPIDTuning::Builder::setDeadzoneBP( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value) {
+inline void CarParams::LongitudinalPIDTuning::Builder::setDeadzoneBPDEPRECATED( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value) {
   ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
       ::capnp::bounded<4>() * ::capnp::POINTERS), value);
 }
-inline void CarParams::LongitudinalPIDTuning::Builder::setDeadzoneBP(::kj::ArrayPtr<const float> value) {
+inline void CarParams::LongitudinalPIDTuning::Builder::setDeadzoneBPDEPRECATED(::kj::ArrayPtr<const float> value) {
   ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
       ::capnp::bounded<4>() * ::capnp::POINTERS), value);
 }
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::initDeadzoneBP(unsigned int size) {
+inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::initDeadzoneBPDEPRECATED(unsigned int size) {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::init(_builder.getPointerField(
       ::capnp::bounded<4>() * ::capnp::POINTERS), size);
 }
-inline void CarParams::LongitudinalPIDTuning::Builder::adoptDeadzoneBP(
+inline void CarParams::LongitudinalPIDTuning::Builder::adoptDeadzoneBPDEPRECATED(
     ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value) {
   ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::adopt(_builder.getPointerField(
       ::capnp::bounded<4>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> CarParams::LongitudinalPIDTuning::Builder::disownDeadzoneBP() {
+inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> CarParams::LongitudinalPIDTuning::Builder::disownDeadzoneBPDEPRECATED() {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::disown(_builder.getPointerField(
       ::capnp::bounded<4>() * ::capnp::POINTERS));
 }
 
-inline bool CarParams::LongitudinalPIDTuning::Reader::hasDeadzoneV() const {
+inline bool CarParams::LongitudinalPIDTuning::Reader::hasDeadzoneVDEPRECATED() const {
   return !_reader.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS).isNull();
 }
-inline bool CarParams::LongitudinalPIDTuning::Builder::hasDeadzoneV() {
+inline bool CarParams::LongitudinalPIDTuning::Builder::hasDeadzoneVDEPRECATED() {
   return !_builder.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS).isNull();
 }
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader CarParams::LongitudinalPIDTuning::Reader::getDeadzoneV() const {
+inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader CarParams::LongitudinalPIDTuning::Reader::getDeadzoneVDEPRECATED() const {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_reader.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS));
 }
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::getDeadzoneV() {
+inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::getDeadzoneVDEPRECATED() {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_builder.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS));
 }
-inline void CarParams::LongitudinalPIDTuning::Builder::setDeadzoneV( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value) {
+inline void CarParams::LongitudinalPIDTuning::Builder::setDeadzoneVDEPRECATED( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value) {
   ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS), value);
 }
-inline void CarParams::LongitudinalPIDTuning::Builder::setDeadzoneV(::kj::ArrayPtr<const float> value) {
+inline void CarParams::LongitudinalPIDTuning::Builder::setDeadzoneVDEPRECATED(::kj::ArrayPtr<const float> value) {
   ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS), value);
 }
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::initDeadzoneV(unsigned int size) {
+inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder CarParams::LongitudinalPIDTuning::Builder::initDeadzoneVDEPRECATED(unsigned int size) {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::init(_builder.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS), size);
 }
-inline void CarParams::LongitudinalPIDTuning::Builder::adoptDeadzoneV(
+inline void CarParams::LongitudinalPIDTuning::Builder::adoptDeadzoneVDEPRECATED(
     ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value) {
   ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::adopt(_builder.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> CarParams::LongitudinalPIDTuning::Builder::disownDeadzoneV() {
+inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> CarParams::LongitudinalPIDTuning::Builder::disownDeadzoneVDEPRECATED() {
   return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::disown(_builder.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS));
 }

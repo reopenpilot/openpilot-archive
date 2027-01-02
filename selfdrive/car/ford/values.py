@@ -7,7 +7,7 @@ import panda.python.uds as uds
 from cereal import car
 from openpilot.selfdrive.car import AngleRateLimit, CarSpecs, dbc_dict, DbcDict, PlatformConfig, Platforms
 from openpilot.selfdrive.car.docs_definitions import CarFootnote, CarHarness, CarDocs, CarParts, Column, \
-                                                     Device
+                                                     CommonFootnote, Device
 from openpilot.selfdrive.car.fw_query_definitions import FwQueryConfig, LiveFwVersions, OfflineFwVersions, Request, StdQueries, p16
 
 Ecu = car.CarParams.Ecu
@@ -44,9 +44,10 @@ class CarControllerParams:
 class FordFlags(IntFlag):
   # Static flags
   CANFD = 1
+  TRON = 8  # SecOC, messages grow to 16 bytes to fit a signature
 
   # FrogPilot variables
-  ALT_STEER_ANGLE = 2
+  RETROFIT = 4  # a later Ford's steering module, camera, and radar
 
 
 class RADAR:
@@ -75,6 +76,9 @@ class FordCarDocs(CarDocs):
     else:
       self.car_parts = CarParts([Device.threex, harness])
 
+    if CP.flags & FordFlags.CANFD:
+      self.footnotes.append(CommonFootnote.CANFD)
+
 
 @dataclass
 class FordPlatformConfig(PlatformConfig):
@@ -99,43 +103,62 @@ class FordCANFDPlatformConfig(FordPlatformConfig):
     self.flags |= FordFlags.CANFD
 
 
+@dataclass
+class FordF150LightningPlatform(FordCANFDPlatformConfig):
+  def init(self):
+    super().init()
+
+    # Don't show in docs until this issue is resolved. See https://github.com/commaai/openpilot/issues/30302
+    self.car_docs = []
+
+
 class CAR(Platforms):
   FORD_BRONCO_SPORT_MK1 = FordPlatformConfig(
-    [FordCarDocs("Ford Bronco Sport 2021-23")],
+    [FordCarDocs("Ford Bronco Sport 2021-24")],
     CarSpecs(mass=1625, wheelbase=2.67, steerRatio=17.7),
   )
-
-  # FrogPilot variables
-  FORD_EDGE_MK2 = FordPlatformConfig(
-    [FordCarDocs("Ford Fusion Retrofitted 2013-19")],
-    CarSpecs(mass=1691, wheelbase=2.85, steerRatio=15.3),
-    flags=FordFlags.ALT_STEER_ANGLE,
-  )
-
   FORD_ESCAPE_MK4 = FordPlatformConfig(
     [
       FordCarDocs("Ford Escape 2020-22", hybrid=True, plug_in_hybrid=True),
-      FordCarDocs("Ford Kuga 2020-22", "Adaptive Cruise Control with Lane Centering", hybrid=True, plug_in_hybrid=True),
+      FordCarDocs("Ford Kuga 2020-23", "Adaptive Cruise Control with Lane Centering", hybrid=True, plug_in_hybrid=True),
+    ],
+    CarSpecs(mass=1750, wheelbase=2.71, steerRatio=16.7),
+  )
+  FORD_ESCAPE_MK4_5 = FordCANFDPlatformConfig(
+    [
+      FordCarDocs("Ford Escape 2023-24", hybrid=True, plug_in_hybrid=True),
+      FordCarDocs("Ford Kuga Hybrid 2024", "All"),
+      FordCarDocs("Ford Kuga Plug-in Hybrid 2024", "All"),
     ],
     CarSpecs(mass=1750, wheelbase=2.71, steerRatio=16.7),
   )
   FORD_EXPLORER_MK6 = FordPlatformConfig(
     [
-      FordCarDocs("Ford Explorer 2020-23", hybrid=True),  # Hybrid: Limited and Platinum only
-      FordCarDocs("Lincoln Aviator 2020-23", "Co-Pilot360 Plus", plug_in_hybrid=True),  # Hybrid: Grand Touring only
+      FordCarDocs("Ford Explorer 2020-24", hybrid=True),  # Hybrid: Limited and Platinum only
+      FordCarDocs("Lincoln Aviator 2020-24", "Co-Pilot360 Plus", plug_in_hybrid=True),  # Hybrid: Grand Touring only
     ],
     CarSpecs(mass=2050, wheelbase=3.025, steerRatio=16.8),
   )
+  FORD_EXPEDITION_MK4 = FordCANFDPlatformConfig(
+    [FordCarDocs("Ford Expedition 2022-24", "Co-Pilot360 Assist 2.0", hybrid=False)],
+    CarSpecs(mass=2493, wheelbase=3.11, steerRatio=19.6),
+  )
   FORD_F_150_MK14 = FordCANFDPlatformConfig(
-    [FordCarDocs("Ford F-150 2022-23", "Co-Pilot360 Active 2.0", hybrid=True)],
+    [FordCarDocs("Ford F-150 2021-23", "Co-Pilot360 Assist 2.0", hybrid=True)],
     CarSpecs(mass=2000, wheelbase=3.69, steerRatio=17.0),
   )
-  FORD_F_150_LIGHTNING_MK1 = FordCANFDPlatformConfig(
-    [FordCarDocs("Ford F-150 Lightning 2021-23", "Co-Pilot360 Active 2.0")],
+  FORD_F_150_MK14_5 = FordCANFDPlatformConfig(
+    [FordCarDocs("Ford F-150 2025-26", "Co-Pilot360 Assist 2.0")],
+    CarSpecs(mass=2260, wheelbase=3.69, steerRatio=17.0),
+    dbc_dict('ford_lincoln_base_pt_tron_generated', None),
+    flags=FordFlags.TRON,
+  )
+  FORD_F_150_LIGHTNING_MK1 = FordF150LightningPlatform(
+    [FordCarDocs("Ford F-150 Lightning 2022-23", "Co-Pilot360 Assist 2.0")],
     CarSpecs(mass=2948, wheelbase=3.70, steerRatio=16.9),
   )
   FORD_FOCUS_MK4 = FordPlatformConfig(
-    [FordCarDocs("Ford Focus 2018", "Adaptive Cruise Control with Lane Centering", footnotes=[Footnote.FOCUS], hybrid=True)],  # mHEV only
+    [FordCarDocs("Ford Focus 2018-22", "Adaptive Cruise Control with Lane Centering", footnotes=[Footnote.FOCUS], hybrid=True)],  # mHEV only
     CarSpecs(mass=1350, wheelbase=2.7, steerRatio=15.0),
   )
   FORD_MAVERICK_MK1 = FordPlatformConfig(
@@ -146,12 +169,24 @@ class CAR(Platforms):
     CarSpecs(mass=1650, wheelbase=3.076, steerRatio=17.0),
   )
   FORD_MUSTANG_MACH_E_MK1 = FordCANFDPlatformConfig(
-    [FordCarDocs("Ford Mustang Mach-E 2021-23", "Co-Pilot360 Active 2.0")],
-    CarSpecs(mass=2200, wheelbase=2.984, steerRatio=17.0),  # TODO: check steer ratio
+    [FordCarDocs("Ford Mustang Mach-E 2021-24", "All")],
+    CarSpecs(mass=2200, wheelbase=2.984, steerRatio=14.6),
   )
   FORD_RANGER_MK2 = FordCANFDPlatformConfig(
     [FordCarDocs("Ford Ranger 2024", "Adaptive Cruise Control with Lane Centering")],
     CarSpecs(mass=2000, wheelbase=3.27, steerRatio=17.0),
+  )
+  LINCOLN_NAVIGATOR_MK4 = FordCANFDPlatformConfig(
+    # One with older camera software answers just like a 2023 Expedition, and is taken for one
+    [FordCarDocs("Lincoln Navigator 2023", "Lincoln Co-Pilot360 2.0")],
+    CarSpecs(mass=2617, wheelbase=3.1115, steerRatio=19.6),
+  )
+
+  # FrogPilot variables
+  FORD_FUSION_MK2 = FordPlatformConfig(
+    [FordCarDocs("Ford Fusion 2013-19", "Retrofitted Lane Centering")],
+    CarSpecs(mass=1659, wheelbase=2.85, steerRatio=14.8),  # from Ford's specifications
+    flags=FordFlags.RETROFIT,
   )
 
 
@@ -277,6 +312,12 @@ FW_QUERY_CONFIG = FwQueryConfig(
       logging=True,
     ) for block_id, ecus in ASBUILT_BLOCKS],
   ],
+  non_essential_ecus={
+    # its brakes answer on the OBD bus alone, which isn't used to match. Listing them keeps a near match from passing without them
+    Ecu.abs: [CAR.FORD_F_150_MK14_5],
+    # an Expedition's or F-150 Lightning's steering computer often doesn't answer, and the Navigator has the Expedition's
+    Ecu.eps: [CAR.FORD_EXPEDITION_MK4, CAR.FORD_F_150_LIGHTNING_MK1, CAR.LINCOLN_NAVIGATOR_MK4],
+  },
   extra_ecus=[
     (Ecu.engine, 0x7e0, None),        # Powertrain Control Module
                                       # Note: We are unlikely to get a response from behind the gateway

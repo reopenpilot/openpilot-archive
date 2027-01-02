@@ -6,6 +6,7 @@ import json
 import heapq
 import signal
 import platform
+import numpy as np
 from collections import Counter, OrderedDict
 from dataclasses import dataclass, field
 from typing import Any
@@ -19,18 +20,17 @@ from cereal.services import SERVICE_LIST
 from msgq.visionipc import VisionIpcServer, get_endpoint_name as vipc_get_endpoint_name
 from openpilot.common.params import Params
 from openpilot.common.prefix import OpenpilotPrefix
-from openpilot.common.timeout import Timeout
+from openpilot.common.timeout import Timeout, TimeoutException
 from openpilot.common.realtime import DT_CTRL
 from panda.python import ALTERNATIVE_EXPERIENCE
 from openpilot.selfdrive.car.car_helpers import get_car, interfaces
+from openpilot.system.camerad.cameras.nv12_info import get_nv12_info
 from openpilot.system.manager.process_config import managed_processes
 from openpilot.selfdrive.test.process_replay.vision_meta import meta_from_camera_state, available_streams
 from openpilot.selfdrive.test.process_replay.migration import migrate_all
 from openpilot.selfdrive.test.process_replay.capture import ProcessOutputCapture
 from openpilot.tools.lib.logreader import LogIterable
 from openpilot.tools.lib.framereader import BaseFrameReader
-
-from openpilot.frogpilot.common.frogpilot_variables import get_frogpilot_toggles
 
 # Numpy gives different results based on CPU features after version 19
 NUMPY_TOLERANCE = 1e-7
@@ -66,6 +66,7 @@ class ReplayContext:
     self.pubs = cfg.pubs
     self.main_pub = cfg.main_pub
     self.main_pub_drained = cfg.main_pub_drained
+    self.timeout = cfg.timeout
     self.unlocked_pubs = cfg.unlocked_pubs
     assert(len(self.pubs) != 0 or self.main_pub is not None)
 
@@ -103,8 +104,14 @@ class ReplayContext:
   def all_recv_ready_events(self):
     return [man.recv_ready_event for man in self.events.values()]
 
+  def wait_for_one_event(self, events):
+    try:
+      return messaging.wait_for_one_event(events, self.timeout)
+    except RuntimeError as e:
+      raise TimeoutException(f"timed out testing process {repr(self.proc_name)}") from e
+
   def send_sync(self, pm, endpoint, dat):
-    self.events[endpoint].recv_called_event.wait()
+    self.wait_for_one_event([self.events[endpoint].recv_called_event])
     self.events[endpoint].recv_called_event.clear()
     pm.send(endpoint, dat)
     self.events[endpoint].recv_ready_event.set()
@@ -112,20 +119,20 @@ class ReplayContext:
   def unlock_sockets(self):
     expected_sets = len(self.events)
     while expected_sets > 0:
-      index = messaging.wait_for_one_event(self.all_recv_called_events)
+      index = self.wait_for_one_event(self.all_recv_called_events)
       self.all_recv_called_events[index].clear()
       self.all_recv_ready_events[index].set()
       expected_sets -= 1
 
   def wait_for_recv_called(self):
-    messaging.wait_for_one_event(self.all_recv_called_events)
+    self.wait_for_one_event(self.all_recv_called_events)
 
   def wait_for_next_recv(self, trigger_empty_recv):
-    index = messaging.wait_for_one_event(self.all_recv_called_events)
+    index = self.wait_for_one_event(self.all_recv_called_events)
     if self.main_pub is not None and self.main_pub_drained and trigger_empty_recv:
       self.all_recv_called_events[index].clear()
       self.all_recv_ready_events[index].set()
-      self.all_recv_called_events[index].wait()
+      self.wait_for_one_event([self.all_recv_called_events[index]])
 
 
 @dataclass
@@ -213,7 +220,9 @@ class ProcessContainer:
     for meta in streams_metas:
       if meta.camera_state in self.cfg.vision_pubs:
         frame_size = (frs[meta.camera_state].w, frs[meta.camera_state].h)
-        vipc_server.create_buffers(meta.stream, 2, False, *frame_size)
+        stride, y_height, uv_height, _ = get_nv12_info(frame_size[0], frame_size[1])
+        yuv_size = stride * (y_height + uv_height)
+        vipc_server.create_buffers_with_sizes(meta.stream, 2, False, frame_size[0], frame_size[1], yuv_size, stride, stride * y_height)
     vipc_server.start_listener()
 
     self.vipc_server = vipc_server
@@ -299,8 +308,16 @@ class ProcessContainer:
             camera_state = getattr(m, m.which())
             camera_meta = meta_from_camera_state(m.which())
             assert frs is not None
-            img = frs[m.which()].get(camera_state.frameId, pix_fmt="nv12")[0]
-            self.vipc_server.send(camera_meta.stream, img.flatten().tobytes(),
+            fr: Any = frs[m.which()]
+            img = fr.get(camera_state.frameId, pix_fmt="nv12")[0]
+
+            h, w = fr.h, fr.w
+            stride, y_height, uv_height, _ = get_nv12_info(w, h)
+            padded_img = np.zeros((y_height + uv_height, stride), dtype=np.uint8)
+            padded_img[:h, :w] = img[:h * w].reshape((-1, w))
+            padded_img[y_height:y_height + h // 2, :w] = img[h * w:].reshape((-1, w))
+
+            self.vipc_server.send(camera_meta.stream, padded_img.tobytes(),
                                   camera_state.frameId, camera_state.timestampSof, camera_state.timestampEof)
         self.msg_queue = []
 
@@ -357,7 +374,7 @@ def get_car_params_callback(rc, pm, msgs, fingerprint):
 
     for m in canmsgs[:300]:
       can.send(m.as_builder().to_bytes())
-    _, CP = get_car(can, sendcan, Params().get_bool("ExperimentalLongitudinalEnabled"), get_frogpilot_toggles())
+    _, CP = get_car(can, sendcan, Params().get_bool("ExperimentalLongitudinalEnabled"))
 
     if not params.get_bool("DisengageOnAccelerator"):
       CP.alternativeExperience |= ALTERNATIVE_EXPERIENCE.DISABLE_DISENGAGE_ON_GAS
@@ -472,9 +489,10 @@ CONFIGS = [
     proc_name="controlsd",
     pubs=[
       "carState", "deviceState", "pandaStates", "peripheralState", "liveCalibration", "driverMonitoringState",
-      "longitudinalPlan", "liveLocationKalman", "liveParameters", "radarState",
+      "longitudinalPlan", "liveLocationKalman", "liveDelay", "liveParameters", "radarState",
       "modelV2", "driverCameraState", "roadCameraState", "wideRoadCameraState", "managerState",
-      "testJoystick", "liveTorqueParameters", "accelerometer", "gyroscope", "carOutput"
+      "testJoystick", "liveTorqueParameters", "accelerometer", "gyroscope", "carOutput", "frogpilotCarState",
+      "realfastCarState"
     ],
     subs=["controlsState", "carControl", "onroadEvents"],
     ignore=["logMonoTime", "controlsState.startMonoTime", "controlsState.cumLagMs"],
@@ -486,7 +504,7 @@ CONFIGS = [
   ),
   ProcessConfig(
     proc_name="card",
-    pubs=["pandaStates", "carControl", "onroadEvents", "can"],
+    pubs=["pandaStates", "carControl", "onroadEvents", "can", "frogpilotToggles"],
     subs=["sendcan", "carState", "carParams", "carOutput"],
     ignore=["logMonoTime", "carState.cumLagMs"],
     init_callback=card_fingerprint_callback,
@@ -506,7 +524,7 @@ CONFIGS = [
   ),
   ProcessConfig(
     proc_name="plannerd",
-    pubs=["modelV2", "carControl", "carState", "controlsState", "radarState"],
+    pubs=["modelV2", "carControl", "carState", "controlsState", "frogpilotToggles", "liveParameters", "radarState"],
     subs=["longitudinalPlan", "uiPlan"],
     ignore=["logMonoTime", "longitudinalPlan.processingDelay", "longitudinalPlan.solverExecutionTime"],
     init_callback=get_car_params_callback,
@@ -515,9 +533,10 @@ CONFIGS = [
   ),
   ProcessConfig(
     proc_name="calibrationd",
-    pubs=["carState", "cameraOdometry", "carParams"],
+    pubs=["carState", "cameraOdometry"],
     subs=["liveCalibration"],
     ignore=["logMonoTime"],
+    init_callback=get_car_params_callback,
     should_recv_callback=calibration_rcv_callback,
   ),
   ProcessConfig(
@@ -550,6 +569,15 @@ CONFIGS = [
     processing_time=0.004,
   ),
   ProcessConfig(
+    proc_name="lagd",
+    pubs=["liveLocationKalman", "carState", "carControl", "controlsState"],
+    subs=["liveDelay"],
+    ignore=["logMonoTime"],
+    init_callback=get_car_params_callback,
+    should_recv_callback=MessageBasedRcvCallback("liveLocationKalman"),
+    tolerance=NUMPY_TOLERANCE,
+  ),
+  ProcessConfig(
     proc_name="ubloxd",
     pubs=["ubloxRaw"],
     subs=["ubloxGnss", "gpsLocationExternal"],
@@ -557,7 +585,7 @@ CONFIGS = [
   ),
   ProcessConfig(
     proc_name="torqued",
-    pubs=["liveLocationKalman", "carState", "carControl", "carOutput"],
+    pubs=["liveLocationKalman", "liveDelay", "carState", "carControl", "carOutput"],
     subs=["liveTorqueParameters"],
     ignore=["logMonoTime"],
     init_callback=get_car_params_callback,
@@ -566,8 +594,9 @@ CONFIGS = [
   ),
   ProcessConfig(
     proc_name="modeld",
-    pubs=["deviceState", "roadCameraState", "wideRoadCameraState", "liveCalibration", "driverMonitoringState"],
-    subs=["modelV2", "drivingModelData", "cameraOdometry"],
+    pubs=["deviceState", "roadCameraState", "wideRoadCameraState", "liveCalibration", "liveDelay",
+          "driverMonitoringState", "carState", "carControl", "controlsState"],
+    subs=["modelV2", "cameraOdometry"],
     ignore=["logMonoTime", "modelV2.frameDropPerc", "modelV2.modelExecutionTime"],
     should_recv_callback=ModeldCameraSyncRcvCallback(),
     tolerance=NUMPY_TOLERANCE,

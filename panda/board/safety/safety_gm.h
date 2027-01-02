@@ -27,48 +27,95 @@ const LongitudinalLimits *gm_long_limits;
 
 const int GM_STANDSTILL_THRSLD = 10;  // 0.311kph
 
-// panda interceptor threshold needs to be equivalent to openpilot threshold to avoid controls mismatches
-// If thresholds are mismatched then it is possible for panda to see the gas fall and rise while openpilot is in the pre-enabled state
-const int GM_GAS_INTERCEPTOR_THRESHOLD = 515; // (675 + 355) / 2 ratio between offset and gain from dbc file
-#define GM_GET_INTERCEPTOR(msg) (((GET_BYTE((msg), 0) << 8) + GET_BYTE((msg), 1) + (GET_BYTE((msg), 2) << 8) + GET_BYTE((msg), 3)) / 2U) // avg between 2 tracks
-
-const CanMsg GM_ASCM_TX_MSGS[] = {{0x180, 0, 4}, {0x409, 0, 7}, {0x40A, 0, 7}, {0x2CB, 0, 8}, {0x370, 0, 6}, {0x200, 0, 6},  // pt bus
+const CanMsg GM_ASCM_TX_MSGS[] = {{0x180, 0, 4}, {0x409, 0, 7}, {0x40A, 0, 7}, {0x2CB, 0, 8}, {0x370, 0, 6},  // pt bus
                                   {0xA1, 1, 7}, {0x306, 1, 8}, {0x308, 1, 7}, {0x310, 1, 2},   // obs bus
                                   {0x315, 2, 5}};  // ch bus
 
-const CanMsg GM_CAM_TX_MSGS[] = {{0x180, 0, 4}, {0x200, 0, 6}, {0x1E1, 0, 7},  // pt bus
+const CanMsg GM_CAM_TX_MSGS[] = {{0x180, 0, 4},  // pt bus
                                  {0x1E1, 2, 7}, {0x184, 2, 8}};  // camera bus
 
-const CanMsg GM_CAM_LONG_TX_MSGS[] = {{0x180, 0, 4}, {0x315, 0, 5}, {0x2CB, 0, 8}, {0x370, 0, 6}, {0x200, 0, 6},  // pt bus
-                                      {0x1E1, 2, 7}, {0x184, 2, 8}};  // camera bus
+const CanMsg GM_CAM_LONG_TX_MSGS[] = {{0x180, 0, 4}, {0x315, 0, 5}, {0x2CB, 0, 8}, {0x370, 0, 6},  // pt bus
+                                      {0x184, 2, 8},  // camera bus
 
-const CanMsg GM_SDGM_TX_MSGS[] = {{0x180, 0, 4}, {0x1E1, 0, 7},  // pt bus
-                                  {0x184, 2, 8}};  // camera bus
+                                      // OPGM variables
+                                      {0x200, 0, 6}};  // pt bus
 
-const CanMsg GM_CC_LONG_TX_MSGS[] = {{0x180, 0, 4}, {0x1E1, 0, 7},  // pt bus
-                                     {0x184, 2, 8}, {0x1E1, 2, 7}};  // camera bus
+// OPGM variables
+// Cars without ACC cancel the car's cruise on the powertrain bus
+const CanMsg GM_NO_ACC_TX_MSGS[] = {{0x180, 0, 4}, {0x1E1, 0, 7}, {0x200, 0, 6},  // pt bus
+                                    {0x184, 2, 8}};  // camera bus
 
 // TODO: do checksum and counter checks. Add correct timestep, 0.1s for now.
+#define GM_COMMON_RX_CHECKS \
+  {.msg = {{0x184, 0, 8, .frequency = 10U}, { 0 }, { 0 }}}, \
+  {.msg = {{0x34A, 0, 5, .frequency = 10U}, { 0 }, { 0 }}}, \
+  {.msg = {{0x1E1, 0, 7, .frequency = 10U}, { 0 }, { 0 }}}, \
+  {.msg = {{0xBE, 0, 6, .frequency = 10U},    /* Volt, Silverado, Acadia Denali */ \
+           {0xBE, 0, 7, .frequency = 10U},    /* Bolt EUV */ \
+           {0xBE, 0, 8, .frequency = 10U}}},  /* Escalade */ \
+  {.msg = {{0x1C4, 0, 8, .frequency = 10U}, { 0 }, { 0 }}}, \
+  {.msg = {{0xC9, 0, 8, .frequency = 10U}, { 0 }, { 0 }}}, \
+
 RxCheck gm_rx_checks[] = {
-  {.msg = {{0x184, 0, 8, .frequency = 10U}, { 0 }, { 0 }}},
-  {.msg = {{0x34A, 0, 5, .frequency = 10U}, { 0 }, { 0 }}},
-  {.msg = {{0x1E1, 0, 7, .frequency = 10U},   // Non-SDGM Car
-           {0x1E1, 2, 7, .frequency = 100000U}}}, // SDGM Car
-  {.msg = {{0xF1, 0, 6, .frequency = 10U},   // Non-SDGM Car
-           {0xF1, 2, 6, .frequency = 100000U}}}, // SDGM Car
-  {.msg = {{0x1C4, 0, 8, .frequency = 10U}, { 0 }, { 0 }}},
-  {.msg = {{0xC9, 0, 8, .frequency = 10U}, { 0 }, { 0 }}},
+  GM_COMMON_RX_CHECKS
+};
+
+RxCheck gm_ev_rx_checks[] = {
+  GM_COMMON_RX_CHECKS
+  {.msg = {{0xBD, 0, 7, .frequency = 40U}, { 0 }, { 0 }}},
+};
+
+// OPGM variables
+#define OPGM_GM_COMMON_RX_CHECKS \
+  {.msg = {{0x184, 0, 8, .frequency = 10U}, { 0 }, { 0 }}}, \
+  {.msg = {{0x34A, 0, 5, .frequency = 10U}, { 0 }, { 0 }}}, \
+  {.msg = {{0x1E1, 0, 7, .frequency = 10U}, { 0 }, { 0 }}}, \
+  {.msg = {{0x1C4, 0, 8, .frequency = 10U}, { 0 }, { 0 }}}, \
+  {.msg = {{0xC9, 0, 8, .frequency = 10U}, { 0 }, { 0 }}}, \
+
+RxCheck gm_hw_ascm_long_rx_checks[] = {
+  OPGM_GM_COMMON_RX_CHECKS
+  {.msg = {{0xBD, 0, 7, .frequency = 40U}, { 0 }, { 0 }}},
+  {.msg = {{0xF1, 0, 6, .frequency = 10U}, { 0 }, { 0 }}},
+  GAS_INTERCEPTOR_RX_CHECK
+};
+
+RxCheck gm_interceptor_rx_checks[] = {
+  OPGM_GM_COMMON_RX_CHECKS
+  GAS_INTERCEPTOR_RX_CHECK
+};
+
+RxCheck gm_interceptor_ev_rx_checks[] = {
+  OPGM_GM_COMMON_RX_CHECKS
+  {.msg = {{0xBD, 0, 7, .frequency = 40U}, { 0 }, { 0 }}},
+  GAS_INTERCEPTOR_RX_CHECK
+};
+
+RxCheck gm_no_acc_rx_checks[] = {
+  OPGM_GM_COMMON_RX_CHECKS
+};
+
+RxCheck gm_no_acc_ev_rx_checks[] = {
+  OPGM_GM_COMMON_RX_CHECKS
+  {.msg = {{0xBD, 0, 7, .frequency = 40U}, { 0 }, { 0 }}},
+};
+
+RxCheck gm_no_accelerator_pos_ev_rx_checks[] = {
+  OPGM_GM_COMMON_RX_CHECKS
+  {.msg = {{0xBD, 0, 7, .frequency = 40U}, { 0 }, { 0 }}},
+  {.msg = {{0xF1, 0, 6, .frequency = 10U}, { 0 }, { 0 }}},
 };
 
 const uint16_t GM_PARAM_HW_CAM = 1;
 const uint16_t GM_PARAM_HW_CAM_LONG = 2;
-const uint16_t GM_PARAM_HW_SDGM = 4;
-const uint16_t GM_PARAM_CC_LONG = 8;
-const uint16_t GM_PARAM_HW_ASCM_LONG = 16;
-const uint16_t GM_PARAM_NO_CAMERA = 32;
-const uint16_t GM_PARAM_NO_ACC = 64;
-const uint16_t GM_PARAM_PEDAL_LONG = 128;  // TODO: this can be inferred
-const uint16_t GM_PARAM_PEDAL_INTERCEPTOR = 256;
+const uint16_t GM_PARAM_EV = 128;
+const uint16_t GM_PARAM_NO_ACCELERATOR_POS = 256;
+
+// OPGM variables
+const uint16_t GM_PARAM_GAS_INTERCEPTOR = 4;
+const uint16_t GM_PARAM_HW_ASCM_LONG = 8;
+const uint16_t GM_PARAM_NO_ACC = 16;
+const uint16_t GM_PARAM_NO_ACC_PCM_CRUISE = 32;
 
 enum {
   GM_BTN_UNPRESS = 1,
@@ -79,41 +126,20 @@ enum {
 
 typedef enum {
   GM_ASCM,
-  GM_CAM,
-  GM_SDGM
+  GM_CAM
 } GmHardware;
 GmHardware gm_hw = GM_ASCM;
 bool gm_cam_long = false;
 bool gm_pcm_cruise = false;
-bool gm_has_acc = true;
-bool gm_pedal_long = false;
+
+// OPGM variables
 bool gm_cc_long = false;
-bool gm_skip_relay_check = false;
-bool gm_force_ascm = false;
-
-static void handle_gm_wheel_buttons(const CANPacket_t *to_push) {
-  int button = (GET_BYTE(to_push, 5) & 0x70U) >> 4;
-
-  // enter controls on falling edge of set or rising edge of resume (avoids fault)
-  bool set = (button != GM_BTN_SET) && (cruise_button_prev == GM_BTN_SET);
-  bool res = (button == GM_BTN_RESUME) && (cruise_button_prev != GM_BTN_RESUME);
-  if (set || res) {
-    controls_allowed = true;
-  }
-
-  // exit controls on cancel press
-  if (button == GM_BTN_CANCEL) {
-    controls_allowed = false;
-  }
-
-  cruise_button_prev = button;
-}
+bool gm_ebcm_brake = false;
+bool gm_hw_ascm_long = false;
+bool gm_no_acc = false;
+bool gm_no_acc_pcm_cruise = false;
 
 static void gm_rx_hook(const CANPacket_t *to_push) {
-  if ((GET_BUS(to_push) == 2U) && (GET_ADDR(to_push) == 0x1E1) && (gm_hw == GM_SDGM)) {
-    // SDGM buttons are on bus 2
-    handle_gm_wheel_buttons(to_push);
-  }
   if (GET_BUS(to_push) == 0U) {
     int addr = GET_ADDR(to_push);
 
@@ -131,9 +157,23 @@ static void gm_rx_hook(const CANPacket_t *to_push) {
       vehicle_moving = (left_rear_speed > GM_STANDSTILL_THRSLD) || (right_rear_speed > GM_STANDSTILL_THRSLD);
     }
 
-    // ACC steering wheel buttons (GM_CAM and GM_SDGM are tied to the PCM)
-    if ((addr == 0x1E1) && (!gm_pcm_cruise || gm_cc_long) && (gm_hw != GM_SDGM)) {
-      handle_gm_wheel_buttons(to_push);
+    // ACC steering wheel buttons (GM_CAM is tied to the PCM)
+    if ((addr == 0x1E1) && !gm_pcm_cruise && !gm_cc_long) {
+      int button = (GET_BYTE(to_push, 5) & 0x70U) >> 4;
+
+      // enter controls on falling edge of set or rising edge of resume (avoids fault)
+      bool set = (button != GM_BTN_SET) && (cruise_button_prev == GM_BTN_SET);
+      bool res = (button == GM_BTN_RESUME) && (cruise_button_prev != GM_BTN_RESUME);
+      if (set || res) {
+        enter_controls();
+      }
+
+      // exit controls on cancel press
+      if (button == GM_BTN_CANCEL) {
+        controls_allowed = false;
+      }
+
+      cruise_button_prev = button;
     }
 
     // Reference for brake pressed signals:
@@ -142,33 +182,20 @@ static void gm_rx_hook(const CANPacket_t *to_push) {
       brake_pressed = GET_BYTE(to_push, 1) >= 8U;
     }
 
-    if ((addr == 0xC9) && ((gm_hw == GM_CAM) || (gm_hw == GM_SDGM))) {
+    if ((addr == 0xC9) && (gm_hw == GM_CAM) && !gm_ebcm_brake) {
       brake_pressed = GET_BIT(to_push, 40U);
     }
 
-    if (addr == 0xC9) {
-      acc_main_on = GET_BIT(to_push, 29U) != 0U;
-    }
-
     if (addr == 0x1C4) {
+      // OPGM variables
       if (!enable_gas_interceptor) {
         gas_pressed = GET_BYTE(to_push, 5) != 0U;
       }
 
       // enter controls on rising edge of ACC, exit controls when ACC off
-      if (gm_pcm_cruise && gm_has_acc) {
+      if ((gm_pcm_cruise && !gm_no_acc) || gm_no_acc_pcm_cruise) {
         bool cruise_engaged = (GET_BYTE(to_push, 1) >> 5) != 0U;
         pcm_cruise_check(cruise_engaged);
-      }
-    }
-
-    // Cruise check for CC only cars
-    if ((addr == 0x3D1) && !gm_has_acc) {
-      bool cruise_engaged = (GET_BYTE(to_push, 4) >> 7) != 0U;
-      if (gm_cc_long) {
-        pcm_cruise_check(cruise_engaged);
-      } else {
-        cruise_engaged_prev = cruise_engaged;
       }
     }
 
@@ -176,18 +203,31 @@ static void gm_rx_hook(const CANPacket_t *to_push) {
       regen_braking = (GET_BYTE(to_push, 0) >> 4) != 0U;
     }
 
-    // Pedal Interceptor
-    if ((addr == 0x201) && enable_gas_interceptor) {
-      int gas_interceptor = GM_GET_INTERCEPTOR(to_push);
-      gas_pressed = gas_interceptor > GM_GAS_INTERCEPTOR_THRESHOLD;
-      gas_interceptor_prev = gas_interceptor;
-//      gm_pcm_cruise = false;
+    // OPGM variables
+    // A loose push rod can turn the ECM's brake flag on by itself, so the Volts with a pedal or the harness at the ASCM read the brake module's
+    // pedal position, at 8 as stock reads the ECM's
+    if ((addr == 0xF1) && gm_ebcm_brake) {
+      brake_pressed = GET_BYTE(to_push, 1) >= 8U;
+    }
+
+    if ((addr == 0x201) && (GET_LEN(to_push) == 6U) && enable_gas_interceptor) {
+      gas_pressed = gas_interceptor_get_gas(to_push) > 550;
+    }
+
+    if ((addr == 0xC9) && gm_no_acc && !gm_no_acc_pcm_cruise) {
+      bool cruise_engaged = (GET_BYTE(to_push, 3) >> 6) != 0U;
+
+      if (gm_cc_long) {
+        pcm_cruise_check(cruise_engaged);
+      } else {
+        cruise_engaged_prev = cruise_engaged;
+      }
     }
 
     bool stock_ecu_detected = (addr == 0x180);  // ASCMLKASteeringCmd
 
     // Check ASCMGasRegenCmd only if we're blocking it
-    if (!gm_pcm_cruise && !gm_pedal_long && (addr == 0x2CB)) {
+    if (((gm_hw == GM_ASCM) || (gm_cam_long && !gm_cc_long)) && (addr == 0x2CB)) {
       stock_ecu_detected = true;
     }
     generic_rx_checks(stock_ecu_detected);
@@ -219,13 +259,6 @@ static bool gm_tx_hook(const CANPacket_t *to_send) {
     }
   }
 
-  // GAS: safety check (interceptor)
-  if (addr == 0x200) {
-    if (longitudinal_interceptor_checks(to_send)) {
-      tx = 0;
-    }
-  }
-
   // GAS/REGEN: safety check
   if (addr == 0x2CB) {
     bool apply = GET_BIT(to_send, 0U);
@@ -236,22 +269,59 @@ static bool gm_tx_hook(const CANPacket_t *to_send) {
     violation |= !controls_allowed && apply;
     violation |= longitudinal_gas_checks(gas_regen, *gm_long_limits);
 
+    // The gas command is 19 bits long, and openpilot always sends the ones not read above with these values
+    violation |= (GET_BYTE(to_send, 1) & 0x7U) != 0x2U;
+    violation |= !GET_BIT(to_send, 23U);
+    violation |= (GET_BYTE(to_send, 3) & 0x7U) != 0U;
+
     if (violation) {
       tx = false;
     }
   }
 
   // BUTTONS: used for resume spamming and cruise cancellation with stock longitudinal
-  if ((addr == 0x1E1) && (gm_pcm_cruise || gm_pedal_long || gm_cc_long)) {
+  if ((addr == 0x1E1) && gm_pcm_cruise) {
     int button = (GET_BYTE(to_send, 5) >> 4) & 0x7U;
 
-    bool allowed_btn = (button == GM_BTN_CANCEL) && cruise_engaged_prev;
-    // For standard CC, allow spamming of SET / RESUME
-    if (gm_cc_long) {
-      allowed_btn |= cruise_engaged_prev && (button == GM_BTN_SET || button == GM_BTN_RESUME || button == GM_BTN_UNPRESS);
+    bool allowed_cancel = (button == 6) && cruise_engaged_prev;
+    if (!allowed_cancel) {
+      tx = false;
+    }
+  }
+
+  // OPGM variables
+  if ((addr == 0x1E1) && !gm_pcm_cruise) {
+    int button = (GET_BYTE(to_send, 5) >> 4) & 0x7U;
+
+    bool cc_long_button = (button == GM_BTN_RESUME) || (button == GM_BTN_SET);
+    bool allowed_button = (button == GM_BTN_CANCEL) || (cc_long_button && get_longitudinal_allowed() && gm_cc_long);
+
+    if (!allowed_button || !cruise_engaged_prev) {
+      tx = false;
+    }
+  }
+
+  if (addr == 0x200) {
+    int gas_command = (GET_BYTE(to_send, 0) << 8) | GET_BYTE(to_send, 1);
+    int gas_command2 = (GET_BYTE(to_send, 2) << 8) | GET_BYTE(to_send, 3);
+
+    int max_gas_command;
+    int max_gas_command2;
+    if (gm_hw_ascm_long) {
+      // 7% of the Volt's pedal, by OPGM's unmeasured scale in gm_global_a_powertrain_volt_generated.dbc
+      max_gas_command = 411;
+      max_gas_command2 = 804;
+    } else if (gm_no_acc) {
+      // 66% of the pedal in each of the two commands, more than openpilot ever asks for
+      max_gas_command = 1943;
+      max_gas_command2 = 972;
+    } else {
+      // 7% of the pedal, OPGM's tap to have the car's own cruise let go of a stop
+      max_gas_command = 747;
+      max_gas_command2 = 375;
     }
 
-    if (!allowed_btn) {
+    if ((gas_command > max_gas_command) || (gas_command2 > max_gas_command2) || longitudinal_interceptor_checks(to_send)) {
       tx = false;
     }
   }
@@ -262,7 +332,7 @@ static bool gm_tx_hook(const CANPacket_t *to_send) {
 static int gm_fwd_hook(int bus_num, int addr) {
   int bus_fwd = -1;
 
-  if ((gm_hw == GM_CAM) || (gm_hw == GM_SDGM)) {
+  if (gm_hw == GM_CAM) {
     if (bus_num == 0) {
       // block PSCMStatus; forwarded through openpilot to hide an alert from the camera
       bool is_pscm_msg = (addr == 0x184);
@@ -275,7 +345,7 @@ static int gm_fwd_hook(int bus_num, int addr) {
       // block lkas message and acc messages if gm_cam_long, forward all others
       bool is_lkas_msg = (addr == 0x180);
       bool is_acc_msg = (addr == 0x315) || (addr == 0x2CB) || (addr == 0x370);
-      bool block_msg = is_lkas_msg || (is_acc_msg && gm_cam_long);
+      bool block_msg = is_lkas_msg || (is_acc_msg && gm_cam_long && !gm_cc_long);
       if (!block_msg) {
         bus_fwd = 0;
       }
@@ -286,43 +356,71 @@ static int gm_fwd_hook(int bus_num, int addr) {
 }
 
 static safety_config gm_init(uint16_t param) {
-  if GET_FLAG(param, GM_PARAM_HW_CAM) {
-    gm_hw = GM_CAM;
-  } else if GET_FLAG(param, GM_PARAM_HW_SDGM) {
-    gm_hw = GM_SDGM;
-  } else {
-    gm_hw = GM_ASCM;
-  }
+  gm_hw = GET_FLAG(param, GM_PARAM_HW_CAM) ? GM_CAM : GM_ASCM;
 
-  gm_force_ascm = GET_FLAG(param, GM_PARAM_HW_ASCM_LONG);
-
-  if (gm_hw == GM_ASCM || gm_force_ascm) {
+  if (gm_hw == GM_ASCM) {
     gm_long_limits = &GM_ASCM_LONG_LIMITS;
-  } else if ((gm_hw == GM_CAM) || (gm_hw == GM_SDGM)) {
+  } else if (gm_hw == GM_CAM) {
     gm_long_limits = &GM_CAM_LONG_LIMITS;
   } else {
   }
 
-  gm_pedal_long = GET_FLAG(param, GM_PARAM_PEDAL_LONG);
-  gm_cc_long = GET_FLAG(param, GM_PARAM_CC_LONG);
-  gm_cam_long = GET_FLAG(param, GM_PARAM_HW_CAM_LONG) && !gm_cc_long;
-  gm_pcm_cruise = ((gm_hw == GM_CAM) && (!gm_cam_long || gm_cc_long) && !gm_force_ascm && !gm_pedal_long) || (gm_hw == GM_SDGM);
-  gm_skip_relay_check = GET_FLAG(param, GM_PARAM_NO_CAMERA);
-  gm_has_acc = !GET_FLAG(param, GM_PARAM_NO_ACC);
-  enable_gas_interceptor = GET_FLAG(param, GM_PARAM_PEDAL_INTERCEPTOR);
+#ifdef ALLOW_DEBUG
+  gm_cam_long = GET_FLAG(param, GM_PARAM_HW_CAM_LONG);
+#endif
+  gm_pcm_cruise = (gm_hw == GM_CAM) && !gm_cam_long;
 
   safety_config ret = BUILD_SAFETY_CFG(gm_rx_checks, GM_ASCM_TX_MSGS);
   if (gm_hw == GM_CAM) {
-    if (gm_cc_long) {
-      ret = BUILD_SAFETY_CFG(gm_rx_checks, GM_CC_LONG_TX_MSGS);
-    } else if (gm_cam_long) {
-      ret = BUILD_SAFETY_CFG(gm_rx_checks, GM_CAM_LONG_TX_MSGS);
-    } else {
-      ret = BUILD_SAFETY_CFG(gm_rx_checks, GM_CAM_TX_MSGS);
-    }
-  } else if (gm_hw == GM_SDGM) {
-    ret = BUILD_SAFETY_CFG(gm_rx_checks, GM_SDGM_TX_MSGS);
+    ret = gm_cam_long ? BUILD_SAFETY_CFG(gm_rx_checks, GM_CAM_LONG_TX_MSGS) : BUILD_SAFETY_CFG(gm_rx_checks, GM_CAM_TX_MSGS);
   }
+
+  const bool gm_ev = GET_FLAG(param, GM_PARAM_EV);
+  if (gm_ev) {
+    SET_RX_CHECKS(gm_ev_rx_checks, ret);
+  }
+
+  // OPGM variables
+  enable_gas_interceptor = GET_FLAG(param, GM_PARAM_GAS_INTERCEPTOR);
+  gm_no_acc = GET_FLAG(param, GM_PARAM_NO_ACC);
+  gm_no_acc_pcm_cruise = GET_FLAG(param, GM_PARAM_NO_ACC_PCM_CRUISE) && gm_no_acc;
+  gm_cc_long = gm_no_acc && !enable_gas_interceptor;
+  gm_pcm_cruise = gm_pcm_cruise && !(gm_no_acc && enable_gas_interceptor);
+
+  // The Volt with a pedal, whose ACC commands openpilot sends through the camera harness under the ASCM Volt's limits
+  gm_hw_ascm_long = enable_gas_interceptor && GET_FLAG(param, GM_PARAM_HW_ASCM_LONG) && gm_cam_long && (gm_hw == GM_CAM) && !gm_no_acc;
+
+  // Electric cars with ACC that don't send ECMAcceleratorPos (0xBE)
+  const bool gm_no_accelerator_pos = GET_FLAG(param, GM_PARAM_NO_ACCELERATOR_POS);
+
+  gm_ebcm_brake = gm_hw_ascm_long;
+
+  if (gm_hw_ascm_long) {
+    SET_RX_CHECKS(gm_hw_ascm_long_rx_checks, ret);
+    gm_long_limits = &GM_ASCM_LONG_LIMITS;
+  } else if (enable_gas_interceptor) {
+    if (gm_ev) {
+      SET_RX_CHECKS(gm_interceptor_ev_rx_checks, ret);
+    } else {
+      SET_RX_CHECKS(gm_interceptor_rx_checks, ret);
+    }
+  } else if (gm_no_acc) {
+    if (gm_ev) {
+      SET_RX_CHECKS(gm_no_acc_ev_rx_checks, ret);
+    } else {
+      SET_RX_CHECKS(gm_no_acc_rx_checks, ret);
+    }
+  } else if ((gm_hw == GM_CAM) && gm_ev && gm_no_accelerator_pos) {
+    SET_RX_CHECKS(gm_no_accelerator_pos_ev_rx_checks, ret);
+    gm_ebcm_brake = true;
+  } else {
+    // Leave the rx checks as is
+  }
+
+  if (gm_no_acc) {
+    SET_TX_MSGS(GM_NO_ACC_TX_MSGS, ret);
+  }
+
   return ret;
 }
 
@@ -331,4 +429,9 @@ const safety_hooks gm_hooks = {
   .rx = gm_rx_hook,
   .tx = gm_tx_hook,
   .fwd = gm_fwd_hook,
+
+  // OPGM variables
+  .compute_checksum = gas_interceptor_compute_checksum,
+  .get_checksum = gas_interceptor_get_checksum,
+  .get_counter = gas_interceptor_get_counter,
 };

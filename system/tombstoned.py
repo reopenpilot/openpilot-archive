@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import datetime
-import json
 import os
 import re
 import shutil
@@ -12,20 +11,14 @@ from typing import NoReturn
 
 import openpilot.system.sentry as sentry
 from openpilot.system.hardware.hw import Paths
+from openpilot.common.run import run_cmd
 from openpilot.common.swaglog import cloudlog
 from openpilot.system.version import get_build_metadata
 
-from openpilot.frogpilot.common import frogpilot_paths
+from openpilot.frogpilot.common import frogpilot_crash_reports
 
 MAX_SIZE = 1_000_000 * 100  # allow up to 100M
 MAX_TOMBSTONE_FN_LEN = 62  # 85 - 23 ("<dongle id>/crash/")
-
-# FrogPilot variables
-QUEUE_FLUSH_INTERVAL = 60
-
-STACKTRACES_AWK = ('/^[^ ]/ {p = 0} /^Stacktrace:/ {p = 1; print "--- stack trace ---"; next} ' +
-                   '/^ThreadStacktrace:/ {p = 2; print "--- thread stack trace ---"; next} ' +
-                   'p == 2 && (/^         / || /^ \\.$/ || /^ No locals\\.$/ || /^ No symbol table info available\\.$/) {next} p {print substr($0, 2)}')
 
 TOMBSTONE_DIR = "/data/tombstones/"
 APPORT_DIR = "/var/crash/"
@@ -39,21 +32,14 @@ def safe_fn(s):
 def clear_apport_folder():
   for f in glob.glob(APPORT_DIR + '*'):
     try:
-      os.remove(f)
+      run_cmd(["sudo", "rm", "-f", f])
     except Exception:
       pass
 
 
 def get_apport_stacktrace(fn):
-  # FrogPilot variables
-  shutil.rmtree(frogpilot_paths.CRASH_RETRACE_PATH, ignore_errors=True)
-  frogpilot_paths.CRASH_RETRACE_PATH.mkdir()
-
-  retraced_fn = frogpilot_paths.CRASH_RETRACE_PATH / "retraced.crash"
-
   try:
-    cmd = (f'TMPDIR={frogpilot_paths.CRASH_RETRACE_PATH} env -u PYTHONPATH apport-retrace -c -o {retraced_fn} <(cat <(echo "Package: openpilot") "{fn}") && ' +
-           f"awk '{STACKTRACES_AWK}' {retraced_fn}")
+    cmd = f'apport-retrace -s <(cat <(echo "Package: openpilot") "{fn}")'
     return subprocess.check_output(cmd, shell=True, encoding='utf8', timeout=30, executable='/bin/bash')
   except subprocess.CalledProcessError:
     return "Error getting stacktrace"
@@ -133,23 +119,8 @@ def report_tombstone_apport(fn):
     crash_function = " ".join(x for x in crash_function.split(' ')[1:] if not x.startswith('0x'))
     crash_function = re.sub(r'\(.*?\)', '', crash_function)
 
-  # FrogPilot variables
-  stacktrace, thread_header, thread_stacktrace = stacktrace.partition("--- thread stack trace ---\n")
-
-  contents = stacktrace + "\n\n" + contents + "\n" + thread_header + thread_stacktrace
+  contents = stacktrace + "\n\n" + contents
   message = message + " - " + crash_function
-
-  # FrogPilot variables
-  pid = re.search(r"^ Pid:\t(\d+)$", contents, re.MULTILINE).group(1)
-  error_path = frogpilot_paths.SWAGLOG_ERROR_PATH.with_suffix(f".{pid}")
-
-  if error_path.is_file():
-    try:
-      record = json.loads(error_path.read_text())
-      contents = f"--- last error ---\n{record['filename']}:{record['lineno']} {record['msg']}\n\n{contents}"
-    except ValueError:
-      cloudlog.exception(f"Error reading {error_path}")
-
   sentry.report_tombstone(fn, message, contents)
 
   # Copy crashlog to upload folder
@@ -173,14 +144,14 @@ def report_tombstone_apport(fn):
 
 
 def main() -> NoReturn:
-  should_report = sentry.init(sentry.SentryProject.SELFDRIVE_NATIVE, native=True)
+  should_report = sentry.init(sentry.SentryProject.SELFDRIVE_NATIVE)
 
   # Clear apport folder on start, otherwise duplicate crashes won't register
   clear_apport_folder()
   initial_tombstones = set(get_tombstones())
 
   # FrogPilot variables
-  last_queue_flush = 0.0
+  frogpilot_crash_reports.start_sending()
 
   while True:
     now_tombstones = set(get_tombstones())
@@ -188,8 +159,11 @@ def main() -> NoReturn:
     for fn, _ in (now_tombstones - initial_tombstones):
       # clear logs if we're not interested in them
       if not should_report:
+        # FrogPilot variables
+        frogpilot_crash_reports.save_native_crash(fn, get_apport_stacktrace, MAX_SIZE)
+
         try:
-          os.remove(fn)
+          run_cmd(["sudo", "rm", "-f", fn])
         except Exception:
           pass
         continue
@@ -204,12 +178,6 @@ def main() -> NoReturn:
         cloudlog.exception(f"Error reporting tombstone {fn}")
 
     initial_tombstones = now_tombstones
-
-    # FrogPilot variables
-    if should_report and time.monotonic() - last_queue_flush > QUEUE_FLUSH_INTERVAL:
-      last_queue_flush = time.monotonic()
-      sentry.flush_queued_tombstones()
-
     time.sleep(5)
 
 

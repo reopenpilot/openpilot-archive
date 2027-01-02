@@ -1,16 +1,19 @@
 import copy
 
-from cereal import car, custom
+from cereal import car
 from openpilot.common.conversions import Conversions as CV
 from openpilot.common.numpy_fast import mean
 from openpilot.common.filter_simple import FirstOrderFilter
 from openpilot.common.realtime import DT_CTRL
 from opendbc.can.can_define import CANDefine
 from opendbc.can.parser import CANParser
+from openpilot.selfdrive.car import create_button_events
 from openpilot.selfdrive.car.interfaces import CarStateBase
-from openpilot.selfdrive.car.toyota.values import ToyotaFlags, ToyotaFrogPilotFlags, CAR, DBC, STEER_THRESHOLD, NO_STOP_TIMER_CAR, \
-                                                  TSS2_CAR, RADAR_ACC_CAR, EPS_SCALE, UNSUPPORTED_DSU_CAR, SECOC_CAR
+from openpilot.selfdrive.car.toyota.values import ToyotaFlags, CAR, DBC, SECOC_DISTANCE_BUTTON_CAR, STEER_THRESHOLD, NO_STOP_TIMER_CAR, \
+                                                  TSS2_CAR, RADAR_ACC_CAR, EPS_SCALE, UNSUPPORTED_DSU_CAR, \
+                                                  SECOC_CAR
 
+ButtonType = car.CarState.ButtonEvent.Type
 SteerControlType = car.CarParams.SteerControlType
 
 # These steering fault definitions seem to be common across LKA (torque) and LTA (angle):
@@ -24,26 +27,13 @@ TEMP_STEER_FAULTS = (0, 9, 11, 21, 25)
 # - prolonged high driver torque: 17 (permanent)
 PERM_STEER_FAULTS = (3, 17)
 
-
-# Traffic signals for Speed Limit Controller - Credit goes to the DragonPilot team!
-def calculate_speed_limit(cp_cam, frogpilot_toggles):
-  speed_limit_unit = cp_cam.vl["RSA1"]["TSGN1"]
-  speed_limit_value = cp_cam.vl["RSA1"]["SPDVAL1"]
-
-  if speed_limit_value >= 200:
-    return 0
-
-  if speed_limit_unit == 1 and not frogpilot_toggles.force_mph_dashboard:
-    return speed_limit_value * CV.KPH_TO_MS
-  elif speed_limit_unit == 36 or frogpilot_toggles.force_mph_dashboard:
-    return speed_limit_value * CV.MPH_TO_MS
-  else:
-    return 0
+# FrogPilot variables
+PEDAL_PRESSED_THRESHOLD = 805
 
 
 class CarState(CarStateBase):
-  def __init__(self, CP, FPCP):
-    super().__init__(CP, FPCP)
+  def __init__(self, CP):
+    super().__init__(CP)
     can_define = CANDefine(DBC[CP.carFingerprint]["pt"])
     self.eps_torque_scale = EPS_SCALE[CP.carFingerprint] / 100.
     self.cluster_speed_hyst_gap = CV.KPH_TO_MS / 2.
@@ -72,21 +62,22 @@ class CarState(CarStateBase):
     self.secoc_synchronization = None
 
     # FrogPilot variables
-    self.latActive_previous = False
-    self.needs_angle_offset_zss = True
+    self.dsu_silent = False
 
-    self.angle_offset_zss = 0
-    self.lkas_button = 0
-    self.lkas_status = 0
-    self.pcm_acc_status = 0
-    self.prev_lkas_button = 0
-    self.prev_lkas_status = 0
-    self.prev_pcm_acc_status = 0
+    self.accel_button = 0
+    self.decel_button = 0
 
-  def update(self, cp, cp_cam, CC, frogpilot_toggles):
+    self.cluster_set_speed = 0.0
+
+    self.dsu_harness = bool(CP.flags & ToyotaFlags.DSU_HARNESS)
+    self.has_pedal = bool(CP.flags & ToyotaFlags.HAS_PEDAL)
+    self.needs_full_range = bool(CP.flags & ToyotaFlags.NEEDS_FULL_RANGE and CP.openpilotLongitudinalControl)
+
+    self.secoc_distance_button = CP.carFingerprint in SECOC_DISTANCE_BUTTON_CAR
+
+  def update(self, cp, cp_cam):
     ret = car.CarState.new_message()
-    fp_ret = custom.FrogPilotCarState.new_message()
-    cp_acc = cp_cam if (self.CP.carFingerprint in (TSS2_CAR - RADAR_ACC_CAR) or self.FPCP.fpFlags & ToyotaFrogPilotFlags.DSU_BYPASS.value) else cp
+    cp_acc = cp_cam if self.CP.carFingerprint in (TSS2_CAR - RADAR_ACC_CAR) or self.dsu_harness else cp
 
     if not self.CP.flags & ToyotaFlags.SECOC.value:
       self.gvc = cp.vl["VSC1S07"]["GVC"]
@@ -101,32 +92,36 @@ class CarState(CarStateBase):
 
     if self.CP.flags & ToyotaFlags.SECOC.value:
       self.secoc_synchronization = copy.copy(cp.vl["SECOC_SYNCHRONIZATION"])
-      ret.gas = cp.vl["GAS_PEDAL"]["GAS_PEDAL_USER"]
       ret.gasPressed = cp.vl["GAS_PEDAL"]["GAS_PEDAL_USER"] > 0
       can_gear = int(cp.vl["GEAR_PACKET_HYBRID"]["GEAR"])
     else:
-      if self.CP.enableGasInterceptor:
-        ret.gas = (cp.vl["GAS_SENSOR"]["INTERCEPTOR_GAS"] + cp.vl["GAS_SENSOR"]["INTERCEPTOR_GAS2"]) // 2
-        ret.gasPressed = ret.gas > 805
-      else:
-        ret.gasPressed = cp.vl["PCM_CRUISE"]["GAS_RELEASED"] == 0  # TODO: these also have GAS_PEDAL, come back and unify
+      ret.gasPressed = cp.vl["PCM_CRUISE"]["GAS_RELEASED"] == 0  # TODO: these also have GAS_PEDAL, come back and unify
       can_gear = int(cp.vl["GEAR_PACKET"]["GEAR"])
       if not self.CP.enableDsu and not self.CP.flags & ToyotaFlags.DISABLE_RADAR.value:
         ret.stockAeb = bool(cp_acc.vl["PRE_COLLISION"]["PRECOLLISION_ACTIVE"] and cp_acc.vl["PRE_COLLISION"]["FORCE"] < -1e-5)
       if self.CP.carFingerprint != CAR.TOYOTA_MIRAI:
         ret.engineRpm = cp.vl["ENGINE_RPM"]["RPM"]
 
-    ret.wheelSpeeds = self.get_wheel_speeds(
-      cp.vl["WHEEL_SPEEDS"]["WHEEL_SPEED_FL"],
-      cp.vl["WHEEL_SPEEDS"]["WHEEL_SPEED_FR"],
-      cp.vl["WHEEL_SPEEDS"]["WHEEL_SPEED_RL"],
-      cp.vl["WHEEL_SPEEDS"]["WHEEL_SPEED_RR"],
-    )
+    wheel_speeds = [cp.vl["WHEEL_SPEEDS"][f"WHEEL_SPEED_{whl}"] for whl in ("FL", "FR", "RL", "RR")]
+    ret.wheelSpeeds = self.get_wheel_speeds(*wheel_speeds)
     ret.vEgoRaw = mean([ret.wheelSpeeds.fl, ret.wheelSpeeds.fr, ret.wheelSpeeds.rl, ret.wheelSpeeds.rr])
     ret.vEgo, ret.aEgo = self.update_speed_kf(ret.vEgoRaw)
-    ret.vEgoCluster = ret.vEgo * frogpilot_toggles.cluster_offset
 
-    ret.standstill = abs(ret.vEgoRaw) < 1e-3
+    # the meter sends its calibration every 5 to 10 seconds, use the 1.015 estimate until then
+    if cp.ts_nanos["MET1S11"]["TOLER_A"] != 0:
+      # the meter's input speed
+      meter_speed = cp.vl["SPEED_2" if self.CP.flags & ToyotaFlags.SECOC.value else "SPEED"]["SPEED"]
+
+      # the speedometer steps up 1.1 mph past its number and down 0.5 under it, so shift the hysteresis down by its gap
+      ret.vEgoCluster = (meter_speed * cp.vl["MET1S11"]["TOLER_A"] + cp.vl["MET1S11"]["TOLER_B"]) * CV.KPH_TO_MS - self.cluster_speed_hyst_gap
+    else:
+      ret.vEgoCluster = ret.vEgo * 1.015  # minimum of all the cars
+
+    # moving if any wheel turns, either way, like the safety
+    ret.standstill = all(abs(speed) < 1e-3 for speed in wheel_speeds)
+
+    ret.vehicleSensorsInvalid = any(cp.vl["WHEEL_SPEEDS"][f"WHEEL_SPEED_{whl}_FAULT"]
+                                    for whl in ("FL", "FR", "RL", "RR"))
 
     ret.steeringAngleDeg = cp.vl["STEER_ANGLE_SENSOR"]["STEER_ANGLE"] + cp.vl["STEER_ANGLE_SENSOR"]["STEER_FRACTION"]
     ret.steeringRateDeg = cp.vl["STEER_ANGLE_SENSOR"]["STEER_RATE"]
@@ -179,8 +174,7 @@ class CarState(CarStateBase):
       conversion_factor = CV.KPH_TO_MS if is_metric else CV.MPH_TO_MS
       ret.cruiseState.speedCluster = cluster_set_speed * conversion_factor
 
-    if (self.CP.carFingerprint in TSS2_CAR and not self.CP.flags & ToyotaFlags.DISABLE_RADAR.value) or \
-       self.FPCP.fpFlags & ToyotaFrogPilotFlags.DSU_BYPASS.value:
+    if self.CP.carFingerprint in TSS2_CAR and not self.CP.flags & ToyotaFlags.DISABLE_RADAR.value:
       if not (self.CP.flags & ToyotaFlags.SMART_DSU.value):
         self.acc_type = cp_acc.vl["ACC_CONTROL"]["ACC_TYPE"]
       ret.stockFcw = bool(cp_acc.vl["PCS_HUD"]["FCW"])
@@ -193,7 +187,6 @@ class CarState(CarStateBase):
        (self.CP.carFingerprint in TSS2_CAR and self.acc_type == 1):
       self.low_speed_lockout = cp.vl["PCM_CRUISE_2"]["LOW_SPEED_LOCKOUT"] == 2
 
-    self.prev_pcm_acc_status = self.pcm_acc_status
     self.pcm_acc_status = cp.vl["PCM_CRUISE"]["CRUISE_STATE"]
     if self.CP.carFingerprint not in (NO_STOP_TIMER_CAR - TSS2_CAR):
       # ignore standstill state in certain vehicles, since pcm allows to restart with just an acceleration request
@@ -208,68 +201,61 @@ class CarState(CarStateBase):
       ret.leftBlindspot = (cp.vl["BSM"]["L_ADJACENT"] == 1) or (cp.vl["BSM"]["L_APPROACHING"] == 1)
       ret.rightBlindspot = (cp.vl["BSM"]["R_ADJACENT"] == 1) or (cp.vl["BSM"]["R_APPROACHING"] == 1)
 
-    if self.CP.carFingerprint != CAR.TOYOTA_PRIUS_V:
+    if self.CP.carFingerprint not in (CAR.TOYOTA_PRIUS_V, CAR.TOYOTA_PRIUS_V_MODIFIED):
       self.lkas_hud = copy.copy(cp_cam.vl["LKAS_HUD"])
 
     if self.CP.carFingerprint not in UNSUPPORTED_DSU_CAR:
       self.pcm_follow_distance = cp.vl["PCM_CRUISE_2"]["PCM_FOLLOW_DISTANCE"]
 
-    if self.CP.carFingerprint in (TSS2_CAR - RADAR_ACC_CAR) or (self.CP.flags & ToyotaFlags.SMART_DSU and not self.CP.flags & ToyotaFlags.RADAR_CAN_FILTER):
+    if self.CP.carFingerprint in (TSS2_CAR - RADAR_ACC_CAR - SECOC_CAR) or \
+       (self.CP.flags & ToyotaFlags.SMART_DSU and not self.CP.flags & ToyotaFlags.RADAR_CAN_FILTER):
       # distance button is wired to the ACC module (camera or radar)
       self.prev_distance_button = self.distance_button
-      if self.CP.carFingerprint in (SECOC_CAR - RADAR_ACC_CAR):
-        self.distance_button = cp.vl["PCM_CRUISE_4"]["DISTANCE"]
-      elif self.CP.carFingerprint in (TSS2_CAR - RADAR_ACC_CAR):
+      if self.CP.carFingerprint in (TSS2_CAR - RADAR_ACC_CAR):
         self.distance_button = cp_acc.vl["ACC_CONTROL"]["DISTANCE"]
       else:
         self.distance_button = cp.vl["SDSU"]["FD_BUTTON"]
 
-    # FrogPilot CarState functions
-    fp_ret.brakeLights = bool(cp.vl["ESP_CONTROL"]["BRAKE_LIGHTS_ACC"])
+        # FrogPilot variables
+        self.fp_ret.smartDSUOutdated = cp.ts_nanos["SDSU"]["STATE_COUNTER_CHECKSUM"] != 0 and cp.vl["SDSU"]["STATE_COUNTER_CHECKSUM"] == 0
 
-    fp_ret.dashboardSpeedLimit = calculate_speed_limit(cp_cam, frogpilot_toggles)
+    # FrogPilot variables
+    self.accel_button = cp.vl["CLUTCH"]["RES_BTN"]
+    self.cluster_set_speed = cluster_set_speed
+    self.decel_button = cp.vl["CLUTCH"]["SET_BTN"]
 
-    if cp.ts_nanos["DOOR_LOCKS"]["LOCK_STATUS"] > 0:
-      if cp.vl["DOOR_LOCKS"]["LOCK_STATUS"] == 0:
-        fp_ret.doorLockStatus = "locked"
-      else:
-        fp_ret.doorLockStatus = "unlocked"
+    if self.dsu_harness:
+      prev_distance_button = self.distance_button
+      self.distance_button = cp_acc.vl["ACC_CONTROL"]["DISTANCE"]
 
-    if not self.CP.flags & ToyotaFlags.SECOC.value:
-      fp_ret.ecoGear = cp.vl["GEAR_PACKET"]["ECON_ON"] == 1
-      if self.CP.flags & ToyotaFlags.NO_DSU:
-        fp_ret.sportGear = cp.vl["GEAR_PACKET"]["SPORT_ON_2"] == 1
-      else:
-        fp_ret.sportGear = cp.vl["GEAR_PACKET"]["SPORT_ON"] == 1
+      ret.buttonEvents = create_button_events(self.distance_button, prev_distance_button, {1: ButtonType.gapAdjustCruise})
 
-    self.prev_lkas_button = self.lkas_button
-    self.prev_lkas_status = self.lkas_status
-    if self.CP.carFingerprint != CAR.TOYOTA_PRIUS_V:
-      self.lkas_button = self.lkas_hud.get("LDA_ON_MESSAGE")
-      self.lkas_status = self.lkas_hud.get("LKAS_STATUS")
+    if self.CP.enableDsu:
+      # One message from the car's own DSU shows that it's there after all
+      self.dsu_silent = cp.ts_nanos["PRE_COLLISION"]["FORCE"] == 0
 
-    # ZSS Support - Credit goes to Erich!
-    if self.FPCP.fpFlags & ToyotaFrogPilotFlags.ZSS:
-      if CC.latActive and not self.latActive_previous:
-        self.needs_angle_offset_zss = True
-      self.latActive_previous = CC.latActive
+      ret.accFaulted |= not self.dsu_silent
 
-      zss_fresh = cp.ts_nanos["STEER_TORQUE_SENSOR"]["STEER_ANGLE"] - cp.ts_nanos["SECONDARY_STEER_ANGLE"]["ZORRO_STEER"] < 0.1 * 1e9
+    if self.has_pedal:
+      ret.cruiseState.standstill = False
 
-      if self.needs_angle_offset_zss and zss_fresh:
-        zorro_steer = cp.vl["SECONDARY_STEER_ANGLE"]["ZORRO_STEER"]
-        if abs(ret.steeringAngleDeg) > 1e-3 and abs(zorro_steer) > 1e-3:
-          self.needs_angle_offset_zss = False
-          self.angle_offset_zss = zorro_steer - ret.steeringAngleDeg
-      zorro_steer_value = cp.vl["SECONDARY_STEER_ANGLE"]["ZORRO_STEER"] - self.angle_offset_zss
+      ret.gas = (cp.vl["GAS_SENSOR"]["INTERCEPTOR_GAS"] + cp.vl["GAS_SENSOR"]["INTERCEPTOR_GAS2"]) // 2
+      ret.gasPressed = ret.gas > PEDAL_PRESSED_THRESHOLD
 
-      if not self.needs_angle_offset_zss and zss_fresh and abs(ret.steeringAngleDeg - zorro_steer_value) <= 4.0:
-        ret.steeringAngleDeg = zorro_steer_value
+      self.fp_ret.pedalFaulted = cp.vl["GAS_SENSOR"]["STATE"] != 0
 
-    return ret, fp_ret
+    if self.needs_full_range:
+      # Where the radar sends 2, the brakes may not answer at low speeds
+      ret.accFaulted |= cp.vl["ACC_CONTROL_COPY"]["ACC_TYPE"] != 1
+
+    if self.secoc_distance_button:
+      self.prev_distance_button = self.distance_button
+      self.distance_button = cp.vl["PCM_CRUISE_4"]["DISTANCE"]
+
+    return ret
 
   @staticmethod
-  def get_can_parser(CP, FPCP):
+  def get_can_parser(CP):
     messages = [
       ("LIGHT_STALK", 1),
       ("BLINKERS_STATE", 0.15),
@@ -283,9 +269,8 @@ class CarState(CarStateBase):
       ("PCM_CRUISE", 33),
       ("PCM_CRUISE_SM", 1),
       ("STEER_TORQUE_SENSOR", 50),
-
-      # FrogPilot variables
-      ("DOOR_LOCKS", 0),
+      ("MET1S11", 0),
+      ("SPEED_2" if CP.flags & ToyotaFlags.SECOC.value else "SPEED", 0),
     ]
 
     if CP.flags & ToyotaFlags.SECOC.value:
@@ -294,8 +279,6 @@ class CarState(CarStateBase):
         ("SECOC_SYNCHRONIZATION", 10),
         ("GAS_PEDAL", 42),
       ]
-      if CP.carFingerprint not in RADAR_ACC_CAR:
-        messages.append(("PCM_CRUISE_4", 1))
     else:
       messages.append(("VSC1S07", 20))
       if CP.carFingerprint not in [CAR.TOYOTA_MIRAI]:
@@ -311,10 +294,6 @@ class CarState(CarStateBase):
     else:
       messages.append(("PCM_CRUISE_2", 33))
 
-    # add gas interceptor reading if we are using it
-    if CP.enableGasInterceptor:
-      messages.append(("GAS_SENSOR", 50))
-
     if CP.enableBsm:
       messages.append(("BSM", 1))
 
@@ -327,36 +306,45 @@ class CarState(CarStateBase):
         ("PCS_HUD", 1),
       ]
 
+    # TODO: Figure out new layout of the PRE_COLLISION message
     if CP.carFingerprint not in (TSS2_CAR - RADAR_ACC_CAR) and not CP.enableDsu and \
-       not (CP.flags & ToyotaFlags.DISABLE_RADAR.value or FPCP.fpFlags & ToyotaFrogPilotFlags.DSU_BYPASS.value):
+       not CP.flags & (ToyotaFlags.DISABLE_RADAR | ToyotaFlags.DSU_HARNESS | ToyotaFlags.SECOC):
       messages += [
         ("PRE_COLLISION", 33),
       ]
 
     if CP.flags & ToyotaFlags.SMART_DSU and not CP.flags & ToyotaFlags.RADAR_CAN_FILTER:
       messages += [
-        ("SDSU", 100),
+        ("SDSU", 0),
       ]
 
-    if FPCP.fpFlags & ToyotaFrogPilotFlags.ZSS:
-      messages += [("SECONDARY_STEER_ANGLE", 0)]
+    # FrogPilot variables
+    messages.append(("CLUTCH", 0))
+
+    if CP.enableDsu:
+      messages.append(("PRE_COLLISION", 0))
+
+    if CP.flags & ToyotaFlags.HAS_PEDAL:
+      messages.append(("GAS_SENSOR", 50))
+
+    if CP.flags & ToyotaFlags.NEEDS_FULL_RANGE and CP.openpilotLongitudinalControl:
+      messages.append(("ACC_CONTROL_COPY", 0))
+
+    if CP.carFingerprint in SECOC_DISTANCE_BUTTON_CAR:
+      messages.append(("PCM_CRUISE_4", 0))
 
     return CANParser(DBC[CP.carFingerprint]["pt"], messages, 0)
 
   @staticmethod
-  def get_cam_can_parser(CP, FPCP):
+  def get_cam_can_parser(CP):
     messages = []
 
-    messages += [
-      ("RSA1", 0),
-    ]
-
-    if CP.carFingerprint != CAR.TOYOTA_PRIUS_V:
+    if CP.carFingerprint not in (CAR.TOYOTA_PRIUS_V, CAR.TOYOTA_PRIUS_V_MODIFIED):
       messages += [
         ("LKAS_HUD", 1),
       ]
 
-    if CP.carFingerprint in (TSS2_CAR - RADAR_ACC_CAR) or FPCP.fpFlags & ToyotaFrogPilotFlags.DSU_BYPASS.value:
+    if CP.carFingerprint in (TSS2_CAR - RADAR_ACC_CAR):
       messages += [
         ("ACC_CONTROL", 33),
         ("PCS_HUD", 1),
@@ -367,5 +355,10 @@ class CarState(CarStateBase):
         messages += [
           ("PRE_COLLISION", 33),
         ]
+
+    # FrogPilot variables
+    if CP.flags & ToyotaFlags.DSU_HARNESS:
+      messages.append(("ACC_CONTROL", 33))
+      messages.append(("PRE_COLLISION", 33))
 
     return CANParser(DBC[CP.carFingerprint]["pt"], messages, 2)

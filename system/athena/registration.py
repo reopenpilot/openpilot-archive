@@ -2,17 +2,13 @@
 import time
 import json
 import jwt
-import random
-import string
-from multiprocessing import Process
 from pathlib import Path
 
 from datetime import datetime, timedelta
 from openpilot.common.api import api_get
 from openpilot.common.params import Params
 from openpilot.common.spinner import Spinner
-from openpilot.selfdrive.controls.lib.alertmanager import set_offroad_alert
-from openpilot.system.hardware import HARDWARE, PC
+from openpilot.system.hardware import HARDWARE
 from openpilot.system.hardware.hw import Paths
 from openpilot.common.swaglog import cloudlog
 
@@ -25,29 +21,16 @@ def is_registered_device() -> bool:
   return dongle not in (None, UNREGISTERED_DONGLE_ID)
 
 
-def register(show_spinner=False, register_konik=False, background=False) -> str | None:
+def register(show_spinner=False) -> str | None:
   params = Params()
 
-  IMEI = params.get("IMEI", encoding='utf8')
-  HardwareSerial = params.get("HardwareSerial", encoding='utf8')
   dongle_id: str | None = params.get("DongleId", encoding='utf8')
-  needs_registration = None in (IMEI, HardwareSerial, dongle_id)
-
-  # FrogPilot variables
-  needs_registration |= dongle_id == UNREGISTERED_DONGLE_ID
 
   pubkey = Path(Paths.persist_root()+"/comma/id_rsa.pub")
   if not pubkey.is_file():
     dongle_id = UNREGISTERED_DONGLE_ID
     cloudlog.warning(f"missing public key: {pubkey}")
-  elif needs_registration or register_konik:
-    # FrogPilot variables
-    if background:
-      dongle_id = dongle_id or UNREGISTERED_DONGLE_ID
-      params.put("DongleId", dongle_id)
-      Process(target=register, daemon=True).start()
-      return dongle_id
-
+  elif dongle_id is None:
     if show_spinner:
       spinner = Spinner()
       spinner.update("registering device")
@@ -86,7 +69,7 @@ def register(show_spinner=False, register_konik=False, background=False) -> str 
 
         if resp.status_code in (402, 403):
           cloudlog.info(f"Unable to register device, got {resp.status_code}")
-          dongle_id = ''.join(random.choices(string.ascii_lowercase + string.digits, k=16))
+          dongle_id = UNREGISTERED_DONGLE_ID
         else:
           dongleauth = json.loads(resp.text)
           dongle_id = dongleauth["dongle_id"]
@@ -102,9 +85,8 @@ def register(show_spinner=False, register_konik=False, background=False) -> str 
     if show_spinner:
       spinner.close()
 
-  if not register_konik and dongle_id != params.get("KonikDongleId", encoding="utf8"):
+  if dongle_id:
     params.put("DongleId", dongle_id)
-    params.put("StockDongleId", dongle_id)
   return dongle_id
 
 

@@ -1,5 +1,4 @@
 #include <QApplication>
-#include <QDir>
 #include <QLabel>
 #include <QPushButton>
 #include <QScrollBar>
@@ -11,18 +10,7 @@
 #include "selfdrive/ui/qt/qt_window.h"
 #include "selfdrive/ui/qt/widgets/scrollview.h"
 
-void runRestore() {
-  QString flagFilePath = "/cache/on_backup";
-  QString sourcePath = "/data/safe_staging/old_openpilot";
-  QString targetPath = "/data/openpilot";
-
-  QDir(targetPath).removeRecursively();
-  QDir().rename(sourcePath, targetPath);
-
-  QFile(flagFilePath).open(QIODevice::WriteOnly);
-
-  Hardware::reboot();
-}
+#include "frogpilot/selfdrive/ui/qt/widgets/frogpilot_restore_button.h"
 
 int main(int argc, char *argv[]) {
   initApp(argc, argv);
@@ -47,11 +35,9 @@ int main(int argc, char *argv[]) {
 
   QPushButton *btn = new QPushButton();
 #ifdef __aarch64__
-  btn->setText(QObject::tr("Restore"));
+  btn->setText(QObject::tr("Reboot"));
   QObject::connect(btn, &QPushButton::clicked, [=]() {
-    btn->setEnabled(false);
-
-    runRestore();
+    Hardware::reboot();
   });
 #else
   btn->setText(QObject::tr("Exit"));
@@ -75,6 +61,13 @@ int main(int argc, char *argv[]) {
       margin-right: 40px;
     }
   )");
+
+  // FrogPilot variables
+  // Over the text, the buttons would cover the last line, which says what went wrong
+  QHBoxLayout *button_layout = new QHBoxLayout();
+  button_layout->addWidget(new FrogPilotRestoreButton(btn));
+  button_layout->addWidget(btn);
+  main_layout->addLayout(button_layout, 1, 0, Qt::AlignRight);
 
   return a.exec();
 }

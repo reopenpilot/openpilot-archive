@@ -1,14 +1,18 @@
 from collections import namedtuple
 
 from cereal import car
+from openpilot.common.conversions import Conversions as CV
 from openpilot.common.numpy_fast import clip, interp
 from openpilot.common.realtime import DT_CTRL
 from opendbc.can.packer import CANPacker
 from openpilot.selfdrive.car import create_gas_interceptor_command
 from openpilot.selfdrive.car.honda import hondacan
-from openpilot.selfdrive.car.honda.values import CruiseButtons, VISUAL_HUD, HONDA_BOSCH, HONDA_BOSCH_RADARLESS, HONDA_NIDEC_ALT_PCM_ACCEL, CarControllerParams
+from openpilot.selfdrive.car.honda.values import CruiseButtons, VISUAL_HUD, HONDA_BOSCH, HONDA_BOSCH_CANFD, HONDA_BOSCH_RADARLESS, \
+                                                 HONDA_NIDEC_ALT_PCM_ACCEL, CarControllerParams, HondaFlags
 from openpilot.selfdrive.car.interfaces import CarControllerBase
 from openpilot.selfdrive.controls.lib.drive_helpers import rate_limit
+
+from openpilot.frogpilot.selfdrive.car.tunes import frogpilot_honda_tune
 
 VisualAlert = car.CarControl.HUDControl.VisualAlert
 LongCtrlState = car.CarControl.Actuators.LongControlState
@@ -19,28 +23,42 @@ def compute_gb_honda_bosch(accel, speed):
   return 0.0, 0.0
 
 
-def compute_gb_honda_nidec(accel, speed, max_brake):
+def compute_gb_honda_nidec(accel, speed):
   creep_brake = 0.0
   creep_speed = 2.3
   creep_brake_value = 0.15
   if speed < creep_speed:
     creep_brake = (creep_speed - speed) / creep_speed * creep_brake_value
   gb = float(accel) / 4.8 - creep_brake
-
-  # FrogPilot variables
-  if max_brake:
-    brake = float(accel) / CarControllerParams.NIDEC_ACCEL_MIN + creep_brake
-  else:
-    brake = -gb
-
-  return clip(gb, 0.0, 1.0), clip(brake, 0.0, 1.0)
+  return clip(gb, 0.0, 1.0), clip(-gb, 0.0, 1.0)
 
 
-def compute_gas_brake(accel, speed, fingerprint, max_brake):
+def compute_gas_brake(accel, speed, fingerprint):
   if fingerprint in HONDA_BOSCH:
     return compute_gb_honda_bosch(accel, speed)
   else:
-    return compute_gb_honda_nidec(accel, speed, max_brake)
+    return compute_gb_honda_nidec(accel, speed)
+
+
+def compute_bosch_gas(params, accel: float, v_ego: float, coast_braking: bool) -> tuple[float, float]:
+  # Returns (gas, min_gas_accel). Requests below min_gas_accel are sent as BRAKE_REQUEST, which lights the brake lights.
+  gas = interp(accel, params.BOSCH_GAS_LOOKUP_BP, params.BOSCH_GAS_LOOKUP_V)
+  min_gas_accel = params.BOSCH_GAS_LOOKUP_BP[0]
+  if len(params.BOSCH_COAST_GAS_LOOKUP_BP):
+    # blend from the default lookup at low speed to the coast lookup at cruising speed
+    coast_w = interp(v_ego, params.BOSCH_COAST_SPEED_BP, [0.0, 1.0])
+    coast_gas = interp(accel, params.BOSCH_COAST_GAS_LOOKUP_BP, params.BOSCH_COAST_GAS_LOOKUP_V)
+    gas = (1 - coast_w) * gas + coast_w * coast_gas
+    min_gas_accel = (1 - coast_w) * min_gas_accel + coast_w * params.BOSCH_COAST_GAS_LOOKUP_BP[0]
+    if coast_braking:
+      min_gas_accel += coast_w * params.BOSCH_COAST_BRAKE_HYST
+  return gas, min_gas_accel
+
+
+def compute_bosch_stop_accel(params, accel: float, v_ego: float) -> float:
+  # Fades in from 3 to 1 m/s. The car still creeps at a request of -0.11, so only fade out between -0.1 and 0.
+  weight = interp(v_ego, [1., 3.], [1., 0.]) * interp(accel, [-0.1, 0.], [1., 0.])
+  return float(accel + weight * (min(accel, params.BOSCH_STOP_ACCEL) - accel))
 
 
 # TODO not clear this does anything useful
@@ -106,12 +124,6 @@ HUDData = namedtuple("HUDData",
                       "lanes_visible", "fcw", "acc_alert", "steer_required", "lead_distance_bars"])
 
 
-def rate_limit_steer(new_steer, last_steer):
-  # TODO just hardcoded ramp to min/max in 0.33s for all Honda
-  MAX_DELTA = 3 * DT_CTRL
-  return clip(new_steer, last_steer - MAX_DELTA, last_steer + MAX_DELTA)
-
-
 class CarController(CarControllerBase):
   def __init__(self, dbc_name, CP, VM):
     self.CP = CP
@@ -126,6 +138,7 @@ class CarController(CarControllerBase):
     self.apply_brake_last = 0
     self.last_pump_ts = 0.
     self.stopping_counter = 0
+    self.coast_braking = False
 
     self.accel = 0.0
     self.speed = 0.0
@@ -137,22 +150,33 @@ class CarController(CarControllerBase):
     actuators = CC.actuators
     hud_control = CC.hudControl
     conversion = hondacan.get_cruise_speed_conversion(self.CP.carFingerprint, CS.is_metric)
-    hud_v_cruise = hud_control.setSpeed / conversion if hud_control.speedVisible else 255
+    speed_visible = hud_control.speedVisible
+    if self.CP.carFingerprint in HONDA_BOSCH:
+      # keep showing the set speed after a cancel, openpilot sends 255 km/h when none is set
+      speed_visible = 0 < hud_control.setSpeed < 250 * CV.KPH_TO_MS
+    hud_v_cruise = hud_control.setSpeed / conversion if speed_visible else 255
     pcm_cancel_cmd = CC.cruiseControl.cancel
 
     if CC.longActive:
       accel = actuators.accel
-      gas, brake = compute_gas_brake(actuators.accel, CS.out.vEgo, self.CP.carFingerprint, frogpilot_toggles.honda_max_brake)
+      gas, brake = compute_gas_brake(actuators.accel, CS.out.vEgo, self.CP.carFingerprint)
     else:
       accel = 0.0
       gas, brake = 0.0, 0.0
 
     # *** rate limit steer ***
-    limited_steer = rate_limit_steer(actuators.steer, self.last_steer)
+    limited_steer = rate_limit(actuators.steer, self.last_steer, -self.params.STEER_DELTA_DOWN * DT_CTRL,
+                               self.params.STEER_DELTA_UP * DT_CTRL)
     self.last_steer = limited_steer
 
+    # FrogPilot variables
+    if brake > 0. and self.CP.flags & HondaFlags.NIDEC_BRAKE_TUNE:
+      requested_brake = frogpilot_honda_tune.get_requested_brake(accel, brake)
+    else:
+      requested_brake = brake
+
     # *** apply brake hysteresis ***
-    pre_limit_brake, self.braking, self.brake_steady = actuator_hysteresis(brake, self.braking, self.brake_steady,
+    pre_limit_brake, self.braking, self.brake_steady = actuator_hysteresis(requested_brake, self.braking, self.brake_steady,
                                                                            CS.out.vEgo, self.CP.carFingerprint)
 
     # *** rate limit after the enable check ***
@@ -190,12 +214,12 @@ class CarController(CarControllerBase):
                     0.5]
     # The Honda ODYSSEY seems to have different PCM_ACCEL
     # msgs, is it other cars too?
-    if self.CP.enableGasInterceptor or not CC.longActive:
+    if not CC.longActive or self.CP.flags & HondaFlags.HAS_PEDAL:
       pcm_speed = 0.0
       pcm_accel = int(0.0)
     elif self.CP.carFingerprint in HONDA_NIDEC_ALT_PCM_ACCEL:
       pcm_speed_V = [0.0,
-                     clip(CS.out.vEgo - 3.0, 0.0, 100.0),
+                     clip(CS.out.vEgo - frogpilot_honda_tune.ODYSSEY_SPEED_DROP, 0.0, 100.0),
                      clip(CS.out.vEgo + 0.0, 0.0, 100.0),
                      clip(CS.out.vEgo + 5.0, 0.0, 100.0)]
       pcm_speed = interp(gas - brake, pcm_speed_BP, pcm_speed_V)
@@ -209,13 +233,13 @@ class CarController(CarControllerBase):
       pcm_accel = int(clip((accel / 1.44) / max_accel, 0.0, 1.0) * self.params.NIDEC_GAS_MAX)
 
     if not self.CP.openpilotLongitudinalControl:
-      if self.frame % 2 == 0 and self.CP.carFingerprint not in HONDA_BOSCH_RADARLESS:  # radarless cars don't have supplemental message
+      if self.frame % 2 == 0 and self.CP.carFingerprint not in HONDA_BOSCH_RADARLESS | HONDA_BOSCH_CANFD:
         can_sends.append(hondacan.create_bosch_supplemental_1(self.packer, self.CAN, self.CP.carFingerprint))
       # If using stock ACC, spam cancel command to kill gas when OP disengages.
       if pcm_cancel_cmd:
-        can_sends.append(hondacan.spam_buttons_command(self.packer, self.CAN, CruiseButtons.CANCEL, self.CP.carFingerprint))
+        can_sends.append(hondacan.spam_buttons_command(self.packer, self.CAN, CruiseButtons.CANCEL, self.CP.carFingerprint, CS.scm_buttons))
       elif CC.cruiseControl.resume:
-        can_sends.append(hondacan.spam_buttons_command(self.packer, self.CAN, CruiseButtons.RES_ACCEL, self.CP.carFingerprint))
+        can_sends.append(hondacan.spam_buttons_command(self.packer, self.CAN, CruiseButtons.RES_ACCEL, self.CP.carFingerprint, CS.scm_buttons))
 
     else:
       # Send gas and brake commands.
@@ -223,19 +247,21 @@ class CarController(CarControllerBase):
         ts = self.frame * DT_CTRL
 
         if self.CP.carFingerprint in HONDA_BOSCH:
+          accel = compute_bosch_stop_accel(self.params, accel, CS.out.vEgo)
           self.accel = clip(accel, self.params.BOSCH_ACCEL_MIN, self.params.BOSCH_ACCEL_MAX)
-          self.gas = interp(accel, self.params.BOSCH_GAS_LOOKUP_BP, self.params.BOSCH_GAS_LOOKUP_V)
+          self.gas, min_gas_accel = compute_bosch_gas(self.params, accel, CS.out.vEgo, self.coast_braking)
+          self.coast_braking = self.accel < min_gas_accel
 
           stopping = actuators.longControlState == LongCtrlState.stopping
           self.stopping_counter = self.stopping_counter + 1 if stopping else 0
           can_sends.extend(hondacan.create_acc_commands(self.packer, self.CAN, CC.enabled, CC.longActive, self.accel, self.gas,
-                                                        self.stopping_counter, self.CP.carFingerprint))
+                                                        self.stopping_counter, self.CP, min_gas_accel))
         else:
           apply_brake = clip(self.brake_last - wind_brake, 0.0, 1.0)
 
           # FrogPilot variables
-          if self.brake_last > 0.95 and frogpilot_toggles.honda_max_brake:
-            apply_brake = self.brake_last
+          if self.CP.flags & HondaFlags.NIDEC_BRAKE_TUNE:
+            apply_brake = frogpilot_honda_tune.get_apply_brake(self.brake_last, wind_brake)
 
           apply_brake = int(clip(apply_brake * self.params.NIDEC_BRAKE_MAX, 0, self.params.NIDEC_BRAKE_MAX - 1))
           pump_on, self.last_pump_ts = brake_pump_hysteresis(apply_brake, self.apply_brake_last, self.last_pump_ts, ts)
@@ -243,24 +269,18 @@ class CarController(CarControllerBase):
           pcm_override = True
           can_sends.append(hondacan.create_brake_command(self.packer, self.CAN, apply_brake, pump_on,
                                                          pcm_override, pcm_cancel_cmd, fcw_display,
-                                                         self.CP.carFingerprint, CS.stock_brake))
+                                                         self.CP, CS.stock_brake))
           self.apply_brake_last = apply_brake
           self.brake = apply_brake / self.params.NIDEC_BRAKE_MAX
 
-          if self.CP.enableGasInterceptor:
-            # way too aggressive at low speed without this
-            if frogpilot_toggles.honda_low_speed_pedal:
-              gas_mult = 1.0
-            else:
-              gas_mult = interp(CS.out.vEgo, [0., 10.], [0.4, 1.0])
-            # send exactly zero if apply_gas is zero. Interceptor will send the max between read value and apply_gas.
-            # This prevents unexpected pedal range rescaling
-            # Sending non-zero gas when OP is not enabled will cause the PCM not to respond to throttle as expected
-            # when you do enable.
-            if CC.longActive:
-              self.gas = clip(gas_mult * (gas - brake + wind_brake * 3 / 4), 0., 1.)
+          # FrogPilot variables
+          if self.CP.flags & HondaFlags.HAS_PEDAL:
+            if CC.longActive and not CS.fp_ret.pedalFaulted and not CS.out.stockAeb:
+              pedal_factor = interp(CS.out.vEgo, self.params.PEDAL_FACTOR_BP, self.params.PEDAL_FACTOR_V)
+              self.gas = clip(pedal_factor * (gas - brake + wind_brake * 3 / 4), 0.0, 1.0)
             else:
               self.gas = 0.0
+
             can_sends.append(create_gas_interceptor_command(self.packer, self.gas, self.frame // 2))
 
     # Send dashboard UI commands.
@@ -268,12 +288,11 @@ class CarController(CarControllerBase):
       hud = HUDData(int(pcm_accel), int(round(hud_v_cruise)), hud_control.leadVisible,
                     hud_control.lanesVisible, fcw_display, acc_alert, steer_required, hud_control.leadDistanceBars)
       can_sends.extend(hondacan.create_ui_commands(self.packer, self.CAN, self.CP, CC.enabled, pcm_speed, hud, CS.is_metric, CS.acc_hud, CS.lkas_hud,
-                                                   CC.latActive))
+                                                   CC.latActive and not CS.low_speed_lockout))
 
-      if self.CP.openpilotLongitudinalControl and self.CP.carFingerprint not in HONDA_BOSCH:
+      if self.CP.openpilotLongitudinalControl and self.CP.carFingerprint not in HONDA_BOSCH and not self.CP.flags & HondaFlags.HAS_PEDAL:
         self.speed = pcm_speed
-        if not self.CP.enableGasInterceptor:
-          self.gas = pcm_accel / self.params.NIDEC_GAS_MAX
+        self.gas = pcm_accel / self.params.NIDEC_GAS_MAX
 
     new_actuators = actuators.as_builder()
     new_actuators.speed = self.speed

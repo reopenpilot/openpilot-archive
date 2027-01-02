@@ -2,6 +2,7 @@
 
 #include <vector>
 
+#include <QElapsedTimer>
 #include <QFrame>
 #include <QPushButton>
 #include <QStackedLayout>
@@ -29,9 +30,12 @@ public:
 
 private:
   QStackedLayout* main_layout;
+  int shift_state = 0;
+  QElapsedTimer last_shift_press;
 
 private slots:
   void handleButton(QAbstractButton* m_button);
+  void handleCapsPress();
 
 signals:
   void emitKey(const QString &s);

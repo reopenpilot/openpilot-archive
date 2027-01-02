@@ -6,6 +6,13 @@ import panda.tests.safety.common as common
 from panda.tests.safety.common import CANPackerPanda
 
 
+# the cars send this message with 4 bytes, and the DBC says 8
+def trim_brake_msg(msg):
+  addr, t, dat, bus = msg
+
+  return addr, t, dat[:4], bus
+
+
 class TestSubaruPreglobalSafety(common.PandaCarSafetyTest, common.DriverTorqueSteeringSafetyTest):
   FLAGS = 0
   DBC = "subaru_outback_2015_generated"
@@ -46,7 +53,7 @@ class TestSubaruPreglobalSafety(common.PandaCarSafetyTest, common.DriverTorqueSt
 
   def _user_brake_msg(self, brake):
     values = {"Brake_Pedal": brake}
-    return self.packer.make_can_msg_panda("Brake_Pedal", 0, values)
+    return self.packer.make_can_msg_panda("Brake_Pedal", 0, values, fix_checksum=trim_brake_msg)
 
   def _torque_cmd_msg(self, torque, steer_req=1):
     values = {"LKAS_Command": torque, "LKAS_Active": steer_req}
@@ -60,11 +67,17 @@ class TestSubaruPreglobalSafety(common.PandaCarSafetyTest, common.DriverTorqueSt
     values = {"Cruise_Activated": enable}
     return self.packer.make_can_msg_panda("CruiseControl", 0, values)
 
-  # FrogPilot tests
-  def _toggle_aol(self, toggle_on):
-    # CruiseControl, Cruise_On is the main on button
-    values = {"Cruise_On": 1 if toggle_on else 0}
-    return self.packer.make_can_msg_panda("CruiseControl", 0, values)
+  def test_required_messages(self):
+    self._check_required_msgs([self._pcm_status_msg(False), self._speed_msg(0), self._torque_driver_msg(0), self._user_brake_msg(False), self._user_gas_msg(0)])
+
+  def test_vehicle_moving_any_wheel(self):
+    # one wheel at its lowest non-zero speed is moving
+    for wheel in ("FR", "FL", "RR", "RL"):
+      self._rx(self._speed_msg(0))
+      self.assertFalse(self.safety.get_vehicle_moving())
+      values = {w: 0.0592 if w == wheel else 0 for w in ("FR", "FL", "RR", "RL")}
+      self.assertTrue(self._rx(self.packer.make_can_msg_panda("Wheel_Speeds", 0, values)))
+      self.assertTrue(self.safety.get_vehicle_moving(), wheel)
 
 
 class TestSubaruPreglobalReversedDriverTorqueSafety(TestSubaruPreglobalSafety):

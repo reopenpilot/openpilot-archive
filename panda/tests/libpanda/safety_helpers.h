@@ -35,16 +35,20 @@ bool get_controls_allowed(void){
   return controls_allowed;
 }
 
+uint32_t get_heartbeat_engaged_mismatches(void){
+  return heartbeat_engaged_mismatches;
+}
+
+void set_heartbeat_engaged_mismatches(uint32_t mismatches){
+  heartbeat_engaged_mismatches = mismatches;
+}
+
 int get_alternative_experience(void){
   return alternative_experience;
 }
 
 bool get_relay_malfunction(void){
   return relay_malfunction;
-}
-
-int get_gas_interceptor_prev(void){
-  return gas_interceptor_prev;
 }
 
 bool get_gas_pressed_prev(void){
@@ -57,6 +61,10 @@ bool get_brake_pressed_prev(void){
 
 bool get_regen_braking_prev(void){
   return regen_braking_prev;
+}
+
+bool get_steering_disengage_prev(void){
+  return steering_disengage_prev;
 }
 
 bool get_cruise_engaged_prev(void){
@@ -158,6 +166,34 @@ int get_angle_meas_max(void){
   return angle_meas.max;
 }
 
+bool get_ignition_can(void){
+  return ignition_can;
+}
+
+uint32_t get_ignition_can_cnt(void){
+  return ignition_can_cnt;
+}
+
+void set_ignition_can_cnt(uint32_t cnt){
+  ignition_can_cnt = cnt;
+}
+
+void set_desired_curvature_last(int t){
+  curvature_state.desired_last = t;
+}
+
+int get_desired_curvature_last(void){
+  return curvature_state.desired_last;
+}
+
+int get_curvature_meas_min(void){
+  return curvature_state.meas.min;
+}
+
+int get_curvature_meas_max(void){
+  return curvature_state.meas.max;
+}
+
 
 // ***** car specific helpers *****
 
@@ -192,4 +228,7 @@ void init_tests(void){
   ts_steer_req_mismatch_last = 0;
   valid_steer_req_count = 0;
   invalid_steer_req_count = 0;
+
+  // assumes autopark on safety mode init to avoid a fault. get rid of that for testing
+  tesla_autopark = false;
 }

@@ -1,395 +1,380 @@
-<div align="center" style="text-align: center;">
+<div align="center">
 
 <h1>FrogPilot 🐸</h1>
+
+<a href="https://frogpilot.com"><picture><source media="(max-width: 700px)" srcset="https://frogpilot.com/images/frogpilot-welcome-card-basics-phone.jpg"><img src="https://frogpilot.com/images/frogpilot-welcome-card-basics.jpg" alt="FrogPilot. We may have gotten carried away with the frogs. Can keep you in your lane. Can slow down with traffic. Works in cars openpilot doesn't. The frog mascot, in a chauffeur's uniform, tips his cap beside a car with a FrogPilot license plate." width="800"></picture></a>
 
 [![Ask FrogBot](https://img.shields.io/badge/Ask-FrogBot-green)](https://frogpilot.com/frogbot/)
 [![Blog](https://img.shields.io/badge/Blog-FrogPilot-green)](https://frogpilot.com/blog/)
 [![Discord](https://img.shields.io/discord/1137853399715549214?label=Discord)](https://discord.frogpilot.com)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-October%2031st%2C%202026-brightgreen)](https://github.com/FrogAi/FrogPilot/releases/latest)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Last Updated](https://img.shields.io/github/last-commit/FrogAi/FrogPilot?label=Last%20Updated)](https://github.com/FrogAi/FrogPilot/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/FrogAi/FrogPilot/blob/FrogPilot/LICENSE)
 [![Wiki](https://img.shields.io/badge/Wiki-FrogPilot-blue?logo=wiki)](https://frogpilot.com/wiki/)
 
-<a href="https://frogpilot.com"><img src="https://frogpilot.com/images/frogpilot-share-card.jpg" alt="FrogPilot, driver assistance software for cars. The card says &quot;We may have gotten carried away with the frogs.&quot; and lists Always On Lateral, Conditional Experimental Mode, and Speed Limit Controller. The frog mascot, in a chauffeur's uniform and cap, tips his cap beside a car with a FrogPilot license plate." width="800"></a>
+**Your copilot is a frog. You're still the captain.**
 
 </div>
 
-Like openpilot but wish it drove more like you? **FrogPilot** is a free, open-source fork of [openpilot](#new-to-openpilot), the driver assistance software for cars that runs on comma devices. Fine-tune how it speeds up, how closely it follows, and how it steers, pick the extras you want, and add themes and a frog-sized dose of personality. It's built with feedback from the community that uses it every day!
+FrogPilot is free software that helps drive the car you already have. It steers to keep you in your lane, and on many cars it can also slow down and speed up with traffic.
 
-**FrogPilot** is an unofficial version of openpilot and is driver assistance, not self-driving. Stay attentive and ready to take over at all times.
+> [!IMPORTANT]
+> **This is FrogPilot-Staging, an early version of the new FrogPilot. It has the basics, but most driving features aren't in it yet.** It's being rebuilt from scratch, here on the older openpilot, 0.9.7, and most features come back one by one, with no set dates.
+>
+> **Pressing the brake turns it all off, steering included,** until you turn it back on. Always On Lateral, which keeps it steering, isn't in yet. Also missing: navigation, the older driving models, Conditional Experimental Mode, Curve Speed Controller, Speed Limit Controller, and [everything else on this list](#not-in-yet).
+>
+> **How it drives is new, too, and nobody has shown yet that it's as good as the full FrogPilot.** Its driving model, the AI it drives with, comes from openpilot 1.0, and it steers the way newer versions of openpilot do. It uses the gas and brakes in a new way, too, most of all with Experimental Mode on. You'd be one of the first to drive with it here, so go easy, be ready to steer and brake, and [tell us](#getting-help) how it does.
+>
+> **Want those features today?** Get the full [FrogPilot](https://github.com/FrogAi/FrogPilot/tree/FrogPilot) instead. [Here's how to switch](#versions). If FrogPilot isn't on your device yet, type `FrogPilot.download` when you [install it](#how-to-install).
+>
+> **Were you on FrogPilot-Staging before?** An automatic update moved you to this new version of it, so those features are gone and most of your settings started over. Look through your settings before you drive.
+
+FrogPilot runs on a comma device, a small computer with cameras that goes on your windshield. The company that makes it is called comma. It also makes openpilot, the software FrogPilot is built on. FrogPilot works in some cars openpilot doesn't, and keeps the older comma 3 going.
+
+You're still driving: eyes on the road, hands ready to take over at any second.
+
+**[See if your car is on the list](docs/CARS.md)** · **[Install it](#how-to-install)** · **[Get help](#getting-help)**
 
 <a id="new-to-openpilot"></a>
 
 What is openpilot?
 ------
 
-**openpilot** is free, open-source driver assistance software made by [comma](https://comma.ai) ([docs](https://docs.comma.ai)). It runs on a **comma device**, which mounts on your windshield and connects to your car through a **car harness**.
+openpilot is driver assistance software from [comma](https://comma.ai). It's free, it works on [hundreds of cars](docs/CARS.md), and its code is public, so anyone can check it.
 
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-how-it-works-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-how-it-works-medium.svg"><img src="https://frogpilot.com/images/frogpilot-how-it-works.svg" alt="A side view of a car with a small gadget, the comma device, mounted on the inside of the windshield near the rearview mirror. Its road cameras look forward and see lanes, cars, curves, stop signs, and stop lights, and its driver camera looks back at the driver and checks you're paying attention. A short cable runs up from the device to the car harness, which plugs in behind the rearview mirror at the top of the windshield and brings in your car's data, such as its speed, and radar on some cars. A dotted line leads to a box showing what is inside the comma device, where it runs openpilot, comma's driving software, with FrogPilot's changes, features, and settings on top. Through the car harness, your car steers and, on many cars, speeds up, brakes, and stops for red lights and stop signs. If you stop paying attention, it issues an urgent takeover warning." width="800"></picture></p>
+<p align="center"><picture><source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="https://frogpilot.com/images/frogpilot-in-your-car-phone-dark.svg"><source media="(max-width: 700px)" srcset="https://frogpilot.com/images/frogpilot-in-your-car-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="https://frogpilot.com/images/frogpilot-in-your-car-dark.svg"><img src="https://frogpilot.com/images/frogpilot-in-your-car.svg" alt="A car from the side, with a small device on its windshield. 1: Its cameras watch the road ahead. 2: The device decides what to do, with openpilot and FrogPilot's extras. 3: Your car does it. It steers, and on many cars it speeds up and brakes, too. The device also checks that you're watching the road, and warns you if you look away too long." width="800"></picture></p>
 
-On [308+ supported cars](docs/CARS.md), it steers to keep you centered in your lane and, on many of them, manages your following distance and speed, while you stay alert and ready to take over.
+FrogPilot is a *fork* of openpilot, which means a copy that someone else builds on. It starts with what openpilot does, then adds its own features and settings. comma doesn't make, test, or support it. FrogsGoMoo does, with help from the people who drive with it.
 
-**FrogPilot** is a *fork* of openpilot, meaning it's based on comma's openpilot and adds its own features and settings on top. It installs the same way and runs on the **comma 3**, **comma 3X**, and **comma four**.
+This version runs on the **comma 3** and **comma 3X**. It doesn't run on the comma four, or on some newer comma 3Xs. If yours is one of those, get [FrogPilot-Testing](#versions) instead.
 
-See openpilot in action:
+Want to see openpilot drive? These videos are from openpilot's own page, without FrogPilot: back roads in a Toyota Corolla, 100 miles sped up, and a trip to Taco Bell.
 
-<table>
-  <tr>
-    <td><a href="https://youtu.be/NmBfgOanCyk" title="Video By Greer Viau"><img src="https://github.com/commaai/openpilot/assets/8762862/2f7112ae-f748-4f39-b617-fabd689c3772"></a></td>
-    <td><a href="https://youtu.be/VHKyqZ7t8Gw" title="Video By Logan LeGrand"><img src="https://github.com/commaai/openpilot/assets/8762862/92351544-2833-40d7-9e0b-7ef7ae37ec4c"></a></td>
-    <td><a href="https://youtu.be/SUIZYzxtMQs" title="A drive to Taco Bell"><img src="https://github.com/commaai/openpilot/assets/8762862/05ceefc5-2628-439c-a9b2-89ce77dc6f63"></a></td>
-  </tr>
-</table>
+<p align="center">
+<a href="https://youtu.be/NmBfgOanCyk"><img src="https://github.com/commaai/openpilot/assets/8762862/2f7112ae-f748-4f39-b617-fabd689c3772" alt="Video by Greer Viau: a Toyota Corolla driving on back roads with openpilot." width="265"></a>
+<a href="https://youtu.be/VHKyqZ7t8Gw"><img src="https://github.com/commaai/openpilot/assets/8762862/92351544-2833-40d7-9e0b-7ef7ae37ec4c" alt="Video by Logan LeGrand: 100 miles with openpilot, sped up." width="265"></a>
+<a href="https://youtu.be/SUIZYzxtMQs"><img src="https://github.com/commaai/openpilot/assets/8762862/05ceefc5-2628-439c-a9b2-89ce77dc6f63" alt="Video by comma: a drive to Taco Bell with openpilot." width="265"></a>
+</p>
 
 ✨ What FrogPilot adds
 ------
 
-Your comma device's **Settings → FrogPilot** menu holds these features and their options. **Tuning Level**, in that menu, controls how many settings you see, from **Minimal** through **Standard** and **Advanced** to **Developer**. The descriptions below note when a setting needs a higher tuning level or a supported car.
+You pick what's on, in **Settings → FrogPilot** on the device's screen.
 
-In the menu paths, **Manage** is the button beside the preceding setting. If the button is disabled, turn that setting on first. The **Gas / Brake** panel only appears when openpilot controls your car's gas and brake.
+### <picture><img src="https://frogpilot.com/images/frogpilot-icon-more-cars.svg" width="36" height="36" align="absmiddle" alt=""></picture> More cars: it does extra in some of them
 
-### <picture><img src="https://frogpilot.com/images/frogpilot-icon-human-like-driving.svg" width="36" height="36" align="absmiddle" alt=""></picture> Acceleration and Deceleration Profiles
+openpilot treats some cars better than others. FrogPilot tries to even things out. Yours can work without being here, too: the [car list](docs/CARS.md) has most of them.
 
-In **"Chill Mode"**, acceleration and deceleration profiles let you choose how briskly your car speeds up and how firmly it slows down.
+| Your car | What FrogPilot adds |
+| :- | :- |
+| **Any car marked "openpilot available"** on the car list, except the Toyotas and Lexuses with a small 3 beside it | It can control the gas and brakes, too, once you turn on **openpilot Longitudinal Control (Alpha)**. In Chevrolets and GMCs without adaptive cruise control, it can only change the cruise speed, so you do the braking |
+| **Buick, Cadillac, Chevrolet, or GMC** with adaptive cruise control | When it controls the gas and brakes, it gives more gas uphill. Downhill, it gives less gas or brakes more. Your speed should change less, but nobody has seen how well that works yet. There's no switch for it |
+| **Chevrolet or GMC** without adaptive cruise control, the kind that slows for the car ahead: some Bolts, Equinoxes, Suburbans, and Yukons | It steers. openpilot doesn't work in these at all |
+| **Chevrolet Volt** 2017 with adaptive cruise control and an OBD-II harness (it isn't on the car list) | It should pull away with traffic after a stop, without you pressing resume. Nobody has seen it do that yet, and there's no switch for it |
+| **Honda Clarity** Plug-in Hybrid 2018-21 | It steers, and controls the gas and brakes |
+| **Honda or Acura,** many older ones, with a comma pedal, an add-on part that lets it press the gas | It follows traffic all the way to a stop |
+| **Hyundai, Kia, or Genesis,** many newer ones | It can steer harder in tight turns. Off at first |
+| **Mazda** CX-5 2017-21, CX-9 2016-20, Mazda 3 2017-18, or Mazda 6 2017-20 | It steers above about 32 mph (52 km/h), but nobody has shown yet how well. openpilot only records your drives in these |
+| **Ram 1500** 2019-24, many of them | It keeps steering down to about 6 mph (10 km/h). openpilot quits at 32 (51 km/h) |
+| **Ram** 2500 2020-24, or 3500 2019-22 | It steers above about 36 mph (58 km/h), but nobody has shown yet how well. openpilot only records your drives in these |
+| **Subaru** Crosstrek 2020-23, Forester 2019-21, Impreza 2020-22, or XV 2020-21, but not the hybrids | It pulls away with traffic after a stop, so you don't have to press resume |
+| **Subaru** Ascent 2019-21, Crosstrek 2018-19, Impreza 2017-19, or XV 2018-19 | It should pull away with traffic after a stop, too, but nobody has seen it do that yet |
+| **Subaru** Crosstrek 2018-19, Impreza 2017-19, Legacy 2020-22, Outback 2020-22, or XV 2018-19 | It steers harder in tight curves. You can't turn that off |
+| **Subaru** Forester 2017-18, Legacy 2015-18, or Outback 2015-19 | It steers, but nobody has shown yet how well. openpilot only records your drives in these |
+| **Toyota or Lexus** | It can lock your doors when you drive off, and unlock them when you park |
+| **Toyota or Lexus,** many older ones, if you've added a part for it | It controls the gas and brakes, too |
 
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-acceleration-profiles-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-acceleration-profiles-medium.svg"><img src="https://frogpilot.com/images/frogpilot-acceleration-profiles.svg" alt="Two panels compare FrogPilot's Acceleration Profile and Deceleration Profile choices. The left panel is a line graph of speed in mph over the first 15 seconds of speeding up from a stop. Sport+ is as quick as your car allows and reaches about 67 mph, Sport (the default) reaches about 51 mph, Standard about 41 mph, and Eco about 35 mph. This calculated example caps acceleration at 2.0 m/s². Actual acceleration varies by car. The right panel shows the hardest FrogPilot brakes with nobody ahead. Standard uses full braking, Eco (the default) brakes half as hard, and Eco+ just coasts. Full braking returns for traffic, curves, or required stops." width="800"></picture></p>
+**If yours is here, know these first:**
 
-**"Acceleration Profile"** sets how briskly it speeds up, with **"Eco"**, **"Standard"**, **"Sport"** (the default), and **"Sport+"** to choose from. Each profile sets an upper limit on acceleration, but your car may accelerate more slowly. **"Eco"** keeps this limit below **"Standard"** at every speed.
+- **Gas and brake control:** in many cars, **openpilot Longitudinal Control (Alpha)** turns off your car's own automatic emergency braking, even while you do the driving. It stays off for as long as the setting is on. FrogPilot can't brake that hard.
+- **Chevrolets and GMCs without adaptive cruise control:** FrogPilot only works while cruise control is set, at 24 mph (39 km/h) or faster. You brake for traffic, Bolts included. A Bolt with a comma pedal works at any speed, but FrogPilot still can't use its brakes.
+- **Older Toyotas and Lexuses with an added part:** don't count on your car's own emergency braking. One setup takes it away, and it isn't proven with the others.
+- **Cars openpilot only records your drives in:** the car list leaves them out. Nobody has shown yet that this version steers them well. Start on an easy road, keep your hands on the wheel, and [tell us](#getting-help) how it went.
+- **Cars that pull away by themselves:** they can go at a red light or while someone is crossing, with no warning. Be ready to brake. Some Chevrolets and GMCs with a comma pedal do it, too.
+- **Cars that steer harder:** they go past comma's safety limit, by up to 50% in the Subarus. That limit is there so a car can't turn faster than you can react. You can still turn the wheel yourself, but it takes more effort. In the Hyundai, Kia, and Genesis cars, it takes about 40% more, and the wheel can move suddenly. Going past the limit could also get you banned from comma's online services, such as comma connect. The device would still work.
+- **Toyota and Lexus doors:** they stay unlocked after you park until you lock up, so anyone outside can open one.
 
-**"Deceleration Profile"** starts out on **"Eco"**, so with no car ahead it brakes at most half as hard as stock openpilot and slows gently for a lower set speed or speed limit. Switch it to **"Eco+"** and it just lets off the gas and coasts. Full braking returns for traffic, curves, or required stops. These profile limits do not apply in **"Experimental Mode"**, including when **"Conditional Experimental Mode"** switches it on.
+<details>
+<summary><b>More about each car</b></summary>
 
-Adjust these settings under **FrogPilot → Driving Controls → Gas / Brake → Longitudinal Tuning → Manage**. **"Acceleration Profile"** is available at every tuning level, while **"Deceleration Profile"** requires the **Advanced** or **Developer** tuning level.
+<br>
 
----
+Unless it says otherwise, a setting named here is in **Settings → FrogPilot → Vehicle Settings → VEHICLE SETTINGS**, under your car's brand. If you don't see one, raise **Settings Level**, at the top of **Settings → FrogPilot**.
 
-### <picture><img src="https://frogpilot.com/images/frogpilot-icon-always-on-lateral.svg" width="36" height="36" align="absmiddle" alt=""></picture> Always On Lateral (AOL)
+**Cars marked "openpilot available"**
 
-On stock openpilot, canceling cruise or tapping the brake turns everything off, steering included, often right when you're slowing for a tight bend or traffic. With **"Always On Lateral"**, **FrogPilot** keeps steering for you the whole time your car's cruise control is switched on\*.
+- The setting is **openpilot Longitudinal Control (Alpha)**, in **Settings → Toggles**. openpilot's release version hides it.
 
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-always-on-lateral-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-always-on-lateral-medium.svg"><img src="https://frogpilot.com/images/frogpilot-always-on-lateral.svg" alt="On stock openpilot, tapping the brake turns off both steering and speed control until you resume cruise. With FrogPilot's Always On Lateral, tapping the brake turns off only speed control. Steering stays on, and resuming cruise brings speed control back." width="800"></picture></p>
+**Chevrolet and GMC without adaptive cruise control**
 
-Press cancel, tap the brake, or work the pedals yourself, and it keeps holding your lane. Resuming cruise brings speed control back. Whether you're easing off for a curve, tapping the brake to let someone merge, or crawling through stop-and-go traffic, the steering stays on instead of handing the wheel back to you every time you touch the brake.
+- The [car list](docs/CARS.md) has the years, and notes to read first.
+- **With openpilot Longitudinal Control (Alpha) on,** FrogPilot follows traffic by changing the cruise speed. It can't use the brakes. At about 24 mph (39 km/h) it all turns off, even on the way to a red light or stopped traffic. It can be too late, so brake early.
+- **Bolts with a comma pedal:** it works at any speed, and slows down by easing off the gas. It only turns on in L or with one-pedal driving on. It can be too late here, too.
 
-It's on by default. You can change it under **FrogPilot → Driving Controls → Steering → Always On Lateral**. To customize its behavior, choose the **Standard** tuning level or higher and tap **Manage** beside the toggle.
+**Chevrolet Volt 2017-18 with adaptive cruise control**
 
-\*On newer Genesis, Hyundai, and Kia cars that use the car's own cruise control and have a lane-keeping (LKAS) button on the steering wheel, that button or engaging openpilot turns it on instead of cruise control.
+- What it does depends on the harness. With the OBD-II harness, FrogPilot steers, and controls the gas and brakes. With a harness at the camera, it does that only if you have a comma pedal. Without one, it only records your drives. With a harness at the car's own cruise computer, it only steers.
+- After a stop, a 2018 should pull away by itself only with a harness at the camera and a comma pedal. Nobody has seen it do that yet.
 
----
+**Honda and Acura**
 
-### <picture><img src="https://frogpilot.com/images/frogpilot-icon-conditional-experimental-mode.svg" width="36" height="36" align="absmiddle" alt=""></picture> Conditional Experimental Mode (CEM)
+- **With a comma pedal:** in most of them, FrogPilot stops steering before the car stops, at 12 to 23 mph (19 to 37 km/h). You steer from there.
+- **If someone already changed the car's steering software:** FrogPilot can still steer many of them, such as an Accord 2018-22, Civic 2016-21, CR-V 2017-22, or Insight 2019-22. In openpilot, a car like that only records drives. You don't need to change yours.
 
-**"Conditional Experimental Mode"** switches between openpilot's two driving modes for you. It cruises in **"Chill Mode"** and hands over to **"Experimental Mode"** only while one of its triggers applies.
+**Hyundai, Kia, and Genesis**
 
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-conditional-experimental-mode-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-conditional-experimental-mode-medium.svg"><img src="https://frogpilot.com/images/frogpilot-conditional-experimental-mode.svg" alt="How Conditional Experimental Mode works. FrogPilot watches six things and checks each one. For curves ahead, it checks whether a curve is detected. For low speeds, whether you're driving below a speed you choose. For slower or stopped cars ahead, whether a slower or stopped car is detected. For stop signs and stop lights, whether a stop sign or stop light is detected. For turns, whether your turn signal is on below a speed you choose. For unknown speed limits, whether no speed limit is found. If any one is true, it uses Experimental Mode, where the driving model picks the speed, slows for curves and turns, stops at red lights and stop signs, and never goes above your set speed. If none are true, it uses Chill Mode, which holds your set speed and follows the car ahead." width="800"></picture></p>
+- The setting is **"Taco Bell Run" Steering Torque Hack**. It shows up only if your car can use it. It's strongest below about 25 mph (40 km/h), so the car can drift wide as you speed up out of a tight turn.
 
-**"Chill Mode"** is predictable and smooth for steady cruising. **["Experimental Mode"](https://blog.comma.ai/090release/#experimental-mode)** lets the driving model pick the speed itself, so it slows for curves and stops for red lights and stop signs, but it's less predictable on the open road. On stock openpilot, you switch between them by hand.
+**Mazda 3 and 6, CX-5 2017-21, and CX-9 2016-20**
 
-Out of the box, it hands over for stop signs, stop lights, and turns, including the turns on your route while **"Navigate on openpilot"** is guiding you. To choose its triggers, open **FrogPilot → Driving Controls → Gas / Brake → Conditional Experimental Mode → Manage** with your tuning level set to **Standard** or higher. The **Advanced** and **Developer** tuning levels show additional trigger settings. The unknown-speed-limit trigger is set separately under **FrogPilot → Driving Controls → Gas / Brake → Speed Limit Controller → Manage → Fallback Speed → Experimental Mode**.
+- It starts steering at about 32 mph (52 km/h), and quits below about 28 mph (45 km/h).
 
-Once no trigger applies, it drops back to **"Chill Mode"**. You get the calm of **"Chill Mode"** on the highway and the stop-for-lights smarts of **"Experimental Mode"** around town, with no button presses.
+**Peugeot**
 
-**Stay attentive. "Experimental Mode" is an alpha feature, and mistakes are expected!**
+- FrogPilot only steers, and it can't turn off the car's own cruise control. If FrogPilot turns off by itself, cruise control stays on, and the screen tells you to steer. Take the wheel right away, and brake to turn off cruise control, too.
 
----
+**Ram 1500**
 
-### <picture><img src="https://frogpilot.com/images/frogpilot-icon-curve-speed-controller.svg" width="36" height="36" align="absmiddle" alt=""></picture> Curve Speed Controller
+- It needs Ram's newer steering software. It has to start steering above 32 mph (51 km/h) first. Shift out of Drive or turn the wheel all the way, and it has to do that again. Some trucks quit steering at 9 mph (14 km/h), not 6.
 
-In **"Chill Mode"**, stock openpilot doesn't slow down for curves ahead. **FrogPilot**'s **"Curve Speed Controller"** sees curves coming and slows down on its own, early and smoothly, so you're not braking hard into an off-ramp or a twisty back road.
+**Subaru**
 
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-curve-speed-profiles-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-curve-speed-profiles-medium.svg"><img src="https://frogpilot.com/images/frogpilot-curve-speed-profiles.svg" alt="Line graph of speed through a curve in mph (0 to 80) against curve tightness, from tighter curves on the left to wider curves on the right, for FrogPilot's four Curve Speed Profiles. Sport is a red dashed line along the top that goes up to what your car's steering allows. Standard is a solid green line, a little brisker than Gentle. Gentle is a dotted blue line just below Standard, at a calm, unhurried pace. Adaptive, the default, is a light purple band with a purple edge, from below Gentle up to the Sport line. It starts like Standard and learns your pace from curves you drive yourself. For example, on a tight back-road bend, Gentle is 13 mph, Standard is 14, and Sport is up to 17. On a highway ramp, Gentle is 30, Standard is 32, and Sport is up to 39. On a sweeping highway bend, Gentle is 59, Standard is 63, and Sport is up to 77. It never goes above your set speed or past what your car's steering allows." width="800"></picture></p>
+- The one that pulls away by itself is called **Stop and Go**. It's on from the start, and you can turn it off.
 
-**"Adaptive"**, the default, starts like **"Standard"** and learns your pace from the curves you take yourself with cruise control off. **"Gentle"** takes curves at a calm, unhurried pace, **"Standard"** is a little brisker, and **"Sport"** goes up to what your car's steering allows. None goes above your set speed or past what your car's steering allows.
+**Toyota and Lexus**
 
-Turn it on under **FrogPilot → Driving Controls → Gas / Brake → Curve Speed Controller** with your tuning level set to **Standard** or higher. To choose a different **"Curve Speed Profile"**, set your tuning level to **Advanced** or **Developer**, then tap **Manage** beside **"Curve Speed Controller"**.
+- **Doors:** some cars don't respond, so check yours the first time. You can turn off locking, unlocking, or both. You can also have it lock up after you leave, which is off at first. That only watches the driver's seat, so it can lock in the keys, a child, or a pet.
+- **Older ones with an added part:** in many from before 2020, a computer called the DSU runs the cruise control and the emergency braking. If you've done one of these, FrogPilot can control the gas and brakes:
+  - **SmartDSU:** update its software before you drive with it. With an old version, FrogPilot lets go of everything about 71 minutes after you start the car, with no early warning. The car's emergency braking can stop working, too. A SmartDSU does nothing for a Lexus GS F, IS, LS, or RC. A Camry, a C-HR, or a RAV4 2022-25 also needs openpilot Longitudinal Control (Alpha) turned on. In a Camry, be ready to brake below 15 mph (24 km/h), because it may not slow down there.
+  - **Radar CAN filter** (C-HR 2017-22, Camry 2018-20, and RAV4 2022-25): turn on openpilot Longitudinal Control (Alpha), too. If the car ever gives a collision warning, FrogPilot quits for that drive, and the emergency braking may be off until you restart the car. In a 4-cylinder Camry L, LE, or SE, be ready to brake below 15 mph (24 km/h), because it may not slow down there.
+  - **DSU re-route harness** (Avalon 2019-21, NX 2018-19, Prius 2016-20, and RX 2016-19): nobody has tested this one on a real drive yet. Turn on the setting named **DSU Re-Route Harness** only with the harness in. Without the harness, FrogPilot won't turn on, and the car's emergency braking can stop working. With the harness in and the setting off, FrogPilot won't turn on either.
+  - **DSU unplugged:** the car has no emergency braking of its own, and nothing on the screen says so. Don't unplug it in a Lexus GS F, IS, LS, or RC: you'd lose that and gain nothing.
 
----
+</details>
 
-### <picture><img src="https://frogpilot.com/images/frogpilot-icon-driving-personalities.svg" width="36" height="36" align="absmiddle" alt=""></picture> Driving Personalities
+### <picture><img src="https://frogpilot.com/images/frogpilot-icon-stats.svg" width="36" height="36" align="absmiddle" alt=""></picture> FrogPilot Stats: how far have you driven in reverse?
 
-Stock openpilot's **"Aggressive"**, **"Standard"**, and **"Relaxed"** profiles are fixed. Switch on **"Driving Personalities"** to tune how much space each one leaves behind the car ahead, so **"Aggressive"** keeps up with traffic the way you like and **"Relaxed"** really feels relaxed.
+Now you can find out. It adds up your miles, your full stops, how far around the Earth you've gone, and, because somebody had to, your miles in reverse.
 
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-following-distance-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-following-distance-medium.svg"><img src="https://frogpilot.com/images/frogpilot-following-distance.svg" alt="Three road lanes, one for each driving personality, show the default gap behind a car going 65 mph, drawn to scale. Aggressive leaves 1.25 s, about 139 ft. Standard leaves 1.45 s, about 158 ft. Relaxed leaves 1.75 s, about 187 ft. The gap is seconds × your speed + about 20 ft. For Standard at 65 mph (95 ft/s), 1.45 s × 95 ft/s + 20 ft ≈ 158 ft." width="800"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://frogpilot.com/images/frogpilot-stats-dark.svg"><img src="https://frogpilot.com/images/frogpilot-stats.svg" alt="Example numbers for your drives so far: 15,306 miles, 61% of the way around the Earth, 5,600 full stops, 12 miles in reverse, and a favorite set speed of 70 mph." width="400"></picture></p>
 
-With the default settings at 65 mph, **"Aggressive"** leaves the least room, **"Standard"** a little more, and **"Relaxed"** the most. Following distance is measured in seconds, so the gap grows as you go faster.
-
-You can also tune how smoothly each one brakes and speeds up. With the default button assignment, you switch profiles with a tap of the following distance button on your steering wheel. On GM cars with adaptive cruise, the first tap opens the menu. Tap again within 3.5 seconds to change the profile.
-
-To adjust a profile, set your tuning level to **Advanced** or **Developer**, then open **FrogPilot → Driving Controls → Gas / Brake → Driving Personalities → Manage** and tap **Manage** beside **Aggressive**, **Standard**, or **Relaxed**. **Following Distance** is available at both the **Advanced** and **Developer** tuning levels. The other five settings below require **Developer**. Each profile has its own values. The percentages use stock openpilot's **"Standard"** profile as the 100% reference. For the smoothness and response ones, a higher value feels gentler and a lower one quicker but more abrupt.
-
-| Setting | Range | What it changes |
-|---------|-------|-----------------|
-| **Acceleration Smoothness** | 25–200% | How quickly it adjusts its acceleration while speeding up or holding speed |
-| **Braking Smoothness** | 25–200% | How quickly it adjusts its braking while slowing down |
-| **Following Distance** | 1.00–3.00 seconds | How much room it leaves behind the car ahead. It's measured in seconds, so the gap grows as you go faster |
-| **Safety Gap Bias** | 25–200% | How strongly it avoids getting too close to the car ahead. Higher means it brakes earlier and more firmly to keep its space |
-| **Slowdown Response** | 25–200% | How gradually it eases into and out of slowing down |
-| **Speed-Up Response** | 25–200% | How gradually it eases into and out of speeding up |
-
-Stuck in stop-and-go? Hold the following distance button for 2.5 seconds to turn on **"Traffic Mode"**, which keeps tighter gaps and reacts sooner, so you're not leaving room for every car to cut in. Tighter gaps mean less cushion, so stay ready to brake.
-
----
-
-### <picture><img src="https://frogpilot.com/images/frogpilot-icon-extra-alerts.svg" width="36" height="36" align="absmiddle" alt=""></picture> FrogPilot Alerts
-
-Some moments are easy to miss. **"FrogPilot Alerts"** adds chimes stock openpilot doesn't have, plus a louder version of one it does.
-
-**"Green Light Alert"** works when you're stopped at a light with no car ahead.
-
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-alert-green-light-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-alert-green-light-medium.svg"><img src="https://frogpilot.com/images/frogpilot-alert-green-light.svg" alt="A stretch of road seen from above with your car stopped at the left and facing right, at a stop line with a traffic light, and there is no car ahead. A dashed arrow runs down the empty road, labeled to say the driving model predicts it's time to move. Under your car a yellow box says FrogPilot chimes while your car is still stopped. Two notes at the bottom say Green Light Alert may chime before the light changes, and to check the light and road before moving." width="800"></picture></p>
-
-It chimes when the driving model predicts it's time to move, rather than reading the light's color, so it may chime before the light changes.
-
-**"Lead Departing Alert"** chimes after the car in front of you pulls away.
-
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-alert-lead-departing-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-alert-lead-departing-medium.svg"><img src="https://frogpilot.com/images/frogpilot-alert-lead-departing.svg" alt="A stretch of road seen from above with your car stopped at the left and facing right, behind another car. The car ahead has only just started to move. It sits a little ahead of a dashed outline that marks where it was stopped, and an arrow runs down the road in front of it, labeled to say the car ahead starts to pull away. Under your car a yellow box says FrogPilot chimes while your car is still stopped." width="800"></picture></p>
-
-It chimes while you're still stopped. Treat both of these as a nudge to check the light and road before moving.
-
-**"Louder Blind Spot Alert"** isn't a new alert.
-
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-alert-blind-spot-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-alert-blind-spot-medium.svg"><img src="https://frogpilot.com/images/frogpilot-alert-blind-spot.svg" alt="A two-lane road seen from above with traffic heading right. Your car is in the top lane with its right turn signal blinking, and a dashed arrow curves from its front down into the bottom lane, labeled to say you signal for a lane change while openpilot is steering. In the bottom lane another car sits beside your car and slightly behind it, labeled to say a car is beside you, in your blind spot. Below the road a gray box says quiet prompt chime, and an arrow leads to a yellow box that says louder warning chime, with a note that only the chime changes. Two notes at the bottom say openpilot already alerts you with Car Detected in Blindspot and this only swaps in the louder chime, and that it needs Lane Changes on, at least your Minimum Lane Change Speed, and a car with blind-spot monitoring." width="800"></picture></p>
-
-openpilot already chimes "Car Detected in Blindspot" when you signal for a lane change while it's steering and a car is beside you; this swaps that quiet chime for openpilot's louder warning chime. It needs a car with blind-spot monitoring, **"Lane Changes"** turned on, and at least your **"Minimum Lane Change Speed"**.
-
-**"Speed Limit Changed Alert"** chimes whenever the speed limit FrogPilot is reading changes, such as entering a school zone or coming off the highway.
-
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-alert-speed-limit-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-alert-speed-limit-medium.svg"><img src="https://frogpilot.com/images/frogpilot-alert-speed-limit.svg" alt="A stretch of road seen from above with your car driving to the right. Behind it stands a 45 mph speed limit sign, and just ahead of it a 25 mph sign stands at a dashed line across the road where the limit changes. An arrow runs down the road from that line, labeled to say the speed limit openpilot reads changes. Above the far end of the road, a label gives the example of entering a school zone. Under your car a yellow box says FrogPilot chimes right as the limit changes. A note at the bottom says the limit comes from your dashboard, downloaded maps, signs the camera reads, or Mapbox, depending on your setup." width="800"></picture></p>
-
-It appears when **"Show Speed Limits"** or **"Speed Limit Filler"** is on, or when **"Speed Limit Controller"** is on and openpilot controls the gas and brake.
-
-Turn them on under **FrogPilot → Alerts and Sounds → Manage → FrogPilot Alerts → Manage**.
-
----
-
-### <picture><img src="https://frogpilot.com/images/frogpilot-icon-human-like-driving.svg" width="36" height="36" align="absmiddle" alt=""></picture> Human-Like Driving
-
-**FrogPilot** works the gas and brake more like a careful driver, out of the box. The comparisons below are simulations run with the real openpilot and FrogPilot code.
-
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-human-like-following-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-human-like-following-medium.svg"><img src="https://frogpilot.com/images/frogpilot-human-like-following.svg" alt="Two line graphs of your speed compare FrogPilot's Human-Like Following with stock openpilot in simulations run with the real code. When the car ahead slows down, FrogPilot eases off early and brakes 22% softer, keeping 67 ft of room after 20 seconds against stock openpilot's 48 ft. When the car ahead pulls away from a stop, FrogPilot sets off right away and gets moving 1.3 seconds sooner, ending 63 ft behind after 10 seconds against stock openpilot's 90 ft." width="800"></picture></p>
-
-With **"Human-Like Following"**, **FrogPilot** plans around where the driving model expects the car ahead to go, so when traffic starts to slow, it lets off the gas sooner and brakes more gently. In these simulated comparisons, FrogPilot's hardest braking is 22% softer than stock openpilot's, and it gets moving 1.3 seconds sooner when the car ahead pulls away from a stop.
-
-After 20 seconds in the braking comparison, FrogPilot has 67 ft of room to the car ahead and stock openpilot has 48 ft. After 10 seconds in the pull-away comparison, FrogPilot is 63 ft behind and stock openpilot is 90 ft behind.
-
-In **"Chill Mode"**, **"Human-Like Acceleration"** eases into your set speed instead of rushing up to it.
-
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-human-like-acceleration-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-human-like-acceleration-medium.svg"><img src="https://frogpilot.com/images/frogpilot-human-like-acceleration.svg" alt="A line graph of your speed pulling away from a stop on a slow street, set to 20 mph, from simulations run with the real code. Stock openpilot uses the same push at any set speed. FrogPilot's Human-Like Acceleration pulls away more gently, with its hardest push 19% softer. The lower your set speed, the gentler it pulls away, and on highways it uses full power." width="800"></picture></p>
-
-The lower your set speed, the gentler it pulls away. In the simulation with nobody ahead and a set speed of 20 mph, FrogPilot's hardest push is 19% softer than stock openpilot's. On cars with a fixed launch push, it also replaces that push with openpilot's planned acceleration in either driving mode.
-
-Adjust **"Human-Like Acceleration"** and **"Human-Like Following"** under **FrogPilot → Driving Controls → Gas / Brake → Longitudinal Tuning → Manage** with your tuning level set to **Advanced** or **Developer**.
-
----
-
-### <picture><img src="https://frogpilot.com/images/frogpilot-icon-model-manager.svg" width="36" height="36" align="absmiddle" alt=""></picture> Model Manager
-
-The driving model is the AI at the heart of openpilot. It decides how to slow down, speed up, and steer, so it shapes how every drive feels.
-
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-model-manager-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-model-manager-medium.svg"><img src="https://frogpilot.com/images/frogpilot-model-manager.svg" alt="Two rows, each with a label at the left. Stock openpilot has a single driving model, comma's model, the one comma ships with each release. Model Manager has a range of models, with Model A highlighted as selected, Model B, Model C, and a new model that downloads on its own. You download the ones you want and switch with Select Driving Model. The model names are stand-ins, not real models." width="800"></picture></p>
-
-Stock openpilot runs the model comma ships with each release. **FrogPilot**'s **"Model Manager"** lets you choose from a range of driving models instead. Open **FrogPilot → Driving Controls → Driving Model** to download the ones you want and switch between them with **"Select Driving Model"**. New models download on their own as they're released.
-
-Not sure which one you'll like? Turn on the **"Model Randomizer"**.
-
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-model-randomizer-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-model-randomizer-medium.svg"><img src="https://frogpilot.com/images/frogpilot-model-randomizer.svg" alt="The Model Randomizer, for when you're not sure which one you'll like, in four steps joined by arrows. It picks a different model for you at the start of every drive, asks how it went after drives longer than 15 minutes, saves your ratings to compare under Manage Model Ratings, and never picks models you add to Manage Model Blacklist." width="800"></picture></p>
-
-It picks a different model at the start of every drive, asks how it went after drives longer than 15 minutes, and saves your ratings under **"Manage Model Ratings"** so you can compare them. Add models you don't like to **"Manage Model Blacklist"** so the randomizer never picks them.
-
----
-
-### <picture><img src="https://frogpilot.com/images/frogpilot-icon-speed-limit-controller.svg" width="36" height="36" align="absmiddle" alt=""></picture> Speed Limit Controller (SLC)
-
-Matching your set speed to every new speed limit means constant fiddling with the cruise buttons, and it's easy to miss a sign. With **"Speed Limit Controller"**, you set your cruise speed once and **FrogPilot** follows the posted limit plus an offset you choose, but never goes above your set speed.
-
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-speed-limit-sources-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-speed-limit-sources-medium.svg"><img src="https://frogpilot.com/images/frogpilot-speed-limit-sources.svg" alt="How Speed Limit Controller works. In this example, downloaded OpenStreetMap maps (priority 1) say 45 mph while your car's dashboard and the camera (2 and 3) say 40, so it uses 45 mph from your first choice, adds your 5 mph offset, and drives 50 mph, never above your set speed. Mapbox online data, with your own key, is used only when none of them has a limit." width="800"></picture></p>
-
-In the example, the downloaded maps are first in your source priority order, so their 45 mph limit wins over the 40 mph reported by the dashboard and camera. Adding your 5 mph offset gives 50 mph, still capped by your set speed.
-
-It reads speed limit signs with the road camera and, on supported Ford, Genesis, Hyundai, Kia, Lexus, and Toyota models, your car's dashboard. It also uses maps from **["OpenStreetMap"](https://www.openstreetmap.org)** and the speed limits along your **"Navigate on openpilot"** route, and, with your own **["Mapbox"](https://www.mapbox.com)** key, fills gaps with Mapbox's online data. To download maps, open **FrogPilot → Maps and Navigation → Map Data** and pick your countries or states in **Map Sources**. Go back, then tap **Download** beside **Download Maps** while parked and online. They update automatically every month. Add your **Public Mapbox Key** under **FrogPilot → Maps and Navigation → Navigation** to make **Use Mapbox as Fallback** available.
-
-**"Speed Limit Filler"** fixes roads where your downloaded maps have no limit or the wrong one. It's on by default, under **FrogPilot → Maps and Navigation → Navigation**. It learns the limit from the signs the camera reads, saves it for that road and direction, and uses it in place of the map's limit the next time you drive there, until the map matches the signs. Roads with conditional limits, such as ones that change with the time of day or the weather, are skipped. With **"Share FrogPilot Data"** on, the learned limits and their sign photos are sent to FrogPilot while parked on unmetered Wi-Fi or Ethernet and used to improve speed limits for everyone using FrogPilot.
-
-To choose how it handles limits, open **FrogPilot → Driving Controls → Gas / Brake → Speed Limit Controller → Manage**. The settings below note any submenus and tuning-level requirements.
-
-| Setting | What it does |
-|---------|--------------|
-| **"Confirm New Speed Limits"**<br>Under **Quality of Life → Manage** | Asks before switching to a new limit, keeping the old one until you accept. Choose whether to confirm lower limits, higher limits, or both. It won't ask for confirmation until you select an option. |
-| **"Fallback Speed"** | What it does where no limit can be found. You choose between using your set speed, keeping the last limit, and letting **"Experimental Mode"** pick the speed. Out of the box it keeps the last limit, even one from an earlier drive. Requires the **Standard** tuning level or higher |
-| **"Higher Limit Lookahead Time"** and **"Lower Limit Lookahead Time"**<br>Under **Quality of Life → Manage** | Lets it start speeding up or slowing down for a new limit before you reach it, instead of right where the limit changes. Only works with limits from your downloaded maps. Requires the **Advanced** tuning level or higher |
-| **"Match Speed Limit on Engage"**<br>Under **Quality of Life → Manage** | When you engage without resuming an earlier set speed, it starts at the speed limit plus your offset, not your current speed. It's only offered on cars where openpilot sets the cruise speed itself. Requires the **Standard** tuning level or higher |
-| **"Override Speed"** | What happens after you press the gas past the limit. Out of the box it keeps the faster speed you reached, even if the limit drops, until you disengage or the limit rises to meet it. Requires the **Standard** tuning level or higher |
-| **"Speed Limit Offsets"**<br>Tap **Manage** beside it | How far over or under the posted limit you drive, with a separate amount for each range of limits. Out of the box it drives 5 mph over on roads posted under 55 mph and 10 mph over on faster ones |
-| **"Speed Limit Source Priority"** | Which source it goes by when more than one has a limit. You choose the first in the order you set, or always the highest or lowest limit reported. Requires the **Advanced** tuning level or higher |
-| **"Use Mapbox as Fallback"**<br>Under **Quality of Life → Manage** | When none of your chosen sources has a limit, it sends your location to Mapbox to look one up online. Needs your own Mapbox key and an internet connection. Requires the **Standard** tuning level or higher |
-
-**Speed limits are only as accurate as the available speed limit data. Always stay attentive and adjust your speed when necessary!**
-
----
-
-### <picture><img src="https://frogpilot.com/images/frogpilot-icon-themes.svg" width="36" height="36" align="absmiddle" alt=""></picture> Themes
-
-Make your screen yours. With **"Custom Themes"**, download theme packs and mix and match their color schemes, icon packs, sound packs, steering wheel icons, and turn signal animations. To choose your packs, open **FrogPilot → Theme and Appearance → Theme** and tap **Manage** beside **"Custom Themes"**. With **"Holiday Themes"**, on by default in the **Theme** menu, **FrogPilot** dresses up on its own for thirteen holidays through the year. Build your own theme with the **"Theme Maker"** in **The Pond** and share it with the community. Open The Pond in a browser on the same Wi-Fi using the address shown under **FrogPilot → Maps and Navigation → Navigation → Manage Your Settings At**. For extra fun, the **Theme** menu also offers the Mario Kart–style **"Rainbow Path"** and **"Random Events"** for the occasional joke alert when your tuning level is **Standard** or higher. Neither one changes how it drives!
-
-<p align="center"><img src="https://frogpilot.com/images/frogpilot-themes.jpg" alt="FrogPilot's driving screen with the Frog theme, which has green lane lines and path, a green settings button, a frog as the flag button, and a frog in a chauffeur cap as the steering wheel icon." width="800"></p>
-
----
-
-**FrogPilot is driver assistance, not self-driving. Stay attentive and ready to take over. "Conditional Experimental Mode", "Curve Speed Controller", driving personality tuning, Human-Like Driving, "Speed Limit Controller", and "Traffic Mode" only work on cars where openpilot controls the gas and brake.**
-
-And lots more!
+You'll find them in **Settings → FrogPilot → System Settings → DATA**. They stay on your device unless you move them to another one, or say yes to [Help Improve FrogPilot](#what-leaves-your-device), which sends them, too.
 
 openpilot vs **FrogPilot**
 ------
 
-**FrogPilot** keeps stock openpilot's core features and adds:
+A ✅ works from the start, unless the table says otherwise. Where it says **off at first**, you turn it on in the settings.
 
-#### Alerts & Screen
-| Feature | openpilot | **FrogPilot** |
-|---------|:---------:|:---------:|
-| Set your own volume for each alert (**"Alert Volumes"**) | ❌ | ✅ |
-| Turns the lane beside you red on screen when a vehicle is in your blind spot, not just when you signal (**"Blind Spot Path"**)* | ❌ | ✅ |
-| Saves the last minute of the driving screen as a video with one tap, or records it whenever you like (**"Capture Recent Footage"**, **"Screen Recorder"**) | ❌ | ✅ |
-| Change colors, icons, sounds, and turn signals, with automatic holiday themes (**"Custom Themes"**, **"Holiday Themes"**) | ❌ | ✅ |
-| Chimes when the model predicts it's time to move, which can be before the light changes, or when the car in front pulls away (**"Green Light Alert"**, **"Lead Departing Alert"**) | ❌ | ✅ |
-| Shows the posted speed limit on screen from maps, road signs, or your car's dashboard, even on cars where openpilot doesn't control the gas and brake (**"Show Speed Limits"**) | ❌ | ✅ |
-| Chimes when the speed limit changes (**"Speed Limit Changed Alert"**) | ❌ | ✅ |
-| Turns the screen off while driving and wakes it for alerts (**"Standby Mode"**) | ❌ | ✅ |
+| | openpilot | FrogPilot |
+| :- | :-: | :-: |
+| Steers to keep you in your lane | ✅ | ✅ |
+| Runs on the older comma 3 | ❌ | ✅ |
+| Works with a comma pedal and other parts some owners add | ❌ | ✅<br><sub>some cars</sub> |
+| Still starts after weeks of driving without internet | ❌ | ✅ |
+| Lets you pause recording your drives | ❌ | ✅<br><sub>off at first</sub> |
+| Lets you pause sending your drives | ❌ | ✅<br><sub>off at first</sub> |
+| Shows the name of its driving model, the AI it drives with, on the home screen. It's called Crumbly Cheddar | ❌ | ✅ |
+| Has a theme, with its own colors and sounds, and an animation while your turn signal is on | ❌ | ✅ |
+| ***When it also controls the gas and brakes*** (in most cars, you turn that on first) | | |
+| Can slow down, stop, and go again with traffic | ✅ | ✅ |
+| Can slow for curves, and slow or stop for red lights and stop signs | ✅ | ✅<br><sub>off at first</sub> |
+| Moves the speed you set to the next multiple of 5 with each tap | ❌ | ✅<br><sub>Toyota and Lexus,<br>off at first</sub> |
+| ***On the device*** | | |
+| Adds up your miles, your full stops, and your miles in reverse | ❌ | ✅ |
+| Lets you pick your car from the car list if it isn't recognized | ❌ | ✅ |
+| Hides the settings your car can't use, and lets you pick how many of the rest you see | ❌ | ✅ |
+| Writes in Duck, Frog, Pirate, Caveman, or Shakespearean | ❌ | ✅<br><sub>off at first,<br>thankfully</sub> |
+
+Does it control the gas and brakes in your car? The [car list](docs/CARS.md) says. In most cars where it can, you have to turn on **openpilot Longitudinal Control (Alpha)** first, in **Settings → Toggles**.
+
+**In many of those cars, that setting turns off your car's own automatic emergency braking, even while you do the driving.** It stays off for as long as the setting is on. FrogPilot can't brake that hard.
+
+**It only slows for curves, red lights, and stop signs with Experimental Mode on.** That's in **Settings → Toggles**. It's off at first, but it can be on already if you came from another version. With it off, FrogPilot follows the car ahead, can stop behind it, and can drive off when it does. Curves, lights, and signs are all up to you. With it on, it can also drive off when a light turns green, and it can still miss a light, a sign, or a curve.
+
+**Before you count on any of it:**
+
+- It can miss a stopped car or a person, and it can brake for nothing.
+- When it changes lanes, it only knows about a car beside you if your car has blind spot monitoring it can read. Look before you signal.
+- While it's on, it can drive off from a stop by itself, so be ready to brake.
 
 <details>
-<summary>Settings paths and tuning levels</summary>
+<summary><b>Where to find each setting</b></summary>
 
-- **Alert Volumes:** **FrogPilot → Alerts and Sounds → Manage → Alert Volumes → Manage**. Requires the **Advanced** tuning level or higher.
-- **Blind Spot Path:** **FrogPilot → Theme and Appearance → Appearance → Driving Screen Widgets → Manage**. Requires the **Standard** tuning level or higher and a car with blind spot monitoring.
-- **Capture Recent Footage**, **Screen Recorder**, and **Standby Mode:** **FrogPilot → System Settings → Device Controls → Screen Settings → Manage**. **Capture Recent Footage** and **Standby Mode** require the **Standard** tuning level or higher, while **Screen Recorder** requires **Advanced** or higher.
-- **Custom Themes** and **Holiday Themes:** **FrogPilot → Theme and Appearance → Theme**. Tap **Manage** beside **Custom Themes** to choose its packs.
-- **Green Light Alert**, **Lead Departing Alert**, **Louder Blind Spot Alert**, and **Speed Limit Changed Alert:** **FrogPilot → Alerts and Sounds → Manage → FrogPilot Alerts → Manage**. The speed-limit alert appears when **Show Speed Limits** or **Speed Limit Filler** is on, or when **Speed Limit Controller** is on and openpilot controls the gas and brake.
-- **Show Speed Limits:** **FrogPilot → Theme and Appearance → Appearance → Navigation Widgets → Manage**. This toggle is hidden when **Speed Limit Controller** is on and openpilot controls the gas and brake, because the controller already displays the limit. Requires the **Standard** tuning level or higher.
+<br>
+
+If a setting is missing, your car may not support it, or it may need **openpilot Longitudinal Control (Alpha)** turned on first. **Settings Level**, at the top of **Settings → FrogPilot**, may also be too low to show it.
+
+- **Car Model:** picks your car. It only shows if FrogPilot doesn't recognize yours. In **Settings → FrogPilot → Vehicle Settings → VEHICLE SETTINGS**.
+- **Custom Themes:** changes the colors on the driving screen and the sounds FrogPilot makes when it turns on and off. It also plays an animation while your turn signal is on. If FrogPilot can read your car's blind spot monitoring, and it reports a vehicle on that side, a picture takes the animation's place. It's in the bottom corner on the other side from the vehicle. Even without the picture, something can be there, so always look. On from the start, unless you had it off in an older version. In **Settings → FrogPilot → Theme and Appearance → THEME**.
+- **Error Log:** shows the last 10 different errors the software ran into, newest first. They stay there through restarts and updates. In **Settings → Software**.
+- **FrogPilot Device ID:** the code FrogPilot keeps your device's data under. You only need it to [ask for a copy of that data](#what-leaves-your-device), or to have it deleted. Your device gets one by itself once it's online. In **Settings → Software**.
+- **Experimental Mode:** lets it slow for curves, red lights, and stop signs. Off at first. In **Settings → Toggles**.
+- **FrogPilot Stats:** your miles, stops, and more. In **Settings → FrogPilot → System Settings → DATA**.
+- **Languages:** Duck, Frog, and the others are in the same list as the usual ones, in **Settings → Device → Change Language**. They only change the words on screen. Nothing quacks out loud.
+- **Pause Drive Recording** (it used to be called **Disable Logging**): while it's on, your device doesn't save video or logs of your drives. It still saves your stats, reports of software crashes, and [a short log each time it starts](#what-leaves-your-device), which can include where your car was last. After an accident, there's no video of it to look back at. It's also much harder to help you with a problem. Drives it already recorded stay on it until it needs the space. Your device still sends those, and the short logs, by itself. To stop that, too, turn on **Pause Uploads**, and leave **Only While Driving** off. Off at first, but it can be on already if you came from another version. In **Settings → FrogPilot → System Settings → DEVICE CONTROLS → Device Settings**.
+- **Pause Uploads** (it used to be called **Disable Uploads**): while it's on, your device doesn't send your drives by itself, to comma or to FrogPilot. Turn on **Only While Driving**, too (it used to be called **Disable Onroad Only**), and it only waits. Your drives then go out once the car is off and the device is on Wi-Fi. Either way, comma can still have your device send a drive, or say where your car is during a drive. [Reports of software crashes and software logs](#what-leaves-your-device) still go out, too. Software logs from while it's on leave out where your car is. Earlier ones, and ones from while **Only While Driving** is on, can include it. If you turn **Pause Uploads** off later, the drives still on your device go to comma. Off at first, but it can be on already if you came from another version. In **Settings → FrogPilot → System Settings → DEVICE CONTROLS → Device Settings**.
+- **Reverse Cruise Increase:** for Toyota and Lexus. Each tap of the cruise + or - moves the speed you set to the next multiple of 5, such as from 63 to 65. In some cars, the buttons still change it by 1. Off at first. In **Settings → FrogPilot → Driving Controls → GAS / BRAKE → Quality of Life**.
+- **Settings Level:** picks how many settings you see. FrogPilot picks a level the first time you open **Settings → FrogPilot** with the car off. It goes by your driving hours and the settings you've changed, and tells you what it picked. If you're new, it's Minimal, which hides some of the settings named here. You can change it any time. If you come from the full FrogPilot, which calls it **Tuning Level**, it keeps the level you had there. While a setting is hidden, it works the way it started. Show it again, and your choice is back. The two Pause settings always show.
+- **Your car's own settings:** under its brand, in **Settings → FrogPilot → Vehicle Settings → VEHICLE SETTINGS**.
+
+Tap a setting's name to read what it does. The first time you open a page, the first sentence about each setting already shows.
 
 </details>
 
-#### Comfort
-| Feature | openpilot | **FrogPilot** |
-|---------|:---------:|:---------:|
-| Automatic door locks on Lexus and Toyota cars, locking when you shift into gear and unlocking in park (**"Automatically Lock/Unlock Doors"**)* | ❌ | ✅ |
-| Brakes earlier and more gently behind other cars and, in **"Chill Mode"**, brakes half as hard with no car ahead and eases into your set speed, all on by default (**"Deceleration Profile"**, **"Human-Like Acceleration"**, **"Human-Like Following"**)† | ❌ | ✅ |
-| Tune each driving personality's acceleration, braking, and following distance (**"Driving Personalities"**)† | ❌ | ✅ |
-| Set how much farther back it stops behind the car ahead, up to 10 extra feet (**"Increase Stopped Distance by:"**)† | ❌ | ✅ |
-| More steering strength* | ❌ | ✅ |
-| Smoother steering, on by default, from a model trained on cars like yours or, where there isn't one, a lighter version that anticipates curves (**"Neural Network Feedforward (NNFF)"**, **"Neural Network Feedforward (NNFF) Lite"**)* | ❌ | ✅ |
-| Stop-and-go on cars whose factory cruise control can't do it* | ❌ | ✅ |
-| Set extra following distance and gentler acceleration and cornering for low visibility, rain, and snow (**"Weather Condition Offsets"**)† | ❌ | ✅ |
+<a id="not-in-yet"></a>
 
-<details>
-<summary>Settings paths and tuning levels</summary>
+🚧 What isn't in yet
+------
 
-- **Automatically Lock/Unlock Doors:** **FrogPilot → Vehicle Settings → Vehicle Settings → Toyota/Lexus Settings → Manage**.
-- **Deceleration Profile**, **Human-Like Acceleration**, and **Human-Like Following:** **FrogPilot → Driving Controls → Gas / Brake → Longitudinal Tuning → Manage**. Requires the **Advanced** tuning level or higher.
-- **Driving Personalities:** **FrogPilot → Driving Controls → Gas / Brake → Driving Personalities → Manage** (requires the **Advanced** tuning level or higher), then **Manage** beside **Aggressive**, **Standard**, or **Relaxed**. **Following Distance** requires the **Advanced** tuning level or higher, while the other profile controls require **Developer**.
-- **Increase Stopped Distance by:** **FrogPilot → Driving Controls → Gas / Brake → Quality of Life → Manage**. Requires the **Standard** tuning level or higher.
-- **Neural Network Feedforward (NNFF)** and **Neural Network Feedforward (NNFF) Lite:** **FrogPilot → Driving Controls → Steering → Lateral Tuning → Manage**. Which one appears depends on your car and whether full NNFF is on. Requires the **Advanced** tuning level or higher.
-- **Stop-and-go:** **FrogPilot → Vehicle Settings → Vehicle Settings**, then **Manage** beside your brand's settings. Look for **Stop-and-Go Hack** on supported Chevrolet Volt, Toyota, and Lexus cars, or **Stop and Go** on supported Subarus. Requires the **Advanced** tuning level or higher.
-- **Weather Condition Offsets:** **FrogPilot → Driving Controls → Gas / Brake → Quality of Life → Manage → Weather Condition Offsets → Manage**, then **Manage** beside **Low Visibility**, **Rain**, **Rainstorms**, or **Snow**. Requires the **Advanced** tuning level or higher.
+What it does now: it steers, and above 20 mph (32 km/h), it changes lanes when you signal and nudge the wheel. Look first, because it may not know about a car beside you. In cars where it controls the gas and brakes, it also follows traffic. With **Experimental Mode** on, it can slow for curves, and slow or stop for red lights and stop signs, too.
 
-</details>
+Everything below is in the full FrogPilot, and not in this version. So don't count on it here, even if you've seen it in a video.
 
-#### Driving
-| Feature | openpilot | **FrogPilot** |
-|---------|:---------:|:---------:|
-| Keeps steering when you brake or cancel cruise (**"Always On Lateral"**) | ❌ | ✅ |
-| Changes lanes with just the turn signal, no wheel nudge (**"Automatic Lane Changes"**) | ❌ | ✅ |
-| Switches between **"Chill Mode"** and **"Experimental Mode"** on its own (**"Conditional Experimental Mode"**)† | ❌ | ✅ |
-| Takes curves at the speed you like, learning from how you drive them (**"Curve Speed Controller"**)† | ❌ | ✅ |
-| Choose what the following distance button does on a tap, a hold, and a long hold, and what the LKAS button does, such as toggling **"Experimental Mode"** or **"Traffic Mode"**†, or pausing steering (**"Distance Button"**, **"LKAS Button"**) | ❌ | ✅ |
-| Comes to a stop in **"Chill Mode"** when the driving model expects to stop and there's no car ahead (**Force Stop at "Detected" Stop Lights/Signs**)† | ❌ | ✅ |
-| Pauses steering below a speed you choose, either always or only while your turn signal is on (**"Pause Steering Below"**) | ❌ | ✅ |
-| Follows posted speed limits from maps, road signs, or your car's dashboard (**"Speed Limit Controller"**)† | ❌ | ✅ |
+**Steering**
 
-<details>
-<summary>Settings paths and tuning levels</summary>
+- **Always On Lateral:** keeps steering when you press the brake. Without it, braking turns the steering off, too.
+- **Automatic Lane Changes:** changes lanes when you signal, with no nudge on the wheel. You can also pick how fast you have to be going.
+- **Neural Network Feedforward (NNFF):** an extra AI for smoother steering.
+- **Pause Steering Below:** leaves the steering in slow turns to you.
 
-- **Always On Lateral:** **FrogPilot → Driving Controls → Steering**. Tap **Manage** beside it for its options (requires the **Standard** tuning level or higher).
-- **Automatic Lane Changes:** **FrogPilot → Driving Controls → Steering → Lane Changes → Manage**.
-- **Conditional Experimental Mode**, **Curve Speed Controller**, and **Speed Limit Controller:** **FrogPilot → Driving Controls → Gas / Brake**. Tap **Manage** beside the feature you want to adjust. CEM and CSC require the **Standard** tuning level or higher. SLC is available at every tuning level, with more options at higher levels.
-- **Distance Button** and **LKAS Button:** **FrogPilot → Vehicle Settings → Wheel Buttons**. Requires the **Advanced** tuning level or higher.
-- **Force Stop at "Detected" Stop Lights/Signs:** **FrogPilot → Driving Controls → Gas / Brake → Quality of Life → Manage**. Requires the **Advanced** tuning level or higher.
-- **Pause Steering Below:** **FrogPilot → Driving Controls → Steering → Quality of Life → Manage**. Requires the **Standard** tuning level or higher.
+**Gas and brakes**
 
-</details>
+- **Acceleration Profile** and **Deceleration Profile:** pick how quickly it speeds up and slows down.
+- **Conditional Experimental Mode:** turns Experimental Mode on by itself when it thinks a light or stop sign is coming, and off again after.
+- **Curve Speed Controller:** takes curves at your pace, not openpilot's.
+- **Driving Personalities** and **Traffic Mode:** set your own gaps to the car ahead.
+- **Force Stop at "Detected" Stop Lights/Signs:** waits at a light or stop sign until you press the gas.
+- **Human-Like Acceleration** and **Human-Like Following:** gentler starts, and earlier, softer braking.
+- **Increase Stopped Distance:** stops farther back from the car ahead.
+- **Speed Limit Controller:** changes speed with the speed limit.
+- **Weather Condition Offsets:** leaves more room in rain, snow, and fog.
 
-#### Models & Device
-| Feature | openpilot | **FrogPilot** |
-|---------|:---------:|:---------:|
-| Fine-tune steering by hand (**"Advanced Lateral Tuning"**) | ❌ | ✅ |
-| Fine-tune gas and brake by hand (**"Advanced Longitudinal Tuning"**)† | ❌ | ✅ |
-| Runs on the older **comma 3** | ❌ | ✅ |
-| Works with add-on hardware some owners install (**comma Pedal**, **SDSU**, and **ZSS**)* | ❌ | ✅ |
-| Automatic backups of your FrogPilot install and settings, ready to restore (**"FrogPilot Backups"**, **"Settings Backups"**) | ❌ | ✅ |
-| High-quality recordings when uploads are off (**"High-Quality Recording"**) | ❌ | ✅ |
-| No forced internet check-ins (stock openpilot won't engage after 27 hours of driving and 84 drives without checking for updates) | ❌ | ✅ |
-| Choose your driving model (**"Select Driving Model"**), or let the **"Model Randomizer"** pick one and rate it after your drives | ❌ | ✅ |
-| Shows only as many settings as you want, from a short **"Minimal"** list to every option under **"Developer"**, and starts at a level that fits how much you've driven with openpilot (**"Tuning Level"**) | ❌ | ✅ |
+**Everything else**
 
-<details>
-<summary>Settings paths and tuning levels</summary>
+- **Alerts:** a chime when the light turns green, the car ahead leaves, or the speed limit changes, and how loud every sound is.
+- **Backups** of FrogPilot and your settings.
+- **Driving models:** pick the AI that drives, older ones included.
+- **Extra tools:** a screen recorder, sharper drive videos, saving the last minute as a video, and bug reports sent from the device.
+- **Navigate on openpilot:** follows the route on the map.
+- **Screen extras:** the speed limit, a red lane for your blind spot, and a screen that goes dark while you drive.
+- **The Pond:** change settings and watch your drives from your phone.
+- **Themes:** picking from more than one, the holidays, the rainbow, and the joke alerts.
+- **Tuning by hand,** for experts.
+- **Wheel buttons:** pick what the distance button and the lane-keeping button do.
+- **ZSS,** a steering sensor some Toyota owners add.
 
-- **Advanced Lateral Tuning:** **FrogPilot → Driving Controls → Steering → Advanced Lateral Tuning → Manage**. Requires the **Developer** tuning level.
-- **Advanced Longitudinal Tuning:** **FrogPilot → Driving Controls → Gas / Brake → Advanced Longitudinal Tuning → Manage**. Requires the **Developer** tuning level.
-- **comma Pedal**, **SDSU**, and **ZSS:** supported hardware is detected automatically. Check **FrogPilot → Vehicle Settings → Vehicle Settings → Vehicle Info → View → 3rd Party Hardware Detected**. This shows which hardware was detected and isn't a toggle.
-- **FrogPilot Backups** and **Settings Backups:** **FrogPilot → System Settings → Data**.
-- **High-Quality Recording:** **FrogPilot → System Settings → Device Controls → Device Settings → Manage**. It appears when **Disable Uploads** is on and **Disable Onroad Only** is off. These options are hidden on **"FrogPilot-Development"** and **"FrogPilot-Vetting"**. Requires the **Advanced** tuning level or higher where available.
-- **Select Driving Model** and **Model Randomizer:** **FrogPilot → Driving Controls → Driving Model**.
-- **Tuning Level:** directly under **FrogPilot → Tuning Level**.
-
-</details>
-
-\*Select vehicles only<br>
-†Cars where openpilot controls the gas and brake
-
-And much, much more!
-
-<a id="-how-to-install"></a>
+<a id="how-to-install"></a>
 
 📥 How to install
 ------
 
-You need three things:
+You don't need a computer, and you don't have to be good with them. You tap and type on the device itself.
 
-1. **A supported car.** Check [the list of 308+ supported cars](docs/CARS.md). Its **ACC** (adaptive cruise control) column shows who controls the gas and brake. On cars marked **openpilot**, openpilot does. On cars marked **openpilot available**, the experimental option is **Settings → Toggles → openpilot Longitudinal Control (Alpha)**. On cars marked **Stock**, your car's own cruise control does, and openpilot steers.
-2. **A comma device.** **FrogPilot** runs on the **comma 3**, **comma 3X**, and **comma four**. comma no longer updates openpilot on the **comma 3**, but **FrogPilot** still does. `FrogPilot.download` installs the right branch for your device automatically.
-3. **A car harness** for your car, which connects the device to it. You can buy one at [comma.ai/shop/car-harness](https://comma.ai/shop/car-harness).
+Not sure how your insurance or warranty sees it? Ask before you buy anything.
 
-Then:
+<p align="center"><img src="https://frogpilot.com/images/frogpilot-on-the-windshield.webp" alt="The view from the driver's seat, with a small device hanging under the mirror. Label: comma device." width="500"></p>
 
-1. Connect the harness and mount the device by following [comma's setup guide](https://comma.ai/setup) (written for the **comma four**).
-2. When the device asks what software to install, choose **Custom Software** and enter the URL below.
+**You need three things:**
+
+1. **A car on the [car list](docs/CARS.md),** with the options the list names for it.
+2. **A comma 3 or 3X.** [comma's shop](https://comma.ai/shop) doesn't sell them anymore. It sells the comma four, which this version doesn't run on. If you're buying a comma four, get FrogPilot-Testing.
+3. **A car harness,** the cable that connects the device to your car. You can buy just the harness in the shop.
+
+<details>
+<summary><b>How to read the car list</b></summary>
+
+<br>
+
+ACC is short for adaptive cruise control, the kind that slows for the car ahead. The ACC column says who does what:
+
+| If the ACC column says | Gas and brakes | Lights, signs, and curves |
+| :- | :- | :- |
+| openpilot | FrogPilot does | You do. FrogPilot helps if you turn on **Experimental Mode**, and you still watch |
+| openpilot available | Your car's own cruise control does. FrogPilot does if you turn on **openpilot Longitudinal Control (Alpha)**, in **Settings → Toggles** | You do. FrogPilot helps if you turn on that and **Experimental Mode**, and you still watch |
+| Stock | Your car's own cruise control does | You do |
+| None | Cruise control holds your speed, and you brake | You do |
+
+In many cars, **openpilot Longitudinal Control (Alpha)** turns off the car's own automatic emergency braking for as long as it's on, even while you do the driving.
+
+**Cars marked "No ACC" are different.** Their cruise control only holds your speed. Even with that setting on, FrogPilot can't use their brakes, so you brake.
+
+**Toyotas and Lexuses with a small 3 are different, too.** They don't have that setting. FrogPilot controls their gas and brakes only with an added part, or with the DSU unplugged. That's the computer behind the car's own cruise control and emergency braking, so don't unplug it just for this.
+
+Two other columns matter, too:
+
+- **No ACC accel below:** under that speed, cruise control turns off, so it can't creep along in traffic.
+- **No ALC below:** under that speed, it doesn't steer. The edge of the screen turns gray to show it.
+
+</details>
+
+**Already running FrogPilot?** [Switch versions](#versions) instead. That doesn't erase the device.
+
+**Already running openpilot?** You have to uninstall it first, which erases everything on the device, including drives it hasn't uploaded yet. You do that in **Settings → Software**.
+
+**Then:**
+
+1. Mount the device and plug in the harness. [comma's guide](https://comma.ai/setup) shows how.
+2. On the device, choose custom software. comma warns you that it hasn't tested it, that it may not meet safety standards, and that it could damage your device or car.
+3. Connect to Wi-Fi.
+4. Type this address, which gets you this version:
    ```
-   FrogPilot.download
+   staging.FrogPilot.download
    ```
-3. Go for a drive!
+5. When FrogPilot starts, accept [comma's terms](https://comma.ai/terms). They cover the drives your device sends to comma.
+6. Go through the training on the screen. You'll also get two questions about sharing: comma's, about video of you, and FrogPilot's, about [helping to improve FrogPilot](#what-leaves-your-device). Everything works the same if you say no, and you can change your answers later.
+7. Read [what it does, and what you do](#what-you-do). It's short, and it matters most.
+8. Buckle up, keep your hands ready, and start it like cruise control: switch it on, then set a speed.
 
-To install a different branch, enter its install URL instead (see below).
+<a id="versions"></a>
 
-🔀 Branches and updates
+🔀 Versions and updates
 ------
 
-A branch is a version of **FrogPilot** you can install. They differ in how new and how tested they are.
+There are three versions, and they're all free. One is the full FrogPilot. The other two are the new FrogPilot, rebuilt from scratch on two versions of openpilot. If you're not sure, get the full one, which is just called FrogPilot. If you have a comma four, get FrogPilot-Testing. If your comma 3X is too new for the full one, its screen tells you, and FrogPilot-Testing is the one to get.
 
-<p align="center"><picture><source media="(max-width: 900px)" srcset="https://frogpilot.com/images/frogpilot-release-cycle-phone.svg"><source media="(max-width: 1279px)" srcset="https://frogpilot.com/images/frogpilot-release-cycle-medium.svg"><img src="https://frogpilot.com/images/frogpilot-release-cycle.svg" alt="FrogPilot's release cycle, drawn as one big gray ring that runs clockwise and stands for comma's openpilot release cycle. At the top of the ring, comma starts testing its next openpilot version. Right after that, FrogPilot-Staging moves to the openpilot version comma is testing, with FrogPilot's features. At the bottom of the ring, comma releases the new openpilot version, usually after one to three weeks of testing. Right after that, FrogPilot (main branch) gets the new openpilot version the Saturday after comma releases it. In the middle, FrogPilot-Testing is its own orange loop, updated constantly. It gets new features as soon as they're finished, and new features move up to FrogPilot-Staging." width="800"></picture></p>
+| Version, and the address you type on the device | Get it if |
+| :- | :- |
+| **FrogPilot**<br>`FrogPilot.download` | You want every feature, and the most tested version. For the comma 3 and most comma 3Xs |
+| **FrogPilot-Staging,** this one<br>`staging.FrogPilot.download` | You want to help try the new FrogPilot on the older openpilot, 0.9.7. Most features aren't in it yet, and a bug can change how it drives. For the comma 3 and most comma 3Xs |
+| **FrogPilot-Testing**<br>`testing.FrogPilot.download` | You have a comma four, or you want to help try the new FrogPilot on the newer openpilot, 1.0. Most features aren't in it yet, and a bug can change how it drives. It always shares [logs of your drives](https://frogpilot.com/privacy/#testing) with FrogPilot. For the comma 3, 3X, and four |
 
-**FrogPilot**'s releases follow comma's openpilot release cycle. **"FrogPilot-Testing"** gets new features as soon as they're finished, and those features move up to **"FrogPilot-Staging"**.
+This version updates by itself, and so does FrogPilot-Testing. Neither has a switch for that. When there's an update, it all happens while your car is off: your device downloads it, and restarts after its screen goes dark. It waits for Wi-Fi, and a phone's hotspot counts as Wi-Fi unless it's marked as metered. Android phones usually mark theirs. After three days without Wi-Fi, your device uses whatever connection it has, even a SIM card, which can use up your mobile data. If you'd rather pick when, get the full FrogPilot.
 
-| Branch                     | Install&nbsp;URL          | Description | Recommended&nbsp;For     |
-|----------------------------|---------------------------|-------------|--------------------------|
-| FrogPilot                  | `FrogPilot.download`      | The release branch. Updated the Saturday after comma's official openpilot release, once it's been through Staging. | Everyone                 |
-| FrogPilot&#8209;Staging    | `staging.FrogPilot.download`| FrogPilot on comma's upcoming openpilot release, updated as soon as comma starts testing it. Usually gets one to three weeks of testing before it becomes the release. | Early&nbsp;Adopters      |
-| FrogPilot&#8209;Testing    | `testing.FrogPilot.download`| The newest features, as soon as they're finished. The least tested, so expect bugs! | Advanced&nbsp;Testers    |
-| MAKE&#8209;PRS&#8209;HERE  | No :)                     | Workspace for pull requests. Do not install! | Contributors             |
+If an update can't start, the error on the screen may come with a **Restore** button. It brings back the version you had, with its settings. After that, your device doesn't update by itself again until you've downloaded an update once, in **Settings → Software**. Wait for a newer one first, or you can get the same broken update again.
 
-⚠️ Safety
+An update can change how it drives. [The blog](https://frogpilot.com/blog/) says what changed.
+
+**To switch versions,** park somewhere with Wi-Fi, because the download can be big, and turn the car off.
+
+1. In **Settings → Software**, tap **SELECT** beside **Target Branch**, and pick the version you want by its name, such as FrogPilot. The list has others, too. Leave those alone unless you know what they are.
+2. Tap **DOWNLOAD** when it shows up, and then **INSTALL**. Your device restarts to switch.
+
+If the one you pick can't run on your device, it isn't installed. Your device tells you, and stays on the one it has. Switching this way doesn't erase the device. If you come to this version from the full FrogPilot, though, most of your FrogPilot settings start over. It keeps your stats, your choice about uploads and recording, and a few other settings, such as door locks. Look through your settings before you drive.
+
+If that doesn't work for a version your device can run, there's one more way. It erases the device, though, including any drives it hasn't uploaded yet. Uninstall the version you have in **Settings → Software**, then type the address of the one you want, from the table above. This version asks first whether to keep your FrogPilot settings and stats for the next time you install FrogPilot. Choose **Keep**, or **Erase** if someone else will use the device.
+
+<a id="what-you-do"></a>
+
+⚠️ What it does, and what you do
 ------
 
-**FrogPilot** is driver assistance (adaptive cruise control and lane centering), not self-driving. The driver must stay alert and be ready to take over at all times.
+FrogPilot isn't self-driving. You're the driver the whole way, and following your local laws is up to you.
 
-openpilot's safety model is described in comma's [SAFETY.md](https://github.com/commaai/openpilot/blob/master/docs/SAFETY.md). **FrogPilot** modifies openpilot's safety code, for example to allow higher steering limits on some cars, and to let **"Always On Lateral"** keep steering after you press the brake.
+| FrogPilot | You |
+| :- | :- |
+| Steers to keep you in your lane | Watch the road, hands ready |
+| In cars where it controls the gas and brakes, can slow for traffic, and with Experimental Mode on, for lights, signs, and curves | Brake when it doesn't. Otherwise, lights, signs, and curves are always yours |
+| Changes lanes above 20 mph (32 km/h) when you signal and nudge the wheel | Look first. Once it starts, it won't stop for another car |
+| Warns you when you look away | Look back at the road |
+
+- **To take over,** steer, brake, or press the gas, any time.
+- **To turn it off,** brake or press cancel. That stops the steering, too. In a Tesla, a firm turn of the wheel also does it. After you steer any other way, or press the gas, it carries on.
+- **It can't brake as hard as your car can.** In an emergency, hit the brakes yourself.
+- **After a stop, it can drive off by itself,** even on red.
+- **It can turn off without warning.** Then it's all you.
+- **It can miss things.** It may not react to stopped or slow cars, people, animals, cones, or cross traffic. Rain, snow, glare, faded lane lines, and construction make that worse.
+- **FrogPilot changes some of openpilot's safety code,** so it can work in more cars, and steer harder in some.
+
+comma has its own pages on openpilot's [limits](https://github.com/commaai/openpilot/blob/v0.9.7/docs/LIMITATIONS.md) and [safety](https://github.com/commaai/openpilot/blob/v0.9.7/docs/SAFETY.md).
 
 ❓ Common questions
 ------
@@ -397,123 +382,196 @@ openpilot's safety model is described in comma's [SAFETY.md](https://github.com/
 <details>
 <summary><b>Is FrogPilot free?</b></summary>
 
-Yes. **FrogPilot** is free and open source under the MIT license. The hardware isn't. You'll need a comma device and a car harness for your car.
+<br>
+
+Yes, and there's no subscription. The comma device and the harness aren't free. [comma's shop](https://comma.ai/shop) has the prices.
 
 </details>
 
 <details>
 <summary><b>Does it drive the car by itself?</b></summary>
 
-No. It steers for you, and on many cars it also brakes and speeds up, but you're always the driver. Keep your eyes on the road and be ready to take over. The device's driver camera checks that you're paying attention and alerts you if you aren't.
+<br>
+
+No. It steers, and on many cars it also slows down and speeds up, but you're the driver the whole time. The captain doesn't get to nap.
+
+</details>
+
+<details>
+<summary><b>What happens if I look away?</b></summary>
+
+<br>
+
+It warns you, and each warning is stronger than the last. If you keep ignoring them, it slows the car down, in cars where it controls the gas and brakes. Then it can refuse to turn back on until you restart the car.
+
+It checks you with the camera that faces you. It can miss that you're distracted, so don't wait for a warning.
 
 </details>
 
 <details>
 <summary><b>Will it work with my car?</b></summary>
 
-Check [the supported cars list](docs/CARS.md). Some **FrogPilot** features also need openpilot to control your car's gas and brake. They're marked with † in the tables above.
+<br>
+
+If your car is on the [car list](docs/CARS.md), normally yes. How much it does depends on the car, so see how to read the list under [How to install](#how-to-install). Not sure? Ask on [Discord](https://discord.frogpilot.com) before you buy anything.
+
+A few cars need something more. Without it, FrogPilot only records your drives:
+
+- **CUPRA Born or Volkswagen ID.4:** the harness the list names, not one that plugs in at the camera.
+- **Tesla Model 3 or Y:** recent software from Tesla. If yours is from before about April 2026, update the car. If FrogPilot still only records after that, it may not know the new version yet, so [tell us](#getting-help).
+
+This version also steers some cars that aren't on the list, such as a Chevrolet Trax and many older Mazdas and Subarus. Nobody has shown yet that it steers those well, so go easy, and tell us how it went.
+
+With a comma 3, many newer Fords, Hondas, Hyundais, Kias, Genesis cars, and Volkswagen's electric cars also need comma's CAN FD kit, an add-on box. The list marks them with a small 1.
 
 </details>
 
 <details>
-<summary><b>Which branch should I install?</b></summary>
+<summary><b>What if it doesn't recognize my car?</b></summary>
 
-If you're new, start with the main **"FrogPilot"** branch. It's the most tested. The other branches get new features sooner, with more bugs.
+<br>
+
+Then it doesn't steer. It only records your drives. If your exact car is on the car list, you can pick it yourself, in **Settings → FrogPilot → Vehicle Settings → VEHICLE SETTINGS**.
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://frogpilot.com/images/frogpilot-pick-your-car-dark.svg"><img src="https://frogpilot.com/images/frogpilot-pick-your-car.svg" alt="The list on the device, headed: Select your car's exact model and year. It shows Toyota RAV4 2017-18, Toyota RAV4 2019-21, which is chosen, and Toyota RAV4 2022. Labels: Not recognized? It only records drives. Pick your exact car, and it can steer." width="400"></picture></p>
+
+Only pick your exact make, model, and year, never one that's close. The wrong one can make it steer, speed up, or brake too much or too little.
 
 </details>
 
 <details>
-<summary><b>Can I switch branches or go back to stock openpilot later?</b></summary>
+<summary><b>Can I go back to openpilot?</b></summary>
 
-Yes. **FrogPilot** is software on your comma device, so you can reinstall it with another branch's install URL, or reinstall stock openpilot on a device it supports, whenever you like.
+<br>
+
+Yes, any time. Uninstall FrogPilot in **Settings → Software**, which erases the device, then choose openpilot. FrogPilot asks first whether to keep its settings and stats, in case you come back. If someone else will use the device, choose **Erase**. openpilot's newer versions don't run on a comma 3.
 
 </details>
 
 <details>
 <summary><b>What data does it share?</b></summary>
 
-Like stock openpilot, it uploads your drives to comma by default (or to [Konik](https://konik.ai/), a separate company, on builds that aren't fully tested yet). **FrogPilot**'s own data sharing is off until you agree to it. Crash reports, device registration, and a check-in each time the device starts and after each drive are always on. The **User Data** section at the bottom has the details.
+<br>
+
+Your drives go to comma, as they do with openpilot. FrogPilot gets a code that identifies your device, what kind it is, its software version, and a report when the software crashes. It only gets your drives if you say yes. See [what leaves your device](#what-leaves-your-device).
 
 </details>
 
-💬 Bug reports, feature requests, and help
+<a id="what-leaves-your-device"></a>
+
+🔒 What leaves your device
 ------
 
-**FrogPilot** is built with feedback from the people who drive with it, so if you run into a bug or have an idea for a new feature, post it on the **[FrogPilot Discord](https://discord.frogpilot.com)**!
+| Who gets it | What | Can you stop it? |
+| :- | :- | :- |
+| comma | Your drives: road video, location, your car's data, and logs | Mostly. With **Pause Uploads** on, your device doesn't send them by itself. comma can still have it send one, or say where your car is during a drive. comma also still gets the device's software logs, the notes its software keeps while it runs. New ones leave out where your car is, unless **Only While Driving** is on, too. It gets readings of your device, too, such as its temperature and free storage |
+| comma | Video of you, from your drives | It's off unless you turn it on |
+| comma | Your location, and where you're headed, for comma's own map | It's off unless you pay for comma prime and use that map |
+| comma | Your device's serial number, and the number that identifies its cell modem (IMEI), when it first signs up | No |
+| FrogPilot | What kind of device you have, its software version, and its **FrogPilot Device ID**, a code that identifies it. Also a report when the software crashes or freezes, with no drives or location in it, through a service called Sentry | No |
+| FrogPilot | Detailed logs of your drives, your settings, your stats, and your nearest large city | It's off unless you say yes, and you can change your mind any time |
 
-Have a quick question about setting something up or how a feature works? [**Ask FrogBot**](https://frogpilot.com/frogbot/), since it can usually answer right away.  
-To report a bug, please post it in [**#bug-reports**](https://discord.com/channels/1137853399715549214/1162100167110053888).  
-To request a feature, please post it in [**#feature-requests**](https://discord.com/channels/1137853399715549214/1160318669839147259).  
+Don't want new drives saved? Turn on **Pause Drive Recording**. It stops new video and logs, software logs included. Your device still saves your stats, reports of software crashes, and a short log each time it starts. That log can include where your car was last. Drives it already recorded stay on it until it needs the space. Your device still sends those, and the short logs, by itself. To stop that, turn on **Pause Uploads**, too, but not **Only While Driving**. comma can still have your device send a drive, and software logs it already saved still go out. comma also keeps getting readings of your device, such as its temperature and free storage.
 
-Please include which branch you're on, your car, and your device, and as much detail as possible! Log files, photos, and videos that show the issue or idea are very helpful!
+**Help Improve FrogPilot** is the one that sends logs. Say yes, and your drives help FrogPilot drive cars like yours more smoothly, fix problems nobody reports, and bring your car more features. FrogPilot works the same either way.
 
-I'll do my best to reply quickly, but not every request can be handled right away.
+It sends a log of every drive, your car's make and model, your settings, your stats, and your nearest large city, state, and country. Video, sound, your exact location, your email, and the part of the VIN that's only your car's are taken out first. Some makes, such as Nissan, couldn't be checked, so there your location or full VIN could get through. On any car, the city, speed, and steering together could give away your route.
+
+**If you link your device to a comma account,** people signed in to that account can ask it for a photo of the road while you're parked. If you turned on **Record and Upload Driver Camera**, they get one of you, too. Nobody can watch live.
+
+This version never records sound.
+
+<details>
+<summary><b>All the details</b></summary>
+
+<br>
+
+**Sent to comma**
+
+- By its terms, comma owns the drives your device uploads and may use them as it likes. It may also share personal information with business partners and others.
+- With no internet, nothing uploads. The drives still on the device go once it's online again. It's the same with **Pause Uploads**: turn it off, and the drives still on the device go to comma.
+- During setup, comma asks whether you'd send it video of you, to improve how it checks your attention. You can change that later, with **Record and Upload Driver Camera**, in **Settings → Toggles**.
+- The logs hold what the attention check works out: where your face points, whether your eyes are open, and whether you have sunglasses on. They never hold a picture of you. They do hold a small picture of the road, every few seconds.
+
+**Sent to FrogPilot**
+
+- Your device checks in when it starts, after each drive, and when sharing is turned on or off. Unless you said yes to Help Improve FrogPilot, that only says it's in use.
+- When FrogPilot's software crashes or freezes, a report goes to Sentry, a service that collects such errors. It leaves out your drives, your location, and your VIN, but it can name your car's model.
+- Want a copy of what FrogPilot has from your device, or want it deleted? Email the address in [FrogPilot's privacy policy](https://frogpilot.com/privacy/), and give your **FrogPilot Device ID**.
+
+**Sent by Help Improve FrogPilot**
+
+- The switch is in **Settings → Software**. Turning it off stops the sharing right away.
+- The logs take about 400 MB for each hour of driving. They wait for Wi-Fi or Ethernet, with the car off. A phone's hotspot counts as Wi-Fi unless it's marked as metered. Android phones usually mark theirs.
+- Each log holds every warning you got to pay attention.
+- With **Pause Drive Recording** on, your device has no new logs to share this way. Your settings, your stats, and your nearest large city still go.
+- With **Pause Uploads** on, and **Only While Driving** off, it doesn't share any logs. Your settings, your stats, and your nearest large city still go.
+- If you link the device to a FrogPilot.com account, the logs are tied to it. Your public profile shows a badge while they come in.
+- FrogPilot doesn't sell them. They're deleted within 9 days of being sent, or later if the developer still needs them.
+
+**Also**
+
+- Your FrogPilot Stats leave the device if you use FrogPilot.com to move them to another one.
+- While you install, the device sends its serial number and what kind of device it is to the address you typed.
+- It checks GitHub for updates.
+
+Read the whole policies: [comma's](https://comma.ai/terms) and [FrogPilot's](https://frogpilot.com/privacy/).
+
+</details>
+
+<a id="getting-help"></a>
+
+💬 Bugs, ideas, and help
+------
+
+This version gets better because the people who drive with it speak up. comma doesn't support it, so ask here:
+
+- **A quick question?** [Ask FrogBot](https://frogpilot.com/frogbot/), day or night. It's an AI, so it can be wrong.
+- **Something broke?** Post in [#bug-reports](https://discord.com/channels/1137853399715549214/1162100167110053888) on [Discord](https://discord.frogpilot.com).
+- **Got an idea?** Post in [#feature-requests](https://discord.com/channels/1137853399715549214/1160318669839147259).
+- **Found a security problem?** [Report it here](https://frogpilot.com/security/), not in public.
+
+Tell us your car and its year, which device you have, that you're on FrogPilot-Staging, and what happened. Photos and videos help a lot. If the software crashed, open **Error Log** in **Settings → Software**, and add a photo of it.
 
 🤝 Contributing
 ------
 
-Pull requests are welcome! Please open them against the [**"MAKE-PRS-HERE"**](https://github.com/FrogAi/FrogPilot/tree/MAKE-PRS-HERE) branch, since pull requests to any other branch are closed automatically.
+Want to send code? Open a pull request to the [`MAKE-PRS-HERE`](https://github.com/FrogAi/FrogPilot/tree/MAKE-PRS-HERE) branch. Ones to any other branch close by themselves. For a big change, talk it over on [Discord](https://discord.frogpilot.com) first. GitHub's Issues are turned off, so bugs go to Discord, too.
 
-GitHub Issues are turned off for this repository, so please post bug reports and feature requests in the **FrogPilot Discord** channels above.
-
-🙏 Special Thanks
+🙏 Special thanks
 ------
+
+FrogPilot is made by FrogsGoMoo ([FrogAi](https://github.com/FrogAi) on GitHub), on top of the work of a lot of other people. Thank you to comma and everyone who works on openpilot. Thank you to OPGM, the community project behind the Chevrolets and GMCs without adaptive cruise control. Thank you to RealFast, the one behind the Ram 1500's low-speed steering. And thank you to everyone here, whose work is in FrogPilot:
 
 <table>
-<tr><td><a href="https://github.com/AlexandreSato">AlexandreSato</a></td><td><a href="https://github.com/bigboigahoy">bigboigahoy</a></td><td><a href="https://github.com/cfranyota">cfranyota</a></td><td><a href="https://github.com/CHaucke89">CHaucke89</a></td></tr>
-<tr><td><a href="https://github.com/cydia2020">cydia2020</a></td><td><a href="https://github.com/darkerthan-black">darkerthan-black</a></td><td><a href="https://github.com/Efini">Efini</a></td><td><a href="https://github.com/eFiniLan">eFiniLan</a></td></tr>
-<tr><td><a href="https://github.com/ErichMoraga">ErichMoraga</a></td><td><a href="https://github.com/garrettpall">garrettpall</a></td><td><a href="https://github.com/haraschax">haraschax</a></td><td><a href="https://github.com/henryccy">henryccy</a></td></tr>
-<tr><td><a href="https://github.com/jakethesnake420">jakethesnake420</a></td><td><a href="https://github.com/jyoung8607">jyoung8607</a></td><td><a href="https://github.com/keefeere">keefeere</a></td><td><a href="https://github.com/krkeegan">krkeegan</a></td></tr>
-<tr><td><a href="https://github.com/martinl">martinl</a></td><td><a href="https://github.com/mike8643">mike8643</a></td><td><a href="https://github.com/MoreTore">MoreTore</a></td><td><a href="https://github.com/multikyd">multikyd</a></td></tr>
-<tr><td><a href="https://github.com/neokii">neokii</a></td><td><a href="https://github.com/nworb-cire">nworb-cire</a></td><td><a href="https://github.com/opgm">OPGM</a></td><td><a href="https://github.com/pencilpusher">pencilpusher</a></td></tr>
-<tr><td><a href="https://github.com/pfeiferj">pfeiferj</a></td><td><a href="https://github.com/rav4kumar">rav4kumar</a></td><td><a href="https://github.com/sshane">sshane</a></td><td><a href="https://github.com/sunnyhaibin">sunnyhaibin</a></td></tr>
-<tr><td><a href="https://github.com/syncword">syncword</a></td><td><a href="https://github.com/Thinkpad4by3">Thinkpad4by3</a></td><td><a href="https://github.com/twilsonco">twilsonco</a></td><td><a href="https://github.com/vincentw56">vincentw56</a></td></tr>
-<tr><td><a href="https://github.com/xyuelin">xyuelin</a></td></tr>
+<tr><td><sub><a href="https://github.com/adeebshihadeh">adeebshihadeh</a></sub></td><td><sub><a href="https://github.com/alexandresato">alexandresato</a></sub></td><td><sub><a href="https://github.com/atawi44">atawi44</a></sub></td></tr>
+<tr><td><sub><a href="https://github.com/baninfelipe">baninfelipe</a></sub></td><td><sub><a href="https://github.com/cfranyota">cfranyota</a></sub></td><td><sub><a href="https://github.com/ClockeNessMnstr">ClockeNessMnstr</a></sub></td></tr>
+<tr><td><sub><a href="https://github.com/cydia2020">cydia2020</a></sub></td><td><sub><a href="https://github.com/darkerthan-black">darkerthan-black</a></sub></td><td><sub><a href="https://github.com/garrettpall">garrettpall</a></sub></td></tr>
+<tr><td><sub><a href="https://github.com/gustavoclimaco">gustavoclimaco</a></sub></td><td><sub><a href="https://github.com/martinl">martinl</a></sub></td><td><sub><a href="https://github.com/mcovsky-san">mcovsky-san</a></sub></td></tr>
+<tr><td><sub><a href="https://github.com/mike8643">mike8643</a></sub></td><td><sub><a href="https://github.com/N30-PH">N30-PH</a></sub></td><td><sub><a href="https://github.com/nathantsoi">nathantsoi</a></sub></td></tr>
+<tr><td><sub><a href="https://github.com/nworb-cire">nworb-cire</a></sub></td><td><sub><a href="https://github.com/sunnyhaibin">sunnyhaibin</a></sub></td><td><sub><a href="https://github.com/Thinkpad4by3">Thinkpad4by3</a></sub></td></tr>
+<tr><td><sub><a href="https://github.com/twilsonco">twilsonco</a></sub></td><td><sub><a href="https://github.com/Unique2BSelf">Unique2BSelf</a></sub></td><td><sub><a href="https://github.com/vincentw56">vincentw56</a></sub></td></tr>
+<tr><td><sub><a href="https://github.com/xyuelin">xyuelin</a></sub></td></tr>
 </table>
 
-⭐ Star History
+⭐ Star history
 ------
 
-[![Star History Chart](https://api.star-history.com/svg?repos=FrogAi/FrogPilot&type=Date)](https://www.star-history.com/#FrogAi/FrogPilot&Date)
+<a href="https://www.star-history.com/#FrogAi/FrogPilot&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=FrogAi/FrogPilot&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=FrogAi/FrogPilot&type=Date" alt="A line chart of FrogPilot's stars on GitHub, climbing over time."></picture></a>
 
 <details>
-<summary>MIT Licensed</summary>
+<summary><b>MIT license</b></summary>
 
-FrogPilot, like openpilot, is released under the MIT license. Some parts of the software are released under other licenses as specified.
+<br>
 
-Any user of this software shall indemnify and hold harmless Comma.ai, Inc. and its directors, officers, employees, agents, stockholders, affiliates, subcontractors, and customers from and against all allegations, claims, actions, suits, demands, damages, liabilities, obligations, losses, settlements, judgments, costs, and expenses (including without limitation attorneys’ fees and costs) which arise out of, relate to, or result from any use of this software by user.
+FrogPilot is under the [MIT license](https://github.com/FrogAi/FrogPilot/blob/FrogPilot/LICENSE).
+
+openpilot is released under the MIT license. Some parts of the software are released under other licenses as specified.
+
+Any user of this software shall indemnify and hold harmless Comma.ai, Inc. and its directors, officers, employees, agents, stockholders, affiliates, subcontractors and customers from and against all allegations, claims, actions, suits, demands, damages, liabilities, obligations, losses, settlements, judgments, costs and expenses (including without limitation attorneys’ fees and costs) which arise out of, relate to or result from any use of this software by user.
 
 **THIS IS ALPHA QUALITY SOFTWARE FOR RESEARCH PURPOSES ONLY. THIS IS NOT A PRODUCT.
 YOU ARE RESPONSIBLE FOR COMPLYING WITH LOCAL LAWS AND REGULATIONS.
 NO WARRANTY EXPRESSED OR IMPLIED.**
-</details>
 
-<details>
-<summary>User Data</summary>
-
-Your comma device sends data to comma or Konik, FrogPilot, and Sentry.
-
-By default, FrogPilot uploads driving data to comma's servers, like stock openpilot. You can access your data through [comma connect](https://connect.comma.ai/). Builds that aren't fully tested yet, such as **"FrogPilot-Testing"**, upload to the servers of [Konik](https://konik.ai/), a separate company, instead. They turn on the **"Use Konik Server"** setting, lock it on, and register your device with Konik. You can also turn on **"Use Konik Server"** yourself under **FrogPilot → System Settings → Device Controls → Device Settings → Manage** (requires the **Advanced** tuning level or higher). You can view those drives at [stable.konik.ai](https://stable.konik.ai/).
-
-openpilot logs the road-facing cameras, CAN, GPS, IMU, magnetometer, thermal sensors, crashes, and operating system logs. Under **Settings → Toggles**, **Record and Upload Driver Camera** controls driver-facing camera recording, and the driver-facing camera is only logged if that toggle is on. The microphone isn't recorded. It also logs the ambient sound level in decibels, which is a loudness reading, not a recording.
-
-If you agree, FrogPilot also sends the following data to its servers.
-
-- Filtered driving logs have no video, GPS coordinates are cleared, and the VIN (your car's ID number) is removed. Your car's raw CAN data (the messages its computers send each other) is kept and, on some cars, includes GPS or the VIN.
-- About 15 seconds of road camera video when a supported car's dashboard shows a new speed limit, when the speed limit sign reader sees a sign it isn't sure of, and for some of the limits it reads, linked to your device. No GPS coordinates or recording time are attached, but the video is uploaded as recorded and can show license plates, people, and identifiable places.
-- Speed limits learned by **"Speed Limit Filler"**, when it's on, each with the map ID of the road, the direction it applies to, the GPS location and heading where the sign was seen, the month, and how far the car drove with it, linked to your device. Limits learned while sharing is off aren't included. Each one also includes a cropped photo of the sign it was read from, with the GPS location, heading, and month it was taken, and the photo can show part of the road around the sign. Roads where the sign matched your map's limit are sent too, with the limit and the month, to measure how accurate the sign reader is. The road IDs and locations show where the car has been driven. They're used to improve speed limits for everyone using FrogPilot.
-- usage statistics, which are your car's details, your drive totals, your FrogPilot settings, and your nearest city, state, and country, linked to your device.
-
-FrogPilot asks during setup whether you agree, and you can change your answer later with **"Share FrogPilot Data"** under **Settings → Software**. Drives recorded before you agreed are never uploaded to FrogPilot. Driving logs, road camera clips, and learned speed limits only upload over Ethernet or Wi-Fi while your car is off.
-
-FrogPilot also registers your device with FrogPilot's server (when it first starts and after updates), checks in each time the device starts and after each drive to count active devices (with nothing in it unless you agreed to share), and sends crash reports to Sentry, a crash-reporting service. No setting turns these off. When you turn on **"Weather Condition Offsets"** under **FrogPilot → Driving Controls → Gas / Brake → Quality of Life → Manage** (requires the **Advanced** tuning level or higher), it sends your location to FrogPilot's server to check the weather. To add your own OpenWeatherMap key, open **Weather Condition Offsets → Manage → Set Your Own Key → Add**. Once you've added your key, FrogPilot tries OpenWeatherMap first.
-
-When you send a bug report with **"Report a Bug or an Issue"** under **FrogPilot → System Settings → Utilities**, or with **"Report an Issue"** in **The Pond**, FrogPilot's server gets what went wrong, your Discord name, your settings, and the end of the most recent error log. In **The Pond**, you can also pick the drive it happened on, and only then are that drive's logs sent with the report, as recorded. They include exact locations and times, your car's data and VIN, driver monitoring, your device's settings and IDs, and road snapshots about every 5 seconds, and FrogPilot keeps them until they're deleted. **"Quick report"** sends the drive's logs from start to finish. **"Full details"** also sends the full logs and low-res road video for the minute you mark, and the video can show license plates and people. These logs start uploading right away on any connection, and on a metered connection The Pond shows their size and asks first.
-
-**"Disable Uploads"** is under **FrogPilot → System Settings → Device Controls → Device Settings → Manage**. It requires the **Advanced** tuning level or higher, selected under **FrogPilot → Tuning Level**, and is hidden on **"FrogPilot-Development"** and **"FrogPilot-Vetting"**.
-
-- It stops the automatic uploads of your drives to comma or Konik, and FrogPilot's driving log and learned speed limit uploads. Its **"Disable Onroad Only"** button on the same row only pauses the uploads to comma or Konik while you drive and lets them finish once you park.
-- It doesn't stop crash reports, bug reports you send, device registration, the usage statistics, or the device's connection to comma or Konik, which still sends system logs and uploads files when the server requests them.
-
-When you first set up FrogPilot, it asks you to accept comma's terms. Data sent to comma is covered by comma's [Terms & Privacy](https://comma.ai/terms), which say comma owns all data conveyed to it through openpilot. Konik's terms are at [konik.ai/privacy](https://konik.ai/privacy/).
 </details>

@@ -176,6 +176,7 @@ bus_config_t bus_config[] = {
 
 void can_init_all(void) {
   for (uint8_t i=0U; i < PANDA_CAN_CNT; i++) {
+    bus_config[i].canfd_enabled = false;
     if (!current_board->has_canfd) {
       bus_config[i].can_data_speed = 0U;
     }
@@ -208,11 +209,53 @@ void ignition_can_hook(CANPacket_t *to_push) {
       ignition_can_cnt = 0U;
     }
 
-    // Tesla exception
+    // Rivian R1S/T GEN1 exception
+    if ((addr == 0x152) && (len == 8)) {
+      // 0x152 overlaps with Subaru pre-global which has this bit as the high beam
+      int counter = GET_BYTE(to_push, 1) & 0xFU;  // max is only 14
+
+      static int prev_counter_rivian = -1;
+      if ((counter == ((prev_counter_rivian + 1) % 15)) && (prev_counter_rivian != -1)) {
+        // VDM_OutputSignals->VDM_EpasPowerMode
+        ignition_can = ((GET_BYTE(to_push, 7) >> 4U) & 0x3U) == 1U;  // VDM_EpasPowerMode_Drive_On=1
+        ignition_can_cnt = 0U;
+      }
+      prev_counter_rivian = counter;
+    }
+
+    // Tesla Model 3/Y exception
+    if ((addr == 0x221) && (len == 8)) {
+      int counter = GET_BYTE(to_push, 6) >> 4;
+
+      static int prev_counter_tesla = -1;
+      if ((counter == ((prev_counter_tesla + 1) % 16)) && (prev_counter_tesla != -1)) {
+        // VCFRONT_LVPowerState->VCFRONT_vehiclePowerState
+        int power_state = (GET_BYTE(to_push, 0) >> 5U) & 0x3U;
+        ignition_can = power_state == 0x3;  // VEHICLE_POWER_STATE_DRIVE=3
+        ignition_can_cnt = 0U;
+      }
+      prev_counter_tesla = counter;
+    }
+
+    // Tesla Model S HW1 exception
     if ((addr == 0x348) && (len == 8)) {
-      // GTW_status
-      ignition_can = (GET_BYTE(to_push, 0) & 0x1U) != 0U;
-      ignition_can_cnt = 0U;
+      // 0x348 overlaps with PSA, so the checksums of both messages in a row have to be right too
+      int counter = GET_BYTE(to_push, 6) & 0xFU;
+      uint8_t checksum = 0x48U + 0x03U;  // the address
+      for (int i = 0; i < 7; i++) {
+        checksum += GET_BYTE(to_push, i);
+      }
+      if (checksum != GET_BYTE(to_push, 7)) {
+        counter = -1;
+      }
+
+      static int prev_counter_tesla_hw1 = -1;
+      if ((counter == ((prev_counter_tesla_hw1 + 1) % 16)) && (prev_counter_tesla_hw1 != -1)) {
+        // GTW_status->GTW_driveRailReq
+        ignition_can = GET_BIT(to_push, 0U);
+        ignition_can_cnt = 0U;
+      }
+      prev_counter_tesla_hw1 = counter;
     }
 
     // Mazda exception
@@ -221,14 +264,35 @@ void ignition_can_hook(CANPacket_t *to_push) {
       ignition_can_cnt = 0U;
     }
 
-  } else if (bus == 2) {
+    // Volkswagen MEB exception
+    if ((addr == 0x3C0) && (len == 4)) {
+      int counter = GET_BYTE(to_push, 1) & 0xFU;
+
+      static int prev_counter_vw_meb = -1;
+      if ((counter == ((prev_counter_vw_meb + 1) % 16)) && (prev_counter_vw_meb != -1)) {
+        // Klemmen_Status_01->ZAS_Kl_15
+        ignition_can = GET_BIT(to_push, 17U);
+        ignition_can_cnt = 0U;
+      }
+      prev_counter_vw_meb = counter;
+    }
+  }
+
+  if ((bus == 0) || (bus == 2)) {
     int addr = GET_ADDR(to_push);
     int len = GET_LEN(to_push);
-    // GM exception, SDGM cars have this message on bus 2
-    if ((addr == 0x1F1) && (len == 8)) {
-      // SystemPowerMode (2=Run, 3=Crank Request)
-      ignition_can = (GET_BYTE(to_push, 0) & 0x2U) != 0U;
-      ignition_can_cnt = 0U;
+
+    // PSA exception, the BSI is on bus 2 and only reaches bus 0 while the relay is open
+    if ((addr == 0x432) && (len == 8)) {
+      int counter = GET_BYTE(to_push, 1) & 0xFU;
+
+      static int prev_counter_psa[3] = {-1, -1, -1};
+      if ((counter == ((prev_counter_psa[bus] + 1) % 16)) && (prev_counter_psa[bus] != -1)) {
+        // IS_DAT_BSI_432->ETAT_PRINCIP_SEV
+        ignition_can = (GET_BYTE(to_push, 6) & 0x3U) != 0U;  // 0=stop, 1=ignition on, 2=cranking
+        ignition_can_cnt = 0U;
+      }
+      prev_counter_psa[bus] = counter;
     }
   }
 }

@@ -1,10 +1,91 @@
 #define CATCH_CONFIG_MAIN
 #define CATCH_CONFIG_ENABLE_BENCHMARKING
 
+#include <iomanip>
+#include <sstream>
+
 #include "catch2/catch.hpp"
 #include "cereal/messaging/messaging.h"
 #include "common/util.h"
 #include "selfdrive/pandad/panda.h"
+#include "selfdrive/pandad/pandad.cc"
+
+// runs the SPI code against FakeSpiPanda instead of the SPI device
+namespace util {
+int fake_spi_ioctl(int fd, unsigned long request, void *argp);
+}
+#define file_exists(path) file_exists("/dev/null")
+#define open(path, flags) open("/dev/null", flags)
+#define safe_ioctl fake_spi_ioctl
+#include "selfdrive/pandad/spi.cc"
+#undef file_exists
+#undef open
+#undef safe_ioctl
+
+const std::string FAKE_SPI_SERIAL(24, '0');
+
+struct FakeSpiPanda {
+  bool garble_length = false;
+  bool silent = false;
+
+  health_t health = {};
+
+  int transfer(const spi_ioc_transfer &t);
+
+private:
+  std::string response;
+};
+
+int FakeSpiPanda::transfer(const spi_ioc_transfer &t) {
+  const uint8_t *tx = (const uint8_t *)t.tx_buf;
+  uint8_t *rx = (uint8_t *)t.rx_buf;
+
+  if (silent) {
+    rx[0] = 0;
+  } else if (!response.empty()) {
+    memcpy(rx, response.data(), response.size());
+    if (garble_length) {
+      ((spi_resp_header *)rx)->len = 0xFFFF;
+      garble_length = false;
+    }
+    response.clear();
+  } else {
+    rx[0] = SPI_SLAVE_READY;
+    if (tx[0] == SPI_POLL) {
+      return t.len;
+    }
+
+    spi_header header;
+    memcpy(&header, tx, sizeof(header));
+    const uint8_t *request = tx + sizeof(header);
+
+    std::string data(header.rx_len - sizeof(spi_resp_header) - SPI_CRC_SIZE, '\0');
+    if (header.endpoint == 0 && request[0] == 0xdc) {
+      health.safety_mode_pkt = ((const ControlPacket_t *)request)->param1;
+    } else if (header.endpoint == 0 && request[0] == 0xd2) {
+      data.assign((const char *)&health, sizeof(health));
+    } else if (header.endpoint == 0x81) {
+      // one CAN frame with no data
+      data.assign(sizeof(can_header), '\0');
+    }
+
+    spi_resp_header resp = {.status = SPI_ACK, .id = header.id, .len = (uint16_t)data.size()};
+    response.assign((const char *)&resp, sizeof(resp));
+    response += data;
+    response.resize(response.size() + SPI_CRC_SIZE);
+    put_crc((uint8_t *)response.data(), response.size() - SPI_CRC_SIZE);
+  }
+  return t.len;
+}
+
+FakeSpiPanda fake_spi_panda;
+
+int util::fake_spi_ioctl(int fd, unsigned long request, void *argp) {
+  if (request != SPI_IOC_MESSAGE(1)) {
+    return 0;
+  }
+  return fake_spi_panda.transfer(*(spi_ioc_transfer *)argp);
+}
 
 struct PandaTest : public Panda {
   PandaTest(uint32_t bus_offset, int can_list_size, cereal::PandaState::PandaType hw_type);
@@ -100,6 +181,50 @@ void PandaTest::test_can_recv(uint32_t rx_chunk_size) {
     const std::string &dat = test_data[frames[i].dat.size()];
     REQUIRE(memcmp(dat.data(), frames[i].dat.data(), dat.size()) == 0);
   }
+}
+
+TEST_CASE("CAN received after a failed SPI send") {
+  fake_spi_panda = {};
+  Panda panda(FAKE_SPI_SERIAL);
+
+  MessageBuilder msg;
+  capnp::List<cereal::CanData>::Builder can_list = msg.initEvent().initSendcan(1);
+  fake_spi_panda.silent = true;
+  panda.can_send(can_list.asReader());
+  fake_spi_panda.silent = false;
+
+  std::vector<can_frame> frames;
+  REQUIRE(panda.can_receive(frames));
+  REQUIRE(frames.size() == 1);
+}
+
+TEST_CASE("garbled SPI answer length") {
+  fake_spi_panda = {};
+  fake_spi_panda.health.ignition_line_pkt = 1;
+  Panda panda(FAKE_SPI_SERIAL);
+
+  fake_spi_panda.garble_length = true;
+  std::optional<health_t> health = panda.get_state();
+
+  REQUIRE(health.has_value());
+  REQUIRE(health->ignition_line_pkt == 1);
+}
+
+TEST_CASE("safety mode with the car on") {
+  auto [is_onroad, expected] = GENERATE(table<bool, cereal::CarParams::SafetyModel>({
+    {false, cereal::CarParams::SafetyModel::NO_OUTPUT},
+    {true, cereal::CarParams::SafetyModel::TOYOTA},
+  }));
+
+  fake_spi_panda = {};
+  fake_spi_panda.health.ignition_line_pkt = 1;
+  fake_spi_panda.health.safety_mode_pkt = (uint8_t)cereal::CarParams::SafetyModel::TOYOTA;
+  Panda panda(FAKE_SPI_SERIAL);
+  PubMaster pm({"pandaStates"});
+
+  send_panda_states(&pm, {&panda}, is_onroad, false);
+
+  REQUIRE(fake_spi_panda.health.safety_mode_pkt == (uint8_t)expected);
 }
 
 TEST_CASE("send/recv CAN 2.0 packets") {

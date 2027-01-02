@@ -115,10 +115,12 @@ class TestVolkswagenPqSafety(common.PandaCarSafetyTest, common.DriverTorqueSteer
     self.assertEqual(0, self.safety.get_torque_driver_max())
     self.assertEqual(0, self.safety.get_torque_driver_min())
 
-  # FrogPilot tests
-  def _toggle_aol(self, toggle_on):
-    # Motor_5, GRA_Hauptschalter is the main cruise switch
-    return self._motor_5_msg(main_switch=toggle_on)
+  def test_cancel_button(self):
+    # Disable on rising edge of cancel button
+    self._rx(self._motor_5_msg(main_switch=True))
+    self.safety.set_controls_allowed(1)
+    self._rx(self._button_msg(cancel=True, bus=0))
+    self.assertFalse(self.safety.get_controls_allowed(), "controls allowed after cancel")
 
 
 class TestVolkswagenPqStockSafety(TestVolkswagenPqSafety):
@@ -179,12 +181,14 @@ class TestVolkswagenPqLongSafety(TestVolkswagenPqSafety, common.LongitudinalAcce
       self._rx(self._button_msg(bus=0))
       self.assertTrue(self.safety.get_controls_allowed(), f"controls not allowed on {button} falling edge")
 
-  def test_cancel_button(self):
-    # Disable on rising edge of cancel button
+  def test_reengage_resets_heartbeat_mismatches(self):
     self._rx(self._motor_5_msg(main_switch=True))
-    self.safety.set_controls_allowed(1)
-    self._rx(self._button_msg(cancel=True, bus=0))
-    self.assertFalse(self.safety.get_controls_allowed(), "controls allowed after cancel")
+    for button in ["set", "resume"]:
+      self.safety.set_controls_allowed(1)
+      self.safety.set_heartbeat_engaged_mismatches(2)
+      self._rx(self._button_msg(_set=(button == "set"), resume=(button == "resume"), bus=0))
+      self._rx(self._button_msg(bus=0))
+      self.assertEqual(0, self.safety.get_heartbeat_engaged_mismatches())
 
   def test_main_switch(self):
     # Disable as soon as main switch turns off

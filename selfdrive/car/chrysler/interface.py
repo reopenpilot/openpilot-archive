@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from cereal import car
 from panda import Panda
+from openpilot.common.params import Params
 from openpilot.selfdrive.car import create_button_events, get_safety_config
 from openpilot.selfdrive.car.chrysler.values import CAR, RAM_HD, RAM_DT, RAM_CARS, ChryslerFlags
 from openpilot.selfdrive.car.interfaces import CarInterfaceBase
@@ -10,9 +11,10 @@ ButtonType = car.CarState.ButtonEvent.Type
 
 class CarInterface(CarInterfaceBase):
   @staticmethod
-  def _get_params(ret, candidate, fingerprint, car_fw, experimental_long, docs, frogpilot_toggles):
+  def _get_params(ret, candidate, fingerprint, car_fw, experimental_long, docs):
     ret.carName = "chrysler"
-    ret.dashcamOnly = candidate in RAM_HD
+    # The Grand Cherokee SRT has no steering ratio or torque params of its own, and no drive shows that its EPS doesn't fault
+    ret.dashcamOnly = candidate == CAR.JEEP_GRAND_CHEROKEE_SRT_2016 or (candidate in RAM_HD and (docs or Params().get_bool("IsReleaseBranch")))
 
     # radar parsing needs some work, see https://github.com/commaai/openpilot/issues/26842
     ret.radarUnavailable = True # DBC[candidate]['radar'] is None
@@ -43,7 +45,7 @@ class CarInterface(CarInterfaceBase):
       ret.lateralTuning.pid.kf = 0.00006
 
     # Jeep
-    elif candidate in (CAR.JEEP_GRAND_CHEROKEE, CAR.JEEP_GRAND_CHEROKEE_2019):
+    elif candidate in (CAR.JEEP_GRAND_CHEROKEE, CAR.JEEP_GRAND_CHEROKEE_2019, CAR.JEEP_GRAND_CHEROKEE_SRT_2016):
       ret.steerActuatorDelay = 0.2
 
       ret.lateralTuning.init('pid')
@@ -52,24 +54,24 @@ class CarInterface(CarInterfaceBase):
       ret.lateralTuning.pid.kf = 0.00006
 
     # Ram
-    elif candidate == CAR.RAM_1500_5TH_GEN:
+    elif candidate in RAM_DT:
       ret.steerActuatorDelay = 0.2
       ret.wheelbase = 3.88
-
-      # RealFast variables
-      ret.minEnableSpeed = 14.5
-      ret.minSteerSpeed = 0.5
-
-      # Older EPS FW allow steer to zero
+      # Older EPS FW allow steering down to ~2.8 m/s
       if any(fw.ecu == 'eps' and b"68" < fw.fwVersion[:4] <= b"6831" for fw in car_fw):
+        ret.minSteerSpeed = 3.0  # m/s
+      # RealFast variables
+      else:
         ret.minSteerSpeed = 0.
 
-        # RealFast variables
-        ret.minEnableSpeed = 0.
+        ret.flags |= ChryslerFlags.RAM_1500_NEWER_EPS.value
 
     elif candidate == CAR.RAM_HD_5TH_GEN:
       ret.steerActuatorDelay = 0.2
-      CarInterfaceBase.configure_torque_tune(candidate, ret.lateralTuning, 1.0, False)
+
+      # RealFast variables
+      if 0x23B in fingerprint[0]:
+        ret.flags |= ChryslerFlags.RAM_HD_ALT_BUTTONS.value
 
     else:
       raise ValueError(f"Unsupported car: {candidate}")
@@ -82,33 +84,34 @@ class CarInterface(CarInterfaceBase):
     ret.centerToFront = ret.wheelbase * 0.44
     ret.enableBsm = 720 in fingerprint[0]
 
+    # RealFast variables
+    # An empty fingerprint, as the docs use, isn't a real truck
+    if candidate == CAR.RAM_1500_5TH_GEN and len(fingerprint[0]) > 0:
+      ret.carFingerprint = CAR.RAM_1500_5TH_GEN_MODIFIED
+
     return ret
 
-  def _update(self, c, frogpilot_toggles):
-    ret, fp_ret = self.CS.update(self.cp, self.cp_cam, frogpilot_toggles)
+  def _update(self, c):
+    ret = self.CS.update(self.cp, self.cp_cam)
 
-    ret.buttonEvents = [
-      *create_button_events(self.CS.distance_button, self.CS.prev_distance_button, {1: ButtonType.gapAdjustCruise}),
-      *create_button_events(self.CS.lkas_enabled, self.CS.lkas_previously_enabled, {1: ButtonType.lkas}),
-    ]
+    ret.buttonEvents = create_button_events(self.CS.distance_button, self.CS.prev_distance_button, {1: ButtonType.gapAdjustCruise})
 
     # events
     events = self.create_common_events(ret, extra_gears=[car.CarState.GearShifter.low])
 
     # Low speed steer alert hysteresis logic
-    if self.CP.carFingerprint in RAM_DT:
-      if self.CS.out.vEgo >= self.CP.minEnableSpeed:
-        self.low_speed_alert = False
-      if (self.CP.minEnableSpeed >= 14.5) and (self.CS.out.gearShifter != car.CarState.GearShifter.drive):
-        self.low_speed_alert = True
-    else:
-      if self.CP.minSteerSpeed > 0. and ret.vEgo < (self.CP.minSteerSpeed + 0.5):
-        self.low_speed_alert = True
-      elif ret.vEgo > (self.CP.minSteerSpeed + 1.):
-        self.low_speed_alert = False
+    if self.CP.minSteerSpeed > 0. and ret.vEgo < (self.CP.minSteerSpeed + 0.5):
+      self.low_speed_alert = True
+    elif ret.vEgo > (self.CP.minSteerSpeed + 1.):
+      self.low_speed_alert = False
+
+    # RealFast variables
+    if self.CP.flags & ChryslerFlags.RAM_1500_NEWER_EPS:
+      self.low_speed_alert = self.CS.low_speed_alert
+
     if self.low_speed_alert:
       events.add(car.CarEvent.EventName.belowSteerSpeed)
 
     ret.events = events.to_msg()
 
-    return ret, fp_ret
+    return ret

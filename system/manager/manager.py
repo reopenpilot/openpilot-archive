@@ -1,29 +1,65 @@
 #!/usr/bin/env python3
 import datetime
+import json
 import os
+import re
 import signal
-import string
 import sys
+import time
 import traceback
+
+from pathlib import Path
 
 from cereal import log
 import cereal.messaging as messaging
 import openpilot.system.sentry as sentry
+from openpilot.common.file_helpers import atomic_write_in_dir
 from openpilot.common.params import Params, ParamKeyType
 from openpilot.common.text_window import TextWindow
 from openpilot.system.hardware import HARDWARE, PC
+from openpilot.system.hardware.hw import Paths
 from openpilot.system.manager.helpers import unblock_stdout, write_onroad_params, save_bootlog
 from openpilot.system.manager.process import ensure_running
 from openpilot.system.manager.process_config import managed_processes
 from openpilot.system.athena.registration import register, UNREGISTERED_DONGLE_ID
 from openpilot.common.swaglog import cloudlog, add_file_handler
 from openpilot.system.version import get_build_metadata, terms_version, training_version
+from openpilot.system.loggerd.uploader import clear_locks
 
-from openpilot.frogpilot.common.frogpilot_api import FrogPilotAPI
-from openpilot.frogpilot.common import frogpilot_functions, frogpilot_paths, frogpilot_utilities, frogpilot_variables
+from openpilot.frogpilot.common import frogpilot_crash_reports, frogpilot_paths, frogpilot_settings_copy, frogpilot_variables
+from openpilot.frogpilot.system.manager import frogpilot_helpers
+from openpilot.frogpilot.system.updated import frogpilot_restore
+
 
 
 def manager_init() -> None:
+  # FrogPilot variables
+  frogpilot_restore.save_settings(Params())
+
+  # an older version saved Konik's ID over comma's, so the device signs up with comma again
+  konik_dongle_id_path = Path(Params().get_param_path("KonikDongleId"))
+
+  if konik_dongle_id_path.is_file() and Params().get("DongleId", encoding="utf8") == konik_dongle_id_path.read_text():
+    # athenad would send these to comma
+    for text_log in Path(Paths.swaglog_root()).glob("swaglog.[0-9]*"):
+      text_log.unlink()
+
+    # its files would still go to Konik
+    Params().remove("AthenadUploadQueue")
+    Params().remove("DongleId")
+
+  # an older version saved the picked car under these, with nothing or 0 for the name when none was picked
+  car_name_path = Path(Params().get_param_path("CarModelName"))
+
+  if car_name_path.is_file() and car_name_path.read_text() not in ("", "0"):
+    Params().put("PickedCar", json.dumps({"name": car_name_path.read_text(), "platform": Path(Params().get_param_path("CarModel")).read_text()}))
+
+  frogpilot_settings_copy.sync(Params())
+
+  # comma's IDs are hexadecimal, and any other one was made up by an older version for a device comma refused
+  if re.search("[^0-9a-f]", Params().get("DongleId", encoding="utf8") or ""):
+    Params().put("DongleId", UNREGISTERED_DONGLE_ID)
+
   save_bootlog()
 
   build_metadata = get_build_metadata()
@@ -32,20 +68,16 @@ def manager_init() -> None:
   params.clear_all(ParamKeyType.CLEAR_ON_MANAGER_START)
   params.clear_all(ParamKeyType.CLEAR_ON_ONROAD_TRANSITION)
   params.clear_all(ParamKeyType.CLEAR_ON_OFFROAD_TRANSITION)
+  params.clear_all(ParamKeyType.CLEAR_ON_IGNITION_ON)
   if build_metadata.release_channel:
     params.clear_all(ParamKeyType.DEVELOPMENT_ONLY)
-
-  # FrogPilot variables
-  frogpilot_api = FrogPilotAPI(params)
-
-  frogpilot_functions.setup_frogpilot(build_metadata)
-  frogpilot_functions.convert_params(frogpilot_variables.params_cache)
 
   default_params: list[tuple[str, str | bytes]] = [
     ("CompletedTrainingVersion", "0"),
     ("DisengageOnAccelerator", "0"),
     ("GsmMetered", "1"),
     ("HasAcceptedTerms", "0"),
+    ("InitialCruiseSpeedKph", "40"),
     ("LanguageSetting", "main_en"),
     ("OpenpilotEnabledToggle", "1"),
     ("LongitudinalPersonality", str(log.LongitudinalPersonality.standard)),
@@ -53,36 +85,20 @@ def manager_init() -> None:
   if not PC:
     default_params.append(("LastUpdateTime", datetime.datetime.utcnow().isoformat().encode('utf8')))
 
+  # FrogPilot variables
+  default_params += [(key, default) for key, (_, default) in frogpilot_variables.DEFAULTS.items() if default is not None]
+
   if params.get_bool("RecordFrontLock"):
     params.put_bool("RecordFront", True)
 
   # set unset params
-  # FrogPilot variables
-  reset_toggles = params.get_bool("DoToggleReset")
-  reset_toggles_stock = params.get_bool("DoToggleResetStock")
-  for k, v, stock in [(k, v, v) for k, v in default_params] + [(k, v, stock) for k, v, _, stock in frogpilot_variables.frogpilot_default_params]:
-    if (reset_toggles or reset_toggles_stock) and k in frogpilot_variables.EXCLUDED_KEYS:
-      continue
+  for k, v in default_params:
+    if params.get(k) is None:
+      params.put(k, v)
 
-    if params.get(k) is None or reset_toggles or reset_toggles_stock:
-      if frogpilot_variables.params_cache.get(k) is None or reset_toggles or reset_toggles_stock:
-        params.put(k, v if not reset_toggles_stock else stock)
-        frogpilot_variables.params_cache.remove(k)
-      else:
-        params.put(k, frogpilot_variables.params_cache.get(k))
-    else:
-      value = params.get(k)
-      if frogpilot_variables.params_cache.get(k) != value:
-        frogpilot_variables.params_cache.put(k, value)
-
-  # FrogPilot variables
-  if reset_toggles or reset_toggles_stock:
-    frogpilot_utilities.delete_path(frogpilot_paths.SPEED_LIMIT_CAPTURES_PATH)
-
-  params.remove("DoToggleReset")
-  params.remove("DoToggleResetStock")
-
-  frogpilot_functions.frogpilot_boot_functions(build_metadata)
+  # a personality another branch saved, which this one doesn't have
+  if params.get("LongitudinalPersonality") not in [str(p).encode() for p in log.LongitudinalPersonality.schema.enumerants.values()]:
+    params.put("LongitudinalPersonality", str(log.LongitudinalPersonality.standard))
 
   # Create folders needed for msgq
   try:
@@ -104,7 +120,7 @@ def manager_init() -> None:
   params.put_bool("IsReleaseBranch", build_metadata.release_channel)
 
   # set dongle id
-  reg_res = register(background=True)
+  reg_res = register(show_spinner=True)
   if reg_res:
     dongle_id = reg_res
   else:
@@ -117,9 +133,6 @@ def manager_init() -> None:
 
   if not build_metadata.openpilot.is_dirty:
     os.environ['CLEAN'] = '1'
-
-  # FrogPilot variables
-  frogpilot_api.register_device(build_metadata)
 
   # init logging
   sentry.init(sentry.SentryProject.SELFDRIVE)
@@ -134,6 +147,9 @@ def manager_init() -> None:
   # preimport all processes
   for p in managed_processes.values():
     p.prepare()
+
+  # FrogPilot variables
+  frogpilot_helpers.set_boot_logo(frogpilot_paths.FROGPILOT_BOOT_LOGO_PATH)
 
 
 def manager_cleanup() -> None:
@@ -156,25 +172,25 @@ def manager_thread() -> None:
   params = Params()
 
   ignore: list[str] = []
+  if params.get("DongleId", encoding='utf8') in (None, UNREGISTERED_DONGLE_ID):
+    ignore += ["manage_athenad", "navd", "uploader"]
 
-  # FrogPilot variables
-  dongle_id = params.get("DongleId", encoding='utf8')
-  if dongle_id in (None, UNREGISTERED_DONGLE_ID) or not all(c in string.hexdigits for c in dongle_id):
-    ignore += ["manage_athenad", "uploader"]
+    # FrogPilot variables
+    # the uploader does this on other devices
+    clear_locks(Paths.log_root())
+
   if os.getenv("NOBOARD") is not None:
     ignore.append("pandad")
   ignore += [x for x in os.getenv("BLOCK", "").split(",") if len(x) > 0]
 
-  sm = messaging.SubMaster(['deviceState', 'carParams', 'frogpilotPlan'], poll='deviceState')
+  sm = messaging.SubMaster(['deviceState', 'carParams', 'pandaStates'], poll='deviceState')
   pm = messaging.PubMaster(['managerState'])
 
-  # FrogPilot variables
-  frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles()
-
   write_onroad_params(False, params)
-  ensure_running(managed_processes.values(), False, params=params, CP=sm['carParams'], not_run=ignore, frogpilot_toggles=frogpilot_toggles)
+  ensure_running(managed_processes.values(), False, params=params, CP=sm['carParams'], not_run=ignore)
 
   started_prev = False
+  ignition_prev = False
 
   while True:
     sm.update(1000)
@@ -182,29 +198,32 @@ def manager_thread() -> None:
     started = sm['deviceState'].started
 
     if started and not started_prev:
-      # FrogPilot variables
-      if not frogpilot_toggles.force_onroad:
-        params.clear_all(ParamKeyType.CLEAR_ON_ONROAD_TRANSITION)
-
-      frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles()
+      params.clear_all(ParamKeyType.CLEAR_ON_ONROAD_TRANSITION)
     elif not started and started_prev:
       params.clear_all(ParamKeyType.CLEAR_ON_OFFROAD_TRANSITION)
 
-      # FrogPilot variables
-      frogpilot_variables.params_memory.clear_all(ParamKeyType.CLEAR_ON_OFFROAD_TRANSITION)
+    ignition = any(ps.ignitionLine or ps.ignitionCan for ps in sm['pandaStates'] if ps.pandaType != log.PandaState.PandaType.unknown)
+    if ignition and not ignition_prev:
+      params.clear_all(ParamKeyType.CLEAR_ON_IGNITION_ON)
+      # the cabin camera preview may already have this running with the last drive's lockout
+      if not started_prev:
+        managed_processes['dmonitoringd'].stop()
 
     # update onroad params, which drives pandad's safety setter thread
     if started != started_prev:
       write_onroad_params(started, params)
 
-    started_prev = started
-
-    ensure_running(managed_processes.values(), started, params=params, CP=sm['carParams'], not_run=ignore, frogpilot_toggles=frogpilot_toggles)
-
     # FrogPilot variables
-    if frogpilot_variables.params_memory.get_bool("RestartMapd"):
-      frogpilot_variables.params_memory.remove("RestartMapd")
-      managed_processes["mapd"].restart()
+    # camerad can't get its own core while parked, and dmonitoringmodeld never connects to a second camerad
+    if started and not started_prev:
+      for p in managed_processes.values():
+        if p.name in ("camerad", "dmonitoringmodeld"):
+          p.stop()
+
+    started_prev = started
+    ignition_prev = ignition
+
+    ensure_running(managed_processes.values(), started, params=params, CP=sm['carParams'], not_run=ignore)
 
     running = ' '.join("{}{}\u001b[0m".format("\u001b[32m" if p.proc.is_alive() else "\u001b[31m", p.name)
                        for p in managed_processes.values() if p.proc)
@@ -215,6 +234,14 @@ def manager_thread() -> None:
     msg = messaging.new_message('managerState', valid=True)
     msg.managerState.processes = [p.get_process_state_msg() for p in managed_processes.values()]
     pm.send('managerState', msg)
+
+    # kick AGNOS power monitoring watchdog
+    try:
+      if sm.all_checks(['deviceState']):
+        with atomic_write_in_dir("/var/tmp/power_watchdog", "w", overwrite=True) as f:
+          f.write(str(time.monotonic()))
+    except Exception:
+      pass
 
     # Exit main loop when uninstall/shutdown/reboot is needed
     shutdown = False
@@ -227,8 +254,6 @@ def manager_thread() -> None:
     if shutdown:
       break
 
-    # Update FrogPilot variables
-    frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles(sm)
 
 def main() -> None:
   manager_init()
@@ -243,13 +268,25 @@ def main() -> None:
   except Exception:
     traceback.print_exc()
     sentry.capture_exception()
+
+    # FrogPilot variables
+    frogpilot_crash_reports.save_exception("manager")
   finally:
     manager_cleanup()
 
   params = Params()
   if params.get_bool("DoUninstall"):
     cloudlog.warning("uninstalling")
-    frogpilot_functions.uninstall_frogpilot()
+
+    # FrogPilot variables
+    frogpilot_helpers.set_boot_logo(frogpilot_paths.STOCK_BOOT_LOGO_PATH)
+
+    if params.get_bool("EraseSettingsCopy"):
+      frogpilot_settings_copy.erase()
+    else:
+      frogpilot_settings_copy.update(params, Params(frogpilot_paths.settings_copy_dir()))
+
+    HARDWARE.uninstall()
   elif params.get_bool("DoReboot"):
     cloudlog.warning("reboot")
     HARDWARE.reboot()
@@ -268,6 +305,10 @@ if __name__ == "__main__":
   except Exception:
     add_file_handler(cloudlog)
     cloudlog.exception("Manager failed to start")
+
+    # FrogPilot variables
+    frogpilot_crash_reports.save_exception("manager")
+    frogpilot_crash_reports.start_sending()
 
     try:
       managed_processes['ui'].stop()

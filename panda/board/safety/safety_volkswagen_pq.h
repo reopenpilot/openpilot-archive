@@ -118,13 +118,11 @@ static void volkswagen_pq_rx_hook(const CANPacket_t *to_push) {
       update_sample(&torque_driver, torque_driver_new);
     }
 
-    if (addr == MSG_MOTOR_5) {
-      acc_main_on = GET_BIT(to_push, 50U);
-    }
-
     if (volkswagen_longitudinal) {
       if (addr == MSG_MOTOR_5) {
         // ACC main switch on is a prerequisite to enter controls, exit controls immediately on main switch off
+        // Signal: Motor_5.GRA_Hauptschalter
+        acc_main_on = GET_BIT(to_push, 50U);
         if (!acc_main_on) {
           controls_allowed = false;
         }
@@ -137,15 +135,12 @@ static void volkswagen_pq_rx_hook(const CANPacket_t *to_push) {
         bool set_button = GET_BIT(to_push, 16U);
         bool resume_button = GET_BIT(to_push, 17U);
         if ((volkswagen_set_button_prev && !set_button) || (volkswagen_resume_button_prev && !resume_button)) {
-          controls_allowed = acc_main_on;
+          if (acc_main_on) {
+            enter_controls();
+          }
         }
         volkswagen_set_button_prev = set_button;
         volkswagen_resume_button_prev = resume_button;
-        // Exit controls on rising edge of Cancel, override Set/Resume if present simultaneously
-        // Signal: GRA_ACC_01.GRA_Abbrechen
-        if (GET_BIT(to_push, 9U)) {
-          controls_allowed = false;
-        }
       }
     } else {
       if (addr == MSG_MOTOR_2) {
@@ -155,6 +150,12 @@ static void volkswagen_pq_rx_hook(const CANPacket_t *to_push) {
         bool cruise_engaged = (acc_status == 1) || (acc_status == 2);
         pcm_cruise_check(cruise_engaged);
       }
+    }
+
+    // Always exit controls on rising edge of Cancel, override Set/Resume if present simultaneously
+    // Signal: GRA_Neu.GRA_Abbrechen
+    if ((addr == MSG_GRA_NEU) && GET_BIT(to_push, 9U)) {
+      controls_allowed = false;
     }
 
     // Signal: Motor_3.Fahrpedal_Rohsignal

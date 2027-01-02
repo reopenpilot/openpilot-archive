@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import re
+from dataclasses import dataclass, field
 
 import cereal.messaging as messaging
 from panda.python.uds import get_rx_addr_for_tx_addr, FUNCTIONAL_ADDRS
@@ -9,6 +10,21 @@ from openpilot.common.swaglog import cloudlog
 
 VIN_UNKNOWN = "0" * 17
 VIN_RE = "[A-HJ-NPR-Z0-9]{17}"
+
+
+@dataclass
+class Vin:
+  vin: str
+  wmi: str = field(init=False)
+  vds: str = field(init=False)
+  vis: str = field(init=False)
+
+  def __post_init__(self):
+    # parses VIN in accordance with North America standard >2000 vehicles:
+    # https://en.wikipedia.org/wiki/Vehicle_identification_number#Components
+    self.wmi = self.vin[:3]  # World Manufacturer Identifier
+    self.vds = self.vin[3:9]  # Vehicle Descriptor Section
+    self.vis = self.vin[9:17]  # Vehicle Identifier Section
 
 
 def is_valid_vin(vin: str):
@@ -23,7 +39,8 @@ def get_vin(logcan, sendcan, buses, timeout=0.1, retry=2, debug=False):
         (StdQueries.OBD_VIN_REQUEST, StdQueries.OBD_VIN_RESPONSE, (0, 1), STANDARD_VIN_ADDRS, FUNCTIONAL_ADDRS, 0x8),
         (StdQueries.GM_VIN_REQUEST, StdQueries.GM_VIN_RESPONSE, (0,), [0x24b], None, 0x400),  # Bolt fwdCamera
         (StdQueries.KWP_VIN_REQUEST, StdQueries.KWP_VIN_RESPONSE, (0,), [0x797], None, 0x3),  # Nissan Leaf VCM
-        (StdQueries.UDS_VIN_REQUEST, StdQueries.UDS_VIN_RESPONSE, (0,), [0x74f], None, 0x6a),  # Volkswagen fwdCamera
+        (StdQueries.UDS_VIN_REQUEST, StdQueries.UDS_VIN_RESPONSE, (0, 4), [0x74f], None, 0x6a),  # Volkswagen fwdCamera, on the second panda with a CAN FD kit
+        (StdQueries.UDS_VIN_REQUEST, StdQueries.UDS_VIN_RESPONSE, (0,), [0x733], None, 0x40),  # Rivian EPAS
       ):
         if bus not in valid_buses:
           continue

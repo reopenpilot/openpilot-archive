@@ -13,6 +13,8 @@ from openpilot.common.params import Params
 from openpilot.common.swaglog import cloudlog
 from openpilot.system.hardware import AGNOS
 
+from openpilot.frogpilot.common import frogpilot_utilities
+
 
 def set_timezone(timezone):
   valid_timezones = subprocess.check_output('timedatectl list-timezones', shell=True, encoding='utf8').strip().split('\n')
@@ -89,7 +91,9 @@ def main() -> NoReturn:
     if len(pos) == 3:
       gps_timezone = tf.timezone_at(lat=pos[0], lng=pos[1])
       if gps_timezone is None:
-        cloudlog.critical(f"No timezone found based on {pos=}")
+        # FrogPilot variables
+        if not frogpilot_utilities.are_uploads_paused(params):
+          cloudlog.critical(f"No timezone found based on {pos=}")
       else:
         set_timezone(gps_timezone)
         params.put_nonblocking("Timezone", gps_timezone)

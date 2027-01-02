@@ -1,3 +1,4 @@
+import os
 import time
 import threading
 from collections import namedtuple
@@ -81,6 +82,26 @@ class TestDeleter(UploaderTestCase):
       for i in range(5)
     ])
 
+  def test_delete_before_preserved(self):
+    self.assertDeleteOrder([
+      self.make_file_with_data(self.seg_format.format(i), self.f_type)
+      for i in (0, 4, 1, 2)
+    ] + [
+      self.make_file_with_data(self.seg_format.format(3), self.f_type, preserve_xattr=deleter.PRESERVE_ATTR_VALUE),
+    ])
+
+  def test_delete_preserved_after_first_step(self):
+    old = self.make_file_with_data(self.seg_format.format(0), self.f_type)
+    bookmarked = self.make_file_with_data(self.seg_format.format(1), self.f_type, lock=True)
+    newer = self.make_file_with_data(self.seg_format2.format(0), self.f_type, lock=True)
+    self.assertDeleteOrder([old])
+
+    # loggerd sets the preserve attribute from its own process, bypassing this process's xattr cache
+    os.setxattr(bookmarked.parent, deleter.PRESERVE_ATTR_NAME, deleter.PRESERVE_ATTR_VALUE)
+    for f_path in (bookmarked, newer):
+      os.unlink(f"{f_path}.lock")
+    self.assertDeleteOrder([newer, bookmarked])
+
   def test_delete_last(self):
     self.assertDeleteOrder([
       self.make_file_with_data(self.seg_format.format(1), self.f_type),
@@ -115,3 +136,22 @@ class TestDeleter(UploaderTestCase):
     self.join_thread()
 
     assert f_path.exists(), "File deleted when locked"
+
+  def test_unreadable_directories_are_left_alone(self, monkeypatch):
+    unreadable = self.make_file_with_data(self.seg_format.format(0), self.f_type, preserve_xattr=deleter.PRESERVE_ATTR_VALUE)
+    unlistable = self.make_file_with_data(self.seg_format.format(1), self.f_type)
+    vanished = self.make_file_with_data(self.seg_format.format(2), self.f_type)
+    deletable = self.make_file_with_data(self.seg_format.format(3), self.f_type)
+    getxattr, listdir = deleter.getxattr_uncached, deleter.os.listdir
+
+    def fail(original, bad, error):
+      def call(path, *args):
+        if path == str(bad.parent):
+          raise error
+        return original(path, *args)
+      return call
+
+    monkeypatch.setattr(deleter, "getxattr_uncached", fail(fail(getxattr, vanished, FileNotFoundError()), unreadable, OSError(5, "Input/output error")))
+    monkeypatch.setattr(deleter.os, "listdir", fail(listdir, unlistable, PermissionError()))
+    self.assertDeleteOrder([deletable])
+    assert unreadable.exists() and unlistable.exists()

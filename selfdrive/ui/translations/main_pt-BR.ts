@@ -15,6 +15,14 @@
         <source>Reboot and Update</source>
         <translation>Reiniciar e Atualizar</translation>
     </message>
+    <message>
+        <source>Do Not Show Again</source>
+        <translation>Não Mostrar de Novo</translation>
+    </message>
+    <message>
+        <source>Use openpilot Without Pedal</source>
+        <translation>Usar o openpilot sem comma Pedal</translation>
+    </message>
 </context>
 <context>
     <name>AdvancedNetworking</name>
@@ -24,11 +32,11 @@
     </message>
     <message>
         <source>Enable Tethering</source>
-        <translation>Ativar roteamento</translation>
+        <translation>Ativar Tether</translation>
     </message>
     <message>
         <source>Tethering Password</source>
-        <translation>Senha do roteamento</translation>
+        <translation>Senha Tethering</translation>
     </message>
     <message>
         <source>EDIT</source>
@@ -36,7 +44,7 @@
     </message>
     <message>
         <source>Enter new tethering password</source>
-        <translation>Digite a nova senha do roteamento</translation>
+        <translation>Insira nova senha tethering</translation>
     </message>
     <message>
         <source>IP Address</source>
@@ -48,7 +56,7 @@
     </message>
     <message>
         <source>APN Setting</source>
-        <translation>Configuração de APN</translation>
+        <translation>APN Config</translation>
     </message>
     <message>
         <source>Enter APN</source>
@@ -60,11 +68,11 @@
     </message>
     <message>
         <source>Cellular Metered</source>
-        <translation>Conexão móvel com limite de dados</translation>
+        <translation>Plano de Dados Limitado</translation>
     </message>
     <message>
         <source>Prevent large data uploads when on a metered connection</source>
-        <translation>Impedir grandes envios de dados em uma conexão com limite</translation>
+        <translation>Evite grandes uploads de dados quando estiver em uma conexão limitada</translation>
     </message>
     <message>
         <source>Hidden Network</source>
@@ -72,7 +80,7 @@
     </message>
     <message>
         <source>CONNECT</source>
-        <translation>CONECTAR</translation>
+        <translation>CONECTE</translation>
     </message>
     <message>
         <source>Enter SSID</source>
@@ -83,28 +91,28 @@
         <translation>Insira a senha</translation>
     </message>
     <message>
-        <source>for "%1"</source>
-        <translation>para "%1"</translation>
+        <source>for &quot;%1&quot;</source>
+        <translation>para &quot;%1&quot;</translation>
     </message>
     <message>
-        <source>Off</source>
-        <translation>Desativado</translation>
+        <source>default</source>
+        <translation>padrão</translation>
     </message>
     <message>
-        <source>Always</source>
-        <translation>Sempre</translation>
+        <source>metered</source>
+        <translation>limitada</translation>
     </message>
     <message>
-        <source>Only Onroad</source>
-        <translation>Somente durante a condução</translation>
+        <source>unmetered</source>
+        <translation>ilimitada</translation>
     </message>
     <message>
-        <source>Until Reboot</source>
-        <translation>Até reiniciar</translation>
+        <source>Wi-Fi Network Metered</source>
+        <translation>Rede Wi-Fi Limitada</translation>
     </message>
     <message>
-        <source>Share your device's internet connection with other devices, either all the time or only while driving.</source>
-        <translation>Compartilhe a conexão de internet do seu dispositivo com outros dispositivos, o tempo todo ou somente durante a condução.</translation>
+        <source>Prevent large data uploads when on a metered Wi-Fi connection</source>
+        <translation>Evite grandes uploads de dados quando estiver em uma conexão Wi-Fi limitada</translation>
     </message>
 </context>
 <context>
@@ -127,7 +135,11 @@
     </message>
     <message>
         <source>LIMIT</source>
-        <translation>LIMITE</translation>
+        <translation>VELO</translation>
+    </message>
+    <message>
+        <source>SET</source>
+        <translation>SET</translation>
     </message>
 </context>
 <context>
@@ -184,93 +196,22 @@
     </message>
 </context>
 <context>
-    <name>DeveloperSidebar</name>
-    <message>
-        <source> m/s²</source>
-        <translation> m/s²</translation>
-    </message>
-    <message>
-        <source> ft/s²</source>
-        <translation> pés/s²</translation>
-    </message>
-    <message>
-        <source>ACCEL</source>
-        <translation>ACEL.</translation>
-    </message>
-    <message>
-        <source>ACCEL JERK</source>
-        <translation>JERK DE ACEL.</translation>
-    </message>
-    <message>
-        <source>ACT ACCEL</source>
-        <translation>ACEL. REAL</translation>
-    </message>
-    <message>
-        <source>DANGER JERK</source>
-        <translation>JERK PERIGOSO</translation>
-    </message>
-    <message>
-        <source>STEER DELAY</source>
-        <translation>ATRASO DA DIREÇÃO</translation>
-    </message>
-    <message>
-        <source>FRICTION</source>
-        <translation>ATRITO</translation>
-    </message>
-    <message>
-        <source>LAT ACCEL</source>
-        <translation>ACEL. LATERAL</translation>
-    </message>
-    <message>
-        <source>LATERAL %</source>
-        <translation>LATERAL %</translation>
-    </message>
-    <message>
-        <source>LONG %</source>
-        <translation>LONGITUDINAL %</translation>
-    </message>
-    <message>
-        <source>MAX ACCEL</source>
-        <translation>ACEL. MÁX.</translation>
-    </message>
-    <message>
-        <source>SPEED JERK</source>
-        <translation>JERK DE VELOCIDADE</translation>
-    </message>
-    <message>
-        <source>STEER ANGLE</source>
-        <translation>ÂNGULO DA DIREÇÃO</translation>
-    </message>
-    <message>
-        <source>STEER RATIO</source>
-        <translation>RELAÇÃO DA DIREÇÃO</translation>
-    </message>
-    <message>
-        <source>STEER STIFF</source>
-        <translation>RIGIDEZ DA DIREÇÃO</translation>
-    </message>
-    <message>
-        <source>TORQUE %</source>
-        <translation>TORQUE %</translation>
-    </message>
-</context>
-<context>
     <name>DevicePanel</name>
     <message>
         <source>Dongle ID</source>
-        <translation>ID do dispositivo (Dongle ID)</translation>
+        <translation>Dongle ID</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation>N/D</translation>
+        <translation>N/A</translation>
     </message>
     <message>
         <source>Serial</source>
-        <translation>Número de série</translation>
+        <translation>Serial</translation>
     </message>
     <message>
         <source>Driver Camera</source>
-        <translation>Câmera do motorista</translation>
+        <translation>Câmera do Motorista</translation>
     </message>
     <message>
         <source>PREVIEW</source>
@@ -278,23 +219,23 @@
     </message>
     <message>
         <source>Preview the driver facing camera to ensure that driver monitoring has good visibility. (vehicle must be off)</source>
-        <translation>Visualize a câmera voltada para o motorista para verificar se o monitoramento do motorista tem uma visão adequada. (O veículo deve estar desligado.)</translation>
+        <translation>Pré-visualizar a câmera voltada para o motorista para garantir que o monitoramento do sistema tenha uma boa visibilidade (veículo precisa estar desligado)</translation>
     </message>
     <message>
         <source>Reset Calibration</source>
-        <translation>Redefinir calibração</translation>
+        <translation>Reinicializar Calibragem</translation>
     </message>
     <message>
         <source>RESET</source>
-        <translation>REDEFINIR</translation>
+        <translation>RESET</translation>
     </message>
     <message>
         <source>Are you sure you want to reset calibration?</source>
-        <translation>Tem certeza de que deseja redefinir a calibração?</translation>
+        <translation>Tem certeza que quer resetar a calibragem?</translation>
     </message>
     <message>
         <source>Review Training Guide</source>
-        <translation>Revisar guia de treinamento</translation>
+        <translation>Revisar Guia de Treinamento</translation>
     </message>
     <message>
         <source>REVIEW</source>
@@ -302,15 +243,15 @@
     </message>
     <message>
         <source>Review the rules, features, and limitations of openpilot</source>
-        <translation>Revisar as regras, os recursos e as limitações do openpilot</translation>
+        <translation>Revisar regras, aprimoramentos e limitações do openpilot</translation>
     </message>
     <message>
         <source>Are you sure you want to review the training guide?</source>
-        <translation>Tem certeza de que deseja revisar o guia de treinamento?</translation>
+        <translation>Tem certeza que quer rever o treinamento?</translation>
     </message>
     <message>
         <source>Regulatory</source>
-        <translation>Informações regulatórias</translation>
+        <translation>Regulatório</translation>
     </message>
     <message>
         <source>VIEW</source>
@@ -318,7 +259,7 @@
     </message>
     <message>
         <source>Change Language</source>
-        <translation>Alterar idioma</translation>
+        <translation>Alterar Idioma</translation>
     </message>
     <message>
         <source>CHANGE</source>
@@ -326,7 +267,7 @@
     </message>
     <message>
         <source>Select a language</source>
-        <translation>Selecione um idioma</translation>
+        <translation>Selecione o Idioma</translation>
     </message>
     <message>
         <source>Reboot</source>
@@ -335,10 +276,6 @@
     <message>
         <source>Power Off</source>
         <translation>Desligar</translation>
-    </message>
-    <message>
-        <source>openpilot requires the device to be mounted within 4° left or right and within 5° up or 9° down. openpilot is continuously calibrating, resetting is rarely required.</source>
-        <translation>O openpilot exige que o dispositivo seja instalado com desvio máximo de 4° para a esquerda ou direita, 5° para cima e 9° para baixo. O openpilot calibra continuamente; raramente é necessário redefinir a calibração.</translation>
     </message>
     <message>
         <source> Your device is pointed %1° %2 and %3° %4.</source>
@@ -362,23 +299,23 @@
     </message>
     <message>
         <source>Are you sure you want to reboot?</source>
-        <translation>Tem certeza de que deseja reiniciar o dispositivo?</translation>
+        <translation>Tem certeza que quer reiniciar?</translation>
     </message>
     <message>
         <source>Disengage to Reboot</source>
-        <translation>Interrompa o controle para reiniciar</translation>
+        <translation>Desacione para Reiniciar</translation>
     </message>
     <message>
         <source>Are you sure you want to power off?</source>
-        <translation>Tem certeza de que deseja desligar o dispositivo?</translation>
+        <translation>Tem certeza que quer desligar?</translation>
     </message>
     <message>
         <source>Disengage to Power Off</source>
-        <translation>Interrompa o controle para desligar</translation>
+        <translation>Desacione para Desligar</translation>
     </message>
     <message>
         <source>Reset</source>
-        <translation>Redefinir</translation>
+        <translation>Resetar</translation>
     </message>
     <message>
         <source>Review</source>
@@ -386,7 +323,7 @@
     </message>
     <message>
         <source>Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer.</source>
-        <translation>Pareie seu dispositivo com comma connect (connect.comma.ai) e resgate sua oferta de comma prime.</translation>
+        <translation>Pareie seu dispositivo com comma connect (connect.comma.ai) e reivindique sua oferta de comma prime.</translation>
     </message>
     <message>
         <source>Pair Device</source>
@@ -397,47 +334,40 @@
         <translation>PAREAR</translation>
     </message>
     <message>
-        <source>Pair your device with Konik connect (stable.konik.ai).</source>
-        <translation>Pareie seu dispositivo com Konik connect (stable.konik.ai).</translation>
-    </message>
-</context>
-<context>
-    <name>DriveStats</name>
-    <message>
-        <source>FROGPILOT</source>
-        <translation>FROGPILOT</translation>
+        <source>Disengage to Reset Calibration</source>
+        <translation>Desacione para Resetar a Calibragem</translation>
     </message>
     <message>
-        <source>Drives</source>
-        <translation>Viagens</translation>
+        <source> Steering torque response calibration is %1% complete.</source>
+        <translation> A calibragem da resposta de torque da direção está %1% concluída.</translation>
     </message>
     <message>
-        <source>Hours</source>
-        <translation>Horas</translation>
+        <source> Steering torque response calibration is complete.</source>
+        <translation> A calibragem da resposta de torque da direção foi concluída.</translation>
     </message>
     <message>
-        <source>KM</source>
-        <translation>KM</translation>
+        <source>openpilot requires the device to be mounted within 4° left or right and within 5° up or 9° down.</source>
+        <translation>O openpilot requer que o dispositivo seja montado dentro de 4° para a esquerda ou direita e dentro de 5° para cima ou 9° para baixo.</translation>
     </message>
     <message>
-        <source>Miles</source>
-        <translation>Milhas</translation>
+        <source>
+
+Steering lag calibration is %1% complete.</source>
+        <translation>
+
+A calibragem do atraso da direção está %1% concluída.</translation>
     </message>
     <message>
-        <source>ALL TIME (KONIK)</source>
-        <translation>TOTAL (KONIK)</translation>
+        <source>
+
+Steering lag calibration is complete.</source>
+        <translation>
+
+A calibragem do atraso da direção foi concluída.</translation>
     </message>
     <message>
-        <source>ALL TIME</source>
-        <translation>TOTAL</translation>
-    </message>
-    <message>
-        <source>PAST WEEK (KONIK)</source>
-        <translation>ÚLTIMA SEMANA (KONIK)</translation>
-    </message>
-    <message>
-        <source>PAST WEEK</source>
-        <translation>ÚLTIMA SEMANA</translation>
+        <source>openpilot is continuously calibrating, resetting is rarely required. Resetting calibration will restart openpilot if the car is powered on.</source>
+        <translation>O openpilot está continuamente calibrando, resetar raramente é necessário. Resetar a calibragem reiniciará o openpilot se o carro estiver ligado.</translation>
     </message>
 </context>
 <context>
@@ -459,2957 +389,22 @@
     </message>
 </context>
 <context>
-    <name>FrogPilotAnnotatedCameraWidget</name>
+    <name>FrogPilotPanel</name>
     <message>
-        <source> meters</source>
-        <translation> metros</translation>
+        <source>Settings Level</source>
+        <translation>Nível do Menu</translation>
     </message>
     <message>
-        <source> m/s</source>
-        <translation> m/s</translation>
+        <source>Switch to &quot;Developer&quot;? It adds settings that can make openpilot drive unsafely if they&apos;re set wrong.&lt;br&gt;&lt;br&gt;If you&apos;ve changed any of them before, your choices are used again. Choosing a lower level hides them and stops using them.</source>
+        <translation>Mudar para o nível “Desenvolvedor”? Ele adiciona configurações que podem fazer o openpilot dirigir de forma insegura se estiverem erradas.&lt;br&gt;&lt;br&gt;Se você já tinha alterado alguma delas, suas escolhas voltam a valer. Se depois você mudar para um nível mais baixo, essas configurações ficam ocultas e suas escolhas deixam de valer.</translation>
     </message>
     <message>
-        <source> km/h</source>
-        <translation> km/h</translation>
+        <source>Switch</source>
+        <translation>Mudar</translation>
     </message>
     <message>
-        <source> feet</source>
-        <translation> pés</translation>
-    </message>
-    <message>
-        <source> mph</source>
-        <translation> mph</translation>
-    </message>
-    <message>
-        <source>Vehicle in blind spot</source>
-        <translation>Veículo no ponto cego</translation>
-    </message>
-    <message>
-        <source>PENDING</source>
-        <translation>PENDENTE</translation>
-    </message>
-    <message>
-        <source>LIMIT</source>
-        <translation>LIMITE</translation>
-    </message>
-    <message>
-        <source>Desired: %1</source>
-        <translation>Desejado: %1</translation>
-    </message>
-    <message>
-        <source>s</source>
-        <translation>s</translation>
-    </message>
-    <message>
-        <source>1 minute</source>
-        <translation>1 minuto</translation>
-    </message>
-    <message>
-        <source>%1 minutes</source>
-        <translation>%1 minutos</translation>
-    </message>
-    <message>
-        <source>1 second</source>
-        <translation>1 segundo</translation>
-    </message>
-    <message>
-        <source>%1 seconds</source>
-        <translation>%1 segundos</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotConfirmationDialog</name>
-    <message>
-        <source>Reboot required to take effect.</source>
-        <translation>É necessário reiniciar para que a alteração entre em vigor.</translation>
-    </message>
-    <message>
-        <source>Reboot Now</source>
-        <translation>Reiniciar agora</translation>
-    </message>
-    <message>
-        <source>Reboot Later</source>
-        <translation>Reiniciar mais tarde</translation>
-    </message>
-    <message>
-        <source>Yes</source>
-        <translation>Sim</translation>
-    </message>
-    <message>
-        <source>No</source>
-        <translation>Não</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotDataPanel</name>
-    <message>
-        <source>Delete Driving Data</source>
-        <translation>Excluir dados de condução</translation>
-    </message>
-    <message>
-        <source>DELETE</source>
-        <translation>EXCLUIR</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>Excluir</translation>
-    </message>
-    <message>
-        <source>Deleting...</source>
-        <translation>Excluindo...</translation>
-    </message>
-    <message>
-        <source>Deleted!</source>
-        <translation>Excluído!</translation>
-    </message>
-    <message>
-        <source>Delete Error Logs</source>
-        <translation>Excluir registros de erros</translation>
-    </message>
-    <message>
-        <source>Delete all error logs?</source>
-        <translation>Excluir todos os registros de erros?</translation>
-    </message>
-    <message>
-        <source>Screen Recordings</source>
-        <translation>Gravações de tela</translation>
-    </message>
-    <message>
-        <source>DELETE ALL</source>
-        <translation>EXCLUIR TUDO</translation>
-    </message>
-    <message>
-        <source>RENAME</source>
-        <translation>RENOMEAR</translation>
-    </message>
-    <message>
-        <source>Choose a screen recording to delete</source>
-        <translation>Escolha uma gravação de tela para excluir</translation>
-    </message>
-    <message>
-        <source>Delete this screen recording?</source>
-        <translation>Excluir esta gravação de tela?</translation>
-    </message>
-    <message>
-        <source>Delete all screen recordings?</source>
-        <translation>Excluir todas as gravações de tela?</translation>
-    </message>
-    <message>
-        <source>Delete All</source>
-        <translation>Excluir tudo</translation>
-    </message>
-    <message>
-        <source>Choose a screen recording to rename</source>
-        <translation>Escolha uma gravação de tela para renomear</translation>
-    </message>
-    <message>
-        <source>Enter a new name</source>
-        <translation>Digite um novo nome</translation>
-    </message>
-    <message>
-        <source>Rename Screen Recording</source>
-        <translation>Renomear gravação de tela</translation>
-    </message>
-    <message>
-        <source>Name already in use. Please choose a different name.</source>
-        <translation>Esse nome já está em uso. Escolha outro nome.</translation>
-    </message>
-    <message>
-        <source>Renaming...</source>
-        <translation>Renomeando...</translation>
-    </message>
-    <message>
-        <source>Renamed!</source>
-        <translation>Renomeada!</translation>
-    </message>
-    <message>
-        <source>FrogPilot Backups</source>
-        <translation>Backups do FrogPilot</translation>
-    </message>
-    <message>
-        <source>BACKUP</source>
-        <translation>FAZER BACKUP</translation>
-    </message>
-    <message>
-        <source>RESTORE</source>
-        <translation>RESTAURAR</translation>
-    </message>
-    <message>
-        <source>Enter a name for this backup</source>
-        <translation>Digite um nome para este backup</translation>
-    </message>
-    <message>
-        <source>Backing up...</source>
-        <translation>Fazendo backup...</translation>
-    </message>
-    <message>
-        <source>Compressing...</source>
-        <translation>Compactando...</translation>
-    </message>
-    <message>
-        <source>Backup created!</source>
-        <translation>Backup criado!</translation>
-    </message>
-    <message>
-        <source>Choose a FrogPilot backup to delete</source>
-        <translation>Escolha um backup do FrogPilot para excluir</translation>
-    </message>
-    <message>
-        <source>Delete this backup?</source>
-        <translation>Excluir este backup?</translation>
-    </message>
-    <message>
-        <source>Choose a backup to restore</source>
-        <translation>Escolha um backup para restaurar</translation>
-    </message>
-    <message>
-        <source>Restore this backup?</source>
-        <translation>Restaurar este backup?</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation>Restaurar</translation>
-    </message>
-    <message>
-        <source>Restoring...</source>
-        <translation>Restaurando...</translation>
-    </message>
-    <message>
-        <source>Extracting...</source>
-        <translation>Extraindo...</translation>
-    </message>
-    <message>
-        <source>Restored!</source>
-        <translation>Restaurado!</translation>
-    </message>
-    <message>
-        <source>Rebooting...</source>
-        <translation>Reiniciando...</translation>
-    </message>
-    <message>
-        <source>Choose a backup to delete</source>
-        <translation>Escolha um backup para excluir</translation>
-    </message>
-    <message>
-        <source>FrogPilot Stats</source>
-        <translation>Estatísticas do FrogPilot</translation>
-    </message>
-    <message>
-        <source>RESET</source>
-        <translation>REDEFINIR</translation>
-    </message>
-    <message>
-        <source>VIEW</source>
-        <translation>VER</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to reset all of your FrogPilot stats?</source>
-        <translation>Tem certeza de que deseja redefinir todas as estatísticas do FrogPilot?</translation>
-    </message>
-    <message>
-        <source>Reset</source>
-        <translation>Redefinir</translation>
-    </message>
-    <message>
-        <source>Time Using "Always On Lateral"</source>
-        <translation>Tempo de uso do "Controle lateral sempre ativo"</translation>
-    </message>
-    <message>
-        <source>Favorite Set Speed</source>
-        <translation>Velocidade definida favorita</translation>
-    </message>
-    <message>
-        <source>Total Disengagements</source>
-        <translation>Total de desativações</translation>
-    </message>
-    <message>
-        <source>Total Engagements</source>
-        <translation>Total de ativações</translation>
-    </message>
-    <message>
-        <source>Time Using "Experimental Mode"</source>
-        <translation>Tempo de uso do "Modo experimental"</translation>
-    </message>
-    <message>
-        <source>Total Frog Chirps</source>
-        <translation>Total de coaxos do sapo</translation>
-    </message>
-    <message>
-        <source>Total Frog Hops</source>
-        <translation>Total de pulos do sapo</translation>
-    </message>
-    <message>
-        <source>Total Drives</source>
-        <translation>Total de viagens</translation>
-    </message>
-    <message>
-        <source>Total Distance Driven</source>
-        <translation>Distância total percorrida</translation>
-    </message>
-    <message>
-        <source>Total Driving Time</source>
-        <translation>Tempo total de condução</translation>
-    </message>
-    <message>
-        <source>Total Frog Squeaks</source>
-        <translation>Total de guinchos do sapo</translation>
-    </message>
-    <message>
-        <source>Total Goat Screams</source>
-        <translation>Total de gritos da cabra</translation>
-    </message>
-    <message>
-        <source>Longest Distance Without an Override</source>
-        <translation>Maior distância sem intervenção manual</translation>
-    </message>
-    <message>
-        <source>Driving Models:</source>
-        <translation>Modelos de condução:</translation>
-    </message>
-    <message>
-        <source>Month</source>
-        <translation>Mês</translation>
-    </message>
-    <message>
-        <source>Total Overrides</source>
-        <translation>Total de intervenções manuais</translation>
-    </message>
-    <message>
-        <source>Random Events:</source>
-        <translation>Eventos aleatórios:</translation>
-    </message>
-    <message>
-        <source>Time Stopped</source>
-        <translation>Tempo parado</translation>
-    </message>
-    <message>
-        <source>Time Spent at Stoplights</source>
-        <translation>Tempo em semáforos</translation>
-    </message>
-    <message>
-        <source>UwUs</source>
-        <translation>UwUs</translation>
-    </message>
-    <message>
-        <source>Loch Ness Encounters</source>
-        <translation>Encontros com o monstro do Lago Ness</translation>
-    </message>
-    <message>
-        <source>Visits to 1955</source>
-        <translation>Visitas a 1955</translation>
-    </message>
-    <message>
-        <source>Deja Vu Moments</source>
-        <translation>Momentos de déjà-vu</translation>
-    </message>
-    <message>
-        <source>Internet Explorer Weeeeeeees</source>
-        <translation>Uhuuuus do Internet Explorer</translation>
-    </message>
-    <message>
-        <source>HAL 9000 Denials</source>
-        <translation>Recusas do HAL 9000</translation>
-    </message>
-    <message>
-        <source>openpilot Crashes</source>
-        <translation>Falhas do openpilot</translation>
-    </message>
-    <message>
-        <source>This Is Fine Moments</source>
-        <translation>Momentos "Tudo bem"</translation>
-    </message>
-    <message>
-        <source>To Be Continued Moments</source>
-        <translation>Momentos "Continua..."</translation>
-    </message>
-    <message>
-        <source>Noices</source>
-        <translation>Boas!</translation>
-    </message>
-    <message>
-        <source>Attempted Frog Murders</source>
-        <translation>Tentativas de matar o sapo</translation>
-    </message>
-    <message>
-        <source>Total Mail Received</source>
-        <translation>Total de correspondências recebidas</translation>
-    </message>
-    <message>
-        <source> kilometer</source>
-        <translation> quilômetro</translation>
-    </message>
-    <message>
-        <source> kilometers</source>
-        <translation> quilômetros</translation>
-    </message>
-    <message>
-        <source> mile</source>
-        <translation> milha</translation>
-    </message>
-    <message>
-        <source> miles</source>
-        <translation> milhas</translation>
-    </message>
-    <message>
-        <source> day </source>
-        <translation> dia </translation>
-    </message>
-    <message>
-        <source> days </source>
-        <translation> dias </translation>
-    </message>
-    <message>
-        <source> hour </source>
-        <translation> hora </translation>
-    </message>
-    <message>
-        <source> hours </source>
-        <translation> horas </translation>
-    </message>
-    <message>
-        <source> minute</source>
-        <translation> minuto</translation>
-    </message>
-    <message>
-        <source> minutes</source>
-        <translation> minutos</translation>
-    </message>
-    <message>
-        <source>km/h</source>
-        <translation>km/h</translation>
-    </message>
-    <message>
-        <source>mph</source>
-        <translation>mph</translation>
-    </message>
-    <message>
-        <source>m/s²</source>
-        <translation>m/s²</translation>
-    </message>
-    <message>
-        <source>Total </source>
-        <translation>Total de </translation>
-    </message>
-    <message>
-        <source>% of </source>
-        <translation>% de </translation>
-    </message>
-    <message>
-        <source>Driving Personalities:</source>
-        <translation>Perfis de condução:</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Delete every recorded drive to free up space and clear personal footage off the device.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only the minute of footage you flagged while driving is kept, not the rest of that drive, and preserving a drive in "The Pond" keeps just its first minute the same way.</source>
-        <translation>&lt;b&gt;Exclua todas as viagens gravadas para liberar espaço e remover do dispositivo as filmagens pessoais.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Somente o minuto de filmagem que você marcou durante a condução é mantido; o restante da viagem é excluído. Preservar uma viagem em "The Pond" também mantém apenas o primeiro minuto.</translation>
-    </message>
-    <message>
-        <source>Delete all driving footage and data? Flagged and preserved drives will be kept.</source>
-        <translation>Excluir todas as filmagens e os dados de condução? As viagens marcadas e preservadas serão mantidas.</translation>
-    </message>
-    <message>
-        <source>Delete failed...</source>
-        <translation>Falha ao excluir...</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Delete openpilot's saved crash logs.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bug reports sent after deleting won't include crash details until a new crash happens.</source>
-        <translation>&lt;b&gt;Exclua os registros de falhas salvos pelo openpilot.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Após a exclusão, os relatórios de erros não incluirão detalhes de falhas até que ocorra uma nova falha.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Delete or rename your recordings of the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Recordings are made with the "Screen Recorder" button on the driving screen. "DELETE ALL" removes every recording at once.</source>
-        <translation>&lt;b&gt;Exclua ou renomeie suas gravações da tela de condução.&lt;/b&gt;&lt;br&gt;&lt;br&gt;As gravações são feitas com o botão "Gravador de tela" na tela de condução. "EXCLUIR TUDO" remove todas as gravações de uma vez.</translation>
-    </message>
-    <message>
-        <source>Rename failed...</source>
-        <translation>Falha ao renomear...</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Back up the FrogPilot software, restore a backup to go back to that version, or delete ones you no longer need.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Restoring reboots the device on its own and puts the software back exactly as it was when the backup was made, without changing your settings. Automatic updates turn off after a restore until you update manually. "DELETE ALL" also removes the backups FrogPilot makes automatically.</source>
-        <translation>&lt;b&gt;Faça backup do software FrogPilot, restaure um backup para voltar àquela versão ou exclua os backups de que não precisa mais.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A restauração reinicia o dispositivo automaticamente e retorna o software exatamente ao estado em que estava quando o backup foi criado, sem alterar suas configurações. Após uma restauração, as atualizações automáticas ficam desativadas até que você faça uma atualização manual. "EXCLUIR TUDO" também remove os backups criados automaticamente pelo FrogPilot.</translation>
-    </message>
-    <message>
-        <source>That name can't be used. Names can only use letters, numbers, dashes, periods, and underscores, and "_auto" and "_in_progress" are reserved.</source>
-        <translation>Esse nome não pode ser usado. Os nomes podem conter apenas letras, números, hifens, pontos e sublinhados; "_auto" e "_in_progress" são reservados.</translation>
-    </message>
-    <message>
-        <source>Compress this backup? It takes a bit longer, but the backup uses much less space.</source>
-        <translation>Compactar este backup? Isso leva um pouco mais de tempo, mas o backup ocupa muito menos espaço.</translation>
-    </message>
-    <message>
-        <source>Backup failed...</source>
-        <translation>Falha ao criar o backup...</translation>
-    </message>
-    <message>
-        <source>Delete all backups? This includes the backups FrogPilot makes automatically.</source>
-        <translation>Excluir todos os backups? Isso inclui os backups criados automaticamente pelo FrogPilot.</translation>
-    </message>
-    <message>
-        <source>Backups can't be restored while the car is on. Turn the car off and try again.</source>
-        <translation>Não é possível restaurar backups enquanto o carro está ligado. Desligue o carro e tente novamente.</translation>
-    </message>
-    <message>
-        <source>Restore this backup? The device will reboot on its own once the restore finishes.</source>
-        <translation>Restaurar este backup? O dispositivo reiniciará automaticamente quando a restauração terminar.</translation>
-    </message>
-    <message>
-        <source>Restore failed...</source>
-        <translation>Falha ao restaurar...</translation>
-    </message>
-    <message>
-        <source>Settings Backups</source>
-        <translation>Backups das configurações</translation>
-    </message>
-    <message>
-        <source>Delete all settings backups? This includes the copies FrogPilot saves automatically.</source>
-        <translation>Excluir todos os backups das configurações? Isso inclui as cópias salvas automaticamente pelo FrogPilot.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;See everything FrogPilot has tracked about your driving, or reset the numbers and start over.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Stats can only be reset while the car is off.</source>
-        <translation>&lt;b&gt;Veja tudo o que o FrogPilot registrou sobre sua condução ou redefina os números e comece de novo.&lt;/b&gt;&lt;br&gt;&lt;br&gt;As estatísticas só podem ser redefinidas com o carro desligado.</translation>
-    </message>
-    <message>
-        <source>Stats can't be reset while the car is on. Turn the car off and try again.</source>
-        <translation>As estatísticas não podem ser redefinidas enquanto o carro está ligado. Desligue o carro e tente novamente.</translation>
-    </message>
-    <message>
-        <source>Total Collision Alerts</source>
-        <translation>Total de alertas de colisão</translation>
-    </message>
-    <message>
-        <source>Distance Driven This Month</source>
-        <translation>Distância percorrida neste mês</translation>
-    </message>
-    <message>
-        <source>Time Driving (Daytime)</source>
-        <translation>Tempo de condução (dia)</translation>
-    </message>
-    <message>
-        <source>Time openpilot Was Steering</source>
-        <translation>Tempo em que o openpilot controlou a direção</translation>
-    </message>
-    <message>
-        <source>Time openpilot Controlled the Speed</source>
-        <translation>Tempo em que o openpilot controlou a velocidade</translation>
-    </message>
-    <message>
-        <source>Highest openpilot Acceleration</source>
-        <translation>Maior aceleração do openpilot</translation>
-    </message>
-    <message>
-        <source>Time Driving (Nighttime)</source>
-        <translation>Tempo de condução (noite)</translation>
-    </message>
-    <message>
-        <source>Time Driving Manually</source>
-        <translation>Tempo de condução manual</translation>
-    </message>
-    <message>
-        <source>Time Driven (Weather):</source>
-        <translation>Tempo de condução (clima):</translation>
-    </message>
-    <message>
-        <source>Recording in progress...</source>
-        <translation>Gravação em andamento...</translation>
-    </message>
-    <message>
-        <source>That name can't be used. Names can't contain slashes or dots at the start.</source>
-        <translation>Esse nome não pode ser usado. Os nomes não podem conter barras nem começar com ponto.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Save a copy of your current settings, restore a saved copy, or delete ones you no longer need.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Restoring applies the settings right away with no reboot needed. FrogPilot also saves a copy automatically whenever you change a setting; those show up in the list by date and time, and only the newest few are kept.</source>
-        <translation>&lt;b&gt;Salve uma cópia das configurações atuais, restaure uma cópia salva ou exclua as cópias de que não precisa mais.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A restauração aplica as configurações imediatamente, sem reiniciar. O FrogPilot também salva uma cópia automaticamente sempre que você altera uma configuração; essas cópias aparecem na lista com data e hora, e apenas as mais recentes são mantidas.</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotDevicePanel</name>
-    <message>
-        <source>Device Settings</source>
-        <translation>Configurações do dispositivo</translation>
-    </message>
-    <message>
-        <source>Device Shutdown Timer</source>
-        <translation>Temporizador de desligamento do dispositivo</translation>
-    </message>
-    <message>
-        <source>Disable Logging</source>
-        <translation>Desativar registros</translation>
-    </message>
-    <message>
-        <source>Disable Uploads</source>
-        <translation>Desativar envios</translation>
-    </message>
-    <message>
-        <source>High-Quality Recording</source>
-        <translation>Gravação em alta qualidade</translation>
-    </message>
-    <message>
-        <source>Low-Voltage Cutoff</source>
-        <translation>Desligamento por baixa tensão</translation>
-    </message>
-    <message>
-        <source>Raise Temperature Limits</source>
-        <translation>Aumentar limites de temperatura</translation>
-    </message>
-    <message>
-        <source>Use Konik Server</source>
-        <translation>Usar servidor Konik</translation>
-    </message>
-    <message>
-        <source>Screen Settings</source>
-        <translation>Configurações da tela</translation>
-    </message>
-    <message>
-        <source>Screen Brightness (Offroad)</source>
-        <translation>Brilho da tela (fora da condução)</translation>
-    </message>
-    <message>
-        <source>Screen Brightness (Onroad)</source>
-        <translation>Brilho da tela (durante a condução)</translation>
-    </message>
-    <message>
-        <source>Screen Recorder</source>
-        <translation>Gravador de tela</translation>
-    </message>
-    <message>
-        <source>Screen Timeout (Offroad)</source>
-        <translation>Tempo limite da tela (fora da condução)</translation>
-    </message>
-    <message>
-        <source>Screen Timeout (Onroad)</source>
-        <translation>Tempo limite da tela (durante a condução)</translation>
-    </message>
-    <message>
-        <source>Standby Mode</source>
-        <translation>Modo de espera</translation>
-    </message>
-    <message>
-        <source>5 mins</source>
-        <translation>5 min</translation>
-    </message>
-    <message>
-        <source> mins</source>
-        <translation> min</translation>
-    </message>
-    <message>
-        <source> hour</source>
-        <translation> hora</translation>
-    </message>
-    <message>
-        <source> hours</source>
-        <translation> horas</translation>
-    </message>
-    <message>
-        <source>Disable Onroad Only</source>
-        <translation>Desativar somente durante a condução</translation>
-    </message>
-    <message>
-        <source> volts</source>
-        <translation> volts</translation>
-    </message>
-    <message>
-        <source>Screen Off</source>
-        <translation>Tela desligada</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automático</translation>
-    </message>
-    <message>
-        <source>Start Recording</source>
-        <translation>Iniciar gravação</translation>
-    </message>
-    <message>
-        <source>Stop Recording</source>
-        <translation>Parar gravação</translation>
-    </message>
-    <message>
-        <source> seconds</source>
-        <translation> segundos</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change how the device powers off, handles heat, and records your drives.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Altere como o dispositivo desliga, lida com o calor e grava suas viagens.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How long the device stays on after you finish driving before it shuts itself off.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Shorter times use less of your car's battery. The lowest setting is 5 minutes.</source>
-        <translation>&lt;b&gt;Por quanto tempo o dispositivo permanece ligado depois que você termina de dirigir antes de desligar automaticamente.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Tempos menores consomem menos a bateria do carro. O menor ajuste é 5 minutos.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Stop the device from saving anything from your drives.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Nothing is written to storage, so you won't be able to review your drives later or send a useful bug report.</source>
-        <translation>&lt;b&gt;Impeça o dispositivo de salvar qualquer dado das suas viagens.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Nada será gravado no armazenamento; portanto, você não poderá rever as viagens depois nem enviar um relatório de erro útil.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Stop the device from uploading your drives to "comma connect".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your drives are still saved on the device. comma uses uploads for debugging and official support, so turning this on limits the help they can give. "Disable Onroad Only" pauses uploads while you drive and lets them finish once you park, but only while the device is on Wi-Fi or Ethernet.</source>
-        <translation>&lt;b&gt;Impeça o dispositivo de enviar suas viagens ao "comma connect".&lt;/b&gt;&lt;br&gt;&lt;br&gt;As viagens continuam salvas no dispositivo. A comma usa os envios para diagnóstico e suporte oficial; portanto, ativar esta opção limita a ajuda que ela pode oferecer. "Desativar somente durante a condução" pausa os envios enquanto você dirige e permite concluí-los depois de estacionar, mas apenas quando o dispositivo estiver conectado por Wi-Fi ou Ethernet.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Record your drives in higher video quality.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This row only appears once "Disable Uploads" is on and "Disable Onroad Only" is off, since the larger files are not meant to be uploaded. The device needs to reboot for it to take effect.</source>
-        <translation>&lt;b&gt;Grave suas viagens com maior qualidade de vídeo.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Esta opção só aparece quando "Desativar envios" está ativo e "Desativar somente durante a condução" está inativo, pois os arquivos maiores não devem ser enviados. É necessário reiniciar o dispositivo para que a alteração entre em vigor.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Shut the device down when your car's battery drops below the voltage you pick.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This only happens while parked, and keeps the device from draining the battery too far to start the car.</source>
-        <translation>&lt;b&gt;Desligue o dispositivo quando a bateria do carro cair abaixo da tensão escolhida.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Isso só ocorre com o carro estacionado e evita que o dispositivo descarregue a bateria a ponto de impedir a partida.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Let the device run about 6 degrees Celsius hotter than normal before openpilot reacts to the heat.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Normally openpilot disengages and will not re-engage once the device gets hot, and drops back to the offroad screen if it keeps climbing. This makes both happen later. Running the device that hot can shorten its life or damage it, so only use this if you understand the risk.</source>
-        <translation>&lt;b&gt;Permita que o dispositivo funcione cerca de 6 graus Celsius acima da temperatura normal antes que o openpilot reaja ao calor.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Normalmente, o openpilot interrompe o controle e não pode ser reativado quando o dispositivo esquenta; se a temperatura continuar subindo, ele retorna à tela do veículo estacionado. Esta opção posterga os dois eventos. Operar o dispositivo nessa temperatura pode reduzir sua vida útil ou danificá-lo; use somente se compreender o risco.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Upload your drives to "stable.konik.ai" instead of "connect.comma.ai".&lt;/b&gt;&lt;br&gt;&lt;br&gt;The device needs to reboot for this to take effect.</source>
-        <translation>&lt;b&gt;Envie suas viagens para "stable.konik.ai" em vez de "connect.comma.ai".&lt;/b&gt;&lt;br&gt;&lt;br&gt;É necessário reiniciar o dispositivo para que a alteração entre em vigor.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change how bright the screen is, how long it stays on, and whether you can record it.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Altere o brilho da tela, por quanto tempo ela permanece ligada e se pode ser gravada.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How bright the screen is while you're not driving.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Auto" only follows the light around you while you are driving. While you are parked it is a fixed 50%, whatever the light is like.</source>
-        <translation>&lt;b&gt;O brilho da tela enquanto você não está dirigindo.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Automático" só acompanha a luminosidade ambiente durante a condução. Com o carro estacionado, o brilho permanece fixo em 50%, independentemente da luz.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How bright the screen is while you're driving.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Auto" matches the light around you, and "Screen Off" keeps the display dark until you tap it.</source>
-        <translation>&lt;b&gt;O brilho da tela enquanto você está dirigindo.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Automático" acompanha a luminosidade ambiente, e "Tela desligada" mantém a tela escura até você tocá-la.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Add a button to the driving screen that records what's on it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your recordings are saved on the device and can be renamed or deleted under "Screen Recordings" in the "DATA" panel.</source>
-        <translation>&lt;b&gt;Adicione à tela de condução um botão que grava o conteúdo exibido.&lt;/b&gt;&lt;br&gt;&lt;br&gt;As gravações são salvas no dispositivo e podem ser renomeadas ou excluídas em "Gravações de tela", no painel "DADOS".</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How long the screen stays on after you tap it while not driving.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Por quanto tempo a tela permanece ligada depois que você a toca enquanto não está dirigindo.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How long the screen stays on after you tap it while driving.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Por quanto tempo a tela permanece ligada depois que você a toca durante a condução.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Turn the screen off while driving, and wake it up automatically for alerts or when openpilot engages or disengages.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Tapping the screen wakes it up too.</source>
-        <translation>&lt;b&gt;Desligue a tela durante a condução e acenda-a automaticamente para alertas ou quando o openpilot for ativado ou desativado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Tocar na tela também a acende.</translation>
-    </message>
-    <message>
-        <source>Couldn't start recording. Check that there's enough free space and that a recording isn't already running.</source>
-        <translation>Não foi possível iniciar a gravação. Verifique se há espaço livre suficiente e se nenhuma gravação já está em andamento.</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotDriveSummary</name>
-    <message>
-        <source>Random Events Summary</source>
-        <translation>Resumo de eventos aleatórios</translation>
-    </message>
-    <message>
-        <source>Drive Summary</source>
-        <translation>Resumo da viagem</translation>
-    </message>
-    <message>
-        <source>UwUs</source>
-        <translation>UwUs</translation>
-    </message>
-    <message>
-        <source>Loch Ness Encounters</source>
-        <translation>Encontros com o monstro do Lago Ness</translation>
-    </message>
-    <message>
-        <source>Visits to 1955</source>
-        <translation>Visitas a 1955</translation>
-    </message>
-    <message>
-        <source>Deja Vu Moments</source>
-        <translation>Momentos de déjà-vu</translation>
-    </message>
-    <message>
-        <source>Internet Explorer Weeeeeeees</source>
-        <translation>Uhuuuus do Internet Explorer</translation>
-    </message>
-    <message>
-        <source>HAL 9000 Denials</source>
-        <translation>Recusas do HAL 9000</translation>
-    </message>
-    <message>
-        <source>openpilot Crashes</source>
-        <translation>Falhas do openpilot</translation>
-    </message>
-    <message>
-        <source>This Is Fine Moments</source>
-        <translation>Momentos "Tudo bem"</translation>
-    </message>
-    <message>
-        <source>To Be Continued Moments</source>
-        <translation>Momentos "Continua..."</translation>
-    </message>
-    <message>
-        <source>Noices</source>
-        <translation>Boas!</translation>
-    </message>
-    <message>
-        <source>Attempted Frog Murders</source>
-        <translation>Tentativas de matar o sapo</translation>
-    </message>
-    <message>
-        <source>Total Mail Received</source>
-        <translation>Total de correspondências recebidas</translation>
-    </message>
-    <message>
-        <source>% of Drive With openpilot Engaged</source>
-        <translation>% da viagem com o openpilot ativo</translation>
-    </message>
-    <message>
-        <source>Drive Distance</source>
-        <translation>Distância da viagem</translation>
-    </message>
-    <message>
-        <source>Drive Time</source>
-        <translation>Duração da viagem</translation>
-    </message>
-    <message>
-        <source>% of Drive In "Experimental Mode"</source>
-        <translation>% da viagem no "Modo experimental"</translation>
-    </message>
-    <message>
-        <source>No Random Events Played!</source>
-        <translation>Nenhum evento aleatório foi reproduzido!</translation>
-    </message>
-    <message>
-        <source> kilometer</source>
-        <translation> quilômetro</translation>
-    </message>
-    <message>
-        <source> kilometers</source>
-        <translation> quilômetros</translation>
-    </message>
-    <message>
-        <source> mile</source>
-        <translation> milha</translation>
-    </message>
-    <message>
-        <source> miles</source>
-        <translation> milhas</translation>
-    </message>
-    <message>
-        <source> day </source>
-        <translation> dia </translation>
-    </message>
-    <message>
-        <source> days </source>
-        <translation> dias </translation>
-    </message>
-    <message>
-        <source> hour </source>
-        <translation> hora </translation>
-    </message>
-    <message>
-        <source> hours </source>
-        <translation> horas </translation>
-    </message>
-    <message>
-        <source> minute</source>
-        <translation> minuto</translation>
-    </message>
-    <message>
-        <source> minutes</source>
-        <translation> minutos</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotLateralPanel</name>
-    <message>
-        <source>Advanced Lateral Tuning</source>
-        <translation>Ajuste lateral avançado</translation>
-    </message>
-    <message>
-        <source>Actuator Delay (Default: %1)</source>
-        <translation>Atraso do atuador (padrão: %1)</translation>
-    </message>
-    <message>
-        <source>Actuator Delay</source>
-        <translation>Atraso do atuador</translation>
-    </message>
-    <message>
-        <source>Friction (Default: %1)</source>
-        <translation>Atrito (padrão: %1)</translation>
-    </message>
-    <message>
-        <source>Friction</source>
-        <translation>Atrito</translation>
-    </message>
-    <message>
-        <source>Kp Factor (Default: %1)</source>
-        <translation>Fator Kp (padrão: %1)</translation>
-    </message>
-    <message>
-        <source>Kp Factor</source>
-        <translation>Fator Kp</translation>
-    </message>
-    <message>
-        <source>Lateral Acceleration (Default: %1)</source>
-        <translation>Aceleração lateral (padrão: %1)</translation>
-    </message>
-    <message>
-        <source>Lateral Acceleration</source>
-        <translation>Aceleração lateral</translation>
-    </message>
-    <message>
-        <source>Steer Ratio (Default: %1)</source>
-        <translation>Relação de direção (padrão: %1)</translation>
-    </message>
-    <message>
-        <source>Steer Ratio</source>
-        <translation>Relação de direção</translation>
-    </message>
-    <message>
-        <source>Force Auto-Tune On</source>
-        <translation>Forçar ajuste automático ativado</translation>
-    </message>
-    <message>
-        <source>Force Auto-Tune Off</source>
-        <translation>Forçar ajuste automático desativado</translation>
-    </message>
-    <message>
-        <source>Force Torque Controller</source>
-        <translation>Forçar controlador de torque</translation>
-    </message>
-    <message>
-        <source>Always On Lateral</source>
-        <translation>Controle lateral sempre ativo</translation>
-    </message>
-    <message>
-        <source>Enable With Cruise Control</source>
-        <translation>Ativar com o controle de cruzeiro</translation>
-    </message>
-    <message>
-        <source>Enable With LKAS</source>
-        <translation>Ativar com o LKAS</translation>
-    </message>
-    <message>
-        <source>Pause on Brake Press Below</source>
-        <translation>Pausar ao frear abaixo de</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Pause "Always On Lateral" below the set speed while the brake pedal is pressed.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Pause o "Controle lateral sempre ativo" abaixo da velocidade definida enquanto o pedal do freio estiver pressionado.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Lane Changes</source>
-        <translation>Mudanças de faixa</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Allow openpilot to change lanes.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Permita que o openpilot mude de faixa.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Automatic Lane Changes</source>
-        <translation>Mudanças automáticas de faixa</translation>
-    </message>
-    <message>
-        <source>Lane Change Delay</source>
-        <translation>Atraso da mudança de faixa</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Delay between turn signal activation and the start of an automatic lane change.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Tempo entre o acionamento da seta e o início de uma mudança automática de faixa.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Minimum Lane Change Speed</source>
-        <translation>Velocidade mínima para mudança de faixa</translation>
-    </message>
-    <message>
-        <source>Minimum Lane Width</source>
-        <translation>Largura mínima da faixa</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Prevent automatic lane changes into lanes narrower than the set width.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Impeça mudanças automáticas para faixas mais estreitas que a largura definida.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>One Lane Change Per Signal</source>
-        <translation>Uma mudança de faixa por acionamento da seta</translation>
-    </message>
-    <message>
-        <source>Lateral Tuning</source>
-        <translation>Ajuste lateral</translation>
-    </message>
-    <message>
-        <source>Quality of Life</source>
-        <translation>Conveniência</translation>
-    </message>
-    <message>
-        <source>Pause Steering Below</source>
-        <translation>Pausar direção abaixo de</translation>
-    </message>
-    <message>
-        <source>Instant</source>
-        <translation>Imediato</translation>
-    </message>
-    <message>
-        <source> second</source>
-        <translation> segundo</translation>
-    </message>
-    <message>
-        <source> seconds</source>
-        <translation> segundos</translation>
-    </message>
-    <message>
-        <source>Turn Signal Only</source>
-        <translation>Somente com a seta</translation>
-    </message>
-    <message>
-        <source>Reset &lt;b&gt;Actuator Delay&lt;/b&gt; to its default value?</source>
-        <translation>Redefinir &lt;b&gt;Atraso do atuador&lt;/b&gt; para o valor padrão?</translation>
-    </message>
-    <message>
-        <source>Reset &lt;b&gt;Friction&lt;/b&gt; to its default value?</source>
-        <translation>Redefinir &lt;b&gt;Atrito&lt;/b&gt; para o valor padrão?</translation>
-    </message>
-    <message>
-        <source>Reset &lt;b&gt;Kp Factor&lt;/b&gt; to its default value?</source>
-        <translation>Redefinir &lt;b&gt;Fator Kp&lt;/b&gt; para o valor padrão?</translation>
-    </message>
-    <message>
-        <source>Reset &lt;b&gt;Steer Ratio&lt;/b&gt; to its default value?</source>
-        <translation>Redefinir &lt;b&gt;Relação de direção&lt;/b&gt; para o valor padrão?</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Desativado</translation>
-    </message>
-    <message>
-        <source> foot</source>
-        <translation> pé</translation>
-    </message>
-    <message>
-        <source> feet</source>
-        <translation> pés</translation>
-    </message>
-    <message>
-        <source> mph</source>
-        <translation> mph</translation>
-    </message>
-    <message>
-        <source> meter</source>
-        <translation> metro</translation>
-    </message>
-    <message>
-        <source> meters</source>
-        <translation> metros</translation>
-    </message>
-    <message>
-        <source> km/h</source>
-        <translation> km/h</translation>
-    </message>
-    <message>
-        <source>Neural Network Feedforward (NNFF)</source>
-        <translation>Feedforward por rede neural (NNFF)</translation>
-    </message>
-    <message>
-        <source>Neural Network Feedforward (NNFF) Lite</source>
-        <translation>Feedforward por rede neural (NNFF) Lite</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Hand-set the steering numbers openpilot normally works out for itself, and switch that learning on or off.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Wrong values show up as a wheel that feels twitchy or lazy. Every number has a "Reset" button that puts your car's original value back.</source>
-        <translation>&lt;b&gt;Defina manualmente os valores de direção que o openpilot normalmente calcula e ative ou desative esse aprendizado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Valores incorretos deixam a direção instável ou lenta. Cada valor tem um botão "Redefinir" que restaura o valor original do seu carro.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How long your car takes to respond after openpilot turns the wheel.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it if your car reacts late. Lower it if the steering feels jumpy. openpilot learns this on its own by default.</source>
-        <translation>&lt;b&gt;Tempo que seu carro leva para responder depois que o openpilot gira o volante.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente se o carro responder com atraso. Reduza se a direção parecer brusca. Por padrão, o openpilot aprende esse valor sozinho.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How much extra effort openpilot uses to get the wheel moving off center.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it if the wheel sticks near center and openpilot is slow to start correcting. Lower it if the wheel jitters on a straight road.</source>
-        <translation>&lt;b&gt;Esforço adicional que o openpilot usa para tirar o volante da posição central.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente se o volante prender perto do centro e o openpilot demorar para começar a corrigir. Reduza se o volante oscilar em uma estrada reta.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How hard openpilot pushes the wheel to pull your car back to the middle of the lane.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it if your car sits off to one side or is slow to come back. Lower it if the wheel feels twitchy or keeps overshooting. openpilot never changes this one on its own.</source>
-        <translation>&lt;b&gt;Intensidade com que o openpilot atua no volante para trazer o carro de volta ao centro da faixa.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente se o carro ficar deslocado para um lado ou demorar para voltar. Reduza se o volante ficar instável ou ultrapassar repetidamente o centro. O openpilot nunca altera esse valor sozinho.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How much steering effort openpilot uses to turn your car, where lower values make it steer harder and higher values make it steer more gently.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Lower it if your car drifts wide in curves. Raise it if the car turns in more sharply than you want.</source>
-        <translation>&lt;b&gt;Esforço de direção que o openpilot usa para virar o carro; valores menores tornam a atuação mais forte e valores maiores, mais suave.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Reduza se o carro abrir demais nas curvas. Aumente se ele entrar nas curvas com mais intensidade do que você deseja.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far your steering wheel turns to swing the front wheels a set amount, where raising it makes openpilot turn the wheel further for the same corner.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Lower it if openpilot feels twitchy or keeps overshooting the middle of the lane. Raise it if openpilot reacts too slowly and lets the car drift wide. openpilot learns this on its own by default.</source>
-        <translation>&lt;b&gt;Quanto o volante gira para esterçar as rodas dianteiras em um determinado ângulo; aumentar o valor faz o openpilot girar mais o volante na mesma curva.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Reduza se o openpilot ficar instável ou ultrapassar repetidamente o centro da faixa. Aumente se ele reagir devagar demais e deixar o carro abrir. Por padrão, o openpilot aprende esse valor sozinho.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Let openpilot work out its own steering values on a car that doesn't do this automatically.&lt;/b&gt;&lt;br&gt;&lt;br&gt;What openpilot learns replaces the numbers you set, so those rows disappear while this is on.</source>
-        <translation>&lt;b&gt;Permita que o openpilot calcule os próprios valores de direção em um carro que não faz isso automaticamente.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Os valores aprendidos pelo openpilot substituem os que você definiu; por isso, essas opções desaparecem enquanto o recurso estiver ativo.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Stop openpilot from working out its own steering values, and use the numbers you set instead.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only offered on cars that normally tune themselves.</source>
-        <translation>&lt;b&gt;Impeça o openpilot de calcular os próprios valores de direção e use os valores que você definiu.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Disponível somente em carros que normalmente se ajustam sozinhos.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch openpilot to steering by effort instead of by wheel angle, which usually holds the lane more smoothly through curves.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only offered on cars that don't already steer this way. Changing this while driving asks you to reboot.</source>
-        <translation>&lt;b&gt;Faça o openpilot controlar a direção pelo esforço, em vez do ângulo do volante, o que geralmente mantém o carro na faixa de modo mais suave nas curvas.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Disponível somente em carros que ainda não usam esse método. Alterar esta opção durante a condução solicita uma reinicialização.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot keeps steering for you even when it isn't controlling the gas and brake, so it holds your lane when you press a pedal, cancel, or haven't engaged openpilot at all.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It steers from the moment your car's cruise control is switched on until you switch that back off or shift out of drive, and it pauses while you hold the brake below the speed set in "Pause on Brake Press Below". On the newer Hyundai, Kia and Genesis cars where openpilot does not handle the gas and brake, the LKAS button takes the place of cruise control.</source>
-        <translation>&lt;b&gt;O openpilot continua controlando a direção mesmo quando não controla o acelerador e o freio. Assim, ele mantém o carro na faixa quando você pressiona um pedal, cancela ou ainda não ativou o openpilot.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Ele controla a direção desde que o controle de cruzeiro do carro é ligado até que você o desligue ou saia da marcha de condução. O controle é pausado enquanto você mantém o freio pressionado abaixo da velocidade definida em "Pausar ao frear abaixo de". Nos Hyundai, Kia e Genesis mais novos em que o openpilot não controla o acelerador e o freio, o botão LKAS substitui o controle de cruzeiro.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Keep steering the whole time your car's cruise control is switched on, even before you set a speed and after you cancel.&lt;/b&gt;&lt;br&gt;&lt;br&gt;With this off, openpilot only keeps steering while your car's cruise control is actually engaged. Tapping the gas is fine, but pressing the brake switches your cruise control off, and the steering stops with it.</source>
-        <translation>&lt;b&gt;Mantenha o controle da direção durante todo o tempo em que o controle de cruzeiro do carro estiver ligado, inclusive antes de definir uma velocidade e depois de cancelar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Com esta opção desativada, o openpilot só controla a direção enquanto o controle de cruzeiro estiver efetivamente ativo. Pressionar brevemente o acelerador não interfere, mas pressionar o freio desliga o controle de cruzeiro e também interrompe o controle da direção.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Use the LKAS button to arm steering, so openpilot keeps steering even when it is not engaged.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot does not read your car's LKAS status for this. It starts every drive disarmed and each press of the LKAS button flips it, so expect one press after starting the car. With this off, steering stops as soon as openpilot is no longer engaged, and the LKAS button is free to reassign under "LKAS Button".</source>
-        <translation>&lt;b&gt;Use o botão LKAS para armar o controle da direção, permitindo que o openpilot continue controlando a direção mesmo quando não estiver ativo.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Para este recurso, o openpilot não lê o estado do LKAS do carro. Toda viagem começa com o controle desarmado, e cada toque no botão LKAS alterna seu estado; portanto, será necessário pressioná-lo uma vez após ligar o carro. Com esta opção desativada, o controle da direção para assim que o openpilot deixa de estar ativo, e o botão LKAS pode ser reatribuído em "Botão LKAS".</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;With your turn signal on, openpilot starts the lane change on its own instead of waiting for a small push on the wheel from you.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It waits out "Lane Change Delay" before moving over, skips the move below the minimum lane change speed, and stays out of lanes narrower than any "Minimum Lane Width" you set. It only holds off for a car beside you if your car came with factory blind spot monitoring, so without that hardware there is no blind spot check at all. Check that the lane is clear yourself before you signal.</source>
-        <translation>&lt;b&gt;Com a seta ligada, o openpilot inicia a mudança de faixa sozinho, sem esperar que você aplique uma leve força no volante.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Ele aguarda o "Atraso da mudança de faixa", não inicia a manobra abaixo da velocidade mínima e evita faixas mais estreitas que a "Largura mínima da faixa" definida. Ele só espera por um veículo ao lado se o seu carro tiver monitoramento de ponto cego de fábrica; sem esse equipamento, não há nenhuma verificação do ponto cego. Confirme você mesmo que a faixa está livre antes de ligar a seta.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;The slowest speed at which openpilot will change lanes for you.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Below this speed you steer into the lane change yourself. Set it to "Any speed" to let openpilot change lanes at any speed, but that also switches off "Steer Into Turns Below Lane Change Speed", which only ever runs below this number.</source>
-        <translation>&lt;b&gt;A menor velocidade em que o openpilot mudará de faixa para você.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Abaixo dessa velocidade, você mesmo conduz o carro durante a mudança. Selecione "Qualquer velocidade" para permitir mudanças em qualquer velocidade; isso também desativa "Ajudar a esterçar em curvas abaixo da velocidade de mudança de faixa", que só funciona abaixo desse valor.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Only one lane change per turn signal.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Switch the signal off and back on to change lanes again. Lane changes you start yourself by pushing the wheel count toward this too.</source>
-        <translation>&lt;b&gt;Permita apenas uma mudança de faixa por acionamento da seta.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Desligue e ligue a seta novamente para fazer outra mudança. As mudanças que você inicia aplicando força no volante também entram nessa contagem.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch openpilot's steering over to a neural network for a smoother wheel, and have it steer into turns when you signal below your minimum lane change speed.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Use uma rede neural no controle da direção do openpilot para tornar o volante mais suave e permita que ele ajude a esterçar em curvas quando você ligar a seta abaixo da velocidade mínima de mudança de faixa.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Steer Into Turns Below Lane Change Speed</source>
-        <translation>Ajudar a esterçar em curvas abaixo da velocidade de mudança de faixa</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;With your turn signal on below your minimum lane change speed, openpilot steers with you into the turn instead of pulling back toward the lane you're leaving.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Use it for intersections and tight exit ramps, where openpilot normally works against your steering. You still choose where and when to turn.</source>
-        <translation>&lt;b&gt;Com a seta ligada e abaixo da velocidade mínima de mudança de faixa, o openpilot ajuda você a esterçar na curva, em vez de puxar o carro de volta para a faixa que está deixando.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Use em cruzamentos e rampas de saída fechadas, onde normalmente o openpilot faria força contra a sua direção. Você continua decidindo onde e quando virar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot steers using a model trained on real driving data from cars like yours, which usually holds the lane more steadily and tracks curves more closely.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It only appears when a trained model matches your car. While it's on it takes over the "Friction" and "Lateral Acceleration" tuning, so those two rows disappear. Built by Twilsonco.</source>
-        <translation>&lt;b&gt;O openpilot controla a direção usando um modelo treinado com dados reais de carros como o seu, o que geralmente mantém o carro na faixa com mais estabilidade e acompanha melhor as curvas.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A opção só aparece quando há um modelo treinado compatível com seu carro. Enquanto estiver ativa, ela assume os ajustes de "Atrito" e "Aceleração lateral", portanto essas duas opções desaparecem. Criado por Twilsonco.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot looks ahead at how sharply the road is about to bend and starts adjusting its steering early, which smooths how it enters and leaves curves.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Use this when the full "Neural Network Feedforward (NNFF)" setting isn't offered for your car. It borrows the look-ahead without the trained model, so the improvement is smaller.</source>
-        <translation>&lt;b&gt;O openpilot antecipa o quanto a estrada fará curva e começa a ajustar a direção antes, suavizando a entrada e a saída das curvas.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Use quando o ajuste completo "Feedforward por rede neural (NNFF)" não estiver disponível para o seu carro. Ele usa a antecipação sem o modelo treinado, portanto a melhoria é menor.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Hand the wheel back to yourself below a speed you set.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Retome o controle do volante abaixo da velocidade definida.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot stops steering below the speed you set and hands the wheel back to you, and "Turn Signal Only" narrows that to just the moments a turn signal is flashing.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The gas and brake carry on as normal and nothing warns you when the steering stops, so be ready to take the wheel at low speed. This pauses "Always On Lateral" too.</source>
-        <translation>&lt;b&gt;O openpilot interrompe o controle da direção abaixo da velocidade definida e devolve o volante a você. "Somente com a seta" restringe isso aos momentos em que uma seta estiver piscando.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O acelerador e o freio continuam funcionando normalmente e não há aviso quando o controle da direção para; esteja pronto para assumir o volante em baixa velocidade. Isso também pausa o "Controle lateral sempre ativo".</translation>
-    </message>
-    <message>
-        <source>Reset &lt;b&gt;Lateral Acceleration&lt;/b&gt; to its default value?</source>
-        <translation>Redefinir &lt;b&gt;Aceleração lateral&lt;/b&gt; para o valor padrão?</translation>
-    </message>
-    <message>
-        <source>Any speed</source>
-        <translation>Qualquer velocidade</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotLongitudinalPanel</name>
-    <message>
-        <source>Advanced Longitudinal Tuning</source>
-        <translation>Ajuste longitudinal avançado</translation>
-    </message>
-    <message>
-        <source>Actuator Delay (Default: %1)</source>
-        <translation>Atraso do atuador (padrão: %1)</translation>
-    </message>
-    <message>
-        <source>Actuator Delay</source>
-        <translation>Atraso do atuador</translation>
-    </message>
-    <message>
-        <source>Start Acceleration (Default: %1)</source>
-        <translation>Aceleração inicial (padrão: %1)</translation>
-    </message>
-    <message>
-        <source>Start Acceleration</source>
-        <translation>Aceleração inicial</translation>
-    </message>
-    <message>
-        <source>Start Speed (Default: %1)</source>
-        <translation>Velocidade inicial (padrão: %1)</translation>
-    </message>
-    <message>
-        <source>Start Speed</source>
-        <translation>Velocidade inicial</translation>
-    </message>
-    <message>
-        <source>Stop Acceleration (Default: %1)</source>
-        <translation>Aceleração de parada (padrão: %1)</translation>
-    </message>
-    <message>
-        <source>Stop Acceleration</source>
-        <translation>Aceleração de parada</translation>
-    </message>
-    <message>
-        <source>Stopping Rate (Default: %1)</source>
-        <translation>Taxa de frenagem (padrão: %1)</translation>
-    </message>
-    <message>
-        <source>Stopping Rate</source>
-        <translation>Taxa de frenagem</translation>
-    </message>
-    <message>
-        <source>Stop Speed (Default: %1)</source>
-        <translation>Velocidade de parada (padrão: %1)</translation>
-    </message>
-    <message>
-        <source>Stop Speed</source>
-        <translation>Velocidade de parada</translation>
-    </message>
-    <message>
-        <source>Conditional Experimental Mode</source>
-        <translation>Modo experimental condicional</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Automatically switch to "Experimental Mode" when set conditions are met.&lt;/b&gt; Allows the model to handle challenging situations with smarter decision making.</source>
-        <translation>&lt;b&gt;Alterne automaticamente para o "Modo experimental" quando as condições definidas forem atendidas.&lt;/b&gt; Isso permite que o modelo lide com situações desafiadoras tomando decisões mais inteligentes.</translation>
-    </message>
-    <message>
-        <source>Below</source>
-        <translation>Abaixo de</translation>
-    </message>
-    <message>
-        <source>Curve Detected Ahead</source>
-        <translation>Curva detectada à frente</translation>
-    </message>
-    <message>
-        <source>Lead Detected Ahead</source>
-        <translation>Veículo à frente detectado</translation>
-    </message>
-    <message>
-        <source>Navigation-Based</source>
-        <translation>Com base na navegação</translation>
-    </message>
-    <message>
-        <source>Predicted Stop In</source>
-        <translation>Parada prevista em</translation>
-    </message>
-    <message>
-        <source>Turn Signal Below</source>
-        <translation>Seta ligada abaixo de</translation>
-    </message>
-    <message>
-        <source>Status Widget</source>
-        <translation>Widget de status</translation>
-    </message>
-    <message>
-        <source>Curve Speed Controller</source>
-        <translation>Controlador de velocidade em curvas</translation>
-    </message>
-    <message>
-        <source>Calibrated Lateral Acceleration</source>
-        <translation>Aceleração lateral calibrada</translation>
-    </message>
-    <message>
-        <source>Calibration Progress</source>
-        <translation>Progresso da calibração</translation>
-    </message>
-    <message>
-        <source>Reset Curve Data</source>
-        <translation>Redefinir dados de curvas</translation>
-    </message>
-    <message>
-        <source>Driving Personalities</source>
-        <translation>Perfis de condução</translation>
-    </message>
-    <message>
-        <source>Following Distance</source>
-        <translation>Distância de seguimento</translation>
-    </message>
-    <message>
-        <source>Acceleration Smoothness</source>
-        <translation>Suavidade da aceleração</translation>
-    </message>
-    <message>
-        <source>Braking Smoothness</source>
-        <translation>Suavidade da frenagem</translation>
-    </message>
-    <message>
-        <source>Safety Gap Bias</source>
-        <translation>Prioridade da distância de segurança</translation>
-    </message>
-    <message>
-        <source>Slowdown Response</source>
-        <translation>Resposta de desaceleração</translation>
-    </message>
-    <message>
-        <source>Speed-Up Response</source>
-        <translation>Resposta de aceleração</translation>
-    </message>
-    <message>
-        <source>Reset to Defaults</source>
-        <translation>Restaurar padrões</translation>
-    </message>
-    <message>
-        <source>Aggressive</source>
-        <translation>Agressivo</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Customize the "Aggressive" personality profile.&lt;/b&gt; Designed for assertive driving with tighter gaps.</source>
-        <translation>&lt;b&gt;Personalize o perfil de condução "Agressivo".&lt;/b&gt; Projetado para uma condução mais assertiva, com distâncias menores.</translation>
-    </message>
-    <message>
-        <source>Standard</source>
-        <translation>Padrão</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Customize the "Standard" personality profile.&lt;/b&gt; Designed for balanced driving with moderate gaps.</source>
-        <translation>&lt;b&gt;Personalize o perfil de condução "Padrão".&lt;/b&gt; Projetado para uma condução equilibrada, com distâncias moderadas.</translation>
-    </message>
-    <message>
-        <source>Relaxed</source>
-        <translation>Relaxado</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Customize the "Relaxed" personality profile.&lt;/b&gt; Designed for smoother, more comfortable driving with larger gaps.</source>
-        <translation>&lt;b&gt;Personalize o perfil de condução "Relaxado".&lt;/b&gt; Projetado para uma condução mais suave e confortável, com distâncias maiores.</translation>
-    </message>
-    <message>
-        <source>Longitudinal Tuning</source>
-        <translation>Ajuste longitudinal</translation>
-    </message>
-    <message>
-        <source>Acceleration Profile</source>
-        <translation>Perfil de aceleração</translation>
-    </message>
-    <message>
-        <source>Deceleration Profile</source>
-        <translation>Perfil de desaceleração</translation>
-    </message>
-    <message>
-        <source>Human-Like Acceleration</source>
-        <translation>Aceleração semelhante à humana</translation>
-    </message>
-    <message>
-        <source>Human-Like Following</source>
-        <translation>Seguimento semelhante ao humano</translation>
-    </message>
-    <message>
-        <source>Lead Detection Sensitivity</source>
-        <translation>Sensibilidade de detecção do veículo à frente</translation>
-    </message>
-    <message>
-        <source>Maximum Acceleration</source>
-        <translation>Aceleração máxima</translation>
-    </message>
-    <message>
-        <source>"Taco Bell Run" Turn Speed Hack</source>
-        <translation>Ajuste de velocidade em curvas "Taco Bell Run"</translation>
-    </message>
-    <message>
-        <source>Quality of Life</source>
-        <translation>Conveniência</translation>
-    </message>
-    <message>
-        <source>Cruise Interval</source>
-        <translation>Intervalo do controle de cruzeiro</translation>
-    </message>
-    <message>
-        <source>Cruise Interval (Hold)</source>
-        <translation>Intervalo do controle de cruzeiro (manter pressionado)</translation>
-    </message>
-    <message>
-        <source>Force Stop at "Detected" Stop Lights/Signs</source>
-        <translation>Forçar parada em semáforos/placas de pare "detectados"</translation>
-    </message>
-    <message>
-        <source>Increase Stopped Distance by:</source>
-        <translation>Aumentar a distância parado em:</translation>
-    </message>
-    <message>
-        <source>Map Accel/Decel to Gears</source>
-        <translation>Associar aceleração/desaceleração às marchas</translation>
-    </message>
-    <message>
-        <source>Offset Set Speed by:</source>
-        <translation>Deslocar a velocidade definida em:</translation>
-    </message>
-    <message>
-        <source>Reverse Cruise Increase</source>
-        <translation>Inverter aumento do controle de cruzeiro</translation>
-    </message>
-    <message>
-        <source>Increase Following Distance by:</source>
-        <translation>Aumentar a distância de seguimento em:</translation>
-    </message>
-    <message>
-        <source>Reduce Acceleration by:</source>
-        <translation>Reduzir a aceleração em:</translation>
-    </message>
-    <message>
-        <source>Reduce Speed in Curves by:</source>
-        <translation>Reduzir a velocidade em curvas em:</translation>
-    </message>
-    <message>
-        <source>Snow</source>
-        <translation>Neve</translation>
-    </message>
-    <message>
-        <source>Speed Limit Controller</source>
-        <translation>Controlador do limite de velocidade</translation>
-    </message>
-    <message>
-        <source>Fallback Speed</source>
-        <translation>Velocidade de contingência</translation>
-    </message>
-    <message>
-        <source>Override Speed</source>
-        <translation>Velocidade de substituição</translation>
-    </message>
-    <message>
-        <source>Confirm New Speed Limits</source>
-        <translation>Confirmar novos limites de velocidade</translation>
-    </message>
-    <message>
-        <source>Force MPH from Dashboard</source>
-        <translation>Forçar mph do painel</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Always read dashboard speed limit signs in mph.&lt;/b&gt; Turn this on if the cluster shows mph but the limit is interpreted as km/h.</source>
-        <translation>&lt;b&gt;Sempre interprete em mph os limites de velocidade exibidos no painel.&lt;/b&gt; Ative se o painel mostrar mph, mas o limite estiver sendo interpretado como km/h.</translation>
-    </message>
-    <message>
-        <source>Higher Limit Lookahead Time</source>
-        <translation>Antecedência para limite maior</translation>
-    </message>
-    <message>
-        <source>Lower Limit Lookahead Time</source>
-        <translation>Antecedência para limite menor</translation>
-    </message>
-    <message>
-        <source>Match Speed Limit on Engage</source>
-        <translation>Ajustar ao limite de velocidade ao ativar</translation>
-    </message>
-    <message>
-        <source>Use Mapbox as Fallback</source>
-        <translation>Usar Mapbox como contingência</translation>
-    </message>
-    <message>
-        <source>Speed Limit Source Priority</source>
-        <translation>Prioridade das fontes de limite de velocidade</translation>
-    </message>
-    <message>
-        <source>Speed Limit Offsets</source>
-        <translation>Margens do limite de velocidade</translation>
-    </message>
-    <message>
-        <source>Speed Offset (0–24 mph)</source>
-        <translation>Margem de velocidade (0–24 mph)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (25–34 mph)</source>
-        <translation>Margem de velocidade (25–34 mph)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (35–44 mph)</source>
-        <translation>Margem de velocidade (35–44 mph)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (45–54 mph)</source>
-        <translation>Margem de velocidade (45–54 mph)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (55–64 mph)</source>
-        <translation>Margem de velocidade (55–64 mph)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (65–74 mph)</source>
-        <translation>Margem de velocidade (65–74 mph)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (75–99 mph)</source>
-        <translation>Margem de velocidade (75–99 mph)</translation>
-    </message>
-    <message>
-        <source>Visual Settings</source>
-        <translation>Configurações visuais</translation>
-    </message>
-    <message>
-        <source>Show Speed Limit Offset</source>
-        <translation>Mostrar margem do limite de velocidade</translation>
-    </message>
-    <message>
-        <source>Show Speed Limit Sources</source>
-        <translation>Mostrar fontes do limite de velocidade</translation>
-    </message>
-    <message>
-        <source> seconds</source>
-        <translation> segundos</translation>
-    </message>
-    <message>
-        <source> m/s²</source>
-        <translation> m/s²</translation>
-    </message>
-    <message>
-        <source> mph</source>
-        <translation> mph</translation>
-    </message>
-    <message>
-        <source>With Lead</source>
-        <translation>Com veículo à frente</translation>
-    </message>
-    <message>
-        <source>Slower Lead</source>
-        <translation>Veículo à frente mais lento</translation>
-    </message>
-    <message>
-        <source>Stopped Lead</source>
-        <translation>Veículo à frente parado</translation>
-    </message>
-    <message>
-        <source>Intersections</source>
-        <translation>Cruzamentos</translation>
-    </message>
-    <message>
-        <source>Turns</source>
-        <translation>Curvas</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Desativado</translation>
-    </message>
-    <message>
-        <source> second</source>
-        <translation> segundo</translation>
-    </message>
-    <message>
-        <source>Not For Detected Lanes</source>
-        <translation>Exceto em faixas detectadas</translation>
-    </message>
-    <message>
-        <source>RESET</source>
-        <translation>REDEFINIR</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to completely reset your curvature data?</source>
-        <translation>Tem certeza de que deseja redefinir completamente os dados de curvatura?</translation>
-    </message>
-    <message>
-        <source>Eco</source>
-        <translation>Econômico</translation>
-    </message>
-    <message>
-        <source>Sport</source>
-        <translation>Esportivo</translation>
-    </message>
-    <message>
-        <source>Sport+</source>
-        <translation>Esportivo+</translation>
-    </message>
-    <message>
-        <source> feet</source>
-        <translation> pés</translation>
-    </message>
-    <message>
-        <source>Acceleration</source>
-        <translation>Aceleração</translation>
-    </message>
-    <message>
-        <source>Deceleration</source>
-        <translation>Desaceleração</translation>
-    </message>
-    <message>
-        <source>MANAGE</source>
-        <translation>GERENCIAR</translation>
-    </message>
-    <message>
-        <source>Set Speed</source>
-        <translation>Velocidade definida</translation>
-    </message>
-    <message>
-        <source>Experimental Mode</source>
-        <translation>Modo experimental</translation>
-    </message>
-    <message>
-        <source>Previous Limit</source>
-        <translation>Limite anterior</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>Nenhuma</translation>
-    </message>
-    <message>
-        <source>Set With Gas Pedal</source>
-        <translation>Definida com o pedal do acelerador</translation>
-    </message>
-    <message>
-        <source>Max Set Speed</source>
-        <translation>Velocidade máxima definida</translation>
-    </message>
-    <message>
-        <source>SELECT</source>
-        <translation>SELECIONAR</translation>
-    </message>
-    <message>
-        <source>Dashboard</source>
-        <translation>Painel</translation>
-    </message>
-    <message>
-        <source>Map Data</source>
-        <translation>Dados do mapa</translation>
-    </message>
-    <message>
-        <source>Navigation</source>
-        <translation>Navegação</translation>
-    </message>
-    <message>
-        <source>Highest</source>
-        <translation>Mais alto</translation>
-    </message>
-    <message>
-        <source>Lowest</source>
-        <translation>Mais baixo</translation>
-    </message>
-    <message>
-        <source>Select your primary priority</source>
-        <translation>Selecione a prioridade principal</translation>
-    </message>
-    <message>
-        <source>Select your secondary priority</source>
-        <translation>Selecione a prioridade secundária</translation>
-    </message>
-    <message>
-        <source>Select your tertiary priority</source>
-        <translation>Selecione a terceira prioridade</translation>
-    </message>
-    <message>
-        <source>Lower Limits</source>
-        <translation>Limites menores</translation>
-    </message>
-    <message>
-        <source>Higher Limits</source>
-        <translation>Limites maiores</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to completely reset your settings for the &lt;b&gt;Aggressive&lt;/b&gt; personality?</source>
-        <translation>Tem certeza de que deseja redefinir completamente as configurações do perfil &lt;b&gt;Agressivo&lt;/b&gt;?</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to completely reset your settings for the &lt;b&gt;Standard&lt;/b&gt; personality?</source>
-        <translation>Tem certeza de que deseja redefinir completamente as configurações do perfil &lt;b&gt;Padrão&lt;/b&gt;?</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to completely reset your settings for the &lt;b&gt;Relaxed&lt;/b&gt; personality?</source>
-        <translation>Tem certeza de que deseja redefinir completamente as configurações do perfil &lt;b&gt;Relaxado&lt;/b&gt;?</translation>
-    </message>
-    <message>
-        <source> foot</source>
-        <translation> pé</translation>
-    </message>
-    <message>
-        <source> meter</source>
-        <translation> metro</translation>
-    </message>
-    <message>
-        <source> meters</source>
-        <translation> metros</translation>
-    </message>
-    <message>
-        <source> km/h</source>
-        <translation> km/h</translation>
-    </message>
-    <message>
-        <source>Speed Offset (0–29 km/h)</source>
-        <translation>Margem de velocidade (0–29 km/h)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (30–49 km/h)</source>
-        <translation>Margem de velocidade (30–49 km/h)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (50–59 km/h)</source>
-        <translation>Margem de velocidade (50–59 km/h)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (60–79 km/h)</source>
-        <translation>Margem de velocidade (60–79 km/h)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (80–99 km/h)</source>
-        <translation>Margem de velocidade (80–99 km/h)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (100–119 km/h)</source>
-        <translation>Margem de velocidade (100–119 km/h)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (120–140 km/h)</source>
-        <translation>Margem de velocidade (120–140 km/h)</translation>
-    </message>
-    <message>
-        <source>Weather Condition Offsets</source>
-        <translation>Ajustes para condições climáticas</translation>
-    </message>
-    <message>
-        <source>Low Visibility</source>
-        <translation>Baixa visibilidade</translation>
-    </message>
-    <message>
-        <source>Rain</source>
-        <translation>Chuva</translation>
-    </message>
-    <message>
-        <source>Rainstorms</source>
-        <translation>Chuva forte</translation>
-    </message>
-    <message>
-        <source>Human-Like Lane Changes</source>
-        <translation>Mudanças de faixa semelhantes às humanas</translation>
-    </message>
-    <message>
-        <source>"Detected" Stop Lights/Signs</source>
-        <translation>Semáforos/placas de pare "detectados"</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" when openpilot predicts a stop within the set time.&lt;/b&gt; This is usually triggered when the model "sees" a red light or stop sign ahead.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Disclaimer&lt;/b&gt;: openpilot does not explicitly detect traffic lights or stop signs. In "Experimental Mode", openpilot makes end-to-end driving decisions from camera input, which means it may stop even when there's no clear reason!&lt;/i&gt;</source>
-        <translation>&lt;b&gt;Alterne para o "Modo experimental" quando o openpilot prever uma parada dentro do tempo definido.&lt;/b&gt; Isso geralmente é acionado quando o modelo "vê" um semáforo vermelho ou uma placa de pare à frente.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Aviso&lt;/b&gt;: o openpilot não detecta explicitamente semáforos nem placas de pare. No "Modo experimental", ele toma decisões de condução de ponta a ponta com base na imagem da câmera; portanto, pode parar mesmo sem um motivo claro!&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <source>Set Your Own Key</source>
-        <translation>Defina sua própria chave</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set your own "OpenWeatherMap" key to increase the weather update rate.&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;i&gt;Personal keys grant 1,000 free calls per day, allowing for updates every minute. The default key is shared and only updates every 15 minutes.&lt;/i&gt;</source>
-        <translation>&lt;b&gt;Defina sua própria chave do "OpenWeatherMap" para aumentar a frequência de atualização do clima.&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;i&gt;Chaves pessoais oferecem 1.000 chamadas gratuitas por dia, permitindo atualizações a cada minuto. A chave padrão é compartilhada e atualiza somente a cada 15 minutos.&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <source>ADD</source>
-        <translation>ADICIONAR</translation>
-    </message>
-    <message>
-        <source>Enter your "OpenWeatherMap" key</source>
-        <translation>Digite sua chave do "OpenWeatherMap"</translation>
-    </message>
-    <message>
-        <source>REMOVE</source>
-        <translation>REMOVER</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to remove your key?</source>
-        <translation>Tem certeza de que deseja remover sua chave?</translation>
-    </message>
-    <message>
-        <source>TEST</source>
-        <translation>TESTAR</translation>
-    </message>
-    <message>
-        <source>Testing...</source>
-        <translation>Testando...</translation>
-    </message>
-    <message>
-        <source>Key is valid!</source>
-        <translation>A chave é válida!</translation>
-    </message>
-    <message>
-        <source>An error occurred: %1</source>
-        <translation>Ocorreu um erro: %1</translation>
-    </message>
-    <message>
-        <source>Characters: 0/%1</source>
-        <translation>Caracteres: 0/%1</translation>
-    </message>
-    <message>
-        <source>Your key is valid for version 2.5, but version 3.0 is highly recommended! Please subscribe to the "One Call API 3.0" plan!</source>
-        <translation>Sua chave é válida para a versão 2.5, mas a versão 3.0 é altamente recomendada! Assine o plano "One Call API 3.0"!</translation>
-    </message>
-    <message>
-        <source>Invalid key! (Error: %1)</source>
-        <translation>Chave inválida! (Erro: %1)</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Hand-set the acceleration and braking numbers openpilot normally takes from your car.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Defina manualmente os valores de aceleração e frenagem que o openpilot normalmente obtém do seu carro.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How long your car takes to respond after openpilot presses the gas or brake.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it if your car feels slow to react. Lower it if it feels too eager or overshoots.</source>
-        <translation>&lt;b&gt;Tempo que seu carro leva para responder depois que o openpilot aciona o acelerador ou o freio.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente se o carro demorar a reagir. Reduza se ele reagir cedo demais ou ultrapassar o ponto desejado.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;The hardest openpilot is ever allowed to accelerate, no matter which profile you pick.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Lower it for a calmer car everywhere. This caps acceleration only, never braking.</source>
-        <translation>&lt;b&gt;A maior aceleração que o openpilot pode aplicar, independentemente do perfil escolhido.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Reduza para obter uma condução sempre mais tranquila. Isso limita somente a aceleração, nunca a frenagem.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How hard openpilot pulls away in the first moment after a stop.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for quicker takeoffs. Lower it for gentler ones. Only some cars use a fixed launch push like this, so on most cars this row does nothing.</source>
-        <translation>&lt;b&gt;Intensidade com que o openpilot arranca no primeiro instante após uma parada.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para arrancadas mais rápidas. Reduza para arrancadas mais suaves. Apenas alguns carros usam um impulso inicial fixo como este; na maioria, esta opção não tem efeito.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;The speed that marks the end of pulling away from a stop, which sets how long openpilot holds its takeoff acceleration.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it to keep that takeoff push going up to a higher speed. Lower it to hand back to normal gas and brake control almost as soon as the wheels turn, which makes the start softer. Only some cars have a separate takeoff stage at all, so on most cars this row does nothing.</source>
-        <translation>&lt;b&gt;A velocidade que marca o fim da arrancada e determina por quanto tempo o openpilot mantém a aceleração inicial.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para manter o impulso da arrancada até uma velocidade maior. Reduza para retornar ao controle normal de acelerador e freio quase assim que as rodas começarem a girar, tornando a partida mais suave. Apenas alguns carros têm uma fase separada de arrancada; na maioria, esta opção não tem efeito.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How hard openpilot holds the brakes as your car finishes stopping and while it sits still.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The number is negative because it is braking, so -2.00 holds harder than -0.50. Go more negative if your car creeps or rolls back on a hill, and closer to zero if the last moment of the stop feels too abrupt.</source>
-        <translation>&lt;b&gt;Intensidade com que o openpilot mantém os freios acionados quando o carro termina de parar e enquanto permanece parado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O número é negativo porque representa frenagem; portanto, -2,00 segura com mais força que -0,50. Use um valor mais negativo se o carro avançar lentamente ou recuar em uma ladeira, e mais próximo de zero se o final da parada for brusco demais.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How quickly openpilot builds up brake pressure as it comes to a stop.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for shorter, firmer stops. Lower it for longer, smoother ones.</source>
-        <translation>&lt;b&gt;Rapidez com que o openpilot aumenta a pressão de frenagem ao parar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para paradas mais curtas e firmes. Reduza para paradas mais longas e suaves.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;The speed below which openpilot treats your car as stopped and switches to holding the brakes.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it to settle into the stop earlier and more smoothly. Lower it to keep normal braking going longer, at the risk of rolling past your mark.</source>
-        <translation>&lt;b&gt;A velocidade abaixo da qual o openpilot considera o carro parado e passa a manter os freios acionados.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para concluir a parada mais cedo e de forma mais suave. Reduza para prolongar a frenagem normal, com o risco de ultrapassar o ponto desejado.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" below this speed when there is no car ahead of you.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It helps openpilot handle slow, fiddly situations more smoothly.</source>
-        <translation>&lt;b&gt;Alterne para o "Modo experimental" abaixo desta velocidade quando não houver um veículo à frente.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Isso ajuda o openpilot a lidar com situações lentas e complexas com mais suavidade.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" when openpilot sees a curve coming up.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The model picks its own speed for the curve instead of holding your set speed.</source>
-        <translation>&lt;b&gt;Alterne para o "Modo experimental" quando o openpilot identificar uma curva à frente.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O modelo escolhe a própria velocidade para a curva, em vez de manter a velocidade definida.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" whenever the driving model "detects" a red light or stop sign.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It only fires when there is no car close ahead of you, so it stays quiet when you roll up to a red light behind traffic, and "Traffic Mode" switches it off entirely.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Disclaimer&lt;/b&gt;: openpilot does not explicitly detect traffic lights or stop signs. In "Experimental Mode", openpilot makes end-to-end driving decisions from camera input, which means it may stop even when there's no clear reason!&lt;/i&gt;</source>
-        <translation>&lt;b&gt;Alterne para o "Modo experimental" sempre que o modelo de condução "detectar" um semáforo vermelho ou uma placa de pare.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O recurso só é acionado quando não há um veículo próximo à frente; por isso, não entra em ação ao se aproximar de um semáforo atrás do trânsito. O "Modo trânsito" o desativa por completo.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Aviso&lt;/b&gt;: o openpilot não detecta explicitamente semáforos nem placas de pare. No "Modo experimental", ele toma decisões de condução de ponta a ponta com base na imagem da câmera; portanto, pode parar mesmo sem um motivo claro!&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" when the car ahead is slower than you or has stopped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Slower Lead" and "Stopped Lead" both start off, so pick at least one with the buttons on this row or nothing happens.</source>
-        <translation>&lt;b&gt;Alterne para o "Modo experimental" quando o veículo à frente estiver mais lento que você ou parado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Veículo à frente mais lento" e "Veículo à frente parado" começam desativados; selecione pelo menos um dos botões desta opção para que algo aconteça.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" when you approach an intersection or a turn on your route, so the model can pick its own speed for it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Needs "Navigate on openpilot" running. The "Intersections" button starts off and "Turns" starts on, so out of the box this only fires for turns.</source>
-        <translation>&lt;b&gt;Alterne para o "Modo experimental" ao se aproximar de um cruzamento ou uma curva na rota, para que o modelo escolha a própria velocidade.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Requer o "Navegar com openpilot" em execução. O botão "Cruzamentos" começa desativado e "Curvas" começa ativado; portanto, por padrão, o recurso só é acionado em curvas.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" when you signal below the speed you set, so openpilot picks its own speed through the turn instead of holding your set speed.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This runs off the "Not For Detected Lanes" button on this row, which has to stay on. With it on, openpilot only reads a signal as a turn when the space beside you is narrower than the "Minimum Lane Width" under "Lane Changes" in the "STEERING" panel. That width starts at zero, so nothing happens until you raise it, and turning the button off stops it firing at all.</source>
-        <translation>&lt;b&gt;Alterne para o "Modo experimental" ao ligar a seta abaixo da velocidade definida, para que o openpilot escolha a própria velocidade na curva em vez de manter a velocidade definida.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Este recurso depende do botão "Exceto em faixas detectadas" nesta opção, que deve permanecer ativado. Assim, o openpilot só interpreta a seta como uma curva quando o espaço ao lado é mais estreito que a "Largura mínima da faixa", em "Mudanças de faixa", no painel "DIREÇÃO". Essa largura começa em zero; portanto, nada acontece até que você a aumente. Desativar o botão impede totalmente o acionamento.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show which condition switched "Experimental Mode" on, right on the driving screen.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Mostre na tela de condução qual condição ativou o "Modo experimental".&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot slows down on its own for curves ahead, and you pick how fast it takes them with "Curve Speed Profile".&lt;/b&gt;&lt;br&gt;&lt;br&gt;It comes set to "Auto", which matches the way you take curves yourself.</source>
-        <translation>&lt;b&gt;O openpilot reduz a velocidade automaticamente para as curvas à frente, e você escolhe como ele as percorre em "Perfil de velocidade em curvas".&lt;/b&gt;&lt;br&gt;&lt;br&gt;O padrão é "Automático", que reproduz a forma como você mesmo faz as curvas.</translation>
-    </message>
-    <message>
-        <source>Curve Speed Profile</source>
-        <translation>Perfil de velocidade em curvas</translation>
-    </message>
-    <message>
-        <source>Maximum Lateral Acceleration</source>
-        <translation>Aceleração lateral máxima</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show the speed openpilot is aiming for through the curve, right on the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It also shows a "Training..." note while openpilot is learning from the way you take a curve yourself.</source>
-        <translation>&lt;b&gt;Mostre na tela de condução a velocidade que o openpilot pretende manter na curva.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Também exibe "Treinando..." enquanto o openpilot aprende com a forma como você faz uma curva.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change what Aggressive, Standard and Relaxed actually do, so they match how you like to drive.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Altere o comportamento dos perfis Agressivo, Padrão e Relaxado para que correspondam à forma como você gosta de dirigir.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How many seconds of space openpilot keeps behind the car ahead with the "Aggressive" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more room. Lower it for tighter gaps.&lt;br&gt;&lt;br&gt;Default: 1.25 seconds.</source>
-        <translation>&lt;b&gt;Quantos segundos de distância o openpilot mantém do veículo à frente no perfil "Agressivo".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para deixar mais espaço. Reduza para uma distância menor.&lt;br&gt;&lt;br&gt;Padrão: 1,25 segundo.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How smoothly openpilot speeds up with the "Aggressive" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for gentler, more gradual acceleration. Lower it for quicker but more abrupt acceleration. It applies whenever your car is gaining speed, not only when leaving a stop, and "Traffic Mode" ignores it in favour of its own value.</source>
-        <translation>&lt;b&gt;A suavidade com que o openpilot acelera no perfil "Agressivo".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para uma aceleração mais suave e gradual. Reduza para uma aceleração mais rápida, porém mais brusca. O ajuste se aplica sempre que o carro ganha velocidade, não apenas ao sair de uma parada; o "Modo trânsito" o ignora e usa o próprio valor.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How smoothly openpilot slows down with the "Aggressive" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for gentler braking. Lower it for quicker but sharper braking. It applies whenever your car is losing speed, not only when coming to a stop, and "Traffic Mode" ignores it in favour of its own value.</source>
-        <translation>&lt;b&gt;A suavidade com que o openpilot desacelera no perfil "Agressivo".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para uma frenagem mais suave. Reduza para uma frenagem mais rápida, porém mais intensa. O ajuste se aplica sempre que o carro perde velocidade, não apenas ao parar; o "Modo trânsito" o ignora e usa o próprio valor.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How hard openpilot works to protect your following distance with the "Aggressive" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it and openpilot reacts sooner and harder when the gap starts closing. Lower it and it tolerates the gap shrinking before doing anything.</source>
-        <translation>&lt;b&gt;A intensidade com que o openpilot protege a distância de seguimento no perfil "Agressivo".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para que ele reaja mais cedo e com mais força quando a distância começar a diminuir. Reduza para permitir que ela diminua mais antes de agir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;A second smoothness setting for slowing down with the "Aggressive" profile, working alongside "Braking Smoothness".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more gradual slowdowns. Lower it for faster but sharper ones. Both are active whenever your car is losing speed, including the last of a stop, and "Traffic Mode" ignores both.</source>
-        <translation>&lt;b&gt;Um segundo ajuste de suavidade da desaceleração no perfil "Agressivo", usado junto com "Suavidade da frenagem".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para desacelerações mais graduais. Reduza para desacelerações mais rápidas, porém mais intensas. Ambos atuam sempre que o carro perde velocidade, inclusive no final de uma parada; o "Modo trânsito" ignora os dois.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;A second smoothness setting for speeding up with the "Aggressive" profile, working alongside "Acceleration Smoothness".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more gradual pickup. Lower it for quicker but more jolting pickup. Both are active whenever your car is gaining speed, at any speed, and "Traffic Mode" ignores both.</source>
-        <translation>&lt;b&gt;Um segundo ajuste de suavidade da aceleração no perfil "Agressivo", usado junto com "Suavidade da aceleração".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para ganhar velocidade de forma mais gradual. Reduza para uma resposta mais rápida, porém com mais solavancos. Ambos atuam sempre que o carro ganha velocidade, em qualquer velocidade; o "Modo trânsito" ignora os dois.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Put every "Aggressive" profile value back the way it shipped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only affects this profile. Your other profiles are left alone.</source>
-        <translation>&lt;b&gt;Restaure todos os valores originais do perfil "Agressivo".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Afeta somente este perfil. Os demais permanecem inalterados.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How many seconds of space openpilot keeps behind the car ahead with the "Standard" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more room. Lower it for tighter gaps.&lt;br&gt;&lt;br&gt;Default: 1.45 seconds.</source>
-        <translation>&lt;b&gt;Quantos segundos de distância o openpilot mantém do veículo à frente no perfil "Padrão".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para deixar mais espaço. Reduza para uma distância menor.&lt;br&gt;&lt;br&gt;Padrão: 1,45 segundo.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How smoothly openpilot speeds up with the "Standard" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for gentler, more gradual acceleration. Lower it for quicker but more abrupt acceleration. It applies whenever your car is gaining speed, not only when leaving a stop, and "Traffic Mode" ignores it in favour of its own value.</source>
-        <translation>&lt;b&gt;A suavidade com que o openpilot acelera no perfil "Padrão".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para uma aceleração mais suave e gradual. Reduza para uma aceleração mais rápida, porém mais brusca. O ajuste se aplica sempre que o carro ganha velocidade, não apenas ao sair de uma parada; o "Modo trânsito" o ignora e usa o próprio valor.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How smoothly openpilot slows down with the "Standard" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for gentler braking. Lower it for quicker but sharper braking. It applies whenever your car is losing speed, not only when coming to a stop, and "Traffic Mode" ignores it in favour of its own value.</source>
-        <translation>&lt;b&gt;A suavidade com que o openpilot desacelera no perfil "Padrão".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para uma frenagem mais suave. Reduza para uma frenagem mais rápida, porém mais intensa. O ajuste se aplica sempre que o carro perde velocidade, não apenas ao parar; o "Modo trânsito" o ignora e usa o próprio valor.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How hard openpilot works to protect your following distance with the "Standard" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it and openpilot reacts sooner and harder when the gap starts closing. Lower it and it tolerates the gap shrinking before doing anything.</source>
-        <translation>&lt;b&gt;A intensidade com que o openpilot protege a distância de seguimento no perfil "Padrão".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para que ele reaja mais cedo e com mais força quando a distância começar a diminuir. Reduza para permitir que ela diminua mais antes de agir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;A second smoothness setting for slowing down with the "Standard" profile, working alongside "Braking Smoothness".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more gradual slowdowns. Lower it for faster but sharper ones. Both are active whenever your car is losing speed, including the last of a stop, and "Traffic Mode" ignores both.</source>
-        <translation>&lt;b&gt;Um segundo ajuste de suavidade da desaceleração no perfil "Padrão", usado junto com "Suavidade da frenagem".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para desacelerações mais graduais. Reduza para desacelerações mais rápidas, porém mais intensas. Ambos atuam sempre que o carro perde velocidade, inclusive no final de uma parada; o "Modo trânsito" ignora os dois.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;A second smoothness setting for speeding up with the "Standard" profile, working alongside "Acceleration Smoothness".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more gradual pickup. Lower it for quicker but more jolting pickup. Both are active whenever your car is gaining speed, at any speed, and "Traffic Mode" ignores both.</source>
-        <translation>&lt;b&gt;Um segundo ajuste de suavidade da aceleração no perfil "Padrão", usado junto com "Suavidade da aceleração".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para ganhar velocidade de forma mais gradual. Reduza para uma resposta mais rápida, porém com mais solavancos. Ambos atuam sempre que o carro ganha velocidade, em qualquer velocidade; o "Modo trânsito" ignora os dois.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Put every "Standard" profile value back the way it shipped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only affects this profile. Your other profiles are left alone.</source>
-        <translation>&lt;b&gt;Restaure todos os valores originais do perfil "Padrão".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Afeta somente este perfil. Os demais permanecem inalterados.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How many seconds of space openpilot keeps behind the car ahead with the "Relaxed" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more room. Lower it for tighter gaps.&lt;br&gt;&lt;br&gt;Default: 1.75 seconds.</source>
-        <translation>&lt;b&gt;Quantos segundos de distância o openpilot mantém do veículo à frente no perfil "Relaxado".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para deixar mais espaço. Reduza para uma distância menor.&lt;br&gt;&lt;br&gt;Padrão: 1,75 segundo.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How smoothly openpilot speeds up with the "Relaxed" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for gentler, more gradual acceleration. Lower it for quicker but more abrupt acceleration. It applies whenever your car is gaining speed, not only when leaving a stop, and "Traffic Mode" ignores it in favour of its own value.</source>
-        <translation>&lt;b&gt;A suavidade com que o openpilot acelera no perfil "Relaxado".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para uma aceleração mais suave e gradual. Reduza para uma aceleração mais rápida, porém mais brusca. O ajuste se aplica sempre que o carro ganha velocidade, não apenas ao sair de uma parada; o "Modo trânsito" o ignora e usa o próprio valor.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How smoothly openpilot slows down with the "Relaxed" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for gentler braking. Lower it for quicker but sharper braking. It applies whenever your car is losing speed, not only when coming to a stop, and "Traffic Mode" ignores it in favour of its own value.</source>
-        <translation>&lt;b&gt;A suavidade com que o openpilot desacelera no perfil "Relaxado".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para uma frenagem mais suave. Reduza para uma frenagem mais rápida, porém mais intensa. O ajuste se aplica sempre que o carro perde velocidade, não apenas ao parar; o "Modo trânsito" o ignora e usa o próprio valor.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How hard openpilot works to protect your following distance with the "Relaxed" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it and openpilot reacts sooner and harder when the gap starts closing. Lower it and it tolerates the gap shrinking before doing anything.</source>
-        <translation>&lt;b&gt;A intensidade com que o openpilot protege a distância de seguimento no perfil "Relaxado".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para que ele reaja mais cedo e com mais força quando a distância começar a diminuir. Reduza para permitir que ela diminua mais antes de agir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;A second smoothness setting for slowing down with the "Relaxed" profile, working alongside "Braking Smoothness".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more gradual slowdowns. Lower it for faster but sharper ones. Both are active whenever your car is losing speed, including the last of a stop, and "Traffic Mode" ignores both.</source>
-        <translation>&lt;b&gt;Um segundo ajuste de suavidade da desaceleração no perfil "Relaxado", usado junto com "Suavidade da frenagem".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para desacelerações mais graduais. Reduza para desacelerações mais rápidas, porém mais intensas. Ambos atuam sempre que o carro perde velocidade, inclusive no final de uma parada; o "Modo trânsito" ignora os dois.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;A second smoothness setting for speeding up with the "Relaxed" profile, working alongside "Acceleration Smoothness".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more gradual pickup. Lower it for quicker but more jolting pickup. Both are active whenever your car is gaining speed, at any speed, and "Traffic Mode" ignores both.</source>
-        <translation>&lt;b&gt;Um segundo ajuste de suavidade da aceleração no perfil "Relaxado", usado junto com "Suavidade da aceleração".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para ganhar velocidade de forma mais gradual. Reduza para uma resposta mais rápida, porém com mais solavancos. Ambos atuam sempre que o carro ganha velocidade, em qualquer velocidade; o "Modo trânsito" ignora os dois.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Put every "Relaxed" profile value back the way it shipped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only affects this profile. Your other profiles are left alone.</source>
-        <translation>&lt;b&gt;Restaure todos os valores originais do perfil "Relaxado".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Afeta somente este perfil. Os demais permanecem inalterados.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change how openpilot speeds up and slows down.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Altere como o openpilot acelera e desacelera.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How quickly openpilot speeds up.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Standard" is openpilot's normal acceleration, "Eco" is gentle and efficient, "Sport" is firmer and more responsive, and "Sport+" accelerates as hard as your car allows. None of these apply while "Experimental Mode" is running, including when "Conditional Experimental Mode" switches it on for you.</source>
-        <translation>&lt;b&gt;A rapidez com que o openpilot acelera.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Padrão" usa a aceleração normal do openpilot; "Econômico" é suave e eficiente; "Esportivo" é mais firme e responsivo; e "Esportivo+" acelera tão intensamente quanto o carro permite. Nenhum perfil se aplica enquanto o "Modo experimental" estiver em execução, inclusive quando o "Modo experimental condicional" o ativar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How gently openpilot slows down when the road ahead is clear.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Standard" brakes at full strength, "Eco" brakes about half as hard so you coast more, and "Eco+" brakes about a quarter as hard for the gentlest slowdowns. Whenever there is a car ahead, or while "Experimental Mode" is running, openpilot goes back to full-strength braking so it can still stop in time.</source>
-        <translation>&lt;b&gt;A suavidade com que o openpilot desacelera quando a pista à frente está livre.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Padrão" usa a força total de frenagem; "Econômico" usa cerca da metade, permitindo que o carro rode mais livremente; e "Econômico+" usa cerca de um quarto para desacelerações ainda mais suaves. Sempre que houver um veículo à frente ou o "Modo experimental" estiver ativo, o openpilot volta à força total para conseguir parar a tempo.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot builds speed more like a person, holding back while your set speed is low and easing off as you close in on it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;At a 25 mph set speed you get roughly half the acceleration you otherwise would. On cars with a fixed launch push, this replaces that push with the same smooth target openpilot uses everywhere else, and the "Start Acceleration" row disappears while this is on.</source>
-        <translation>&lt;b&gt;O openpilot ganha velocidade de modo mais semelhante a uma pessoa: acelera menos quando a velocidade definida é baixa e suaviza conforme se aproxima dela.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Com a velocidade definida em 25 mph, a aceleração fica em torno da metade do valor normal. Em carros com impulso de arrancada fixo, isso o substitui pelo mesmo objetivo suave usado pelo openpilot nas demais situações, e a opção "Aceleração inicial" desaparece enquanto o recurso estiver ativo.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot follows the car ahead more naturally, reading where that car is headed so it eases off and starts braking earlier and softer instead of reacting late.&lt;/b&gt;&lt;br&gt;&lt;br&gt;On the default driving model this only works while openpilot can clearly see the car ahead. Older driving models need radar for it, and on a radarless car with an older model nothing changes.</source>
-        <translation>&lt;b&gt;O openpilot segue o veículo à frente de forma mais natural, avaliando para onde ele está indo para reduzir a aceleração e começar a frear mais cedo e suavemente, em vez de reagir tarde.&lt;/b&gt;&lt;br&gt;&lt;br&gt;No modelo de condução padrão, isso só funciona enquanto o openpilot enxergar claramente o veículo à frente. Modelos mais antigos precisam de radar; em um carro sem radar com um modelo antigo, nada muda.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot watches the cars in the lane it is moving into and adjusts its speed for them during a lane change.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Without this it only reacts to the car directly ahead until the move is finished.</source>
-        <translation>&lt;b&gt;O openpilot observa os veículos na faixa para a qual está se deslocando e ajusta a velocidade durante a mudança de faixa.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sem este recurso, ele reage apenas ao veículo diretamente à frente até que a manobra termine.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How sure openpilot has to be that something in front of you is really a car before it starts following it and braking for it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Lower numbers pick up cars sooner and farther away, with more chances of reacting to something that is not a moving car. Higher numbers wait for a clearer look, so there are fewer false alarms but openpilot notices the car ahead later.&lt;br&gt;&lt;br&gt;Default: 35%.</source>
-        <translation>&lt;b&gt;O nível de certeza exigido para o openpilot considerar que algo à frente é realmente um veículo antes de começar a segui-lo e frear.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Valores menores detectam veículos mais cedo e a uma distância maior, mas aumentam a chance de reagir a algo que não seja um veículo em movimento. Valores maiores esperam uma imagem mais clara, reduzindo falsos alarmes, porém detectando o veículo à frente mais tarde.&lt;br&gt;&lt;br&gt;Padrão: 35%.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot slows down more for left and right turns, using the trick comma built for their 2022 "Taco Bell Run" drive.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It never switches off, so it is still working on fast highway curves. What stops at about 45 mph is the ramp: openpilot allows more cornering force the faster you go, up to that speed, then holds it flat. That makes the slowdown most noticeable in slow, tight turns.</source>
-        <translation>&lt;b&gt;O openpilot reduz mais a velocidade em curvas à esquerda e à direita, usando a técnica criada pela comma para a viagem "Taco Bell Run" de 2022.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O recurso nunca se desativa e continua atuando em curvas rápidas de rodovia. O que para por volta de 45 mph é o aumento gradual: o openpilot permite mais força lateral conforme a velocidade aumenta até esse ponto e depois mantém o limite. Assim, a redução é mais perceptível em curvas lentas e fechadas.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Smaller changes to how openpilot handles the gas and brake.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Pequenos ajustes na forma como o openpilot controla o acelerador e o freio.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How much your set speed moves with each tap of the + or - cruise button.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Set it to 1 to land on any speed exactly, or higher to get where you are going in fewer taps.</source>
-        <translation>&lt;b&gt;Quanto a velocidade definida muda a cada toque no botão + ou - do controle de cruzeiro.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Defina como 1 para chegar exatamente a qualquer velocidade ou use um valor maior para ajustá-la com menos toques.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How much your set speed moves while you hold the + or - cruise button down.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The default is 5, against 1 for a single tap.</source>
-        <translation>&lt;b&gt;Quanto a velocidade definida muda enquanto você mantém pressionado o botão + ou - do controle de cruzeiro.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O padrão é 5, em comparação com 1 para um toque breve.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot comes to a full stop whenever it thinks it sees a red light or stop sign, whether or not "Experimental Mode" is running.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It only kicks in when openpilot is not already tracking a car ahead, so behind a queue at a light your normal following does the stopping instead, and "Traffic Mode" turns it off entirely. Touching the gas cancels a forced stop for the next 10 seconds.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Heads up&lt;/b&gt;: openpilot never actually reads traffic lights or stop signs. It decides from what the camera sees, so it can stop when there is no reason to.&lt;/i&gt;</source>
-        <translation>&lt;b&gt;O openpilot para completamente sempre que acreditar ter identificado um semáforo vermelho ou uma placa de pare, independentemente de o "Modo experimental" estar ativo.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O recurso só entra em ação quando o openpilot não está acompanhando um veículo à frente; portanto, atrás de uma fila em um semáforo, o seguimento normal faz a parada. O "Modo trânsito" desativa o recurso por completo. Tocar no acelerador cancela uma parada forçada pelos próximos 10 segundos.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Atenção&lt;/b&gt;: o openpilot não reconhece de fato semáforos nem placas de pare. Ele decide com base na imagem da câmera e pode parar sem motivo.&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds a set amount of extra room between you and the car ahead, and keeps that room at every speed, not just when you are stopped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You notice it most at red lights, where a few feet stops openpilot creeping up close. While moving, that same room means openpilot starts slowing a little sooner. "Traffic Mode" ignores this setting.</source>
-        <translation>&lt;b&gt;Adiciona uma distância fixa entre você e o veículo à frente e a mantém em todas as velocidades, não apenas quando o carro está parado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O efeito é mais perceptível em semáforos, onde alguns pés impedem que o openpilot avance demais. Em movimento, essa distância faz o openpilot começar a desacelerar um pouco antes. O "Modo trânsito" ignora este ajuste.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Lets your car's "Eco" and "Sport" gear modes take over how openpilot speeds up, how it slows down, or both.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Pick "Acceleration", "Deceleration" or both with the buttons on this row, since neither starts on and nothing changes until you do.&lt;br&gt;&lt;br&gt;"Eco" gear makes openpilot accelerate gently and "Sport" gear makes it accelerate firmly. Braking goes the other way: "Eco" gear halves how hard openpilot can brake and "Sport" gear cuts it to a quarter, so "Sport" coasts the longest. The braking change only applies when there is no car ahead.</source>
-        <translation>&lt;b&gt;Permite que os modos de marcha "Eco" e "Sport" do carro controlem como o openpilot acelera, desacelera ou ambos.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Selecione "Aceleração", "Desaceleração" ou ambas nos botões desta opção. Nenhuma começa ativada e nada muda até você escolher.&lt;br&gt;&lt;br&gt;A marcha "Eco" faz o openpilot acelerar suavemente, enquanto "Sport" acelera com mais firmeza. Na frenagem, ocorre o contrário: "Eco" reduz a força máxima à metade e "Sport" a reduz a um quarto, fazendo o carro rodar livremente por mais tempo. A mudança na frenagem só se aplica quando não há um veículo à frente.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Changes the set speed by an extra amount every time you press and hold the + cruise button.&lt;/b&gt;&lt;br&gt;&lt;br&gt;With 5 chosen, holding + lands 5 above where the "Cruise Interval (Hold)" amount alone would have put you. The - button does not mirror it: holding - moves down by twice the "Cruise Interval (Hold)" amount minus your offset, so with the shipped 5 and 5 you just get a plain 5 down. A quick tap is never affected.</source>
-        <translation>&lt;b&gt;Altera a velocidade definida em um valor adicional sempre que você mantém pressionado o botão + do controle de cruzeiro.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Com 5 selecionado, manter + chega a 5 acima do valor que apenas o "Intervalo do controle de cruzeiro (manter pressionado)" definiria. O botão - não funciona de forma simétrica: mantê-lo reduz o dobro do intervalo menos a sua margem; com os valores padrão 5 e 5, a redução é simplesmente 5. Toques breves nunca são afetados.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Every tap of the + cruise button raises your set speed by 5 instead of 1, the same amount you already get from holding it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Leave it off when you want to land on an exact speed like 63.</source>
-        <translation>&lt;b&gt;Cada toque no botão + do controle de cruzeiro aumenta a velocidade definida em 5, em vez de 1, o mesmo valor obtido ao mantê-lo pressionado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Deixe desativado quando quiser definir uma velocidade exata, como 63.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot drives more cautiously on its own when the weather turns bad.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It checks the current weather where you are and applies whichever set of adjustments below matches. Every one of those adjustments starts at 0, so a weather icon shows up on the driving screen but nothing about how openpilot drives changes until you open the sets below and put in your own numbers.</source>
-        <translation>&lt;b&gt;O openpilot dirige automaticamente com mais cautela quando o tempo piora.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Ele verifica o clima atual da sua localização e aplica o conjunto de ajustes correspondente. Todos começam em 0; por isso, um ícone do clima aparece na tela de condução, mas o comportamento do openpilot só muda depois que você abrir as opções abaixo e definir seus próprios valores.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How openpilot drives when fog or haze cuts your visibility.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These add to your normal settings rather than replacing them.</source>
-        <translation>&lt;b&gt;Como o openpilot dirige quando neblina ou névoa reduzem a visibilidade.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Estes valores são somados às configurações normais, em vez de substituí-las.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra seconds of space between you and the car ahead in low visibility.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your total gap never goes past 3.00 seconds, so this only adds what is left below that.</source>
-        <translation>&lt;b&gt;Adiciona segundos à distância do veículo à frente em condições de baixa visibilidade.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A distância total nunca ultrapassa 3,00 segundos; portanto, o ajuste adiciona apenas o que falta para esse limite.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra room between you and the car ahead in low visibility, at every speed and not just when stopped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This stacks on top of the same setting under "Quality of Life".</source>
-        <translation>&lt;b&gt;Adiciona espaço entre você e o veículo à frente em condições de baixa visibilidade, em todas as velocidades, não apenas quando parado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Este valor é somado ao mesmo ajuste em "Conveniência".</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Holds openpilot back from accelerating as hard in low visibility.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Reduz a intensidade da aceleração do openpilot em condições de baixa visibilidade.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Takes curves more slowly in low visibility.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only does anything while "Curve Speed Controller" is on. Raise it for gentler, safer cornering on a slippery road.</source>
-        <translation>&lt;b&gt;Faz curvas mais devagar em condições de baixa visibilidade.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Só tem efeito com o "Controlador de velocidade em curvas" ativado. Aumente para fazer curvas com mais suavidade e segurança em pista escorregadia.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How openpilot drives in the rain.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These add to your normal settings rather than replacing them.</source>
-        <translation>&lt;b&gt;Como o openpilot dirige na chuva.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Estes valores são somados às configurações normais, em vez de substituí-las.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra seconds of space between you and the car ahead in rain.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your total gap never goes past 3.00 seconds, so this only adds what is left below that.</source>
-        <translation>&lt;b&gt;Adiciona segundos à distância do veículo à frente na chuva.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A distância total nunca ultrapassa 3,00 segundos; portanto, o ajuste adiciona apenas o que falta para esse limite.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra room between you and the car ahead in rain, at every speed and not just when stopped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This stacks on top of the same setting under "Quality of Life".</source>
-        <translation>&lt;b&gt;Adiciona espaço entre você e o veículo à frente na chuva, em todas as velocidades, não apenas quando parado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Este valor é somado ao mesmo ajuste em "Conveniência".</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Holds openpilot back from accelerating as hard in rain.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for softer, more controlled pickup on a slippery road.</source>
-        <translation>&lt;b&gt;Reduz a intensidade da aceleração do openpilot na chuva.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para ganhar velocidade de forma mais suave e controlada em pista escorregadia.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Takes curves more slowly in rain.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only does anything while "Curve Speed Controller" is on. Raise it for gentler, safer cornering on a slippery road.</source>
-        <translation>&lt;b&gt;Faz curvas mais devagar na chuva.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Só tem efeito com o "Controlador de velocidade em curvas" ativado. Aumente para fazer curvas com mais suavidade e segurança em pista escorregadia.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How openpilot drives in heavy rain.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These add to your normal settings rather than replacing them.</source>
-        <translation>&lt;b&gt;Como o openpilot dirige sob chuva forte.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Estes valores são somados às configurações normais, em vez de substituí-las.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra seconds of space between you and the car ahead in a rainstorm.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your total gap never goes past 3.00 seconds, so this only adds what is left below that.</source>
-        <translation>&lt;b&gt;Adiciona segundos à distância do veículo à frente sob chuva forte.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A distância total nunca ultrapassa 3,00 segundos; portanto, o ajuste adiciona apenas o que falta para esse limite.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra room between you and the car ahead in a rainstorm, at every speed and not just when stopped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This stacks on top of the same setting under "Quality of Life".</source>
-        <translation>&lt;b&gt;Adiciona espaço entre você e o veículo à frente sob chuva forte, em todas as velocidades, não apenas quando parado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Este valor é somado ao mesmo ajuste em "Conveniência".</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Holds openpilot back from accelerating as hard in a rainstorm.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for softer, more controlled pickup on a slippery road.</source>
-        <translation>&lt;b&gt;Reduz a intensidade da aceleração do openpilot sob chuva forte.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para ganhar velocidade de forma mais suave e controlada em pista escorregadia.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Takes curves more slowly in a rainstorm.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only does anything while "Curve Speed Controller" is on. Raise it for gentler, safer cornering on a slippery road.</source>
-        <translation>&lt;b&gt;Faz curvas mais devagar sob chuva forte.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Só tem efeito com o "Controlador de velocidade em curvas" ativado. Aumente para fazer curvas com mais suavidade e segurança em pista escorregadia.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How openpilot drives in snow.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These add to your normal settings rather than replacing them.</source>
-        <translation>&lt;b&gt;Como o openpilot dirige na neve.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Estes valores são somados às configurações normais, em vez de substituí-las.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra seconds of space between you and the car ahead in snow.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your total gap never goes past 3.00 seconds, so this only adds what is left below that.</source>
-        <translation>&lt;b&gt;Adiciona segundos à distância do veículo à frente na neve.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A distância total nunca ultrapassa 3,00 segundos; portanto, o ajuste adiciona apenas o que falta para esse limite.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra room between you and the car ahead in snow, at every speed and not just when stopped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This stacks on top of the same setting under "Quality of Life".</source>
-        <translation>&lt;b&gt;Adiciona espaço entre você e o veículo à frente na neve, em todas as velocidades, não apenas quando parado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Este valor é somado ao mesmo ajuste em "Conveniência".</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Holds openpilot back from accelerating as hard in snow.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for softer, more controlled pickup on a slippery road.</source>
-        <translation>&lt;b&gt;Reduz a intensidade da aceleração do openpilot na neve.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente para ganhar velocidade de forma mais suave e controlada em pista escorregadia.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Takes curves more slowly in snow.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only does anything while "Curve Speed Controller" is on. Raise it for gentler, safer cornering on a slippery road.</source>
-        <translation>&lt;b&gt;Faz curvas mais devagar na neve.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Só tem efeito com o "Controlador de velocidade em curvas" ativado. Aumente para fazer curvas com mais suavidade e segurança em pista escorregadia.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Hold openpilot's max speed to the posted speed limit.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The limit comes from your downloaded maps, Mapbox, "Navigate on openpilot", or your dashboard on Ford, Genesis, Hyundai, Kia, Lexus and Toyota.</source>
-        <translation>&lt;b&gt;Limite a velocidade máxima do openpilot ao limite de velocidade da via.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O limite vem dos mapas baixados, do Mapbox, do "Navegar com openpilot" ou do painel em veículos Ford, Genesis, Hyundai, Kia, Lexus e Toyota.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;The speed used by "Speed Limit Controller" when no speed limit is found.&lt;/b&gt;&lt;br&gt;&lt;br&gt;- &lt;b&gt;Set Speed&lt;/b&gt;: Use the cruise set speed&lt;br&gt;- &lt;b&gt;Experimental Mode&lt;/b&gt;: Let openpilot pick the speed from what the camera sees, never going above your set speed&lt;br&gt;- &lt;b&gt;Previous Limit&lt;/b&gt;: Keep using the last confirmed limit</source>
-        <translation>&lt;b&gt;A velocidade usada pelo "Controlador do limite de velocidade" quando nenhum limite é encontrado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;- &lt;b&gt;Velocidade definida&lt;/b&gt;: usa a velocidade definida no controle de cruzeiro&lt;br&gt;- &lt;b&gt;Modo experimental&lt;/b&gt;: permite que o openpilot escolha a velocidade com base na imagem da câmera, sem ultrapassar a velocidade definida&lt;br&gt;- &lt;b&gt;Limite anterior&lt;/b&gt;: continua usando o último limite confirmado</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;The speed used by "Speed Limit Controller" after you manually drive faster than the posted limit.&lt;/b&gt;&lt;br&gt;&lt;br&gt;- &lt;b&gt;None&lt;/b&gt;: Go back to the posted limit as soon as you are off the gas&lt;br&gt;- &lt;b&gt;Set With Gas Pedal&lt;/b&gt;: Use the highest speed reached while pressing the gas&lt;br&gt;- &lt;b&gt;Max Set Speed&lt;/b&gt;: Use the cruise set speed&lt;br&gt;&lt;br&gt;Overrides clear when openpilot disengages.</source>
-        <translation>&lt;b&gt;A velocidade usada pelo "Controlador do limite de velocidade" depois que você dirige manualmente acima do limite da via.&lt;/b&gt;&lt;br&gt;&lt;br&gt;- &lt;b&gt;Nenhuma&lt;/b&gt;: retorna ao limite assim que você solta o acelerador&lt;br&gt;- &lt;b&gt;Definida com o pedal do acelerador&lt;/b&gt;: usa a maior velocidade atingida enquanto o acelerador estava pressionado&lt;br&gt;- &lt;b&gt;Velocidade máxima definida&lt;/b&gt;: usa a velocidade definida no controle de cruzeiro&lt;br&gt;&lt;br&gt;A substituição é cancelada quando o openpilot é desativado.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Smaller changes to how "Speed Limit Controller" behaves.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Pequenos ajustes no comportamento do "Controlador do limite de velocidade".&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Ask before changing to a new speed limit, with the "Lower Limits" and "Higher Limits" buttons choosing which changes need your approval.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Neither button starts on, so pick at least one or openpilot keeps accepting every new limit without asking. To accept, tap the flashing widget on the driving screen or press the Cruise Increase button. To deny, press Cruise Decrease or ignore it for 30 seconds.</source>
-        <translation>&lt;b&gt;Peça confirmação antes de mudar para um novo limite de velocidade. Os botões "Limites menores" e "Limites maiores" definem quais mudanças exigem sua aprovação.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Nenhum botão começa ativado; selecione pelo menos um ou o openpilot continuará aceitando todos os novos limites sem perguntar. Para aceitar, toque no widget piscando na tela de condução ou pressione o botão de aumentar o controle de cruzeiro. Para recusar, pressione o botão de reduzir ou ignore por 30 segundos.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far ahead openpilot looks for a higher speed limit coming up.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This reads from your downloaded map data.</source>
-        <translation>&lt;b&gt;Com quanta antecedência o openpilot procura um limite de velocidade maior à frente.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O valor é obtido dos dados de mapa baixados.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far ahead openpilot looks for a lower speed limit coming up.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This reads from your downloaded map data.</source>
-        <translation>&lt;b&gt;Com quanta antecedência o openpilot procura um limite de velocidade menor à frente.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O valor é obtido dos dados de mapa baixados.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Engaging openpilot sets your max speed to the current speed limit with your "Speed Limit Offsets" added on top.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The offsets do not start at zero, so set them all to 0 if you want the max speed to land on the posted number. This only happens when openpilot has no set speed to go back to, since engaging with the Resume or + button brings back your last set speed instead.</source>
-        <translation>&lt;b&gt;Ao ativar o openpilot, a velocidade máxima é definida como o limite atual mais as "Margens do limite de velocidade".&lt;/b&gt;&lt;br&gt;&lt;br&gt;As margens não começam em zero; defina todas como 0 se quiser que a velocidade máxima seja exatamente a indicada. Isso só ocorre quando o openpilot não tem uma velocidade definida para restaurar, pois ativá-lo com Retomar ou com o botão + recupera a última velocidade definida.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose which sources openpilot checks for the speed limit and in what order, or have it always use the highest or lowest limit being reported.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Pick up to three sources and openpilot uses the first one that currently has a limit. "Highest" and "Lowest" ignore the order and take the fastest or slowest limit any source reports, so one wrong map entry can hold you well below the posted limit.</source>
-        <translation>&lt;b&gt;Escolha quais fontes o openpilot consulta para obter o limite de velocidade e em que ordem, ou faça com que ele sempre use o maior ou o menor limite informado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Selecione até três fontes; o openpilot usa a primeira que tiver um limite no momento. "Mais alto" e "Mais baixo" ignoram a ordem e usam o maior ou o menor valor de qualquer fonte; portanto, uma entrada incorreta no mapa pode manter o carro bem abaixo do limite da via.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Drive a set amount above or below the posted speed limit.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Each speed range below gets its own offset.</source>
-        <translation>&lt;b&gt;Dirija um valor definido acima ou abaixo do limite de velocidade da via.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Cada faixa de velocidade abaixo tem sua própria margem.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 0 and 24 mph.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Quanto acima ou abaixo do limite da via o openpilot dirige entre 0 e 24 mph.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 25 and 34 mph.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Quanto acima ou abaixo do limite da via o openpilot dirige entre 25 e 34 mph.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 35 and 44 mph.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Quanto acima ou abaixo do limite da via o openpilot dirige entre 35 e 44 mph.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 45 and 54 mph.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Quanto acima ou abaixo do limite da via o openpilot dirige entre 45 e 54 mph.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 55 and 64 mph.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Quanto acima ou abaixo do limite da via o openpilot dirige entre 55 e 64 mph.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 65 and 74 mph.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Quanto acima ou abaixo do limite da via o openpilot dirige entre 65 e 74 mph.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 75 and 99 mph.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Quanto acima ou abaixo do limite da via o openpilot dirige entre 75 e 99 mph.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change how "Speed Limit Controller" appears on the driving screen.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Altere a aparência do "Controlador do limite de velocidade" na tela de condução.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;The speed limit sign on the driving screen shows the posted limit with your offset printed underneath it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;With this off, the offset is added into the number on the sign instead, so a 65 mph road with a +10 offset shows 75 rather than 65.</source>
-        <translation>&lt;b&gt;A placa de limite de velocidade na tela de condução mostra o limite da via com a margem logo abaixo.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Com esta opção desativada, a margem é somada ao número da placa; assim, uma via de 65 mph com margem +10 mostra 75, em vez de 65.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show every speed limit source and what each one currently reports, on the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Useful for working out which source to trust before setting your priority order.</source>
-        <translation>&lt;b&gt;Mostre na tela de condução todas as fontes de limite de velocidade e o valor informado por cada uma.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Útil para identificar em qual fonte confiar antes de definir a ordem de prioridade.</translation>
-    </message>
-    <message>
-        <source> m/s</source>
-        <translation> m/s</translation>
-    </message>
-    <message>
-        <source> m/s²/s</source>
-        <translation> m/s²/s</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" below this speed when you are close behind the car ahead.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"With Lead" means right up behind it, not just any car ahead. Below about 10 mph that window is narrower than the gap openpilot itself keeps, so the car stops counting and the "Below" value is used instead.</source>
-        <translation>&lt;b&gt;Alterne para o "Modo experimental" abaixo desta velocidade quando você estiver próximo do veículo à frente.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Com veículo à frente" significa estar logo atrás dele, não apenas haver algum veículo adiante. Abaixo de cerca de 10 mph, essa faixa é menor que a distância mantida pelo próprio openpilot; assim, o veículo deixa de ser considerado e o valor de "Abaixo de" é usado.</translation>
-    </message>
-    <message>
-        <source>Gentle</source>
-        <translation>Suave</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automático</translation>
-    </message>
-    <message>
-        <source>Curve data can't be reset while the car is on. Turn the car off and try again.</source>
-        <translation>Os dados de curvas não podem ser redefinidos enquanto o carro está ligado. Desligue o carro e tente novamente.</translation>
-    </message>
-    <message>
-        <source>Eco+</source>
-        <translation>Econômico+</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 0 and 29 km/h.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Quanto acima ou abaixo do limite da via o openpilot dirige entre 0 e 29 km/h.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 30 and 49 km/h.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Quanto acima ou abaixo do limite da via o openpilot dirige entre 30 e 49 km/h.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 50 and 59 km/h.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Quanto acima ou abaixo do limite da via o openpilot dirige entre 50 e 59 km/h.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 60 and 79 km/h.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Quanto acima ou abaixo do limite da via o openpilot dirige entre 60 e 79 km/h.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 80 and 99 km/h.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Quanto acima ou abaixo do limite da via o openpilot dirige entre 80 e 99 km/h.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 100 and 119 km/h.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Quanto acima ou abaixo do limite da via o openpilot dirige entre 100 e 119 km/h.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 120 and 140 km/h.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Quanto acima ou abaixo do limite da via o openpilot dirige entre 120 e 140 km/h.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How hard you corner, learned from your own driving.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The "Auto" profile uses this to take curves the way you do, but never harder than your steering has proven it can hold. A higher number means carrying more speed through curves. Lower means taking them gentler.</source>
-        <translation>&lt;b&gt;A intensidade com que você faz curvas, aprendida com sua própria condução.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O perfil "Automático" usa esse valor para fazer curvas como você, mas nunca com mais intensidade do que a direção comprovadamente consegue suportar. Um valor mais alto significa manter mais velocidade nas curvas; um valor mais baixo significa fazê-las com mais suavidade.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How much of your own cornering openpilot has learned from.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This only grows while you're the one controlling the speed, so it fills up as you drive curves yourself. At 100% openpilot has gathered enough of your cornering to match the way you take curves.</source>
-        <translation>&lt;b&gt;Quanto o openpilot já aprendeu com a sua forma de fazer curvas.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Esse valor só aumenta enquanto você controla a velocidade, por isso é preenchido à medida que você mesmo dirige nas curvas. Ao chegar a 100%, o openpilot reuniu dados suficientes sobre a sua forma de fazer curvas para reproduzi-la.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How fast openpilot takes curves.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Gentle" and "Standard" hold to a fixed, relaxed pace, "Sport" uses your car's maximum configured or live-tuned cornering limit, and "Auto" matches the way you take curves yourself.</source>
-        <translation>&lt;b&gt;A velocidade com que o openpilot faz curvas.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Suave" e "Padrão" mantêm um ritmo fixo e tranquilo, "Esportivo" usa o limite máximo em curvas configurado ou ajustado em tempo real para o seu carro, e "Automático" reproduz a sua forma de fazer curvas.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How fast the "Sport" profile is allowed to take curves.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This is also the maximum for every other curve speed profile. openpilot learns the limit from your car when possible and otherwise uses the value configured for it.</source>
-        <translation>&lt;b&gt;A velocidade com que o perfil "Esportivo" pode fazer curvas.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Esse valor também é o máximo para todos os outros perfis de velocidade em curvas. Quando possível, o openpilot aprende o limite com o seu carro; caso contrário, usa o valor configurado para ele.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Throw away everything openpilot has learned about how you take curves and start over.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Auto" goes back to its starting value and relearns as you drive. Only available while the car is off.</source>
-        <translation>&lt;b&gt;Descarte tudo o que o openpilot aprendeu sobre a sua forma de fazer curvas e comece de novo.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Automático" retorna ao valor inicial e reaprende enquanto você dirige. Disponível somente com o carro desligado.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Fall back to Mapbox for the speed limit when none of your chosen sources have one.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Needs your Public Mapbox Key and a working internet connection.</source>
-        <translation>&lt;b&gt;Use o Mapbox como fonte alternativa do limite de velocidade quando nenhuma das fontes escolhidas tiver um.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Requer sua chave pública do Mapbox e uma conexão funcional com a internet.</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotManageControl</name>
-    <message>
-        <source>MANAGE</source>
-        <translation>GERENCIAR</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotMapsPanel</name>
-    <message>
-        <source>Manually</source>
-        <translation>Manualmente</translation>
-    </message>
-    <message>
-        <source>Weekly</source>
-        <translation>Semanalmente</translation>
-    </message>
-    <message>
-        <source>Monthly</source>
-        <translation>Mensalmente</translation>
-    </message>
-    <message>
-        <source>Automatically Update Maps</source>
-        <translation>Atualizar mapas automaticamente</translation>
-    </message>
-    <message>
-        <source>Download Maps</source>
-        <translation>Baixar mapas</translation>
-    </message>
-    <message>
-        <source>DOWNLOAD</source>
-        <translation>BAIXAR</translation>
-    </message>
-    <message>
-        <source>CANCEL</source>
-        <translation>CANCELAR</translation>
-    </message>
-    <message>
-        <source>Cancel the download?</source>
-        <translation>Cancelar o download?</translation>
-    </message>
-    <message>
-        <source>Last Updated</source>
-        <translation>Última atualização</translation>
-    </message>
-    <message>
-        <source>Map Sources</source>
-        <translation>Fontes dos mapas</translation>
-    </message>
-    <message>
-        <source>COUNTRIES</source>
-        <translation>PAÍSES</translation>
-    </message>
-    <message>
-        <source>STATES</source>
-        <translation>ESTADOS</translation>
-    </message>
-    <message>
-        <source>Progress</source>
-        <translation>Progresso</translation>
-    </message>
-    <message>
-        <source>Time Elapsed</source>
-        <translation>Tempo decorrido</translation>
-    </message>
-    <message>
-        <source>Time Remaining</source>
-        <translation>Tempo restante</translation>
-    </message>
-    <message>
-        <source>Remove Maps</source>
-        <translation>Remover mapas</translation>
-    </message>
-    <message>
-        <source>REMOVE</source>
-        <translation>REMOVER</translation>
-    </message>
-    <message>
-        <source>Reset Downloader</source>
-        <translation>Redefinir gerenciador de downloads</translation>
-    </message>
-    <message>
-        <source>RESET</source>
-        <translation>REDEFINIR</translation>
-    </message>
-    <message>
-        <source>Reset</source>
-        <translation>Redefinir</translation>
-    </message>
-    <message>
-        <source>Resetting...</source>
-        <translation>Redefinindo...</translation>
-    </message>
-    <message>
-        <source>Reset!</source>
-        <translation>Redefinido!</translation>
-    </message>
-    <message>
-        <source>Rebooting...</source>
-        <translation>Reiniciando...</translation>
-    </message>
-    <message>
-        <source>Storage Used</source>
-        <translation>Armazenamento usado</translation>
-    </message>
-    <message>
-        <source>Africa</source>
-        <translation>África</translation>
-    </message>
-    <message>
-        <source>Antarctica</source>
-        <translation>Antártida</translation>
-    </message>
-    <message>
-        <source>Asia</source>
-        <translation>Ásia</translation>
-    </message>
-    <message>
-        <source>Europe</source>
-        <translation>Europa</translation>
-    </message>
-    <message>
-        <source>North America</source>
-        <translation>América do Norte</translation>
-    </message>
-    <message>
-        <source>Oceania</source>
-        <translation>Oceania</translation>
-    </message>
-    <message>
-        <source>South America</source>
-        <translation>América do Sul</translation>
-    </message>
-    <message>
-        <source>United States - Midwest</source>
-        <translation>Estados Unidos - Centro-Oeste</translation>
-    </message>
-    <message>
-        <source>United States - Northeast</source>
-        <translation>Estados Unidos - Nordeste</translation>
-    </message>
-    <message>
-        <source>United States - South</source>
-        <translation>Estados Unidos - Sul</translation>
-    </message>
-    <message>
-        <source>United States - West</source>
-        <translation>Estados Unidos - Oeste</translation>
-    </message>
-    <message>
-        <source>United States - Territories</source>
-        <translation>Estados Unidos - Territórios</translation>
-    </message>
-    <message>
-        <source>Offline...</source>
-        <translation>Sem conexão...</translation>
-    </message>
-    <message>
-        <source>0 MB</source>
-        <translation>0 MB</translation>
-    </message>
-    <message>
-        <source>Calculating...</source>
-        <translation>Calculando...</translation>
-    </message>
-    <message>
-        <source>Not parked</source>
-        <translation>Carro não estacionado</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How often openpilot re-downloads the speed limit map data for the places you picked under "Map Sources". "Weekly" runs every Sunday, "Monthly" runs on the 1st, and "Manually" waits until you press "DOWNLOAD" yourself.&lt;/b&gt;&lt;br&gt;&lt;br&gt;There is one exception. Whenever the map data is missing from the device, openpilot starts the download on its own, usually within the hour, and that one is not held back until you park.</source>
-        <translation>&lt;b&gt;Com que frequência o openpilot baixa novamente os dados de limites de velocidade dos locais escolhidos em "Fontes dos mapas". "Semanalmente" é executado todo domingo, "Mensalmente" no primeiro dia do mês, e "Manualmente" aguarda você pressionar "BAIXAR".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Há uma exceção: quando os dados do mapa não estão no dispositivo, o openpilot inicia o download automaticamente, geralmente em até uma hora, sem esperar que você estacione.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Start downloading the speed limit map data for the places you picked under "Map Sources".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your car has to be parked and online. Large areas can take hours and use several gigabytes.</source>
-        <translation>&lt;b&gt;Inicie o download dos dados de limites de velocidade dos locais escolhidos em "Fontes dos mapas".&lt;/b&gt;&lt;br&gt;&lt;br&gt;O carro precisa estar estacionado e conectado à internet. Áreas grandes podem levar horas e usar vários gigabytes.</translation>
-    </message>
-    <message>
-        <source>Never</source>
-        <translation>Nunca</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Pick the countries or U.S. states you drive in, so openpilot knows their speed limits.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only what you pick here gets downloaded, so pick as little as covers your driving.</source>
-        <translation>&lt;b&gt;Escolha os países ou estados dos EUA em que você dirige para que o openpilot conheça seus limites de velocidade.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Somente os locais selecionados são baixados; escolha apenas o necessário para cobrir suas viagens.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Delete your downloaded map data and clear the places you picked under "Map Sources", to free up storage.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Nothing comes back on its own, so "Speed Limit Controller" has no map speed limits until you pick your places again and start a new download.</source>
-        <translation>&lt;b&gt;Exclua os dados de mapa baixados e limpe os locais escolhidos em "Fontes dos mapas" para liberar armazenamento.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Nada será restaurado automaticamente; o "Controlador do limite de velocidade" ficará sem limites provenientes dos mapas até que você escolha novamente os locais e inicie um novo download.</translation>
-    </message>
-    <message>
-        <source>Delete all downloaded maps and clear your selected map sources?</source>
-        <translation>Excluir todos os mapas baixados e limpar as fontes de mapa selecionadas?</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Delete every map you have downloaded, reinstall the map downloader, and reboot your device.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Use this when downloads keep getting stuck or failing. Once your device is back online it downloads the places you picked under "Map Sources" all over again on its own, which can take hours.</source>
-        <translation>&lt;b&gt;Exclua todos os mapas baixados, reinstale o gerenciador de downloads de mapas e reinicie o dispositivo.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Use quando os downloads travarem ou falharem repetidamente. Quando o dispositivo voltar a ficar on-line, ele baixará automaticamente de novo os locais escolhidos em "Fontes dos mapas", o que pode levar horas.</translation>
-    </message>
-    <message>
-        <source>Reset the map downloader? This deletes every map you have downloaded, and your device will reboot afterward.</source>
-        <translation>Redefinir o gerenciador de downloads de mapas? Isso exclui todos os mapas baixados e reinicia o dispositivo.</translation>
-    </message>
-    <message>
-        <source>Select your map sources</source>
-        <translation>Selecione as fontes dos mapas</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotModelPanel</name>
-    <message>
-        <source>Automatically Download New Models</source>
-        <translation>Baixar novos modelos automaticamente</translation>
-    </message>
-    <message>
-        <source>Delete Driving Models</source>
-        <translation>Excluir modelos de condução</translation>
-    </message>
-    <message>
-        <source>Download Driving Models</source>
-        <translation>Baixar modelos de condução</translation>
-    </message>
-    <message>
-        <source>Model Randomizer</source>
-        <translation>Seletor aleatório de modelos</translation>
-    </message>
-    <message>
-        <source>Manage Model Blacklist</source>
-        <translation>Gerenciar lista de modelos bloqueados</translation>
-    </message>
-    <message>
-        <source>Manage Model Ratings</source>
-        <translation>Gerenciar avaliações dos modelos</translation>
-    </message>
-    <message>
-        <source>Select Driving Model</source>
-        <translation>Selecionar modelo de condução</translation>
-    </message>
-    <message>
-        <source>DELETE</source>
-        <translation>EXCLUIR</translation>
-    </message>
-    <message>
-        <source>DELETE ALL</source>
-        <translation>EXCLUIR TUDO</translation>
-    </message>
-    <message>
-        <source>Select a driving model to delete</source>
-        <translation>Selecione um modelo de condução para excluir</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to delete the "%1" model?</source>
-        <translation>Tem certeza de que deseja excluir o modelo "%1"?</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>Excluir</translation>
-    </message>
-    <message>
-        <source>DOWNLOAD</source>
-        <translation>BAIXAR</translation>
-    </message>
-    <message>
-        <source>DOWNLOAD ALL</source>
-        <translation>BAIXAR TODOS</translation>
-    </message>
-    <message>
-        <source>CANCEL</source>
-        <translation>CANCELAR</translation>
-    </message>
-    <message>
-        <source>Select a driving model to download</source>
-        <translation>Selecione um modelo de condução para baixar</translation>
-    </message>
-    <message>
-        <source>ADD</source>
-        <translation>ADICIONAR</translation>
-    </message>
-    <message>
-        <source>REMOVE</source>
-        <translation>REMOVER</translation>
-    </message>
-    <message>
-        <source>REMOVE ALL</source>
-        <translation>REMOVER TODOS</translation>
-    </message>
-    <message>
-        <source>There are no more driving models to blacklist. The only available model is "%1"!</source>
-        <translation>Não há mais modelos de condução para bloquear. O único modelo disponível é "%1"!</translation>
-    </message>
-    <message>
-        <source>Select a driving model to add to the blacklist</source>
-        <translation>Selecione um modelo de condução para adicionar à lista de bloqueados</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to add the "%1" model to the blacklist?</source>
-        <translation>Tem certeza de que deseja adicionar o modelo "%1" à lista de bloqueados?</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Adicionar</translation>
-    </message>
-    <message>
-        <source>Select a driving model to remove from the blacklist</source>
-        <translation>Selecione um modelo de condução para remover da lista de bloqueados</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to remove the "%1" model from the blacklist?</source>
-        <translation>Tem certeza de que deseja remover o modelo "%1" da lista de bloqueados?</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Remover</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to remove all of your blacklisted driving models?</source>
-        <translation>Tem certeza de que deseja remover todos os modelos de condução da lista de bloqueados?</translation>
-    </message>
-    <message>
-        <source>RESET</source>
-        <translation>REDEFINIR</translation>
-    </message>
-    <message>
-        <source>VIEW</source>
-        <translation>VER</translation>
-    </message>
-    <message>
-        <source>SELECT</source>
-        <translation>SELECIONAR</translation>
-    </message>
-    <message>
-        <source>Offline...</source>
-        <translation>Sem conexão...</translation>
-    </message>
-    <message>
-        <source>Downloading...</source>
-        <translation>Baixando…</translation>
-    </message>
-    <message>
-        <source>Not parked</source>
-        <translation>Carro não estacionado</translation>
-    </message>
-    <message>
-        <source>Downloaded!</source>
-        <translation>Baixado!</translation>
-    </message>
-    <message>
-        <source>All models downloaded!</source>
-        <translation>Todos os modelos foram baixados!</translation>
-    </message>
-    <message>
-        <source>Download cancelled...</source>
-        <translation>Download cancelado...</translation>
-    </message>
-    <message>
-        <source>Download failed...</source>
-        <translation>Falha no download...</translation>
-    </message>
-    <message>
-        <source>GitHub and GitLab are offline...</source>
-        <translation>GitHub e GitLab estão indisponíveis...</translation>
-    </message>
-    <message>
-        <source>Repository unavailable</source>
-        <translation>Repositório indisponível</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Download new driving models on their own as they are released, so they are ready when you want to try one.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This runs whenever the device is online, including while you are driving. It also grabs every model that is not already on the device, not just newly released ones, so anything you removed with "Delete Driving Models" comes back.</source>
-        <translation>&lt;b&gt;Baixe automaticamente novos modelos de condução quando forem lançados, para que estejam prontos quando você quiser testá-los.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Isso ocorre sempre que o dispositivo está on-line, inclusive durante a condução. Todos os modelos ausentes são baixados, não apenas os recém-lançados; portanto, qualquer modelo removido em "Excluir modelos de condução" voltará.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Remove driving models you have downloaded to free up storage.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"DELETE" picks one, "DELETE ALL" removes the rest. The model you are currently using and the one FrogPilot ships with are always kept. Turn "Automatically Download New Models" off first, or anything you delete is downloaded again within the hour.</source>
-        <translation>&lt;b&gt;Remova modelos de condução baixados para liberar armazenamento.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"EXCLUIR" seleciona um; "EXCLUIR TUDO" remove os demais. O modelo em uso e o fornecido com o FrogPilot são sempre mantidos. Primeiro, desative "Baixar novos modelos automaticamente" ou tudo o que excluir será baixado novamente em até uma hora.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Download driving models onto the device so you can switch to them.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"DOWNLOAD" picks one, "DOWNLOAD ALL" fetches everything. Your car has to be parked and online, and models are large, so this can take a while.</source>
-        <translation>&lt;b&gt;Baixe modelos de condução no dispositivo para poder alternar entre eles.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"BAIXAR" seleciona um; "BAIXAR TODOS" obtém todos. O carro precisa estar estacionado e on-line. Como os modelos são grandes, o processo pode demorar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Picks a different driving model for you at the start of every drive, then asks how it went when you park, so you can work out which one you like best.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It only chooses from models you have downloaded and have not blacklisted, and it only asks for a rating after drives longer than 15 minutes. Your ratings are saved under "Manage Model Ratings" for you to compare.</source>
-        <translation>&lt;b&gt;Escolhe um modelo de condução diferente no início de cada viagem e, depois que você estaciona, pergunta como foi para ajudar a identificar o seu preferido.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Ele só escolhe entre modelos baixados e não bloqueados e só pede uma avaliação após viagens com mais de 15 minutos. As avaliações são salvas em "Gerenciar avaliações dos modelos" para comparação.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Stop the "Model Randomizer" from picking driving models you did not get on with.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Blocking a model here has no effect on choosing it yourself under "Select Driving Model".</source>
-        <translation>&lt;b&gt;Impeça o "Seletor aleatório de modelos" de escolher modelos de condução dos quais você não gostou.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bloquear um modelo aqui não impede que você o escolha manualmente em "Selecionar modelo de condução".</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;See how you rated each driving model and how many drives you gave it, or wipe those ratings and start fresh.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These are for your own comparison. The "Model Randomizer" picks at random and does not favour your higher-rated models.</source>
-        <translation>&lt;b&gt;Veja a avaliação de cada modelo de condução e em quantas viagens você o utilizou, ou apague as avaliações e recomece.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Elas servem apenas para sua comparação. O "Seletor aleatório de modelos" escolhe ao acaso e não favorece os modelos mais bem avaliados.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose which driving model does the driving.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The model is the part of openpilot that decides how to steer, speed up, and slow down, so switching it changes how the car feels. Only models you have downloaded are listed, and changing it while driving asks you to reboot.</source>
-        <translation>&lt;b&gt;Escolha qual modelo de condução controla o carro.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O modelo é a parte do openpilot que decide como esterçar, acelerar e desacelerar; portanto, trocá-lo altera o comportamento do carro. Somente os modelos baixados são listados, e trocar durante a condução solicita uma reinicialização.</translation>
-    </message>
-    <message>
-        <source>Delete every downloaded driving model except the one you are using and the one FrogPilot ships with?</source>
-        <translation>Excluir todos os modelos de condução baixados, exceto o que está em uso e o fornecido com o FrogPilot?</translation>
-    </message>
-    <message>
-        <source>There are no driving models available to blacklist.</source>
-        <translation>Não há modelos de condução disponíveis para bloquear.</translation>
-    </message>
-    <message>
-        <source>You have not blocked any driving models.</source>
-        <translation>Você não bloqueou nenhum modelo de condução.</translation>
-    </message>
-    <message>
-        <source>Reset how many drives and what rating each driving model has? Your drives themselves are not touched.</source>
-        <translation>Redefinir o número de viagens e a avaliação de cada modelo de condução? As viagens não serão alteradas.</translation>
-    </message>
-    <message>
-        <source>Select a Model 🗺️ = Navigation | 📡 = Radar | 👀 = VOACC</source>
-        <translation>Selecione um modelo 🗺️ = Navegação | 📡 = Radar | 👀 = VOACC</translation>
-    </message>
-    <message>
-        <source>The "Model Randomizer" only picks from models you have downloaded. Park your car and connect to the internet to download them.</source>
-        <translation>O "Seletor aleatório de modelos" só escolhe entre os modelos baixados. Estacione o carro e conecte-se à internet para baixá-los.</translation>
-    </message>
-    <message>
-        <source>The "Model Randomizer" only picks from models you have downloaded. Download every model now?</source>
-        <translation>O "Seletor aleatório de modelos" só escolhe entre os modelos baixados. Baixar todos os modelos agora?</translation>
-    </message>
-    <message>
-        <source>%1 Drive</source>
-        <translation>%1 viagem</translation>
-    </message>
-    <message>
-        <source>%1 Drives</source>
-        <translation>%1 viagens</translation>
-    </message>
-    <message>
-        <source>N/A</source>
-        <translation>N/D</translation>
-    </message>
-    <message>
-        <source>Score: %1%</source>
-        <translation>Pontuação: %1%</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotModelReview</name>
-    <message>
-        <source>How would you rate that drive?</source>
-        <translation>Como você avaliaria essa viagem?</translation>
-    </message>
-    <message>
-        <source>Model successfully blacklisted!</source>
-        <translation>Modelo bloqueado com sucesso!</translation>
-    </message>
-    <message>
-        <source>Drive Rating Selection</source>
-        <translation>Seleção da avaliação da viagem</translation>
-    </message>
-    <message>
-        <source>Blacklist this model to remove it from rotation</source>
-        <translation>Bloqueie este modelo para removê-lo da rotação</translation>
-    </message>
-    <message>
-        <source>Blacklist Model</source>
-        <translation>Bloquear modelo</translation>
-    </message>
-    <message>
-        <source>Model used during that drive:</source>
-        <translation>Modelo usado nessa viagem:</translation>
-    </message>
-    <message>
-        <source>Model Rank</source>
-        <translation>Classificação do modelo</translation>
-    </message>
-    <message>
-        <source>Model Rating</source>
-        <translation>Avaliação do modelo</translation>
-    </message>
-    <message>
-        <source>Model Drives</source>
-        <translation>Viagens com o modelo</translation>
-    </message>
-    <message>
-        <source>Total Drives</source>
-        <translation>Total de viagens</translation>
-    </message>
-    <message>
-        <source>#%1</source>
-        <translation>#%1</translation>
-    </message>
-    <message>
-        <source>%1%</source>
-        <translation>%1%</translation>
-    </message>
-    <message>
-        <source>%1 %2</source>
-        <translation>%1 %2</translation>
-    </message>
-    <message>
-        <source>Drive</source>
-        <translation>Viagem</translation>
-    </message>
-    <message>
-        <source>Drives</source>
-        <translation>Viagens</translation>
-    </message>
-    <message>
-        <source>%1 Total %2</source>
-        <translation>%1 no total: %2</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotNavigationPanel</name>
-    <message>
-        <source>Manage Your Settings At</source>
-        <translation>Gerencie suas configurações em</translation>
-    </message>
-    <message>
-        <source>Offline...</source>
-        <translation>Sem conexão...</translation>
-    </message>
-    <message>
-        <source>Mapbox</source>
-        <translation>Mapbox</translation>
-    </message>
-    <message>
-        <source>Amap</source>
-        <translation>Amap</translation>
-    </message>
-    <message>
-        <source>Destination Search Provider</source>
-        <translation>Provedor de busca de destinos</translation>
-    </message>
-    <message>
-        <source>Amap Key #1</source>
-        <translation>Chave Amap nº 1</translation>
-    </message>
-    <message>
-        <source>Amap Key #2</source>
-        <translation>Chave Amap nº 2</translation>
-    </message>
-    <message>
-        <source>Public Mapbox Key</source>
-        <translation>Chave pública do Mapbox</translation>
-    </message>
-    <message>
-        <source>Secret Mapbox Key</source>
-        <translation>Chave secreta do Mapbox</translation>
-    </message>
-    <message>
-        <source>Mapbox Setup Instructions</source>
-        <translation>Instruções de configuração do Mapbox</translation>
-    </message>
-    <message>
-        <source>VIEW</source>
-        <translation>VER</translation>
-    </message>
-    <message>
-        <source>Speed Limit Filler</source>
-        <translation>Preenchedor de limites de velocidade</translation>
-    </message>
-    <message>
-        <source>ADD</source>
-        <translation>ADICIONAR</translation>
-    </message>
-    <message>
-        <source>Enter your %1</source>
-        <translation>Digite sua %1</translation>
-    </message>
-    <message>
-        <source>Remove your %1?</source>
-        <translation>Remover sua %1?</translation>
-    </message>
-    <message>
-        <source>REMOVE</source>
-        <translation>REMOVER</translation>
-    </message>
-    <message>
-        <source>TEST</source>
-        <translation>TESTAR</translation>
-    </message>
-    <message>
-        <source>Remove your Public Mapbox Key?</source>
-        <translation>Remover sua chave pública do Mapbox?</translation>
-    </message>
-    <message>
-        <source>Enter your Public Mapbox Key</source>
-        <translation>Digite sua chave pública do Mapbox</translation>
-    </message>
-    <message>
-        <source>Testing...</source>
-        <translation>Testando...</translation>
-    </message>
-    <message>
-        <source>Key is valid!</source>
-        <translation>A chave é válida!</translation>
-    </message>
-    <message>
-        <source>Key is invalid!</source>
-        <translation>A chave é inválida!</translation>
-    </message>
-    <message>
-        <source>An error occurred: %1</source>
-        <translation>Ocorreu um erro: %1</translation>
-    </message>
-    <message>
-        <source>Remove your Secret Mapbox Key?</source>
-        <translation>Remover sua chave secreta do Mapbox?</translation>
-    </message>
-    <message>
-        <source>Enter your Secret Mapbox Key</source>
-        <translation>Digite sua chave secreta do Mapbox</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Open this address in a browser on the same Wi-Fi to reach "The Pond", where you search for destinations and send them to your car.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Abra este endereço em um navegador conectado à mesma rede Wi-Fi para acessar "The Pond", onde você pode buscar destinos e enviá-los ao carro.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switches this menu between your Mapbox keys and your Amap keys.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Picking "Amap" just swaps which rows this menu shows you. "The Pond" still needs both Mapbox keys before it will show its navigation page at all, so set those either way. Destination searching itself happens in "The Pond", not here.</source>
-        <translation>&lt;b&gt;Alterne este menu entre as chaves do Mapbox e as chaves do Amap.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Selecionar "Amap" apenas troca as opções exibidas neste menu. "The Pond" ainda precisa das duas chaves do Mapbox para mostrar a página de navegação; portanto, configure-as de qualquer forma. A busca de destinos ocorre no "The Pond", não aqui.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Lets you search for a destination and preview the route without paying for comma's subscription.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You make this key yourself on Mapbox's website. Navigation stays locked until both this and the "Secret Mapbox Key" are set, so add both. "Mapbox Setup Instructions" walks you through it.</source>
-        <translation>&lt;b&gt;Permite buscar um destino e visualizar a rota sem pagar pela assinatura da comma.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Você cria esta chave no site do Mapbox. A navegação permanece bloqueada até que esta chave e a "Chave secreta do Mapbox" sejam configuradas. As "Instruções de configuração do Mapbox" orientam o processo.</translation>
-    </message>
-    <message>
-        <source>That's your Secret Mapbox Key. Enter your Public Mapbox Key.</source>
-        <translation>Essa é a sua chave secreta do Mapbox. Digite a chave pública do Mapbox.</translation>
-    </message>
-    <message>
-        <source>[key hidden]</source>
-        <translation>[chave oculta]</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Draws the map itself on your driving screen, alongside what the "Public Mapbox Key" does for searching.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Keep this one to yourself, since it can be used to run up charges on your Mapbox account. After you add it you are asked whether to reboot, and the map only appears once the device has actually rebooted.</source>
-        <translation>&lt;b&gt;Exibe o mapa na tela de condução, complementando a busca fornecida pela "Chave pública do Mapbox".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Mantenha esta chave em segredo, pois ela pode gerar cobranças na sua conta do Mapbox. Depois de adicioná-la, você será perguntado se deseja reiniciar; o mapa só aparecerá após a reinicialização do dispositivo.</translation>
-    </message>
-    <message>
-        <source>That's your Public Mapbox Key. Enter your Secret Mapbox Key.</source>
-        <translation>Essa é a sua chave pública do Mapbox. Digite a chave secreta do Mapbox.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Walks you through getting your own free Mapbox keys so navigation works without comma's subscription.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The guide only shows the steps for where you are in setup, so it changes as you add each key. Tap the instructions to come back here.</source>
-        <translation>&lt;b&gt;Orienta a obtenção de chaves gratuitas do Mapbox para que a navegação funcione sem a assinatura da comma.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O guia mostra apenas as etapas correspondentes ao ponto atual da configuração e muda conforme cada chave é adicionada. Toque nas instruções para voltar aqui.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Your %1, stored for Amap destination searching in "The Pond".&lt;/b&gt;&lt;br&gt;&lt;br&gt;FrogPilot does not actually send searches to Amap yet, so "The Pond" only checks that the keys are filled in. Set both Mapbox keys if you want destination search to work.</source>
-        <translation>&lt;b&gt;Sua %1, armazenada para a busca de destinos do Amap no "The Pond".&lt;/b&gt;&lt;br&gt;&lt;br&gt;O FrogPilot ainda não envia buscas ao Amap; por enquanto, "The Pond" apenas verifica se as chaves estão preenchidas. Configure as duas chaves do Mapbox para que a busca de destinos funcione.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Collect missing or incorrect speed limits automatically while you drive.&lt;/b&gt;&lt;br&gt;&lt;br&gt;FrogPilot compares speed limits from your dashboard, where supported, Mapbox, and "Navigate on openpilot". Downloaded maps are required because FrogPilot uses their OSM way IDs to identify each road.&lt;br&gt;&lt;br&gt;You can download the results from "The Pond" in the "Download Speed Limits" menu and load them into the Speed Limit Filler website. Review every proposed edit before submitting it to OSM.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the FrogPilot Discord!</source>
-        <translation>&lt;b&gt;Colete automaticamente limites de velocidade ausentes ou incorretos enquanto dirige.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O FrogPilot compara os limites de velocidade do painel, quando compatível, do Mapbox e do "Navigate on openpilot". Os mapas baixados são necessários porque o FrogPilot usa os IDs de via do OSM contidos neles para identificar cada estrada.&lt;br&gt;&lt;br&gt;Você pode baixar os resultados do "The Pond" no menu "Download Speed Limits" e carregá-los no site do Speed Limit Filler. Revise cada edição proposta antes de enviá-la ao OSM.&lt;br&gt;&lt;br&gt;Precisa de um guia passo a passo? Visite &lt;b&gt;#speed-limit-filler&lt;/b&gt; no Discord do FrogPilot!</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotOnroadWindow</name>
-    <message>
-        <source>FPS: %1 | Min: %2 | Max: %3 | Avg: %4</source>
-        <translation>FPS: %1 | Mín.: %2 | Máx.: %3 | Méd.: %4</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotSettingsWindow</name>
-    <message>
-        <source>MANAGE</source>
-        <translation>GERENCIAR</translation>
-    </message>
-    <message>
-        <source>DRIVING MODEL</source>
-        <translation>MODELO DE CONDUÇÃO</translation>
-    </message>
-    <message>
-        <source>GAS / BRAKE</source>
-        <translation>ACELERADOR / FREIO</translation>
-    </message>
-    <message>
-        <source>STEERING</source>
-        <translation>DIREÇÃO</translation>
-    </message>
-    <message>
-        <source>MAP DATA</source>
-        <translation>DADOS DE MAPA</translation>
-    </message>
-    <message>
-        <source>NAVIGATION</source>
-        <translation>NAVEGAÇÃO</translation>
-    </message>
-    <message>
-        <source>DATA</source>
-        <translation>DADOS</translation>
-    </message>
-    <message>
-        <source>DEVICE CONTROLS</source>
-        <translation>CONTROLES DO DISPOSITIVO</translation>
-    </message>
-    <message>
-        <source>UTILITIES</source>
-        <translation>UTILITÁRIOS</translation>
-    </message>
-    <message>
-        <source>APPEARANCE</source>
-        <translation>APARÊNCIA</translation>
-    </message>
-    <message>
-        <source>THEME</source>
-        <translation>TEMA</translation>
-    </message>
-    <message>
-        <source>VEHICLE SETTINGS</source>
-        <translation>CONFIGURAÇÕES DO VEÍCULO</translation>
-    </message>
-    <message>
-        <source>Alerts and Sounds</source>
-        <translation>Alertas e sons</translation>
-    </message>
-    <message>
-        <source>Driving Controls</source>
-        <translation>Controles de condução</translation>
-    </message>
-    <message>
-        <source>System Settings</source>
-        <translation>Configurações do sistema</translation>
-    </message>
-    <message>
-        <source>Theme and Appearance</source>
-        <translation>Tema e aparência</translation>
-    </message>
-    <message>
-        <source>Vehicle Settings</source>
-        <translation>Configurações do veículo</translation>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Minimal</source>
@@ -3425,592 +420,31 @@
     </message>
     <message>
         <source>Developer</source>
-        <translation>Desenvolvedor</translation>
+        <translation>Desenv.</translation>
     </message>
     <message>
-        <source>Tuning Level</source>
-        <translation>Nível de ajuste</translation>
+        <source>&lt;b&gt;Change how openpilot works with your car.&lt;/b&gt; You only see settings that your car supports, and a higher &quot;Settings Level&quot; may show more of them.</source>
+        <translation>&lt;b&gt;Altere a forma como o openpilot funciona com o seu carro.&lt;/b&gt; Só aparecem configurações compatíveis com o seu carro, e um “Nível do Menu” mais alto pode mostrar mais delas.</translation>
     </message>
     <message>
-        <source>WHEEL BUTTONS</source>
-        <translation>BOTÕES DO VOLANTE</translation>
+        <source>Vehicle Settings</source>
+        <translation>Configurações do Veículo</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Set the volume for each of openpilot's alerts, and add extra alerts stock openpilot doesn't have.&lt;/b&gt; Extra alerts include a chime when the light turns green or when the car ahead starts moving.</source>
-        <translation>&lt;b&gt;Defina o volume de cada alerta do openpilot e adicione alertas que o openpilot padrão não oferece.&lt;/b&gt; Os alertas adicionais incluem um som quando o semáforo fica verde ou o veículo à frente começa a andar.</translation>
+        <source>MANAGE</source>
+        <translation>GERENCIAR</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Adjust how openpilot accelerates, brakes, steers, and changes lanes, and switch between driving models.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"DRIVING MODEL" only appears once your "Tuning Level" is "Standard" or higher, and "GAS / BRAKE" only appears on cars where openpilot handles the gas and brake.</source>
-        <translation>&lt;b&gt;Ajuste como o openpilot acelera, freia, controla a direção e muda de faixa, e alterne entre modelos de condução.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"MODELO DE CONDUÇÃO" só aparece quando o "Nível de ajuste" é "Padrão" ou superior, e "ACELERADOR / FREIO" só aparece em carros nos quais o openpilot controla o acelerador e o freio.</translation>
+        <source>&lt;b&gt;Manage your device and your FrogPilot data.&lt;/b&gt; A higher &quot;Settings Level&quot; may show more settings.</source>
+        <translation>&lt;b&gt;Gerencie seu dispositivo e seus dados do FrogPilot.&lt;/b&gt; Um “Nível do Menu” mais alto pode mostrar mais configurações.</translation>
     </message>
     <message>
-        <source>Maps and Navigation</source>
-        <translation>Mapas e navegação</translation>
+        <source>System Settings</source>
+        <translation>Configurações do Sistema</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Download the speed limit data openpilot uses, and set up turn-by-turn navigation.&lt;/b&gt; Speed limits come from offline map data for the states or countries you pick, so they work without cell signal.</source>
-        <translation>&lt;b&gt;Baixe os dados de limites de velocidade usados pelo openpilot e configure a navegação curva a curva.&lt;/b&gt; Os limites vêm dos dados de mapa off-line dos estados ou países selecionados e funcionam sem sinal de celular.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Manage your saved data, how the device and screen behave, and tools for fixing problems.&lt;/b&gt; This is also where your drive stats and backups of your settings live.</source>
-        <translation>&lt;b&gt;Gerencie os dados salvos, o comportamento do dispositivo e da tela e as ferramentas para corrigir problemas.&lt;/b&gt; Aqui também ficam as estatísticas de viagem e os backups das configurações.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change what appears on the driving screen, and how openpilot looks and sounds.&lt;/b&gt; Anything from hiding on-screen icons to full theme packs with new colors, sounds, and turn signal animations.</source>
-        <translation>&lt;b&gt;Altere o que aparece na tela de condução e a aparência e os sons do openpilot.&lt;/b&gt; As opções vão desde ocultar ícones até pacotes completos de temas com novas cores, sons e animações das setas.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Tell openpilot what car you drive, turn on features made for your brand, and change what your steering wheel buttons do.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Brand features include things like smoother stop-and-go and automatic door locks. "WHEEL BUTTONS" only appears once your "Tuning Level" is "Advanced" or higher.</source>
-        <translation>&lt;b&gt;Informe ao openpilot qual carro você dirige, ative recursos específicos da marca e altere as funções dos botões do volante.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Os recursos da marca incluem trânsito anda-e-para mais suave e travamento automático das portas. "BOTÕES DO VOLANTE" só aparece quando o "Nível de ajuste" é "Avançado" ou superior.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose how much control you want over FrogPilot's settings.&lt;/b&gt; Anything above your level is hidden and uses FrogPilot's recommended setting instead. Nothing you've set is lost, and it comes back when you move up.&lt;br&gt;&lt;br&gt;Minimal - FrogPilot decides nearly everything for you&lt;br&gt;Standard - Recommended for most drivers&lt;br&gt;Advanced - Extra fine-tuning once you know how your car drives&lt;br&gt;Developer - Everything, including settings that can drastically change how openpilot drives</source>
-        <translation>&lt;b&gt;Escolha quanto controle deseja ter sobre as configurações do FrogPilot.&lt;/b&gt; As opções acima do nível escolhido ficam ocultas e usam os valores recomendados pelo FrogPilot. Nenhuma configuração é perdida; ela volta ao aumentar o nível.&lt;br&gt;&lt;br&gt;Mínimo - O FrogPilot decide quase tudo por você&lt;br&gt;Padrão - Recomendado para a maioria dos motoristas&lt;br&gt;Avançado - Ajustes adicionais depois que você conhece o comportamento do carro&lt;br&gt;Desenvolvedor - Tudo, inclusive opções que podem mudar drasticamente a condução do openpilot</translation>
-    </message>
-    <message>
-        <source>"Developer" unlocks settings that can drastically change how openpilot drives, and any you changed before will start being used again.
-
-Only continue if you know what they do.</source>
-        <translation>"Desenvolvedor" libera configurações que podem mudar drasticamente a forma como o openpilot dirige, e qualquer valor alterado anteriormente voltará a ser usado.
-
-Continue somente se souber o que essas configurações fazem.</translation>
-    </message>
-    <message>
-        <source>Continue</source>
-        <translation>Continuar</translation>
-    </message>
-    <message>
-        <source>All descriptions are currently expanded. You can tap any setting's name to open or close its description at any time!</source>
-        <translation>Todas as descrições estão expandidas. Você pode tocar no nome de qualquer configuração para abrir ou fechar a descrição a qualquer momento!</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotSoundsPanel</name>
-    <message>
-        <source>Disengage Volume</source>
-        <translation>Volume de desativação</translation>
-    </message>
-    <message>
-        <source>Engage Volume</source>
-        <translation>Volume de ativação</translation>
-    </message>
-    <message>
-        <source>Prompt Volume</source>
-        <translation>Volume dos avisos</translation>
-    </message>
-    <message>
-        <source>FrogPilot Alerts</source>
-        <translation>Alertas do FrogPilot</translation>
-    </message>
-    <message>
-        <source>Goat Scream</source>
-        <translation>Grito da cabra</translation>
-    </message>
-    <message>
-        <source>Green Light Alert</source>
-        <translation>Alerta de sinal verde</translation>
-    </message>
-    <message>
-        <source>Lead Departing Alert</source>
-        <translation>Alerta de veículo à frente partindo</translation>
-    </message>
-    <message>
-        <source>Speed Limit Changed Alert</source>
-        <translation>Alerta de mudança do limite de velocidade</translation>
-    </message>
-    <message>
-        <source>Muted</source>
-        <translation>Mudo</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automático</translation>
-    </message>
-    <message>
-        <source>Test</source>
-        <translation>Testar</translation>
-    </message>
-    <message>
-        <source>Alert Volumes</source>
-        <translation>Volumes dos alertas</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set your own volume for each type of openpilot alert instead of letting openpilot pick.&lt;/b&gt; Every alert starts on "Auto", which raises the volume as your car gets noisier and lowers it when things are quiet. Turning this back off puts all of them back on "Auto".</source>
-        <translation>&lt;b&gt;Defina o volume de cada tipo de alerta do openpilot, em vez de deixar que ele escolha.&lt;/b&gt; Todos começam em "Automático", que aumenta o volume quando o carro fica mais barulhento e o reduz quando o ambiente está silencioso. Desativar esta opção restaura todos para "Automático".</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set the volume for the sound openpilot makes when it stops driving and hands the car back to you.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You hear this when you tap the brake, press "Cancel", or when your car's cruise control drops out. If a fault forces openpilot to give up instead, you get a warning chime, which comes from "Soft Warning Volume" or "Urgent Warning Volume".</source>
-        <translation>&lt;b&gt;Defina o volume do som emitido quando o openpilot para de dirigir e devolve o controle do carro a você.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Você ouve esse som ao tocar no freio, pressionar "Cancelar" ou quando o controle de cruzeiro do carro é desativado. Se uma falha obrigar o openpilot a desistir, será emitido um aviso cujo volume vem de "Volume dos avisos sérios" ou "Volume dos avisos urgentes".</translation>
-    </message>
-    <message>
-        <source>Distracted Driver Volume</source>
-        <translation>Volume do alerta de motorista distraído</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set the volume for the sound openpilot makes when the driver camera thinks you've stopped watching the road.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You hear this if you look down at your phone, or if the camera cannot see your face and you go too long without touching the wheel. Ignore it long enough and it escalates into the "DISENGAGE IMMEDIATELY" warning, which plays at "Urgent Warning Volume" instead. openpilot will not hand the car back on its own, so taking over is on you.</source>
-        <translation>&lt;b&gt;Defina o volume do som emitido quando a câmera do motorista entende que você parou de observar a via.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Ele é reproduzido se você olhar para o celular ou se a câmera não enxergar seu rosto e você passar tempo demais sem tocar no volante. Se for ignorado, evolui para o aviso "ASSUMA O CONTROLE IMEDIATAMENTE", reproduzido no "Volume dos avisos urgentes". O openpilot não devolverá o controle sozinho; cabe a você assumir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set the volume for the sound openpilot makes when it starts driving.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You hear this right after you press "SET" or "RESUME" on your steering wheel.</source>
-        <translation>&lt;b&gt;Defina o volume do som emitido quando o openpilot começa a dirigir.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Você o ouve logo depois de pressionar "SET" ou "RESUME" no volante.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set the volume for the quick chimes openpilot uses when it needs you to notice something.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You hear these for things like a car sitting in your blind spot when you signal, or a turn too sharp for openpilot to steer through on its own. The "Goat Scream" alert plays at this volume as well.</source>
-        <translation>&lt;b&gt;Defina o volume dos avisos breves usados pelo openpilot quando precisa chamar sua atenção.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Eles são emitidos, por exemplo, quando há um veículo no ponto cego ao ligar a seta ou quando a curva é fechada demais para o openpilot fazer sozinho. O alerta "Grito da cabra" também usa este volume.</translation>
-    </message>
-    <message>
-        <source>Soft Warning Volume</source>
-        <translation>Volume dos avisos sérios</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set the volume for openpilot's serious warnings, such as "BRAKE! Risk of Collision" when it thinks you're about to hit something.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The "Louder Blind Spot Alert" plays at this volume too. This one stops at 25% so a warning can always reach you.</source>
-        <translation>&lt;b&gt;Defina o volume dos avisos sérios do openpilot, como "FREIE! Risco de colisão", quando ele prevê uma colisão.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O "Alerta de ponto cego mais alto" também usa este volume. O mínimo é 25% para garantir que o aviso possa ser ouvido.</translation>
-    </message>
-    <message>
-        <source>Urgent Warning Volume</source>
-        <translation>Volume dos avisos urgentes</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set the volume for openpilot's most urgent warnings, the ones telling you to take the wheel right now.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"DISENGAGE IMMEDIATELY" plays at this volume, which is what you get once you've ignored the driver camera long enough that openpilot no longer trusts you're paying attention. This one stops at 25% so a warning can always reach you.</source>
-        <translation>&lt;b&gt;Defina o volume dos avisos mais urgentes do openpilot, que exigem que você assuma o volante imediatamente.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"ASSUMA O CONTROLE IMEDIATAMENTE" é reproduzido neste volume após você ignorar a câmera do motorista por tempo suficiente para o openpilot deixar de confiar na sua atenção. O mínimo é 25% para garantir que o aviso possa ser ouvido.</translation>
-    </message>
-    <message>
-        <source>Won't Engage Volume</source>
-        <translation>Volume de falha na ativação</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set the volume for the sound openpilot makes when you try to turn it on and it refuses.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You hear this when something is in the way, like an open door, an unbuckled seatbelt, or the parking brake still being on.</source>
-        <translation>&lt;b&gt;Defina o volume do som emitido quando você tenta ativar o openpilot e ele não pode ser ativado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Isso ocorre quando há algum impedimento, como uma porta aberta, o cinto desafivelado ou o freio de estacionamento acionado.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Turn on extra alerts stock openpilot doesn't have, for things you would otherwise have to catch yourself.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These cover the light turning green, the car ahead pulling away, and the speed limit changing. The blind spot one in here is not a new alert: openpilot already chimes when there is a car beside you, and this only swaps that chime for a louder one.</source>
-        <translation>&lt;b&gt;Ative alertas adicionais que o openpilot padrão não oferece para situações que você teria de perceber sozinho.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Eles avisam quando o semáforo fica verde, o veículo à frente parte e o limite de velocidade muda. O alerta de ponto cego não é novo: o openpilot já emite um som quando há um carro ao lado; esta opção apenas o substitui por um aviso mais alto.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Swap the chime for "Turn Exceeds Steering Limit" out for a screaming goat.&lt;/b&gt;&lt;br&gt;&lt;br&gt;That alert means the turn is sharper than openpilot can steer through on its own, so it's asking you to help turn the wheel. It plays at whatever you set "Prompt Volume" to.</source>
-        <translation>&lt;b&gt;Substitua o som de "Curva excede o limite da direção" por um grito de cabra.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Esse alerta indica que a curva é fechada demais para o openpilot fazer sozinho e pede que você ajude a girar o volante. Ele usa o "Volume dos avisos".</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Play a chime when you're stopped at a light and openpilot sees the road ahead open up.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This only fires when nobody is stopped in front of you. For a line of cars at a light you need "Lead Departing Alert" switched on as well, and that one starts off.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Disclaimer&lt;/b&gt;: openpilot does not actually read traffic lights. It is going off what the camera sees, so it can chime when the light has not changed.&lt;/i&gt;</source>
-        <translation>&lt;b&gt;Emita um som quando você estiver parado em um semáforo e o openpilot enxergar que a via à frente ficou livre.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Isso só é acionado quando não há ninguém parado à sua frente. Em uma fila de carros, também é necessário ativar o "Alerta de veículo à frente partindo", que começa desativado.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Aviso&lt;/b&gt;: o openpilot não reconhece de fato os semáforos. Ele decide com base na imagem da câmera e pode emitir o som mesmo que o sinal não tenha mudado.&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Play a chime when you're stopped in traffic and the car in front of you starts moving again.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It waits until that car has genuinely pulled away rather than just crept forward, so it won't chime the moment they roll an inch.</source>
-        <translation>&lt;b&gt;Emita um som quando você estiver parado no trânsito e o veículo à frente começar a andar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O alerta espera o veículo realmente partir, em vez de apenas avançar um pouco, e não é emitido ao menor movimento.</translation>
-    </message>
-    <message>
-        <source>Louder Blind Spot Alert</source>
-        <translation>Alerta de ponto cego mais alto</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Upgrade "Car Detected in Blindspot" from openpilot's quiet prompt chime to its warning chime.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You get this alert when you signal for a lane change while openpilot is steering and there is a car beside you where you cannot see it. It needs at least 20 mph, so signalling slower than that gets you nothing. Because it becomes a warning, its volume comes from "Soft Warning Volume" instead of "Prompt Volume".</source>
-        <translation>&lt;b&gt;Substitua o som baixo de "Veículo detectado no ponto cego" pelo aviso mais alto do openpilot.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O alerta é emitido quando você liga a seta para mudar de faixa enquanto o openpilot controla a direção e há um veículo ao lado no ponto cego. Ele requer pelo menos 20 mph; abaixo disso, nenhum alerta é emitido. Como passa a ser um aviso, seu volume vem de "Volume dos avisos sérios", e não de "Volume dos avisos".</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Play a chime whenever the speed limit openpilot is reading changes.&lt;/b&gt;&lt;br&gt;&lt;br&gt;That limit comes from your car's dashboard, your downloaded map data, or your navigation route, depending on which of those you have set up. You hear it right as the limit changes, such as entering a school zone or coming off the highway.</source>
-        <translation>&lt;b&gt;Emita um som sempre que o limite de velocidade lido pelo openpilot mudar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O limite vem do painel do carro, dos dados de mapa baixados ou da rota de navegação, conforme a configuração. O som é emitido no momento da mudança, por exemplo ao entrar em uma zona escolar ou sair da rodovia.</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotThemesPanel</name>
-    <message>
-        <source>Custom Themes</source>
-        <translation>Temas personalizados</translation>
-    </message>
-    <message>
-        <source>Color Scheme</source>
-        <translation>Esquema de cores</translation>
-    </message>
-    <message>
-        <source>Icon Pack</source>
-        <translation>Pacote de ícones</translation>
-    </message>
-    <message>
-        <source>Sound Pack</source>
-        <translation>Pacote de sons</translation>
-    </message>
-    <message>
-        <source>Steering Wheel</source>
-        <translation>Volante</translation>
-    </message>
-    <message>
-        <source>Turn Signal</source>
-        <translation>Seta</translation>
-    </message>
-    <message>
-        <source>Download Status</source>
-        <translation>Status do download</translation>
-    </message>
-    <message>
-        <source>Holiday Themes</source>
-        <translation>Temas de feriados</translation>
-    </message>
-    <message>
-        <source>Rainbow Path</source>
-        <translation>Trajetória arco-íris</translation>
-    </message>
-    <message>
-        <source>Random Events</source>
-        <translation>Eventos aleatórios</translation>
-    </message>
-    <message>
-        <source>Random Themes</source>
-        <translation>Temas aleatórios</translation>
-    </message>
-    <message>
-        <source>Startup Alert</source>
-        <translation>Aviso de inicialização</translation>
-    </message>
-    <message>
-        <source>DELETE</source>
-        <translation>EXCLUIR</translation>
-    </message>
-    <message>
-        <source>DOWNLOAD</source>
-        <translation>BAIXAR</translation>
-    </message>
-    <message>
-        <source>SELECT</source>
-        <translation>SELECIONAR</translation>
-    </message>
-    <message>
-        <source>Select a color scheme to delete</source>
-        <translation>Selecione um esquema de cores para excluir</translation>
-    </message>
-    <message>
-        <source>Delete the "%1" color scheme?</source>
-        <translation>Excluir o esquema de cores "%1"?</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>Excluir</translation>
-    </message>
-    <message>
-        <source>Select a color scheme to download</source>
-        <translation>Selecione um esquema de cores para baixar</translation>
-    </message>
-    <message>
-        <source>Select a color scheme</source>
-        <translation>Selecione um esquema de cores</translation>
-    </message>
-    <message>
-        <source>Select an icon pack to delete</source>
-        <translation>Selecione um pacote de ícones para excluir</translation>
-    </message>
-    <message>
-        <source>Delete the "%1" icon pack?</source>
-        <translation>Excluir o pacote de ícones "%1"?</translation>
-    </message>
-    <message>
-        <source>Select an icon pack to download</source>
-        <translation>Selecione um pacote de ícones para baixar</translation>
-    </message>
-    <message>
-        <source>Select an icon pack</source>
-        <translation>Selecione um pacote de ícones</translation>
-    </message>
-    <message>
-        <source>Select a signal animation to delete</source>
-        <translation>Selecione uma animação da seta para excluir</translation>
-    </message>
-    <message>
-        <source>Delete the "%1" signal animation?</source>
-        <translation>Excluir a animação da seta "%1"?</translation>
-    </message>
-    <message>
-        <source>Select a signal animation to download</source>
-        <translation>Selecione uma animação da seta para baixar</translation>
-    </message>
-    <message>
-        <source>Select a signal animation</source>
-        <translation>Selecione uma animação da seta</translation>
-    </message>
-    <message>
-        <source>Select a sound pack to delete</source>
-        <translation>Selecione um pacote de sons para excluir</translation>
-    </message>
-    <message>
-        <source>Delete the "%1" sound pack?</source>
-        <translation>Excluir o pacote de sons "%1"?</translation>
-    </message>
-    <message>
-        <source>Select a sound pack to download</source>
-        <translation>Selecione um pacote de sons para baixar</translation>
-    </message>
-    <message>
-        <source>Select a sound pack</source>
-        <translation>Selecione um pacote de sons</translation>
-    </message>
-    <message>
-        <source>Select a steering wheel to delete</source>
-        <translation>Selecione um volante para excluir</translation>
-    </message>
-    <message>
-        <source>Delete the "%1" steering wheel?</source>
-        <translation>Excluir o volante "%1"?</translation>
-    </message>
-    <message>
-        <source>Select a steering wheel to download</source>
-        <translation>Selecione um volante para baixar</translation>
-    </message>
-    <message>
-        <source>Select a steering wheel</source>
-        <translation>Selecione um volante</translation>
-    </message>
-    <message>
-        <source>STOCK</source>
-        <translation>PADRÃO</translation>
-    </message>
-    <message>
-        <source>FROGPILOT</source>
-        <translation>FROGPILOT</translation>
-    </message>
-    <message>
-        <source>CUSTOM</source>
-        <translation>PERSONALIZADO</translation>
-    </message>
-    <message>
-        <source>CLEAR</source>
-        <translation>LIMPAR</translation>
-    </message>
-    <message>
-        <source>Enter the text for the top half</source>
-        <translation>Digite o texto da linha superior</translation>
-    </message>
-    <message>
-        <source>Characters: 0/%1</source>
-        <translation>Caracteres: 0/%1</translation>
-    </message>
-    <message>
-        <source>Enter the text for the bottom half</source>
-        <translation>Digite o texto da linha inferior</translation>
-    </message>
-    <message>
-        <source>CANCEL</source>
-        <translation>CANCELAR</translation>
-    </message>
-    <message>
-        <source>Downloading...</source>
-        <translation>Baixando…</translation>
-    </message>
-    <message>
-        <source>Idle</source>
-        <translation>Ocioso</translation>
-    </message>
-    <message>
-        <source>Unpacking theme...</source>
-        <translation>Descompactando tema...</translation>
-    </message>
-    <message>
-        <source>Downloaded!</source>
-        <translation>Baixado!</translation>
-    </message>
-    <message>
-        <source>Download cancelled...</source>
-        <translation>Download cancelado...</translation>
-    </message>
-    <message>
-        <source>Download failed...</source>
-        <translation>Falha no download...</translation>
-    </message>
-    <message>
-        <source>GitHub and GitLab are offline...</source>
-        <translation>GitHub e GitLab estão indisponíveis...</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Swap openpilot's colors, icons, sounds, turn signal animations, steering wheel picture and personality button for a theme pack you download.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You mix and match freely, so one theme's colors can run alongside another's sounds. Packs are made by other drivers, and you can build your own with the "Theme Maker" in "The Pond".</source>
-        <translation>&lt;b&gt;Substitua as cores, os ícones, os sons, as animações das setas, a imagem do volante e o botão de perfil do openpilot por pacotes de temas baixados.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Você pode misturar livremente, usando as cores de um tema com os sons de outro. Os pacotes são criados por outros motoristas, e você pode criar o seu com o "Criador de temas" no "The Pond".</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change the colors openpilot draws on the driving screen, mainly the path ahead of you and the lane lines.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Stock" is openpilot's normal green path with white lane lines. A scheme also recolors the marker on the car ahead and the sidebar boxes, but the road edges are always red and never change. Holiday options match the holiday they are named after, and a downloaded pack brings its own set of colors.</source>
-        <translation>&lt;b&gt;Altere as cores desenhadas pelo openpilot na tela de condução, principalmente a trajetória à frente e as linhas das faixas.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Padrão" usa a trajetória verde e as linhas brancas normais do openpilot. O esquema também muda a cor do indicador do veículo à frente e das caixas da barra lateral, mas as bordas da pista permanecem sempre vermelhas. As opções de feriados correspondem ao respectivo feriado, e cada pacote baixado traz suas próprias cores.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change the settings, home and flag buttons on openpilot's sidebar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Stock" puts the normal three back. A pack replaces all three at once and nothing else, so every other icon openpilot draws stays stock.</source>
-        <translation>&lt;b&gt;Altere os botões de configurações, início e bandeira na barra lateral do openpilot.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Padrão" restaura os três botões normais. Um pacote substitui os três de uma vez e nada mais; todos os outros ícones permanecem padrão.</translation>
-    </message>
-    <message>
-        <source>Personality Button</source>
-        <translation>Botão do perfil de condução</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change the icons on the driving personality button, the one you tap on the driving screen to switch between Aggressive, Standard and Relaxed.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Each pack draws four icons: one each for Aggressive, Standard and Relaxed, plus one that takes over while Traffic Mode is on. This row only appears while that button is switched on under "Driving Personality Button".</source>
-        <translation>&lt;b&gt;Altere os ícones do botão de perfil de condução usado na tela para alternar entre Agressivo, Padrão e Relaxado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Cada pacote contém quatro ícones: um para cada perfil e outro usado enquanto o Modo trânsito está ativo. Esta opção só aparece quando o botão está ativado em "Botão de perfil de condução".</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change the chimes openpilot plays for its alerts, like the sound when it starts driving or warns you about something.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Stock" uses openpilot's normal chimes. A pack only replaces the sound files it actually ships and anything it leaves out stays stock, so the holiday packs mostly bring just their own engage and disengage chimes. How loud each one plays is set separately under "Alert Volumes" in "Alerts and Sounds".</source>
-        <translation>&lt;b&gt;Altere os sons reproduzidos nos alertas do openpilot, como ao começar a dirigir ou avisar sobre algo.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Padrão" usa os sons normais do openpilot. Um pacote substitui apenas os arquivos que inclui; os demais continuam padrão. Por isso, os pacotes de feriados geralmente trazem apenas sons próprios de ativação e desativação. O volume de cada um é definido em "Volumes dos alertas", em "Alertas e sons".</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change the steering wheel picture in the top right corner of the driving screen, which spins as openpilot steers.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Stock" uses openpilot's normal wheel and "None" hides it completely. Some downloaded wheels are animated.</source>
-        <translation>&lt;b&gt;Altere a imagem do volante no canto superior direito da tela de condução, que gira conforme o openpilot controla a direção.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Padrão" usa o volante normal do openpilot, e "Nenhum" o oculta por completo. Alguns volantes baixados são animados.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Play an animation across the driving screen for as long as your turn signal is on.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The animation runs toward whichever side you signalled. "None" turns it off, and each downloaded pack brings its own animation.</source>
-        <translation>&lt;b&gt;Reproduza uma animação na tela de condução enquanto a seta estiver ligada.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A animação se move para o lado indicado. "Nenhuma" a desativa, e cada pacote baixado traz sua própria animação.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Dress openpilot up for thirteen holidays through the year, swapping the colors, icons, sounds, turn signals, steering wheel and personality button all at once.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Smaller ones like April Fools or Cinco de Mayo run on the day itself. Easter, Halloween, Thanksgiving and Christmas start on the Monday of that week and finish on the day, so they last anywhere from one day to a full week depending on where the date falls.&lt;br&gt;&lt;br&gt;While a holiday is running it replaces the themes you picked, and your own choices come back the next day.</source>
-        <translation>&lt;b&gt;Personalize o openpilot para treze feriados ao longo do ano, trocando de uma vez cores, ícones, sons, setas, volante e botão de perfil.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Feriados menores, como Primeiro de Abril ou Cinco de Maio, funcionam apenas no dia. Páscoa, Halloween, Ação de Graças e Natal começam na segunda-feira da semana correspondente e terminam no próprio dia, durando de um dia a uma semana completa.&lt;br&gt;&lt;br&gt;Durante o feriado, o tema substitui suas escolhas; elas retornam no dia seguinte.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Paint the driving path in shifting rainbow colors that scroll faster the quicker you go, like the Rainbow Road track from Mario Kart.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The rainbow replaces whatever color the path normally uses, including one that came with a theme you downloaded. With "Acceleration Path" also on, the green and red speed colors take over whenever openpilot speeds up or slows down, so the rainbow only shows while you hold a steady speed.</source>
-        <translation>&lt;b&gt;Pinte a trajetória de condução com cores de arco-íris que mudam e se movem mais rápido conforme a velocidade, como a pista Rainbow Road de Mario Kart.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O arco-íris substitui a cor normal da trajetória, inclusive a de um tema baixado. Com "Trajetória de aceleração" também ativa, as cores verde e vermelha assumem quando o openpilot acelera ou desacelera; o arco-íris aparece apenas em velocidade constante.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Play a rare joke alert, with its own sound and sometimes its own steering wheel picture, when something unusual happens on a drive.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Taking off hard, a corner sharper than openpilot can steer through, or a collision warning can each set one off. Every alert can only happen once per drive, a swapped steering wheel goes back to normal after about five seconds, and none of them change how openpilot drives.</source>
-        <translation>&lt;b&gt;Reproduza raramente um alerta de brincadeira, com som próprio e às vezes uma imagem de volante, quando algo incomum acontecer na viagem.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Uma arrancada forte, uma curva mais fechada do que o openpilot consegue fazer ou um alerta de colisão podem acioná-lo. Cada alerta ocorre no máximo uma vez por viagem; o volante alterado volta ao normal após cerca de cinco segundos, e nada disso muda a forma como o openpilot dirige.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Start every drive with a different theme, picked at random from the packs you have already downloaded.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Nothing happens until you download at least one pack. While this is on, the rows inside "Custom Themes" stop offering "SELECT", and turning it back off gives you your own picks again.</source>
-        <translation>&lt;b&gt;Comece cada viagem com um tema diferente, escolhido ao acaso entre os pacotes já baixados.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Nada acontece até que pelo menos um pacote seja baixado. Enquanto esta opção estiver ativa, as opções em "Temas personalizados" deixam de oferecer "SELECIONAR"; ao desativá-la, suas escolhas retornam.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change the two lines of text openpilot shows on screen at the start of every drive.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"STOCK" is openpilot's usual safety reminder and "FROGPILOT" is the frog version. "CUSTOM" lets you write your own, up to 35 characters on the top line and 45 on the bottom, and "CLEAR" leaves the screen blank.</source>
-        <translation>&lt;b&gt;Altere as duas linhas de texto exibidas pelo openpilot no início de cada viagem.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"PADRÃO" usa o lembrete de segurança normal; "FROGPILOT" usa a versão do sapo. "PERSONALIZADO" permite escrever até 35 caracteres na linha superior e 45 na inferior, e "LIMPAR" deixa a tela em branco.</translation>
-    </message>
-    <message>
-        <source>Select a personality button pack to delete</source>
-        <translation>Selecione um pacote do botão de perfil para excluir</translation>
-    </message>
-    <message>
-        <source>Delete the "%1" personality button pack?</source>
-        <translation>Excluir o pacote do botão de perfil "%1"?</translation>
-    </message>
-    <message>
-        <source>Select a personality button pack to download</source>
-        <translation>Selecione um pacote do botão de perfil para baixar</translation>
-    </message>
-    <message>
-        <source>Select a personality button pack</source>
-        <translation>Selecione um pacote do botão de perfil</translation>
-    </message>
-    <message>
-        <source>Clear your startup message? Nothing will be shown at the start of a drive.</source>
-        <translation>Limpar a mensagem de inicialização? Nada será exibido no início da viagem.</translation>
-    </message>
-    <message>
-        <source>"Random Themes" only picks from themes you've already downloaded, so grab the ones you want it to use!</source>
-        <translation>"Temas aleatórios" só escolhe entre os temas já baixados; baixe os que deseja usar!</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotUtilitiesPanel</name>
-    <message>
-        <source>Debug Mode</source>
-        <translation>Modo de depuração</translation>
-    </message>
-    <message>
-        <source>FLASH</source>
-        <translation>REGRAVAR</translation>
-    </message>
-    <message>
-        <source>Flash</source>
-        <translation>Regravar</translation>
-    </message>
-    <message>
-        <source>Flashing...</source>
-        <translation>Regravando...</translation>
-    </message>
-    <message>
-        <source>Flashed!</source>
-        <translation>Regravado!</translation>
-    </message>
-    <message>
-        <source>Rebooting...</source>
-        <translation>Reiniciando...</translation>
-    </message>
-    <message>
-        <source>Force Drive State</source>
-        <translation>Forçar estado de condução</translation>
-    </message>
-    <message>
-        <source>OFFROAD</source>
-        <translation>FORA DA CONDUÇÃO</translation>
-    </message>
-    <message>
-        <source>ONROAD</source>
-        <translation>EM CONDUÇÃO</translation>
-    </message>
-    <message>
-        <source>OFF</source>
-        <translation>DESATIVADO</translation>
-    </message>
-    <message>
-        <source>Report a Bug or an Issue</source>
-        <translation>Relatar um erro ou problema</translation>
-    </message>
-    <message>
-        <source>REPORT</source>
-        <translation>ENVIAR RELATÓRIO</translation>
-    </message>
-    <message>
-        <source>I saw an alert that said "openpilot crashed"</source>
-        <translation>Vi um alerta informando “O openpilot falhou”</translation>
-    </message>
-    <message>
-        <source>Acceleration feels harsh or jerky</source>
-        <translation>A aceleração está brusca ou com solavancos</translation>
-    </message>
-    <message>
-        <source>An alert was unclear and I didn't know what it meant</source>
-        <translation>Um alerta não estava claro e não entendi o que significava</translation>
-    </message>
-    <message>
-        <source>Braking is too sudden or uncomfortable</source>
-        <translation>A frenagem está repentina ou desconfortável</translation>
-    </message>
-    <message>
-        <source>I'm not sure if this is normal or a bug:</source>
-        <translation>Não sei se isto é normal ou um erro:</translation>
-    </message>
-    <message>
-        <source>My screen froze or is stuck loading something</source>
-        <translation>A tela congelou ou travou ao carregar algo</translation>
-    </message>
-    <message>
-        <source>My steering wheel buttons aren't working</source>
-        <translation>Os botões do volante não estão funcionando</translation>
-    </message>
-    <message>
-        <source>openpilot disengages when I don't expect it</source>
-        <translation>O openpilot é desativado inesperadamente</translation>
-    </message>
-    <message>
-        <source>openpilot doesn't react to stopped vehicles ahead</source>
-        <translation>O openpilot não reage a veículos parados à frente</translation>
-    </message>
-    <message>
-        <source>openpilot doesn't resume from a stop</source>
-        <translation>O openpilot não retoma após uma parada</translation>
-    </message>
-    <message>
-        <source>openpilot feels sluggish or slow to respond</source>
-        <translation>O openpilot parece lento para responder</translation>
-    </message>
-    <message>
-        <source>Steering feels twitchy or unnatural</source>
-        <translation>A direção parece instável ou pouco natural</translation>
-    </message>
-    <message>
-        <source>The car doesn't follow curves well</source>
-        <translation>O carro não acompanha bem as curvas</translation>
-    </message>
-    <message>
-        <source>The car isn't staying centered in its lane</source>
-        <translation>O carro não permanece centralizado na faixa</translation>
-    </message>
-    <message>
-        <source>Something else (please describe)</source>
-        <translation>Outro problema (descreva)</translation>
-    </message>
-    <message>
-        <source>Please describe what's happening</source>
-        <translation>Descreva o que está acontecendo</translation>
-    </message>
-    <message>
-        <source>What's your Discord username?</source>
-        <translation>Qual é o seu nome de usuário no Discord?</translation>
+        <source>FrogPilot Stats</source>
+        <translation>Estatísticas do FrogPilot</translation>
     </message>
     <message>
         <source>RESET</source>
@@ -4021,187 +455,240 @@ Continue somente se souber o que essas configurações fazem.</translation>
         <translation>Redefinir</translation>
     </message>
     <message>
-        <source>Resetting...</source>
-        <translation>Redefinindo...</translation>
+        <source>Reset all FrogPilot stats on this device to zero? This cannot be undone.</source>
+        <translation>Redefinir para zero todas as estatísticas do FrogPilot neste dispositivo? Essa ação não pode ser desfeita.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Show FrogPilot's developer readouts on the driving screen for your next drive, so a bug report can say what openpilot was actually doing.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It switches itself back off once you finish the drive. While it is on, the temperature reads in Celsius and the developer numbers read in scientific units, whatever you picked elsewhere. Your speedometer is not affected.</source>
-        <translation>&lt;b&gt;Mostre as leituras de desenvolvimento do FrogPilot na tela de condução durante a próxima viagem, para que um relatório de erro informe o que o openpilot realmente estava fazendo.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O recurso se desativa ao fim da viagem. Enquanto estiver ativo, a temperatura é exibida em Celsius e os valores de desenvolvimento em unidades científicas, independentemente do que você escolheu em outros lugares. O velocímetro não é afetado.</translation>
+        <source>VIEW</source>
+        <translation>VER</translation>
     </message>
     <message>
-        <source>Reflash the Panda</source>
-        <translation>Regravar o Panda</translation>
+        <source>&lt;b&gt;A quick tap of the + or - cruise button moves your max speed to the next multiple of 5, instead of changing it by 1.&lt;/b&gt; From 63, + goes to 65 and - goes to 60. Where it is available, holding the button is swapped too. It first moves to the next multiple of 5, then changes your max speed by 1 at a time instead of by 5. If holding still changes it by 5, turn this setting off to pick a speed such as 63. Some cars ignore this setting, and their buttons work as before.</source>
+        <translation>&lt;b&gt;Um toque rápido no botão + ou - do controle de cruzeiro leva a velocidade máxima ao próximo múltiplo de 5, em vez de alterá-la em 1.&lt;/b&gt; Se ela estiver em 63, o botão + a leva para 65, e o botão - a leva para 60. Quando disponível, o efeito de manter o botão pressionado também se inverte: a velocidade máxima vai primeiro para o próximo múltiplo de 5 e depois muda de 1 em 1, e não de 5 em 5. Se ela continuar mudando de 5 em 5 enquanto você mantém o botão pressionado, desative esta configuração para escolher uma velocidade como 63. Alguns carros ignoram esta configuração, e os botões continuam funcionando como antes.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Reinstall the software on the Panda, the small box that lets your device talk to your car.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Try this if openpilot keeps losing contact with the car or the Panda shows up as faulty. Your device reboots once it finishes, and the car has to be off to start.</source>
-        <translation>&lt;b&gt;Reinstale o software no Panda, o pequeno módulo que permite ao dispositivo se comunicar com o carro.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Tente isto se o openpilot perder repetidamente a comunicação com o carro ou se o Panda aparecer com falha. O dispositivo reinicia ao concluir, e o carro precisa estar desligado para iniciar.</translation>
+        <source>Reverse Cruise Increase</source>
+        <translation>Incrementos Invertidos do Controle de Cruzeiro</translation>
     </message>
     <message>
-        <source>The Panda can't be reflashed while the car is on. Turn the car off and try again.</source>
-        <translation>O Panda não pode ser regravado enquanto o carro está ligado. Desligue o carro e tente novamente.</translation>
+        <source>&lt;b&gt;Let your car pull away from a stop by itself when the car ahead does.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your car&apos;s cruise control already stops behind other cars. After a few seconds, you have to press the resume button or the gas pedal to go again. With a hand-lever parking brake, cruise control turns off instead. This setting keeps it on and ready to go while openpilot is engaged and there is a car ahead.&lt;br&gt;&lt;br&gt;Your car can start moving at a red light if the car ahead goes, and it may not wait for someone crossing. openpilot does not warn you first, so be ready to brake.</source>
+        <translation>&lt;b&gt;Faça seu carro voltar a andar sozinho depois de uma parada quando o carro à frente andar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O controle de cruzeiro do seu carro já para atrás de outros carros. Depois de alguns segundos, você precisa pressionar o botão Retomar ou o acelerador para voltar a andar. Já em carros com alavanca de freio de mão, o controle de cruzeiro se desativa depois desse tempo. Esta configuração mantém o controle de cruzeiro ativado e pronto para fazer seu carro voltar a andar enquanto o openpilot estiver engajado e houver um carro à frente.&lt;br&gt;&lt;br&gt;Seu carro pode começar a andar com o semáforo vermelho se o carro à frente andar, e pode não esperar se alguém estiver atravessando. O openpilot não avisa antes, então esteja pronto para frear.</translation>
     </message>
     <message>
-        <source>Something else is already running. Wait for it to finish and try again.</source>
-        <translation>Outro processo já está em execução. Aguarde a conclusão e tente novamente.</translation>
+        <source>Stop and Go</source>
+        <translation>Anda e para</translation>
     </message>
     <message>
-        <source>Reflash the Panda? Your device reboots once it finishes.</source>
-        <translation>Regravar o Panda? O dispositivo reiniciará quando o processo terminar.</translation>
+        <source>Drives</source>
+        <translation>Viagens</translation>
     </message>
     <message>
-        <source>Flash failed...</source>
-        <translation>Falha na regravação...</translation>
+        <source>Distance Driven</source>
+        <translation>Distância Percorrida</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Make openpilot behave as though the car is running, or as though it is parked, without the car actually being either.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This is a testing tool. Forcing the running state pins the screen to full brightness and stops openpilot warning you that its controls are unresponsive, so leave it on "OFF" unless you know why you need it. It clears itself the next time the device restarts.</source>
-        <translation>&lt;b&gt;Faça o openpilot se comportar como se o carro estivesse em condução ou estacionado, sem que o carro esteja realmente nesse estado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Esta é uma ferramenta de teste. Forçar o estado em condução mantém a tela no brilho máximo e impede que o openpilot avise que os controles não respondem. Deixe em "DESATIVADO", a menos que saiba por que precisa do recurso. A opção é redefinida na próxima reinicialização do dispositivo.</translation>
+        <source>Time Driven</source>
+        <translation>Tempo de Condução</translation>
     </message>
     <message>
-        <source>openpilot hasn't learned your car yet, so it can't be forced onroad. Complete a drive first.</source>
-        <translation>O openpilot ainda não aprendeu o seu carro e não pode ser forçado para o estado em condução. Conclua primeiro uma viagem.</translation>
+        <source>Collision Alerts</source>
+        <translation>Alertas de Colisão</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Tell the FrogPilot team what went wrong, straight from the car.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You pick what happened from a list, add a description where it helps, and give your Discord name so they can reach you. Your settings and the most recent error log go along with it so the problem can be traced.</source>
-        <translation>&lt;b&gt;Informe diretamente pelo carro à equipe do FrogPilot o que deu errado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Escolha o ocorrido em uma lista, acrescente uma descrição e informe seu nome no Discord para que a equipe possa entrar em contato. Suas configurações e o registro de erro mais recente são enviados junto para ajudar no diagnóstico.</translation>
+        <source>Disengagements</source>
+        <translation>Desativações do openpilot</translation>
     </message>
     <message>
-        <source>Connect to Wi-Fi or a hotspot first, then send your report.</source>
-        <translation>Primeiro, conecte-se ao Wi-Fi ou a um ponto de acesso e depois envie o relatório.</translation>
+        <source>Distance Driven This Month</source>
+        <translation>Distância Percorrida neste Mês</translation>
     </message>
     <message>
-        <source>What went wrong?</source>
-        <translation>O que deu errado?</translation>
+        <source>Engagements</source>
+        <translation>Ativações do openpilot</translation>
     </message>
     <message>
-        <source>The more detail the better</source>
-        <translation>Quanto mais detalhes, melhor</translation>
+        <source>Favorite Set Speed</source>
+        <translation>Velocidade de Cruzeiro Mais Usada</translation>
     </message>
     <message>
-        <source>So we can reach you about the fix</source>
-        <translation>Para entrarmos em contato sobre a correção</translation>
+        <source>Highest openpilot Acceleration</source>
+        <translation>Maior Aceleração do openpilot</translation>
     </message>
     <message>
-        <source>Report sent, thanks for letting us know!</source>
-        <translation>Relatório enviado. Agradecemos por nos avisar!</translation>
+        <source>Longest Distance Without an Override</source>
+        <translation>Maior Distância sem Intervenção</translation>
     </message>
     <message>
-        <source>Reset Settings to Default</source>
-        <translation>Restaurar configurações padrão</translation>
+        <source>Overrides</source>
+        <translation>Intervenções do Motorista</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Put every FrogPilot setting back to the value it shipped with.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This also clears your accepted terms, your completed training and your language, so you go through first-time setup again in English. The reset happens while the device reboots, and your drives, backups and downloaded themes are left alone.</source>
-        <translation>&lt;b&gt;Restaure todas as configurações do FrogPilot para os valores originais.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Isso também apaga a aceitação dos termos, o treinamento concluído e o idioma; portanto, você repetirá a configuração inicial em inglês. A redefinição ocorre durante a reinicialização. Suas viagens, seus backups e os temas baixados são mantidos.</translation>
+        <source>Time Driving Manually</source>
+        <translation>Tempo de Condução Manual</translation>
     </message>
     <message>
-        <source>Settings can't be reset while the car is on. Turn the car off and try again.</source>
-        <translation>As configurações não podem ser redefinidas enquanto o carro está ligado. Desligue o carro e tente novamente.</translation>
+        <source>Time in &quot;Experimental Mode&quot;</source>
+        <translation>Tempo no “Modo Experimental”</translation>
     </message>
     <message>
-        <source>Reset every FrogPilot setting to its default? You will have to accept the terms, redo the training and set your language again, and the device reboots.</source>
-        <translation>Restaurar todas as configurações padrão do FrogPilot? Você terá de aceitar os termos, repetir o treinamento e definir o idioma novamente, e o dispositivo será reiniciado.</translation>
+        <source>Time openpilot Controlled the Speed</source>
+        <translation>Controle da Velocidade pelo openpilot</translation>
     </message>
     <message>
-        <source>Rebooting to reset...</source>
-        <translation>Reiniciando para redefinir...</translation>
+        <source>Time openpilot Was Steering</source>
+        <translation>Controle da Direção pelo openpilot</translation>
     </message>
     <message>
-        <source>Reset Settings to Stock openpilot</source>
-        <translation>Restaurar configurações do openpilot padrão</translation>
+        <source>Time Stopped</source>
+        <translation>Tempo Parado</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Put every setting back to what plain openpilot uses, turning FrogPilot's own features off rather than back to FrogPilot's defaults.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This also clears your accepted terms, your completed training and your language, so you go through first-time setup again in English. The reset happens while the device reboots, and your drives, backups and downloaded themes are left alone.</source>
-        <translation>&lt;b&gt;Restaure todas as configurações para os valores usados pelo openpilot padrão, desativando os recursos do FrogPilot em vez de retornar aos padrões do FrogPilot.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Isso também apaga a aceitação dos termos, o treinamento concluído e o idioma; portanto, você repetirá a configuração inicial em inglês. A redefinição ocorre durante a reinicialização. Suas viagens, seus backups e os temas baixados são mantidos.</translation>
+        <source>Time With &quot;Aggressive&quot; Personality</source>
+        <translation>Tempo com o Temperamento “Disputa”</translation>
     </message>
     <message>
-        <source>Reset every setting to match stock openpilot? You will have to accept the terms, redo the training and set your language again, and the device reboots.</source>
-        <translation>Restaurar todas as configurações para corresponder ao openpilot padrão? Você terá de aceitar os termos, repetir o treinamento e definir o idioma novamente, e o dispositivo será reiniciado.</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotVehiclesPanel</name>
-    <message>
-        <source>Car Make</source>
-        <translation>Marca do carro</translation>
+        <source>Time With &quot;Relaxed&quot; Personality</source>
+        <translation>Tempo com o Temperamento “Calmo”</translation>
     </message>
     <message>
-        <source>SELECT</source>
-        <translation>SELECIONAR</translation>
+        <source>Time With &quot;Standard&quot; Personality</source>
+        <translation>Tempo com o Temperamento “Neutro”</translation>
     </message>
     <message>
-        <source>Choose your car make</source>
-        <translation>Escolha a marca do carro</translation>
+        <source>Distance and Time</source>
+        <translation>Distância e Tempo</translation>
     </message>
     <message>
-        <source>Car Model</source>
-        <translation>Modelo do carro</translation>
+        <source>How far your car has gone backward in all. It can come out low, because counting starts a little after you start the car.</source>
+        <translation>Distância total que seu carro percorreu em marcha à ré. O valor pode ficar abaixo do real, porque a contagem começa pouco depois de você ligar o carro.</translation>
     </message>
     <message>
-        <source>Choose your car model</source>
-        <translation>Escolha o modelo do carro</translation>
+        <source>Distance Driven in Reverse</source>
+        <translation>Distância Percorrida em Marcha à Ré</translation>
     </message>
     <message>
-        <source>Disable Automatic Fingerprint Detection</source>
-        <translation>Desativar detecção automática do veículo</translation>
+        <source>Time spent stopped is included, such as at red lights, so this comes out lower than the speed you usually drive.</source>
+        <translation>O cálculo inclui o tempo parado, como em semáforos vermelhos, então o resultado fica abaixo da sua velocidade habitual.</translation>
     </message>
     <message>
-        <source>Disable openpilot Longitudinal Control</source>
-        <translation>Desativar controle longitudinal do openpilot</translation>
+        <source>Average Speed</source>
+        <translation>Velocidade Média</translation>
     </message>
     <message>
-        <source>Are you sure you want to completely disable openpilot longitudinal control?</source>
-        <translation>Tem certeza de que deseja desativar completamente o controle longitudinal do openpilot?</translation>
+        <source>On the Road</source>
+        <translation>Durante a Condução</translation>
     </message>
     <message>
-        <source>General Motors Settings</source>
-        <translation>Configurações da General Motors</translation>
+        <source>How many times your car came to a complete stop. Creeping forward less than about 16 feet (5 m) and stopping again does not add another.</source>
+        <translation>Quantas vezes seu carro parou completamente. Avançar devagar por menos de aproximadamente 16 pés (5 m) e parar de novo não conta como outra parada.</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Experimental Tune</source>
-        <translation>Ajuste experimental de FrogsGoMoo</translation>
+        <source>Full Stops</source>
+        <translation>Paradas Completas</translation>
     </message>
     <message>
-        <source>Smooth Pedal Response on Hills</source>
-        <translation>Suavizar resposta dos pedais em ladeiras</translation>
+        <source>Time your car was moving while openpilot saw a vehicle ahead, near or far. openpilot does not have to be driving, and time spent stopped does not count.</source>
+        <translation>Tempo em que seu carro esteve em movimento enquanto o openpilot detectava um veículo à frente, perto ou longe. O openpilot não precisa estar dirigindo, e o tempo parado não conta.</translation>
     </message>
     <message>
-        <source>Stop-and-Go Hack</source>
-        <translation>Ajuste para trânsito anda-e-para</translation>
+        <source>Time With a Car Ahead</source>
+        <translation>Tempo com um Carro à Frente</translation>
     </message>
     <message>
-        <source>Hyundai/Kia/Genesis Settings</source>
-        <translation>Configurações Hyundai/Kia/Genesis</translation>
+        <source>Hazard lights do not count.</source>
+        <translation>O tempo com o pisca-alerta ligado não conta.</translation>
     </message>
     <message>
-        <source>comma's New Longitudinal API</source>
-        <translation>Nova API longitudinal da comma</translation>
+        <source>Time With a Turn Signal On</source>
+        <translation>Tempo com a Seta Acionada</translation>
     </message>
     <message>
-        <source>"Taco Bell Run" Torque Hack</source>
-        <translation>Ajuste de torque "Taco Bell Run"</translation>
+        <source>All the turning of your steering wheel, left and right, added up into full circles. Turning by openpilot counts too.</source>
+        <translation>Soma de todos os movimentos do volante, para a esquerda e para a direita, convertida em voltas completas. Os movimentos feitos pelo openpilot também contam.</translation>
+    </message>
+    <message>
+        <source>Full Turns of the Steering Wheel</source>
+        <translation>Voltas Completas do Volante</translation>
+    </message>
+    <message>
+        <source>With openpilot</source>
+        <translation>Com o openpilot</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Share your driving data to help make FrogPilot better on your car.&lt;/b&gt; Drives shared by other owners helped tune FrogPilot. Sharing yours helps make your car, and others like it, drive more smoothly in future updates. It also helps find and fix problems, even ones nobody reports. And it helps get more features turned on for your model of car after real drives show they work.&lt;br&gt;&lt;br&gt;When this is on, your device sends FrogPilot&apos;s developer a detailed log of every drive. Each log has your speed, steering, pedals, buttons, and each warning to pay attention. It also has the messages your car&apos;s computers send each other, and what openpilot, the driving system FrogPilot is built on, saw and decided, with any errors it had. What it saw is sent as lanes and cars, never as pictures.&lt;br&gt;&lt;br&gt;Your device also sends your car&apos;s make and model, your FrogPilot settings, and your nearest large city, state, and country. It sends your driving stats since you installed FrogPilot too, such as distance, set speeds, and collision alerts.&lt;br&gt;&lt;br&gt;To protect your privacy, FrogPilot removes data it does not need and all the personal details it can. Before a log is sent, your device removes video, sound, GPS location, your email, and the part of your VIN that only your car has. The part of your VIN that says what kind of car it is stays in. On cars where the removal could not be checked, such as MG and Nissan, GPS location or the full VIN could still get through. Speed and steering stay in, so someone who knows what city a drive was in could work out the route.&lt;br&gt;&lt;br&gt;FrogPilot does not sell your data. The services used to build and run FrogPilot can handle parts of it. They are listed at FrogPilot.com/privacy. Logs are stored under your device&apos;s ID and deleted within 9 days of being sent. A copy the developer is still working with can stay longer. If you linked your device to a FrogPilot.com account, its logs are tied to that account, and your public profile shows a badge while they come in.&lt;br&gt;&lt;br&gt;Everything is sent while your car is off. Logs also wait for Wi-Fi or Ethernet, because each hour of driving takes about 400 MB. A phone&apos;s hotspot counts as Wi-Fi and uses your phone&apos;s data unless it is marked as metered, which makes your device wait for other Wi-Fi. Android phones usually mark their own hotspot as metered. You can mark any hotspot as metered or unmetered yourself in your device&apos;s network settings. Everything except the logs takes almost no data and is sent over any connection, including a SIM card.&lt;br&gt;&lt;br&gt;If you turn this off, FrogPilot works the same, but your drives stop helping future updates improve how your car drives. Sharing stops right away, and logs of drives made while this is off are never sent. FrogPilot&apos;s copies of your settings, stats, and city are deleted the next time your device connects to its server. Logs already sent are still deleted on the schedule above. Logs still waiting to be sent stay on your device until it needs the space, and are only sent if you turn this back on.&lt;br&gt;&lt;br&gt;This switch does not change how your device signs in to FrogPilot&apos;s server, FrogPilot&apos;s software crash reports, or what your device sends to comma, the company that makes it. Learn more at FrogPilot.com/privacy.</source>
+        <translation>&lt;b&gt;Compartilhe seus dados de condução para ajudar a melhorar o FrogPilot no seu carro.&lt;/b&gt; Viagens compartilhadas por outros usuários ajudaram a ajustar o FrogPilot. Ao compartilhar as suas, você ajuda a deixar a condução mais suave no seu carro e em outros como ele em atualizações futuras. Também ajuda a encontrar e corrigir problemas, até os que ninguém relata. E ajuda a liberar mais recursos no seu modelo de carro depois que viagens reais mostrarem que eles funcionam.&lt;br&gt;&lt;br&gt;Com esta opção ativada, seu dispositivo envia ao desenvolvedor do FrogPilot um registro detalhado dos dados de cada viagem. Cada registro contém a velocidade, os movimentos do volante, o uso dos pedais e dos botões e cada alerta para prestar atenção. Ele também contém as mensagens que os computadores do carro trocam entre si e o que o openpilot, o sistema de condução que serve de base para o FrogPilot, viu e decidiu, além de eventuais erros do openpilot. O que ele viu é enviado como dados sobre faixas e carros, nunca como imagens.&lt;br&gt;&lt;br&gt;Seu dispositivo também envia a marca e o modelo do carro, suas configurações do FrogPilot e a cidade grande mais próxima de você, além do estado e do país. Envia ainda suas estatísticas de condução desde que você instalou o FrogPilot, como distância, velocidades de cruzeiro e alertas de colisão.&lt;br&gt;&lt;br&gt;Para proteger sua privacidade, o FrogPilot remove os dados de que não precisa e o máximo possível de informações pessoais. Antes de enviar um registro, seu dispositivo remove o vídeo, o áudio, a localização por GPS, seu e-mail e a parte do número do chassi (VIN) que só o seu carro tem. A parte do número do chassi que indica o tipo de carro continua no registro. Nos carros em que essa remoção não pôde ser verificada, como os da MG e da Nissan, a localização por GPS ou o número completo do chassi ainda podem acabar sendo enviados. A velocidade e os movimentos do volante continuam no registro, então quem souber em que cidade uma viagem foi feita pode descobrir o trajeto.&lt;br&gt;&lt;br&gt;O FrogPilot não vende seus dados. Os serviços de terceiros usados para desenvolver e operar o FrogPilot podem processar parte desses dados. A lista desses serviços está em FrogPilot.com/privacy. Os registros são armazenados com o ID do seu dispositivo e excluídos em até 9 dias após o envio. Uma cópia que o desenvolvedor ainda esteja usando pode ser mantida por mais tempo. Se você vinculou seu dispositivo a uma conta do FrogPilot.com, os registros dele ficam associados a essa conta, e seu perfil público mostra um selo enquanto os registros continuarem chegando.&lt;br&gt;&lt;br&gt;Tudo é enviado com o carro desligado. Além disso, os registros esperam por uma conexão Wi-Fi ou Ethernet, porque cada hora de condução ocupa cerca de 400 MB. O hotspot de um telefone conta como Wi-Fi e usa os dados móveis do telefone, a menos que esteja marcado como rede limitada. Nesse caso, o dispositivo espera por outra rede Wi-Fi. Telefones Android geralmente marcam o próprio hotspot como rede limitada. Você também pode marcar qualquer hotspot como rede limitada ou ilimitada nas configurações de rede deste dispositivo. Tudo, exceto os registros, quase não consome dados e é enviado por qualquer conexão, inclusive a de um chip SIM.&lt;br&gt;&lt;br&gt;Se você desativar esta opção, o FrogPilot funcionará da mesma forma, mas suas viagens deixarão de ajudar as atualizações futuras a melhorar a condução do seu carro. O compartilhamento é interrompido imediatamente, e os registros das viagens feitas com esta opção desativada nunca são enviados. As cópias das suas configurações, estatísticas e cidade guardadas no servidor do FrogPilot são excluídas na próxima vez que seu dispositivo se conectar a ele. Os registros já enviados continuam sendo excluídos nos prazos indicados acima. Os registros que ainda aguardam envio ficam no dispositivo até que ele precise do espaço e só são enviados se você reativar esta opção.&lt;br&gt;&lt;br&gt;Esta opção não altera a forma como seu dispositivo se identifica no servidor do FrogPilot, os relatórios de falhas do software do FrogPilot nem o que seu dispositivo envia à comma, a empresa que o fabrica. Saiba mais em FrogPilot.com/privacy.</translation>
+    </message>
+    <message>
+        <source>Help Improve FrogPilot</source>
+        <translation>Ajudar a Melhorar o FrogPilot</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;WARNING: This can lock your keys, a child, or a pet in the car, so take them with you, even for a quick stop.&lt;/b&gt; openpilot only notices a driver whose face the cabin camera can see, and nobody else.&lt;br&gt;&lt;br&gt;When you turn the car off, the device&apos;s screen goes dark after about 30 seconds. openpilot then waits for the time you choose here and locks all the doors, once for each time you turn the car off. The wait only runs while the side doors are closed and the camera sees nobody in the driver&apos;s seat. If that changes, it starts over. openpilot does not notice an open trunk or hatch.&lt;br&gt;&lt;br&gt;The device&apos;s cameras stay on until the doors are locked or 15 minutes have passed, and then openpilot stops trying. It does not save or send what they see for this. Keeping them on uses a little of your car&apos;s battery.&lt;br&gt;&lt;br&gt;Still lock the car yourself when you leave it. This may not work on your car, and the device can shut down before the time is up.&lt;br&gt;&lt;br&gt;This works even when &quot;Enable openpilot&quot; is off.&lt;br&gt;&lt;br&gt;Default: Never.</source>
+        <translation>&lt;b&gt;AVISO: isto pode trancar suas chaves, uma criança ou um animal de estimação dentro do carro, então leve-os com você, mesmo em uma parada rápida.&lt;/b&gt; O openpilot só detecta o motorista, e apenas se a câmera da cabine conseguir ver o rosto dele. Nenhuma outra pessoa é detectada.&lt;br&gt;&lt;br&gt;Quando você desliga o carro, a tela do dispositivo apaga depois de cerca de 30 segundos. Em seguida, o openpilot espera o tempo que você escolher aqui e trava todas as portas, uma única vez a cada desligamento do carro. A contagem regressiva só avança enquanto as portas laterais estão fechadas e a câmera não vê ninguém no banco do motorista. Se isso mudar, ela recomeça do início. O openpilot não detecta se o porta-malas ou a tampa traseira estão abertos.&lt;br&gt;&lt;br&gt;As câmeras do dispositivo ficam ligadas até as portas serem travadas ou até passarem 15 minutos, e então o openpilot para de tentar travá-las. Ele não salva nem envia as imagens que usa para isso. Manter as câmeras ligadas gasta um pouco da bateria do carro.&lt;br&gt;&lt;br&gt;Mesmo usando esta configuração, não deixe de travar o carro ao sair dele. Ela pode não funcionar no seu carro, e o dispositivo pode desligar antes de a contagem terminar.&lt;br&gt;&lt;br&gt;Esta configuração funciona mesmo quando “Ativar openpilot” está desativado.&lt;br&gt;&lt;br&gt;Padrão: Nunca.</translation>
+    </message>
+    <message>
+        <source>Lock Doors After Turning the Car Off</source>
+        <translation>Travar Portas Após Desligar o Carro</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Nunca</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Change how openpilot drives.&lt;/b&gt; You only see settings that your car supports, and a higher &quot;Settings Level&quot; may show more of them.</source>
+        <translation>&lt;b&gt;Altere a forma como o openpilot dirige.&lt;/b&gt; Só aparecem configurações compatíveis com o seu carro, e um “Nível do Menu” mais alto pode mostrar mais delas.</translation>
+    </message>
+    <message>
+        <source>Driving Controls</source>
+        <translation>Controles de Condução</translation>
+    </message>
+    <message>
+        <source>GAS / BRAKE</source>
+        <translation>ACELERADOR / FREIO</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Small extras for how openpilot controls your speed, such as how far one tap of a cruise button moves your max speed.&lt;/b&gt; Pick the ones you want in &quot;MANAGE&quot;.&lt;br&gt;&lt;br&gt;This switch turns all of them off at once, and keeps your choices for when you turn it back on.</source>
+        <translation>&lt;b&gt;Pequenos recursos extras para o controle da velocidade pelo openpilot, como ajustar quanto a velocidade máxima muda a cada toque em um botão do controle de cruzeiro.&lt;/b&gt; Em “GERENCIAR”, escolha os que você quer usar.&lt;br&gt;&lt;br&gt;Este interruptor desativa todos eles de uma vez e mantém suas escolhas para quando você o ligar de novo.</translation>
+    </message>
+    <message>
+        <source>Quality of Life</source>
+        <translation>Conveniência</translation>
+    </message>
+    <message>
+        <source>DATA</source>
+        <translation>DADOS</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;See how much you&apos;ve driven with FrogPilot installed, or start counting again from zero.&lt;/b&gt; Stats can only be reset while the car is off. They stay on your device unless &quot;Help Improve FrogPilot&quot; is on or you use FrogPilot.com to move them to another device. &quot;ALL TIME&quot; and &quot;PAST WEEK&quot; on your home screen are kept by comma, and &quot;RESET&quot; does not change them.</source>
+        <translation>&lt;b&gt;Veja quanto você já dirigiu com o FrogPilot instalado ou recomece a contagem do zero.&lt;/b&gt; As estatísticas só podem ser redefinidas com o carro desligado. Elas ficam no seu dispositivo, a menos que a opção “Ajudar a Melhorar o FrogPilot” esteja ativada ou que você use o FrogPilot.com para transferi-las para outro dispositivo. As estatísticas em “TOTAL” e “ÚLTIMOS 7 DIAS”, na tela inicial, são armazenadas pela comma, e o botão “REDEFINIR” não as altera.</translation>
+    </message>
+    <message>
+        <source>VEHICLE SETTINGS</source>
+        <translation>CONFIGURAÇÕES DO VEÍCULO</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Extra settings just for your make of car.&lt;/b&gt; You only see the ones that your car supports, and a higher &quot;Settings Level&quot; may show more of them.</source>
+        <translation>&lt;b&gt;Configurações extras específicas para a marca do seu carro.&lt;/b&gt; Só aparecem as compatíveis com o seu carro, e um “Nível do Menu” mais alto pode mostrar mais delas.</translation>
+    </message>
+    <message>
+        <source>Subaru Settings</source>
+        <translation>Configurações Subaru</translation>
     </message>
     <message>
         <source>Toyota/Lexus Settings</source>
         <translation>Configurações Toyota/Lexus</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Your car locks all its doors each time you shift out of Park, and unlocks them each time you shift into Park.&lt;/b&gt; Tap &quot;Lock&quot; or &quot;Unlock&quot; to turn either one off or on, or turn both off at once with the switch. The buttons do not lock or unlock the doors right away.&lt;br&gt;&lt;br&gt;Some cars may ignore this without telling you, so check your doors before you rely on it. You still have to lock the car when you leave it.&lt;br&gt;&lt;br&gt;After the doors unlock, anyone outside can open one while you wait in the car. If you do not want that, turn &quot;Unlock&quot; off.&lt;br&gt;&lt;br&gt;If you drive off right after turning the car on, the doors lock a few seconds later. If someone unlocks a door during the drive, openpilot does not lock it again until the next time you shift out of Park.&lt;br&gt;&lt;br&gt;This also works when openpilot is not driving, as long as &quot;Enable openpilot&quot; is on. It does not change your car&apos;s own automatic door locks.</source>
+        <translation>&lt;b&gt;Seu carro trava todas as portas sempre que você tira o câmbio da posição P (estacionamento) e as destrava sempre que você coloca o câmbio nessa posição.&lt;/b&gt; Toque em “Travar” ou “Destravar” para desativar ou ativar cada uma dessas funções, ou desative as duas de uma vez com o interruptor desta configuração. Tocar nesses botões não trava nem destrava as portas.&lt;br&gt;&lt;br&gt;Alguns carros podem ignorar esta configuração sem avisar, então verifique as portas antes de confiar nela. Você ainda precisa travar o carro ao sair dele.&lt;br&gt;&lt;br&gt;Depois que as portas são destravadas, qualquer pessoa do lado de fora pode abrir uma delas enquanto você espera no carro. Se você não quiser isso, desative “Destravar”.&lt;br&gt;&lt;br&gt;Se você sair dirigindo logo após ligar o carro, as portas travam alguns segundos depois. Se alguém destravar uma porta durante o trajeto, o openpilot não a trava novamente até a próxima vez que você tirar o câmbio da posição P.&lt;br&gt;&lt;br&gt;Esta configuração também funciona quando o openpilot não está dirigindo, desde que “Ativar openpilot” esteja ativado. Ela não altera as travas automáticas originais do seu carro.</translation>
+    </message>
+    <message>
         <source>Automatically Lock/Unlock Doors</source>
-        <translation>Travar/destravar portas automaticamente</translation>
-    </message>
-    <message>
-        <source>Dashboard Speed Offset</source>
-        <translation>Ajuste da velocidade do painel</translation>
-    </message>
-    <message>
-        <source>FrogsGoMoo's Personal Tweaks</source>
-        <translation>Ajustes pessoais de FrogsGoMoo</translation>
-    </message>
-    <message>
-        <source>Lock Doors On Ignition Off After</source>
-        <translation>Travar portas após desligar o carro em</translation>
-    </message>
-    <message>
-        <source>MANAGE</source>
-        <translation>GERENCIAR</translation>
+        <translation>Travas Automáticas das Portas</translation>
     </message>
     <message>
         <source>Lock</source>
@@ -4212,970 +699,311 @@ Continue somente se souber o que essas configurações fazem.</translation>
         <translation>Destravar</translation>
     </message>
     <message>
-        <source>Never</source>
-        <translation>Nunca</translation>
+        <source>WARNING: openpilot cannot tell if a child, a pet, or your keys are still in the car. Always take them with you, and keep a spare key outside the car.</source>
+        <translation>AVISO: o openpilot não tem como saber se suas chaves, uma criança ou um animal de estimação ainda estão dentro do carro. Leve-os sempre com você e mantenha uma chave reserva fora do carro.</translation>
     </message>
     <message>
-        <source> seconds</source>
-        <translation> segundos</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>Nenhum</translation>
-    </message>
-    <message>
-        <source>Vehicle Info</source>
-        <translation>Informações do veículo</translation>
-    </message>
-    <message>
-        <source>openpilot Longitudinal Support</source>
-        <translation>Suporte ao controle longitudinal do openpilot</translation>
-    </message>
-    <message>
-        <source>Radar Support</source>
-        <translation>Suporte a radar</translation>
-    </message>
-    <message>
-        <source>SDSU Support</source>
-        <translation>Suporte a SDSU</translation>
-    </message>
-    <message>
-        <source>Stop-and-Go Support</source>
-        <translation>Suporte a anda-e-para</translation>
-    </message>
-    <message>
-        <source>VIEW</source>
-        <translation>VER</translation>
-    </message>
-    <message>
-        <source>Yes</source>
-        <translation>Sim</translation>
-    </message>
-    <message>
-        <source>No</source>
-        <translation>Não</translation>
-    </message>
-    <message>
-        <source>3rd Party Hardware Detected</source>
-        <translation>Hardware de terceiros detectado</translation>
-    </message>
-    <message>
-        <source>Blind Spot Support</source>
-        <translation>Suporte a ponto cego</translation>
-    </message>
-    <message>
-        <source>comma Pedal Support</source>
-        <translation>Suporte ao comma pedal</translation>
-    </message>
-    <message>
-        <source>Subaru Settings</source>
-        <translation>Configurações Subaru</translation>
-    </message>
-    <message>
-        <source>Stop and Go</source>
-        <translation>Anda-e-para</translation>
-    </message>
-    <message>
-        <source>Acura/Honda Settings</source>
-        <translation>Configurações Acura/Honda</translation>
-    </message>
-    <message>
-        <source>Gentle Following</source>
-        <translation>Seguimento suave</translation>
-    </message>
-    <message>
-        <source>Increased Braking Force</source>
-        <translation>Maior força de frenagem</translation>
-    </message>
-    <message>
-        <source>Responsive Pedal at Low Speeds</source>
-        <translation>Pedal responsivo em baixa velocidade</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Lock openpilot to the car you picked and stop it changing on its own.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Fixe o openpilot no carro escolhido e impeça que ele mude automaticamente.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Let your car's own cruise control handle the gas and brake instead of openpilot.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Deixe o controle de cruzeiro do carro controlar o acelerador e o freio em vez do openpilot.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Settings that only work on Acura and Honda cars, covering how smoothly openpilot follows, how hard it can brake, and how it pulls away from a stop.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These only show up on Hondas using the older Nidec system, and "Responsive Pedal at Low Speeds" needs a comma pedal fitted on top of that.</source>
-        <translation>&lt;b&gt;Configurações exclusivas para carros Acura e Honda, que controlam a suavidade com que o openpilot segue, a força de frenagem e a arrancada após uma parada.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Elas só aparecem em Hondas com o sistema Nidec antigo, e "Pedal responsivo em baixa velocidade" também exige um comma pedal instalado.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Smooth out how openpilot speeds up and slows down while following the car ahead.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Best in stop-and-go traffic, where the standard tuning can feel like it surges and grabs. The trade is that openpilot reacts a little more slowly when the car ahead changes speed.</source>
-        <translation>&lt;b&gt;Suavize a aceleração e a desaceleração do openpilot ao seguir o veículo à frente.&lt;/b&gt;&lt;br&gt;&lt;br&gt;É mais útil no trânsito anda-e-para, em que o ajuste padrão pode parecer brusco. Em contrapartida, o openpilot reage um pouco mais devagar quando o veículo à frente muda de velocidade.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Let openpilot brake noticeably harder than Honda normally allows, so it can stop in a shorter distance.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Permita que o openpilot freie com muito mais força que o limite normal da Honda para parar em uma distância menor.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Give openpilot a stronger push on the gas when pulling away from a stop, so takeoff feels less sluggish around town.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The softening it removes is openpilot's own, not Honda's: openpilot normally cuts its pedal command to 40% at a standstill and ramps it back to full by about 22 mph. It needs a comma pedal fitted to do anything.</source>
-        <translation>&lt;b&gt;Dê ao openpilot uma resposta mais forte do acelerador ao sair de uma parada, tornando a arrancada menos lenta na cidade.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A suavização removida é do próprio openpilot, não da Honda: normalmente, o openpilot reduz o comando do pedal a 40% quando parado e o aumenta gradualmente até o total por volta de 22 mph. O recurso exige um comma pedal instalado.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Settings that only work on Buick, Cadillac, Chevrolet, GMC and Holden cars, covering how openpilot stops, starts and handles hills.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Which of these you see depends on your exact model.</source>
-        <translation>&lt;b&gt;Configurações exclusivas para carros Buick, Cadillac, Chevrolet, GMC e Holden, que controlam como o openpilot para, arranca e lida com ladeiras.&lt;/b&gt;&lt;br&gt;&lt;br&gt;As opções exibidas dependem do modelo exato.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Swap in FrogsGoMoo's own GM tuning for coming to a stop and pulling away again.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It is still being worked on, so expect it to feel different rather than strictly better. It takes over your stopping and starting values from "Driving Controls" and hides those rows while it is on.</source>
-        <translation>&lt;b&gt;Use o ajuste próprio de FrogsGoMoo para carros GM ao parar e voltar a andar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Ele ainda está em desenvolvimento; portanto, espere um comportamento diferente, não necessariamente melhor. O ajuste substitui os valores de parada e arrancada em "Controles de condução" e oculta essas opções enquanto estiver ativo.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Even out the gas and brake when the road tilts, so openpilot does not surge downhill or fall behind going up.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This is already on.</source>
-        <translation>&lt;b&gt;Equilibre o acelerador e o freio em inclinações para que o openpilot não acelere demais nas descidas nem perca velocidade nas subidas.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Esta opção já vem ativada.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Make the car pull away by itself after a full stop on a Chevrolet Volt, which does not do this from the factory.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Without it you have to press the gas or the resume button every time traffic moves off. Keep your foot near the brake the first few times so you can see how it behaves.</source>
-        <translation>&lt;b&gt;Faça o Chevrolet Volt voltar a andar sozinho após uma parada completa, algo que ele não faz de fábrica.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sem o recurso, é necessário pressionar o acelerador ou o botão de retomar sempre que o trânsito andar. Nas primeiras vezes, mantenha o pé perto do freio para observar o comportamento.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Settings that only work on Genesis, Hyundai and Kia cars, covering openpilot's newer gas and brake control and a steering torque hack.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Which of these you see depends on which system your car uses, and the steering hack only appears on cars using CAN-FD.</source>
-        <translation>&lt;b&gt;Configurações exclusivas para carros Genesis, Hyundai e Kia, que incluem o controle mais recente de acelerador e freio do openpilot e um ajuste de torque da direção.&lt;/b&gt;&lt;br&gt;&lt;br&gt;As opções exibidas dependem do sistema usado pelo carro, e o ajuste da direção só aparece em veículos CAN-FD.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Use comma's newer way of sending gas and brake commands to the car, which usually makes speeding up and slowing down smoother.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This is already on. It is not a good fit for every Genesis, Hyundai or Kia, so if your car brakes or accelerates oddly, switch it off and reboot.</source>
-        <translation>&lt;b&gt;Use o método mais recente da comma para enviar comandos de acelerador e freio ao carro, o que geralmente suaviza a aceleração e a desaceleração.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Esta opção já vem ativada. Ela não funciona bem em todos os Genesis, Hyundai ou Kia; se o carro frear ou acelerar de forma estranha, desative-a e reinicie.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Let openpilot pull the wheel harder through turns, using the trick comma demonstrated on their 2022 "Taco Bell Run" drive.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It raises the steering limit everywhere, not just at low speed, and it relaxes one of the safety checks that normally caps steering effort. You will also have to grip the wheel more firmly to take over.</source>
-        <translation>&lt;b&gt;Permita que o openpilot aplique mais força ao volante nas curvas, usando a técnica demonstrada pela comma na viagem "Taco Bell Run" de 2022.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Isso aumenta o limite da direção em todas as velocidades e flexibiliza uma verificação de segurança que normalmente limita o esforço. Você também precisará segurar o volante com mais firmeza para assumir o controle.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Settings that only work on Subaru cars.&lt;/b&gt;&lt;br&gt;&lt;br&gt;There is one, and it decides whether your car pulls away by itself after a stop.</source>
-        <translation>&lt;b&gt;Configurações exclusivas para carros Subaru.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Há uma opção, que define se o carro volta a andar sozinho após uma parada.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Get your car moving again by itself once the car ahead pulls away from a full stop.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Subaru's own cruise holds the brakes and waits for you to press resume after a few seconds stopped. FrogPilot watches the car ahead and sends that resume for you. Keep your foot ready near the brake the first few times so you can see how it behaves.</source>
-        <translation>&lt;b&gt;Faça o carro voltar a andar sozinho quando o veículo à frente partir após uma parada completa.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O controle de cruzeiro da Subaru mantém os freios acionados e, após alguns segundos parado, aguarda você pressionar retomar. O FrogPilot observa o veículo à frente e envia esse comando por você. Nas primeiras vezes, mantenha o pé perto do freio para observar o comportamento.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Settings that only work on Lexus and Toyota cars, covering door locking, dashboard speed, stop-and-go and openpilot's own tuning.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Which of these you see depends on your exact model and on what hardware is fitted.</source>
-        <translation>&lt;b&gt;Configurações exclusivas para carros Lexus e Toyota, incluindo travamento das portas, velocidade do painel, anda-e-para e ajustes do openpilot.&lt;/b&gt;&lt;br&gt;&lt;br&gt;As opções exibidas dependem do modelo exato e do hardware instalado.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Lock the doors when you shift out of park and unlock them again when you shift back into it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This runs whenever the car is on, whether or not openpilot is engaged.</source>
-        <translation>&lt;b&gt;Trave as portas ao sair da posição de estacionamento e destrave-as ao voltar para ela.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O recurso funciona sempre que o carro está ligado, independentemente de o openpilot estar ativo.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Line up the speed openpilot shows on screen with the number on your dashboard, which most cars deliberately read a little high.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it until openpilot's number matches your dashboard. This does not change how fast openpilot actually drives, with one exception: while it is following posted speed limits, a higher number here makes it drive slightly slower.</source>
-        <translation>&lt;b&gt;Ajuste a velocidade mostrada pelo openpilot para corresponder ao valor do painel, que na maioria dos carros é deliberadamente um pouco maior.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aumente até o valor do openpilot coincidir com o painel. Isso não muda a velocidade real, com uma exceção: ao seguir limites de velocidade, um valor maior aqui faz o carro dirigir um pouco mais devagar.</translation>
+        <source>&lt;b&gt;WARNING: Without a DSU re-route harness in your car, turning this on stops openpilot from working and can disable your car&apos;s Automatic Emergency Braking (AEB).&lt;/b&gt;&lt;br&gt;&lt;br&gt;The DSU is the computer that runs your car&apos;s own cruise control and AEB. The harness is a wiring adapter that you build and install yourself. It sends the DSU&apos;s messages through your openpilot device.&lt;br&gt;&lt;br&gt;After you install the harness, turn this on. openpilot then controls your car&apos;s gas and brakes at any speed, in place of the DSU. The DSU&apos;s other messages, AEB included, still reach your car. This has not been tested on a real drive yet.&lt;br&gt;&lt;br&gt;If you take the harness out, turn this off. With the harness out and this on, you cannot engage openpilot and your screen shows &quot;CAN Error: Check Connections&quot;. With the harness in and this off, you cannot engage it either, and your screen shows &quot;CAN Error: Check Connections&quot;.</source>
+        <translation>&lt;b&gt;AVISO: sem um chicote de redirecionamento da DSU no seu carro, ativar esta opção faz o openpilot parar de funcionar e pode desativar a frenagem automática de emergência (AEB) do carro.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A DSU é o computador responsável pelo controle de cruzeiro e pela AEB originais do carro. O chicote é um adaptador de fiação que você monta e instala por conta própria. Ele faz as mensagens da DSU passarem pelo seu dispositivo openpilot.&lt;br&gt;&lt;br&gt;Depois de instalar o chicote, ative esta opção. O openpilot passa então a controlar o acelerador e os freios do carro em qualquer velocidade, no lugar da DSU. As outras mensagens da DSU, inclusive as da AEB, continuam chegando ao carro. Esta opção ainda não foi testada em uma viagem real.&lt;br&gt;&lt;br&gt;Se você remover o chicote, desative esta opção. Com o chicote removido e esta opção ativada, não é possível engajar o openpilot, e a tela mostra “CAN Error: Check Connections”. Com o chicote instalado e esta opção desativada, também não é possível engajar o openpilot, e a tela mostra “CAN Error: Check Connections”.</translation>
     </message>
     <message>
         <source>DSU Re-Route Harness</source>
-        <translation>Chicote de redirecionamento da DSU</translation>
+        <translation>Chicote de Redirecionamento da DSU</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Let openpilot control the gas and brake on an older Toyota by rerouting the cruise control computer's messages through a wiring harness you fit yourself.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The DSU is the box that normally runs your car's radar cruise. Only turn this on after the harness is physically installed, because openpilot cannot check for it.</source>
-        <translation>&lt;b&gt;Permita que o openpilot controle o acelerador e o freio de um Toyota antigo redirecionando as mensagens do computador do controle de cruzeiro por um chicote instalado por você.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A DSU é o módulo que normalmente controla o cruzeiro por radar do carro. Ative somente depois que o chicote estiver fisicamente instalado, pois o openpilot não consegue verificar sua presença.</translation>
+        <source>&lt;b&gt;WARNING: Selecting the wrong car can make openpilot steer, speed up, or brake too much or too little, so only select your exact make, model, and year.&lt;/b&gt; Until you select your car here, openpilot only records your drives, because it does not recognize your car. With some cars in the list, openpilot only records your drives even after you select them, and the list does not mark those.&lt;br&gt;&lt;br&gt;If your exact car is not in the list, select &quot;Detect automatically&quot;. openpilot then only records your drives. Do not select a similar car from the same maker instead, even if openpilot can drive with it.&lt;br&gt;&lt;br&gt;If your screen says &quot;CAN Error: Check Connections&quot;, you probably selected the wrong car, and openpilot will not drive. A wrong car from the same maker, or from its sister brand, may not show this message, so read your selection again before you drive.&lt;br&gt;&lt;br&gt;openpilot stops using your selection when it recognizes your car by itself, such as after an update adds your car. This setting is then hidden, but your selection stays saved.&lt;br&gt;&lt;br&gt;Default: Detect automatically.</source>
+        <translation>&lt;b&gt;AVISO: selecionar o carro errado pode fazer o openpilot virar, acelerar ou frear demais ou de menos, então selecione apenas a marca, o modelo e o ano exatos do seu carro.&lt;/b&gt; Enquanto você não selecionar seu carro aqui, o openpilot apenas grava suas viagens, porque não reconhece o seu carro. Com alguns carros da lista, o openpilot apenas grava as viagens mesmo depois que você os seleciona, e a lista não indica quais são.&lt;br&gt;&lt;br&gt;Se a lista não tiver exatamente o seu carro, selecione “Detectar automaticamente”. Nesse caso, o openpilot apenas grava suas viagens. Não selecione um carro parecido do mesmo fabricante no lugar do seu, mesmo que o openpilot consiga dirigir com essa seleção.&lt;br&gt;&lt;br&gt;Se a tela mostrar “CAN Error: Check Connections”, você provavelmente selecionou o carro errado, e o openpilot não vai dirigir. Se o carro errado for do mesmo fabricante ou de uma marca irmã, essa mensagem pode não aparecer, então confira sua seleção novamente antes de dirigir.&lt;br&gt;&lt;br&gt;O openpilot para de usar sua seleção quando reconhece o seu carro por conta própria, por exemplo, depois que uma atualização adiciona o seu carro. Nesse caso, esta configuração fica oculta, mas sua seleção continua salva.&lt;br&gt;&lt;br&gt;Padrão: Detectar automaticamente.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Swap in FrogsGoMoo's own settings for how openpilot comes to a stop.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These are personal preferences rather than a fix for anything, and they are already on. They take over your stopping and starting values from "Driving Controls" and hide those rows while this is on, though on a Toyota the starting value has no effect.</source>
-        <translation>&lt;b&gt;Use as configurações próprias de FrogsGoMoo para a forma como o openpilot para.&lt;/b&gt;&lt;br&gt;&lt;br&gt;São preferências pessoais, não uma correção, e já vêm ativadas. Elas substituem os valores de parada e arrancada em "Controles de condução" e ocultam essas opções; em um Toyota, o valor de arrancada não tem efeito.</translation>
+        <source>Select your car&apos;s make</source>
+        <translation>Selecione a marca do seu carro</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Lock the doors on their own once you have switched the car off and left it, after the number of seconds you pick.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The countdown only starts once the screen has gone dark, and it starts over if the driver camera still sees a face in the driver's seat or if any door is open. Somebody sitting in the front passenger seat will not hold it off. Set it to "Never" to switch it off.</source>
-        <translation>&lt;b&gt;Trave automaticamente as portas após você desligar e deixar o carro, depois do número de segundos escolhido.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A contagem só começa quando a tela apaga e reinicia se a câmera ainda enxergar um rosto no banco do motorista ou se alguma porta estiver aberta. Uma pessoa no banco do passageiro dianteiro não impede o travamento. Selecione "Nunca" para desativar.</translation>
+        <source>Detect automatically</source>
+        <translation>Detectar automaticamente</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Make the car pull away by itself after a full stop on a Lexus or Toyota that does not do this from the factory.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Without it you have to press the gas or the resume button every time traffic moves off. It works by telling the car openpilot is never fully stopped, so keep your foot near the brake the first few times.</source>
-        <translation>&lt;b&gt;Faça um Lexus ou Toyota voltar a andar sozinho após uma parada completa quando ele não faz isso de fábrica.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sem o recurso, é necessário pressionar o acelerador ou o botão de retomar sempre que o trânsito andar. Ele funciona informando ao carro que o openpilot nunca está totalmente parado; nas primeiras vezes, mantenha o pé perto do freio.</translation>
+        <source>Select your car&apos;s exact model and year</source>
+        <translation>Selecione o modelo e o ano exatos do seu carro</translation>
     </message>
     <message>
-        <source>&lt;b&gt;What openpilot has worked out about your car and what it can do with it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These rows are read-only. They stay on "Unknown until first drive" until openpilot has recognised your car.</source>
-        <translation>&lt;b&gt;O que o openpilot identificou sobre o carro e quais recursos pode usar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Estas opções são somente leitura e permanecem em "Desconhecido até a primeira viagem" até que o openpilot reconheça o carro.</translation>
+        <source>Car Model</source>
+        <translation>Modelo do Carro</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Extra hardware openpilot has found fitted to your car, such as a comma pedal, an SDSU or a ZSS.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot works these out from your car's wiring on its own. "None" is not proof nothing is fitted: on a Toyota a comma pedal is only reported while openpilot is handling the gas and brake, and on a Bosch Honda it is never reported at all.</source>
-        <translation>&lt;b&gt;Hardware adicional que o openpilot detectou no carro, como comma pedal, SDSU ou ZSS.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O openpilot identifica esses componentes pela fiação do carro. "Nenhum" não comprova que nada está instalado: em um Toyota, o comma pedal só é informado enquanto o openpilot controla o acelerador e o freio; em um Honda Bosch, ele nunca é informado.</translation>
+        <source>Hyundai/Kia/Genesis Settings</source>
+        <translation>Configurações Hyundai/Kia/Genesis</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Whether openpilot can read your car's blind spot sensors, which it uses to hold off a lane change when someone is beside you.&lt;/b&gt;&lt;br&gt;&lt;br&gt;If this says No, check your mirrors yourself before every lane change, because openpilot has nothing to warn it.</source>
-        <translation>&lt;b&gt;Indica se o openpilot consegue ler os sensores de ponto cego do carro, usados para adiar uma mudança de faixa quando há alguém ao lado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Se aparecer "Não", confira você mesmo os retrovisores antes de toda mudança de faixa, pois o openpilot não recebe nenhuma informação sobre o ponto cego.</translation>
+        <source>&lt;b&gt;WARNING: This lets openpilot turn the steering wheel with more force (torque), past the safety limit set by comma, the company that makes openpilot.&lt;/b&gt; comma could also ban you for this from its online services, such as comma connect, where you see your past drives.&lt;br&gt;&lt;br&gt;Without this setting, openpilot can run out of force in a tight turn, and your car moves toward the outside of the turn. The extra force helps your car turn tighter. It is up to 42% more below 25 mph (40 km/h). It drops to 22% more the moment you reach that speed, so speeding up in a tight turn can make your car move outward. Steering in gentle curves gets stronger too, most of all at low speed.&lt;br&gt;&lt;br&gt;If openpilot steers the wrong way, the extra force makes that stronger too. Below 25 mph (40 km/h), the force also builds up as much as five times faster. The steering wheel can move suddenly, and you have less time to react. At any speed, you have to push the steering wheel about 40% harder before openpilot gives way. The same goes for starting a lane change, and for answering a &quot;Touch Steering Wheel&quot; alert. The brake pedal still turns openpilot off, the same as before.&lt;br&gt;&lt;br&gt;Your car can still move toward the outside of a tight turn, and then you have to steer. Below 22 mph (35 km/h), openpilot does not warn you when that happens. This setting does not slow your car down for turns, and it does not turn at intersections for you.&lt;br&gt;&lt;br&gt;The name comes from a drive in 2022, where comma&apos;s own engineers gave a Kia EV6 this much force.</source>
+        <translation>&lt;b&gt;AVISO: esta configuração permite que o openpilot gire o volante com mais força (torque), além do limite de segurança definido pela comma, a empresa que desenvolve o openpilot.&lt;/b&gt; Por causa disso, a comma também pode banir você dos serviços on-line dela, como o comma connect, onde você vê suas viagens anteriores.&lt;br&gt;&lt;br&gt;Sem esta configuração, o openpilot pode não ter força suficiente em uma curva fechada, e seu carro vai para o lado de fora da curva. A força extra ajuda seu carro a fazer curvas mais fechadas. Abaixo de 25 mph (40 km/h), a força é até 42% maior. No momento em que você atinge essa velocidade, o aumento cai para 22%, então acelerar em uma curva fechada pode fazer seu carro ir para o lado de fora da curva. O openpilot também gira o volante com mais força em curvas suaves, principalmente em baixa velocidade.&lt;br&gt;&lt;br&gt;Se o openpilot girar o volante para o lado errado, a força extra também torna esse movimento mais forte. Abaixo de 25 mph (40 km/h), a força também aumenta até cinco vezes mais rápido. O volante pode se mover de repente, e você tem menos tempo para reagir. Em qualquer velocidade, você precisa fazer cerca de 40% mais força no volante para o openpilot ceder. O mesmo vale para iniciar uma mudança de faixa e para responder ao alerta “Touch Steering Wheel”. O pedal do freio continua desativando o openpilot, como antes.&lt;br&gt;&lt;br&gt;Seu carro ainda pode ir para o lado de fora de uma curva fechada e, nesse caso, você precisa virar o volante. Abaixo de 22 mph (35 km/h), o openpilot não avisa quando isso acontece. Esta configuração não reduz a velocidade do seu carro nas curvas nem vira por você nos cruzamentos.&lt;br&gt;&lt;br&gt;O nome vem de uma viagem de 2022 em que os próprios engenheiros da comma deram essa mesma força a um Kia EV6.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Whether a comma pedal would work on your car, which is an add-on that lets openpilot pull away from a stop on cars that cannot do it themselves.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This tells you whether one is worth fitting, not whether you already have one. "3rd Party Hardware Detected" above answers that.</source>
-        <translation>&lt;b&gt;Indica se um comma pedal funcionaria no carro. Esse acessório permite que o openpilot volte a andar após uma parada em carros que não fazem isso sozinhos.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A informação diz se vale a pena instalar um, não se o carro já tem um. "Hardware de terceiros detectado" acima responde a essa questão.</translation>
+        <source>&quot;Taco Bell Run&quot; Steering Torque Hack</source>
+        <translation>Ajuste de torque da direção “Taco Bell Run”</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Whether openpilot handles the gas and brake itself, rather than leaving that to your car's own cruise control.&lt;/b&gt;&lt;br&gt;&lt;br&gt;If this says No, openpilot only steers and your car decides the speed, so the settings under "Driving Controls" that shape acceleration and braking will not do anything.</source>
-        <translation>&lt;b&gt;Indica se o openpilot controla o acelerador e o freio, em vez de deixar isso para o controle de cruzeiro do carro.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Se aparecer "Não", o openpilot controla apenas a direção e o carro decide a velocidade; portanto, as opções de aceleração e frenagem em "Controles de condução" não têm efeito.</translation>
+        <source>DEVICE CONTROLS</source>
+        <translation>DISPOSITIVO</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Whether openpilot can use your car's radar alongside its camera, which helps it track the car ahead in rain, fog and darkness.&lt;/b&gt;&lt;br&gt;&lt;br&gt;If this says No, openpilot is working from the camera alone and may pick up the car ahead later in poor visibility.</source>
-        <translation>&lt;b&gt;Indica se o openpilot pode usar o radar do carro junto com a câmera, o que ajuda a acompanhar o veículo à frente na chuva, neblina e escuridão.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Se aparecer "Não", o openpilot usa somente a câmera e pode detectar o veículo à frente mais tarde em condições de baixa visibilidade.</translation>
+        <source>&lt;b&gt;Change what your device does with your drives.&lt;/b&gt; Pick what you want in &quot;MANAGE&quot;.&lt;br&gt;&lt;br&gt;Turning this switch off only locks &quot;MANAGE&quot;. &quot;Pause Drive Recording&quot; and &quot;Pause Uploads&quot; keep working the way you set them.</source>
+        <translation>&lt;b&gt;Altere o que o dispositivo faz com suas viagens.&lt;/b&gt; Em “GERENCIAR”, escolha o que você quer.&lt;br&gt;&lt;br&gt;Desligar este interruptor só bloqueia “GERENCIAR”. “Pausar Gravação de Viagens” e “Pausar Envios” continuam funcionando como você definiu.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Whether an SDSU would work on your car, which is a small board that lets openpilot control the gas and brake on older Toyotas.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This tells you whether one is worth fitting, not whether you already have one.</source>
-        <translation>&lt;b&gt;Indica se uma SDSU funcionaria no carro. Essa pequena placa permite que o openpilot controle o acelerador e o freio em Toyotas antigos.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A informação diz se vale a pena instalar uma, não se o carro já tem uma.</translation>
+        <source>Device Settings</source>
+        <translation>Configurações do Dispositivo</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Whether openpilot pulls away by itself after a full stop, instead of waiting for you to press the gas or the resume button.&lt;/b&gt;&lt;br&gt;&lt;br&gt;If this says No, your car's brand group above may still offer a "Stop-and-Go Hack" that adds it.</source>
-        <translation>&lt;b&gt;Indica se o openpilot volta a andar sozinho após uma parada completa, sem esperar você pressionar o acelerador ou o botão de retomar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Se aparecer "Não", o grupo da marca do carro acima ainda pode oferecer um "Ajuste para trânsito anda-e-para" que adiciona o recurso.</translation>
+        <source>&lt;b&gt;Stop your device from recording your drives for as long as this is on.&lt;/b&gt; It stays on after a restart, until you turn it off. No video, driving logs, or software logs are saved, even if you turned on recording for the cabin camera. openpilot drives the same.&lt;br&gt;&lt;br&gt;A drive that was not recorded cannot be brought back. After an accident, there is no video of it on your device or in comma connect. It is also much harder for comma and FrogPilot to help you with a problem, because there is no record of your drive.&lt;br&gt;&lt;br&gt;Drives you already recorded stay on your device until it needs the space, and they are still sent as usual. If you do not want them sent, also turn on &quot;Pause Uploads&quot;, without &quot;Only While Driving&quot;. Software logs that were already saved are sent either way.&lt;br&gt;&lt;br&gt;A change takes effect right away, even during a drive. What was recorded before you turned this on is kept. After you turn it off, your device records your drives again.&lt;br&gt;&lt;br&gt;Some things are still saved while this is on. Your device keeps your stats, software crash reports, and a short log each time it starts. It can also keep your car&apos;s last known location, which that log includes. The log is sent to comma connect the same way as a drive, so &quot;Pause Uploads&quot; holds it back too. comma connect also still gets measurements of your device, such as its temperature and free storage. FrogPilot still gets the crash reports, and also your stats, settings, and nearest large city if &quot;Help Improve FrogPilot&quot; is on.</source>
+        <translation>&lt;b&gt;Impeça seu dispositivo de gravar suas viagens enquanto esta opção estiver ativada.&lt;/b&gt; Ela continua ativada depois que o dispositivo reinicia, até você desativá-la. Nenhum vídeo, registro de condução ou registro do software é salvo, mesmo que você tenha ativado a gravação da câmera da cabine. O openpilot dirige da mesma forma.&lt;br&gt;&lt;br&gt;Uma viagem que não foi gravada não pode ser recuperada. Depois de um acidente, não há nenhum vídeo dele no dispositivo nem no comma connect. Também fica muito mais difícil para a comma e o FrogPilot ajudarem você com um problema, porque não há registro da sua viagem.&lt;br&gt;&lt;br&gt;As viagens já gravadas ficam no dispositivo até ele precisar do espaço e continuam sendo enviadas normalmente. Se você não quiser que elas sejam enviadas, ative também “Pausar Envios”, sem “Só ao Dirigir”. Os registros do software que já tinham sido salvos são enviados de qualquer forma.&lt;br&gt;&lt;br&gt;A alteração passa a valer imediatamente, mesmo durante uma viagem. O que foi gravado antes de você ativar esta opção é mantido. Depois que você a desativa, o dispositivo volta a gravar suas viagens.&lt;br&gt;&lt;br&gt;Alguns dados continuam sendo salvos enquanto esta opção está ativada. O dispositivo guarda suas estatísticas, os relatórios de falhas do software e um registro curto de cada inicialização. Ele também pode guardar a última localização conhecida do seu carro, que é incluída nesse registro. O registro é enviado ao comma connect da mesma forma que uma viagem, então “Pausar Envios” também suspende o envio dele. O comma connect também continua recebendo medições do dispositivo, como a temperatura e o espaço de armazenamento livre. O FrogPilot continua recebendo os relatórios de falhas e, se a opção “Ajudar a Melhorar o FrogPilot” estiver ativada, também suas estatísticas, suas configurações e a cidade grande mais próxima de você.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Warning:&lt;/b&gt; openpilot can't tell whether your keys are still in the car, so keep a spare somewhere safe before you rely on this!</source>
-        <translation>&lt;b&gt;Aviso:&lt;/b&gt; o openpilot não consegue saber se as chaves ainda estão no carro. Guarde uma reserva em local seguro antes de confiar neste recurso!</translation>
+        <source>Pause Drive Recording</source>
+        <translation>Pausar Gravação de Viagens</translation>
     </message>
     <message>
-        <source>Unknown until first drive</source>
-        <translation>Desconhecido até a primeira viagem</translation>
+        <source>&lt;b&gt;Stop your device from sending your drives to comma connect or FrogPilot by itself for as long as this is on.&lt;/b&gt; It stays on after a restart, until you turn it off. This covers the video and driving logs of every drive.&lt;br&gt;&lt;br&gt;Your drives are still saved on your device, and the oldest ones are deleted when it needs the space. You cannot watch them in comma connect, so after an accident, your only video of it is on your device. It is also harder for comma and FrogPilot to help you with a problem, because they cannot see your drive.&lt;br&gt;&lt;br&gt;After you turn this off, the drives that are still on your device are sent to comma connect. FrogPilot never gets the driving logs of drives you started and finished while this was on.&lt;br&gt;&lt;br&gt;With &quot;Only While Driving&quot;, uploads only wait until you turn the car off. Your device then sends everything as usual, and also driving logs for FrogPilot if &quot;Help Improve FrogPilot&quot; is on. It needs Wi-Fi or Ethernet for that, at home or anywhere else, and a phone&apos;s hotspot counts as Wi-Fi unless it is marked as metered.&lt;br&gt;&lt;br&gt;Some things are still sent while this is on. comma connect gets your device&apos;s software logs, which are notes on how the software runs. Logs saved while this is on leave out your car&apos;s location, but earlier ones, and ones saved with &quot;Only While Driving&quot;, can include it. &quot;Pause Drive Recording&quot; stops new drives and software logs from being saved. comma connect also gets measurements of your device, such as its temperature and free storage. It gets any file it asks your device for too, such as video you request there of an earlier drive. It can also get your car&apos;s location the same way. FrogPilot gets software crash reports, and also your stats, settings, and nearest large city if &quot;Help Improve FrogPilot&quot; is on.</source>
+        <translation>&lt;b&gt;Impeça seu dispositivo de enviar suas viagens automaticamente ao comma connect ou ao FrogPilot enquanto esta opção estiver ativada.&lt;/b&gt; Ela continua ativada depois que o dispositivo reinicia, até você desativá-la. Vale para o vídeo e os registros de condução de todas as viagens.&lt;br&gt;&lt;br&gt;Suas viagens continuam sendo salvas no dispositivo, e as mais antigas são excluídas quando ele precisa do espaço. Não é possível vê-las no comma connect, então, depois de um acidente, o único vídeo que você tem dele fica no dispositivo. Também fica mais difícil para a comma e o FrogPilot ajudarem você com um problema, porque eles não podem ver sua viagem.&lt;br&gt;&lt;br&gt;Depois que você desativa esta opção, as viagens que ainda estão no dispositivo são enviadas ao comma connect. O FrogPilot nunca recebe os registros de condução das viagens que você começou e terminou enquanto esta opção estava ativada.&lt;br&gt;&lt;br&gt;Com “Só ao Dirigir”, os envios só esperam até você desligar o carro. Depois disso, o dispositivo envia tudo normalmente e, se a opção “Ajudar a Melhorar o FrogPilot” estiver ativada, também os registros de condução para o FrogPilot. Para isso, ele precisa de Wi-Fi ou Ethernet, em casa ou em qualquer outro lugar, e o hotspot de um telefone conta como Wi-Fi, a menos que esteja marcado como rede limitada.&lt;br&gt;&lt;br&gt;Alguns dados continuam sendo enviados enquanto esta opção está ativada. O comma connect recebe os registros do software do dispositivo, que são anotações sobre o funcionamento do software. Os registros salvos enquanto esta opção está ativada não incluem a localização do carro, mas os anteriores e os salvos com “Só ao Dirigir” podem incluí-la. “Pausar Gravação de Viagens” impede que novas viagens e novos registros do software sejam salvos. O comma connect também recebe medições do dispositivo, como a temperatura e o espaço de armazenamento livre. Além disso, recebe qualquer arquivo que pedir ao dispositivo, como o vídeo de uma viagem anterior que você solicitar pelo comma connect. O comma connect também pode obter a localização do carro da mesma forma. O FrogPilot recebe relatórios de falhas do software e, se a opção “Ajudar a Melhorar o FrogPilot” estiver ativada, também suas estatísticas, suas configurações e a cidade grande mais próxima de você.</translation>
+    </message>
+    <message>
+        <source>Pause Uploads</source>
+        <translation>Pausar Envios</translation>
+    </message>
+    <message>
+        <source>Only While Driving</source>
+        <translation>Só ao Dirigir</translation>
+    </message>
+    <message>
+        <source>There are no errors to show.</source>
+        <translation>Não há erros para mostrar.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;See the last errors openpilot ran into.&lt;/b&gt; The newest is at the top. When you ask for help with a problem, a photo of the log shows what went wrong. Private details such as your location and VIN are removed, but an error can name your car&apos;s model.</source>
+        <translation>&lt;b&gt;Veja os últimos erros do openpilot.&lt;/b&gt; O mais recente aparece no topo. Quando você pede ajuda com um problema, uma foto do registro mostra o que deu errado. Informações pessoais, como sua localização e o número do chassi, são removidas, mas um erro pode citar o modelo do seu carro.</translation>
+    </message>
+    <message>
+        <source>Error Log</source>
+        <translation>Registro de Erros</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Choose how many of FrogPilot&apos;s settings you see, with FrogPilot&apos;s recommended values used for the hidden ones.&lt;/b&gt; Your choices stop being used while they&apos;re hidden, so switching levels can change how openpilot drives or turn something you turned off back on. They come back when you choose a level that shows them.&lt;br&gt;&lt;br&gt;Minimal - Only the basic settings, for when you&apos;re new to openpilot&lt;br&gt;Standard - Adds more settings, for when you&apos;ve driven with openpilot for a while&lt;br&gt;Advanced - Adds finer control of driving, sounds, and the screen, for when you know how openpilot drives your car&lt;br&gt;Developer - Adds the rest, including gas, brake, and steering values that can make openpilot drive unsafely if they&apos;re set wrong&lt;br&gt;&lt;br&gt;Default: Minimal, Standard, or Advanced, based on the driving hours and settings saved on this device.</source>
+        <translation>&lt;b&gt;Escolha quantas configurações do FrogPilot você quer ver. As que ficam ocultas usam os valores recomendados pelo FrogPilot.&lt;/b&gt; O que você escolheu nessas configurações deixa de valer enquanto elas estão ocultas, então mudar de nível pode alterar a forma como o openpilot dirige ou reativar algo que você tinha desativado. Suas escolhas voltam a valer quando você muda para um nível que mostra essas configurações.&lt;br&gt;&lt;br&gt;Mínimo – Só as configurações básicas, para quando você estiver começando a usar o openpilot&lt;br&gt;Padrão – Adiciona mais configurações, para quando você já tiver dirigido com o openpilot por algum tempo&lt;br&gt;Avançado – Adiciona um controle mais detalhado sobre a condução, os sons e a tela, para quando você já souber como o openpilot dirige o seu carro&lt;br&gt;Desenvolvedor – Adiciona o restante, incluindo valores do acelerador, do freio e da direção que podem fazer o openpilot dirigir de forma insegura se estiverem errados&lt;br&gt;&lt;br&gt;Nível inicial: Mínimo, Padrão ou Avançado, com base nas horas de condução e nas configurações salvas neste dispositivo.</translation>
+    </message>
+    <message>
+        <source>FrogPilot set your &quot;Settings Level&quot; to &quot;%1&quot;, based on the driving hours and settings saved on this device. Change it at any time at the top of FrogPilot&apos;s settings.</source>
+        <translation>O FrogPilot definiu o “Nível do Menu” como “%1”, com base nas horas de condução e nas configurações salvas neste dispositivo. Você pode mudá-lo quando quiser no topo das configurações do FrogPilot.</translation>
+    </message>
+    <message>
+        <source>Each setting shows the start of its description the first time you see it. Tap its name at any time to read the whole description, and tap again to close it.</source>
+        <translation>Na primeira vez que você vê uma configuração, ela mostra o início da descrição. Toque no nome dela quando quiser para ler a descrição completa e toque de novo para fechá-la.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Download and install new versions of FrogPilot automatically while your car is off.&lt;/b&gt; Your device downloads them over Wi-Fi. A phone&apos;s hotspot counts as Wi-Fi and uses your phone&apos;s data unless it is marked as metered, which makes your device wait for other Wi-Fi. Android phones usually mark their own hotspot as metered. You can mark any hotspot as metered or unmetered yourself in your device&apos;s network settings. After three days without Wi-Fi, your device uses any connection it has, even a SIM card or a metered hotspot. It restarts to install them after its screen turns off. When this is off, updates wait until you download them on this page.</source>
+        <translation>&lt;b&gt;Baixe e instale novas versões do FrogPilot automaticamente com o carro desligado.&lt;/b&gt; O dispositivo baixa as versões por Wi-Fi. O hotspot de um telefone conta como Wi-Fi e usa os dados móveis do telefone, a menos que esteja marcado como rede limitada. Nesse caso, o dispositivo espera por outra rede Wi-Fi. Telefones Android geralmente marcam o próprio hotspot como rede limitada. Você também pode marcar qualquer hotspot como rede limitada ou ilimitada nas configurações de rede deste dispositivo. Depois de três dias sem Wi-Fi, o dispositivo usa qualquer conexão que tiver, até mesmo a de um chip SIM ou a de um hotspot marcado como rede limitada. Depois que a tela do dispositivo apaga, ele reinicia para instalar as novas versões. Com esta opção desativada, as atualizações esperam até você baixá-las nesta página.</translation>
+    </message>
+    <message>
+        <source>Automatically Update FrogPilot</source>
+        <translation>Atualizar o FrogPilot Automaticamente</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;The ID FrogPilot stores your device&apos;s data under.&lt;/b&gt; Give it when you ask for a copy of your data or ask for it to be deleted. It is not the &quot;Dongle ID&quot; on the Device page, which is comma&apos;s.</source>
+        <translation>&lt;b&gt;O ID que o FrogPilot usa para armazenar os dados do seu dispositivo.&lt;/b&gt; Informe-o quando pedir uma cópia dos seus dados ou a exclusão deles. Ele não é o “Dongle ID”, que é da comma e fica na página “Dispositivo”.</translation>
+    </message>
+    <message>
+        <source>FrogPilot Device ID</source>
+        <translation>ID no FrogPilot</translation>
+    </message>
+    <message>
+        <source>Keep your FrogPilot settings and stats for the next time you install FrogPilot? Choose &quot;Erase&quot; if someone else will use this device.</source>
+        <translation>Manter suas configurações e estatísticas do FrogPilot para a próxima vez que você o instalar? Escolha “Apagar” se outra pessoa for usar este dispositivo.</translation>
+    </message>
+    <message>
+        <source>Keep</source>
+        <translation>Manter</translation>
+    </message>
+    <message>
+        <source>Erase</source>
+        <translation>Apagar</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Change how openpilot looks and sounds.&lt;/b&gt; A higher &quot;Settings Level&quot; may show more settings.</source>
+        <translation>&lt;b&gt;Altere a aparência e os sons do openpilot.&lt;/b&gt; Um “Nível do Menu” mais alto pode mostrar mais configurações.</translation>
+    </message>
+    <message>
+        <source>Theme and Appearance</source>
+        <translation>Tema e Aparência</translation>
+    </message>
+    <message>
+        <source>THEME</source>
+        <translation>TEMA</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Give openpilot a theme with its own look and sounds, and an animation that crosses the screen while your turn signal is on.&lt;/b&gt;&lt;br&gt;&lt;br&gt;On the driving screen, the lane lines, the path, and the marker on the car ahead change color. In the sidebar on the left, the top and bottom buttons get new pictures and the white stripes on the status boxes change color. openpilot also makes different sounds when it takes control and when it gives it back.&lt;br&gt;&lt;br&gt;The buttons still do the same things. With &quot;Experimental Mode&quot; on, the path still turns toward green when openpilot speeds up and toward red when it brakes. Alerts look the same and are never covered, and every other sound stays the same.&lt;br&gt;&lt;br&gt;The animation crosses again and again toward the side you are signaling. While your turn signal is on, the face icon for driver monitoring is hidden, but driver monitoring keeps working.&lt;br&gt;&lt;br&gt;If openpilot can read your car&apos;s blind spot monitoring, a picture replaces the animation when it reports a vehicle on the side you are signaling. It stays in the bottom corner where the animation starts, on the opposite side from the vehicle. For a vehicle on your left, that is the bottom right. Even without this picture, the lane may not be clear.</source>
+        <translation>&lt;b&gt;Dê ao openpilot um tema com aparência e sons próprios e uma animação que atravessa a tela enquanto a seta está acionada.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Na tela de condução, as linhas de faixa, a trajetória e o marcador do carro à frente mudam de cor. Na barra lateral, à esquerda, os botões de cima e de baixo ganham novas imagens e as listras brancas das caixas de status mudam de cor. O openpilot também emite sons diferentes quando assume o controle e quando o devolve.&lt;br&gt;&lt;br&gt;Os botões continuam fazendo as mesmas coisas. Com o “Modo Experimental” ativado, a trajetória continua ficando mais verde quando o openpilot acelera e mais vermelha quando ele freia. Os alertas mantêm a mesma aparência e nunca ficam cobertos, e todos os outros sons continuam iguais.&lt;br&gt;&lt;br&gt;A animação atravessa a tela repetidamente em direção ao lado indicado pela seta. Enquanto a seta está acionada, o ícone de rosto do monitoramento do motorista fica oculto, mas o monitoramento do motorista continua funcionando.&lt;br&gt;&lt;br&gt;Se o openpilot conseguir ler o alerta de ponto cego do seu carro, uma imagem substitui a animação quando esse alerta avisa que há um veículo no lado indicado pela seta. A imagem fica no canto inferior em que a animação começa, no lado oposto ao do veículo. Se o veículo estiver à sua esquerda, a imagem fica no canto inferior direito. Mesmo quando essa imagem não aparece, a faixa pode não estar livre.</translation>
+    </message>
+    <message>
+        <source>Custom Themes</source>
+        <translation>Temas Personalizados</translation>
     </message>
 </context>
 <context>
-    <name>FrogPilotVisualsPanel</name>
+    <name>FrogPilotShareDataPage</name>
     <message>
-        <source>Advanced UI Controls</source>
-        <translation>Controles avançados da interface</translation>
+        <source>Help Improve FrogPilot?</source>
+        <translation>Quer ajudar a melhorar o FrogPilot?</translation>
     </message>
     <message>
-        <source>Hide Current Speed</source>
-        <translation>Ocultar velocidade atual</translation>
+        <source>Drives shared by other owners helped tune FrogPilot. Sharing yours helps:&lt;br&gt;&lt;br&gt;• Make your car, and others like it, drive more smoothly in future updates&lt;br&gt;• Find and fix problems, even ones nobody reports&lt;br&gt;• Get more features turned on for your model of car after real drives show they work&lt;br&gt;&lt;br&gt;To protect your privacy, FrogPilot removes data it does not need and all the personal details it can.&lt;br&gt;&lt;br&gt;If you say no, none of this is shared and FrogPilot works the same, but your drives will not help future updates improve how your car drives. You can change your answer anytime in Settings.</source>
+        <translation>Viagens compartilhadas por outros usuários ajudaram a ajustar o FrogPilot. Ao compartilhar as suas, você ajuda a:&lt;br&gt;&lt;br&gt;• Deixar a condução mais suave no seu carro e em outros como ele em atualizações futuras&lt;br&gt;• Encontrar e corrigir problemas, até os que ninguém relata&lt;br&gt;• Liberar mais recursos no seu modelo de carro depois que viagens reais mostrarem que eles funcionam&lt;br&gt;&lt;br&gt;Para proteger sua privacidade, o FrogPilot remove os dados de que não precisa e o máximo possível de informações pessoais.&lt;br&gt;&lt;br&gt;Se você disser não, nada disso será compartilhado e o FrogPilot funcionará da mesma forma, mas suas viagens não ajudarão as atualizações futuras a melhorar a condução do seu carro. Você pode mudar sua resposta quando quiser nas Configurações.</translation>
     </message>
     <message>
-        <source>Hide Lead Marker</source>
-        <translation>Ocultar marcador do veículo à frente</translation>
+        <source>If you say yes, your device sends FrogPilot&apos;s developer a log of every drive from now on, with your speed, steering, pedals, other car data, any openpilot errors, and each warning to pay attention. Your settings, lifetime driving stats, and nearest large city are sent too.&lt;br&gt;&lt;br&gt;Your device first removes video, sound, GPS location, your email, and the part of your VIN that only your car has. On cars where this could not be checked, such as MG and Nissan, location or the full VIN could still get through. Speed and steering stay in, so someone who knows what city a drive was in could work out the route. Learn more at FrogPilot.com/privacy.&lt;br&gt;&lt;br&gt;FrogPilot does not sell your data. The services used to build and run FrogPilot can handle parts of it. Logs are stored under your device&apos;s ID and deleted within 9 days of being sent, or later if the developer still needs them. Logs are only sent while your car is off, about 400 MB per hour of driving, over Ethernet or Wi-Fi, including phone hotspots not marked as metered.</source>
+        <translation>Se você disser sim, seu dispositivo enviará ao desenvolvedor do FrogPilot um registro dos dados de cada viagem a partir de agora, com velocidade, movimentos do volante, uso dos pedais, outros dados do carro, eventuais erros do openpilot e cada alerta para prestar atenção. Suas configurações, estatísticas de condução desde a instalação do FrogPilot e a cidade grande mais próxima de você também serão enviadas.&lt;br&gt;&lt;br&gt;Antes do envio, seu dispositivo remove do registro o vídeo, o áudio, a localização por GPS, seu e-mail e a parte do número do chassi (VIN) que só o seu carro tem. Nos carros em que essa remoção não pôde ser verificada, como os da MG e da Nissan, a localização por GPS ou o número completo do chassi ainda podem acabar sendo enviados. A velocidade e os movimentos do volante continuam no registro, então quem souber em que cidade uma viagem foi feita pode descobrir o trajeto. Saiba mais em FrogPilot.com/privacy.&lt;br&gt;&lt;br&gt;O FrogPilot não vende seus dados. Os serviços de terceiros usados para desenvolver e operar o FrogPilot podem processar parte desses dados. Os registros são armazenados com o ID do seu dispositivo e excluídos em até 9 dias após o envio, ou mais tarde se o desenvolvedor ainda precisar deles. Eles têm cerca de 400 MB por hora de condução e só são enviados com o carro desligado, por Ethernet ou Wi-Fi, inclusive por hotspots de telefone não marcados como rede limitada.</translation>
     </message>
     <message>
-        <source>Hide Map Settings Button</source>
-        <translation>Ocultar botão de configurações do mapa</translation>
+        <source>Help Improve FrogPilot</source>
+        <translation>Ajudar a Melhorar o FrogPilot</translation>
     </message>
     <message>
-        <source>Hide Max Speed</source>
-        <translation>Ocultar velocidade máxima</translation>
-    </message>
-    <message>
-        <source>Hide Non-Critical Alerts</source>
-        <translation>Ocultar alertas não críticos</translation>
-    </message>
-    <message>
-        <source>Hide Speed Limits</source>
-        <translation>Ocultar limites de velocidade</translation>
-    </message>
-    <message>
-        <source>Use Wheel Speed</source>
-        <translation>Usar velocidade das rodas</translation>
-    </message>
-    <message>
-        <source>Developer UI</source>
-        <translation>Interface de desenvolvimento</translation>
-    </message>
-    <message>
-        <source>Adjacent Path Metrics</source>
-        <translation>Métricas das faixas adjacentes</translation>
-    </message>
-    <message>
-        <source>Developer Metrics</source>
-        <translation>Métricas de desenvolvimento</translation>
-    </message>
-    <message>
-        <source>Border Metrics</source>
-        <translation>Indicadores nas bordas</translation>
-    </message>
-    <message>
-        <source>Lead Info</source>
-        <translation>Informações do veículo à frente</translation>
-    </message>
-    <message>
-        <source>FPS Display</source>
-        <translation>Exibição de FPS</translation>
-    </message>
-    <message>
-        <source>Numerical Temperature Gauge</source>
-        <translation>Indicador numérico de temperatura</translation>
-    </message>
-    <message>
-        <source>Sidebar Metrics</source>
-        <translation>Métricas da barra lateral</translation>
-    </message>
-    <message>
-        <source>Use International System of Units</source>
-        <translation>Usar Sistema Internacional de Unidades</translation>
-    </message>
-    <message>
-        <source>Developer Sidebar</source>
-        <translation>Barra lateral de desenvolvimento</translation>
-    </message>
-    <message>
-        <source>Metric #1</source>
-        <translation>Métrica nº 1</translation>
-    </message>
-    <message>
-        <source>Metric #2</source>
-        <translation>Métrica nº 2</translation>
-    </message>
-    <message>
-        <source>Metric #3</source>
-        <translation>Métrica nº 3</translation>
-    </message>
-    <message>
-        <source>Metric #4</source>
-        <translation>Métrica nº 4</translation>
-    </message>
-    <message>
-        <source>Metric #5</source>
-        <translation>Métrica nº 5</translation>
-    </message>
-    <message>
-        <source>Metric #6</source>
-        <translation>Métrica nº 6</translation>
-    </message>
-    <message>
-        <source>Metric #7</source>
-        <translation>Métrica nº 7</translation>
-    </message>
-    <message>
-        <source>Developer Widgets</source>
-        <translation>Widgets de desenvolvimento</translation>
-    </message>
-    <message>
-        <source>Adjacent Leads Tracking</source>
-        <translation>Rastreamento de veículos nas faixas adjacentes</translation>
-    </message>
-    <message>
-        <source>Model Stopping Point</source>
-        <translation>Ponto de parada do modelo</translation>
-    </message>
-    <message>
-        <source>Radar Tracks</source>
-        <translation>Alvos do radar</translation>
-    </message>
-    <message>
-        <source>Driving Screen Widgets</source>
-        <translation>Widgets da tela de condução</translation>
-    </message>
-    <message>
-        <source>Acceleration Path</source>
-        <translation>Trajetória de aceleração</translation>
-    </message>
-    <message>
-        <source>Adjacent Lanes</source>
-        <translation>Faixas adjacentes</translation>
-    </message>
-    <message>
-        <source>Blind Spot Path</source>
-        <translation>Trajetória do ponto cego</translation>
-    </message>
-    <message>
-        <source>Compass</source>
-        <translation>Bússola</translation>
-    </message>
-    <message>
-        <source>Driving Personality Button</source>
-        <translation>Botão de perfil de condução</translation>
-    </message>
-    <message>
-        <source>Gas / Brake Pedal Indicators</source>
-        <translation>Indicadores dos pedais de acelerador/freio</translation>
-    </message>
-    <message>
-        <source>Rotating Steering Wheel</source>
-        <translation>Volante giratório</translation>
-    </message>
-    <message>
-        <source>Model UI</source>
-        <translation>Interface do modelo</translation>
-    </message>
-    <message>
-        <source>Dynamic Path Width</source>
-        <translation>Largura dinâmica da trajetória</translation>
-    </message>
-    <message>
-        <source>Lane Lines Width</source>
-        <translation>Largura das linhas das faixas</translation>
-    </message>
-    <message>
-        <source>Path Edges Width</source>
-        <translation>Largura das bordas da trajetória</translation>
-    </message>
-    <message>
-        <source>Path Width</source>
-        <translation>Largura da trajetória</translation>
-    </message>
-    <message>
-        <source>Road Edges Width</source>
-        <translation>Largura das bordas da pista</translation>
-    </message>
-    <message>
-        <source>"Unlimited" Road UI</source>
-        <translation>Interface da pista "sem limite"</translation>
-    </message>
-    <message>
-        <source>Navigation Widgets</source>
-        <translation>Widgets de navegação</translation>
-    </message>
-    <message>
-        <source>Larger Map Display</source>
-        <translation>Exibição ampliada do mapa</translation>
-    </message>
-    <message>
-        <source>Map Style</source>
-        <translation>Estilo do mapa</translation>
-    </message>
-    <message>
-        <source>Road Name</source>
-        <translation>Nome da via</translation>
-    </message>
-    <message>
-        <source>Show Speed Limits</source>
-        <translation>Mostrar limites de velocidade</translation>
-    </message>
-    <message>
-        <source>Show Speed Limits from Mapbox</source>
-        <translation>Mostrar limites de velocidade do Mapbox</translation>
-    </message>
-    <message>
-        <source>Use Vienna-Style Speed Signs</source>
-        <translation>Usar placas de velocidade no estilo de Viena</translation>
-    </message>
-    <message>
-        <source>Quality of Life</source>
-        <translation>Conveniência</translation>
-    </message>
-    <message>
-        <source>Camera View</source>
-        <translation>Visualização da câmera</translation>
-    </message>
-    <message>
-        <source>Show Driver Camera When In Reverse</source>
-        <translation>Mostrar câmera do motorista ao engatar a ré</translation>
-    </message>
-    <message>
-        <source>Stopped Timer</source>
-        <translation>Cronômetro de parada</translation>
-    </message>
-    <message>
-        <source>Hide Map</source>
-        <translation>Ocultar mapa</translation>
-    </message>
-    <message>
-        <source>Blind Spot</source>
-        <translation>Ponto cego</translation>
-    </message>
-    <message>
-        <source>Steering Torque</source>
-        <translation>Torque da direção</translation>
-    </message>
-    <message>
-        <source>Turn Signal</source>
-        <translation>Seta</translation>
-    </message>
-    <message>
-        <source>Fahrenheit</source>
-        <translation>Fahrenheit</translation>
-    </message>
-    <message>
-        <source>CPU</source>
-        <translation>CPU</translation>
-    </message>
-    <message>
-        <source>GPU</source>
-        <translation>GPU</translation>
-    </message>
-    <message>
-        <source>IP</source>
-        <translation>IP</translation>
-    </message>
-    <message>
-        <source>RAM</source>
-        <translation>RAM</translation>
-    </message>
-    <message>
-        <source>SSD Left</source>
-        <translation>Espaço livre no SSD</translation>
-    </message>
-    <message>
-        <source>SSD Used</source>
-        <translation>Espaço usado no SSD</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>Nenhuma</translation>
-    </message>
-    <message>
-        <source>Acceleration: Current</source>
-        <translation>Aceleração: atual</translation>
-    </message>
-    <message>
-        <source>Acceleration: Max</source>
-        <translation>Aceleração: máxima</translation>
-    </message>
-    <message>
-        <source>Auto Tune: Actuator Delay</source>
-        <translation>Ajuste automático: atraso do atuador</translation>
-    </message>
-    <message>
-        <source>Auto Tune: Friction</source>
-        <translation>Ajuste automático: atrito</translation>
-    </message>
-    <message>
-        <source>Auto Tune: Lateral Acceleration</source>
-        <translation>Ajuste automático: aceleração lateral</translation>
-    </message>
-    <message>
-        <source>Auto Tune: Steer Ratio</source>
-        <translation>Ajuste automático: relação de direção</translation>
-    </message>
-    <message>
-        <source>Auto Tune: Stiffness Factor</source>
-        <translation>Ajuste automático: fator de rigidez</translation>
-    </message>
-    <message>
-        <source>Engagement %: Lateral</source>
-        <translation>Ativação %: lateral</translation>
-    </message>
-    <message>
-        <source>Engagement %: Longitudinal</source>
-        <translation>Ativação %: longitudinal</translation>
-    </message>
-    <message>
-        <source>Lateral Control: Steering Angle</source>
-        <translation>Controle lateral: ângulo da direção</translation>
-    </message>
-    <message>
-        <source>Lateral Control: Torque % Used</source>
-        <translation>Controle lateral: torque % usado</translation>
-    </message>
-    <message>
-        <source>Longitudinal Control: Actuator Acceleration Output</source>
-        <translation>Controle longitudinal: saída de aceleração do atuador</translation>
-    </message>
-    <message>
-        <source>Longitudinal MPC Jerk: Acceleration</source>
-        <translation>Jerk do MPC longitudinal: aceleração</translation>
-    </message>
-    <message>
-        <source>Longitudinal MPC Jerk: Danger Zone</source>
-        <translation>Jerk do MPC longitudinal: zona de perigo</translation>
-    </message>
-    <message>
-        <source>Longitudinal MPC Jerk: Speed Control</source>
-        <translation>Jerk do MPC longitudinal: controle de velocidade</translation>
-    </message>
-    <message>
-        <source>SELECT</source>
-        <translation>SELECIONAR</translation>
-    </message>
-    <message>
-        <source>Select a metric to display</source>
-        <translation>Selecione uma métrica para exibir</translation>
-    </message>
-    <message>
-        <source>Show Distance</source>
-        <translation>Mostrar distância</translation>
-    </message>
-    <message>
-        <source>Dynamic</source>
-        <translation>Dinâmico</translation>
-    </message>
-    <message>
-        <source>Static</source>
-        <translation>Estático</translation>
-    </message>
-    <message>
-        <source> inches</source>
-        <translation> polegadas</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Desativado</translation>
-    </message>
-    <message>
-        <source> feet</source>
-        <translation> pés</translation>
-    </message>
-    <message>
-        <source>Full Map</source>
-        <translation>Mapa completo</translation>
-    </message>
-    <message>
-        <source>Stock openpilot</source>
-        <translation>openpilot padrão</translation>
-    </message>
-    <message>
-        <source>FrogPilot</source>
-        <translation>FrogPilot</translation>
-    </message>
-    <message>
-        <source>Mapbox Streets</source>
-        <translation>Mapbox Streets</translation>
-    </message>
-    <message>
-        <source>Mapbox Outdoors</source>
-        <translation>Mapbox Outdoors</translation>
-    </message>
-    <message>
-        <source>Mapbox Light</source>
-        <translation>Mapbox Light</translation>
-    </message>
-    <message>
-        <source>Mapbox Dark</source>
-        <translation>Mapbox Dark</translation>
-    </message>
-    <message>
-        <source>Mapbox Navigation Day</source>
-        <translation>Mapbox Navigation Day</translation>
-    </message>
-    <message>
-        <source>Mapbox Navigation Night</source>
-        <translation>Mapbox Navigation Night</translation>
-    </message>
-    <message>
-        <source>Mapbox Satellite</source>
-        <translation>Mapbox Satellite</translation>
-    </message>
-    <message>
-        <source>Mapbox Satellite Streets</source>
-        <translation>Mapbox Satellite Streets</translation>
-    </message>
-    <message>
-        <source>Mapbox Traffic Night</source>
-        <translation>Mapbox Traffic Night</translation>
-    </message>
-    <message>
-        <source>Mike's Personalized Style</source>
-        <translation>Estilo personalizado do Mike</translation>
-    </message>
-    <message>
-        <source>Select a map style</source>
-        <translation>Selecione um estilo de mapa</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Automático</translation>
-    </message>
-    <message>
-        <source>Driver</source>
-        <translation>Motorista</translation>
-    </message>
-    <message>
-        <source>Standard</source>
-        <translation>Padrão</translation>
-    </message>
-    <message>
-        <source>Wide</source>
-        <translation>Ampla</translation>
-    </message>
-    <message>
-        <source> foot</source>
-        <translation> pé</translation>
-    </message>
-    <message>
-        <source> inch</source>
-        <translation> polegada</translation>
-    </message>
-    <message>
-        <source> meter</source>
-        <translation> metro</translation>
-    </message>
-    <message>
-        <source> meters</source>
-        <translation> metros</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Fine-tune how the driving screen looks, beyond what the everyday settings cover.&lt;/b&gt;&lt;br&gt;&lt;br&gt;None of these change how the car drives.</source>
-        <translation>&lt;b&gt;Ajuste detalhadamente a aparência da tela de condução, além das configurações comuns.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Nenhuma destas opções altera a forma como o carro dirige.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Take your current speed off the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your dashboard still shows it.</source>
-        <translation>&lt;b&gt;Remova a velocidade atual da tela de condução.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Ela continua sendo exibida no painel do carro.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Take the marker off the car in front of you on the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot still tracks that car and still follows it.&lt;br&gt;&lt;br&gt;"Lead Info" and "Adjacent Leads Tracking" have nothing left to attach to, so they disappear too.</source>
-        <translation>&lt;b&gt;Remova da tela de condução o marcador do veículo à frente.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O openpilot continua rastreando e seguindo esse veículo.&lt;br&gt;&lt;br&gt;"Informações do veículo à frente" e "Rastreamento de veículos nas faixas adjacentes" também desaparecem, pois não têm onde ser exibidos.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Take the map button off the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Tapping the driving screen still opens the map. Switching on "Hide Map" as well stops that too, but that also takes away your turn-by-turn directions.</source>
-        <translation>&lt;b&gt;Remova o botão do mapa da tela de condução.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Tocar na tela ainda abre o mapa. Ativar também "Ocultar mapa" impede isso, mas remove igualmente as instruções de navegação curva a curva.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Take the speed you have set off the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot still holds that speed.</source>
-        <translation>&lt;b&gt;Remova da tela de condução a velocidade que você definiu.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O openpilot continua mantendo essa velocidade.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Take the everyday informational messages off the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Anything that actually needs you, like a warning or a takeover request, still comes through.</source>
-        <translation>&lt;b&gt;Remova da tela de condução as mensagens informativas comuns.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Qualquer aviso que realmente exija sua atenção, como uma advertência ou solicitação para assumir o controle, continua sendo exibido.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Take the posted speed limit sign off the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;If you use "Speed Limit Controller" it keeps working on the limit it reads, so your speed can still change for a sign you can no longer see. The sign does come back when it asks you to confirm a new limit.</source>
-        <translation>&lt;b&gt;Remova a placa do limite de velocidade da tela de condução.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Se você usar o "Controlador do limite de velocidade", ele continuará atuando com o limite lido; portanto, a velocidade ainda poderá mudar por causa de uma placa que você não vê. A placa reaparece quando o sistema pede a confirmação de um novo limite.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show the speed your wheels are actually turning at instead of the slightly optimistic number your dashboard shows.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Most cars read a little high on purpose, so this usually reads one or two lower. It only changes the number on screen, never how openpilot drives.</source>
-        <translation>&lt;b&gt;Mostre a velocidade real de rotação das rodas em vez do valor ligeiramente maior exibido pelo painel.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A maioria dos carros indica uma velocidade um pouco maior de propósito; assim, este valor geralmente fica uma ou duas unidades abaixo. A opção só altera o número na tela, nunca a condução do openpilot.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Put openpilot's internal numbers on screen, so you can see what it is thinking while it drives.&lt;/b&gt;&lt;br&gt;&lt;br&gt;None of it changes how the car behaves. It is for working out why openpilot did something, and it is worth turning back off once you are done.</source>
-        <translation>&lt;b&gt;Mostre na tela os valores internos do openpilot para ver o que ele está calculando durante a condução.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Isso não altera o comportamento do carro. Serve para entender por que o openpilot tomou determinada ação e deve ser desativado quando não for mais necessário.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show readouts of what openpilot's sensors and hardware are doing while you drive.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Mostre leituras do funcionamento dos sensores e do hardware do openpilot durante a condução.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Print how wide the lanes either side of you are, right on their paths.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It draws the adjacent lane paths itself, so there is something to print onto, even with "Adjacent Lanes" switched off.</source>
-        <translation>&lt;b&gt;Mostre a largura das faixas ao lado diretamente sobre suas trajetórias.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O recurso desenha as trajetórias das faixas adjacentes por conta própria; assim, há onde exibir os valores mesmo com "Faixas adjacentes" desativado.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Colour the edge of the driving screen to show what openpilot is reacting to.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You can switch on the blind spot, steering effort and turn signal borders separately. The blind spot one needs a car with factory blind spot monitoring, and stays dark without it.</source>
-        <translation>&lt;b&gt;Colore a borda da tela de condução para mostrar ao que o openpilot está reagindo.&lt;/b&gt;&lt;br&gt;&lt;br&gt;As bordas de ponto cego, esforço da direção e seta podem ser ativadas separadamente. A de ponto cego exige monitoramento de fábrica e permanece apagada sem esse recurso.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show how many frames a second the driving screen is drawing, along the bottom.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It also tracks the lowest and highest it has seen.</source>
-        <translation>&lt;b&gt;Mostre na parte inferior quantos quadros por segundo a tela de condução está renderizando.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Também registra o menor e o maior valor observados.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Print how far away the car ahead is and how fast it is going, underneath its marker.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It also shows the gap openpilot is aiming for, so you can see it closing in on the distance you asked for.</source>
-        <translation>&lt;b&gt;Mostre sob o marcador a distância e a velocidade do veículo à frente.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Também exibe a distância que o openpilot pretende manter, permitindo acompanhar a aproximação ao valor solicitado.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show the device temperature as a number in the sidebar instead of a word like "GOOD".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Useful for spotting the device getting hot before it slows itself down.</source>
-        <translation>&lt;b&gt;Mostre a temperatura do dispositivo como um número na barra lateral, em vez de uma palavra como "BOA".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Útil para perceber o aquecimento antes que o dispositivo reduza o desempenho.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Fill the sidebar with how hard the device is working, how much storage is left and its IP address.&lt;/b&gt;&lt;br&gt;&lt;br&gt;They take the place of the vehicle, connection and signal indicators normally shown there.&lt;br&gt;&lt;br&gt;CPU and GPU cannot both be on, and RAM, SSD Left and SSD Used are one at a time, so picking one clears the other.</source>
-        <translation>&lt;b&gt;Preencha a barra lateral com a carga do dispositivo, o espaço de armazenamento restante e o endereço IP.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Esses dados substituem os indicadores de veículo, conexão e sinal exibidos normalmente.&lt;br&gt;&lt;br&gt;CPU e GPU não podem ser ativados juntos; RAM, Espaço livre no SSD e Espaço usado no SSD também são mutuamente exclusivos.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show the developer readouts in plain scientific units instead of the friendlier ones.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This only affects the developer numbers, not the speed or distances you drive by.</source>
-        <translation>&lt;b&gt;Mostre as leituras de desenvolvimento em unidades científicas, em vez de unidades mais usuais.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Isso afeta somente os valores de desenvolvimento, não a velocidade nem as distâncias usadas na condução.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Add a second sidebar down the right-hand side, holding up to seven readouts you pick yourself.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It sits over part of the camera view, so it is worth turning off when you are not using it. Setting all seven to "None" leaves the bar there but empty.</source>
-        <translation>&lt;b&gt;Adicione uma segunda barra lateral à direita com até sete leituras escolhidas por você.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Ela cobre parte da imagem da câmera; convém desativá-la quando não estiver em uso. Definir as sete como "Nenhuma" mantém a barra vazia.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose what the first slot in the developer sidebar shows.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The list covers steering, acceleration, engagement and auto-tune readouts. Every slot starts already filled in, and picking "None" closes the gap rather than leaving a hole.</source>
-        <translation>&lt;b&gt;Escolha o que o primeiro espaço da barra lateral de desenvolvimento exibe.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A lista inclui leituras de direção, aceleração, ativação e ajuste automático. Todos os espaços começam preenchidos, e selecionar "Nenhuma" fecha o espaço em vez de deixar uma lacuna.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose what the second slot in the developer sidebar shows.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Escolha o que o segundo espaço da barra lateral de desenvolvimento exibe.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose what the third slot in the developer sidebar shows.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Escolha o que o terceiro espaço da barra lateral de desenvolvimento exibe.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose what the fourth slot in the developer sidebar shows.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Escolha o que o quarto espaço da barra lateral de desenvolvimento exibe.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose what the fifth slot in the developer sidebar shows.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Escolha o que o quinto espaço da barra lateral de desenvolvimento exibe.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose what the sixth slot in the developer sidebar shows.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Escolha o que o sexto espaço da barra lateral de desenvolvimento exibe.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose what the seventh slot in the developer sidebar shows.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Escolha o que o sétimo espaço da barra lateral de desenvolvimento exibe.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Draw what openpilot's model and radar are seeing straight onto the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your car needs radar for two of these, and openpilot handling the gas and brake for the third, so this menu can come up almost empty.</source>
-        <translation>&lt;b&gt;Desenhe diretamente na tela de condução o que o modelo e o radar do openpilot estão enxergando.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Duas opções exigem radar, e a terceira exige que o openpilot controle o acelerador e o freio; por isso, este menu pode aparecer quase vazio.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Mark the cars your radar sees in the lanes either side of you.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your car needs radar for these to appear, and they hang off the same marker "Hide Lead Marker" removes.</source>
-        <translation>&lt;b&gt;Marque os veículos que o radar detecta nas faixas ao lado.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O carro precisa de radar para que apareçam, e eles usam o mesmo marcador removido por "Ocultar marcador do veículo à frente".</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Drop a stop sign on the road where openpilot is planning to come to a stop.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It only marks stops openpilot works out for itself, so it stays away when openpilot is slowing for a car ahead, and "Traffic Mode" switches it off entirely.</source>
-        <translation>&lt;b&gt;Coloque uma placa de pare na pista no ponto em que o openpilot planeja parar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Ela só marca paradas calculadas pelo próprio openpilot; não aparece quando ele desacelera por causa de um veículo à frente, e o "Modo trânsito" a desativa completamente.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show every object your car's radar is returning, not just the car you are following.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Expect a lot of dots, including signs, barriers and parked cars.</source>
-        <translation>&lt;b&gt;Mostre todos os objetos detectados pelo radar do carro, não apenas o veículo seguido.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Espere muitos pontos, incluindo placas, barreiras e carros estacionados.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Add extra things to the driving screen that stock openpilot does not show.&lt;/b&gt;&lt;br&gt;&lt;br&gt;One of these does change how the car drives: the "Driving Personality Button" switches your following distance.</source>
-        <translation>&lt;b&gt;Adicione à tela de condução elementos que o openpilot padrão não exibe.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Uma destas opções altera a forma como o carro dirige: o "Botão de perfil de condução" muda a distância de seguimento.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Colour the driving path green when openpilot is speeding up and red when it is slowing down.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Handy for seeing a slowdown coming before you feel it.</source>
-        <translation>&lt;b&gt;Colore a trajetória de verde quando o openpilot acelera e de vermelho quando desacelera.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Útil para perceber uma desaceleração antes de senti-la.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Draw the paths of the lanes either side of you, so you can see where openpilot thinks they run.&lt;/b&gt;&lt;br&gt;&lt;br&gt;They only appear above about 20 mph, and only where the lane beside you measures wide enough to be a real lane.</source>
-        <translation>&lt;b&gt;Desenhe as trajetórias das faixas ao lado para mostrar onde o openpilot entende que elas seguem.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Elas só aparecem acima de aproximadamente 20 mph e quando a faixa adjacente tem largura suficiente para ser considerada uma faixa real.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Turn the lane beside you red whenever your car's sensors see something in that blind spot.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It only shows up above about 20 mph, so it stays away in slow traffic and car parks. Keep checking your mirrors regardless.</source>
-        <translation>&lt;b&gt;Deixe a faixa ao lado vermelha quando os sensores do carro detectarem algo no ponto cego.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A indicação só aparece acima de aproximadamente 20 mph e não atua em trânsito lento nem em estacionamentos. Continue verificando os espelhos sempre.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Add a compass to the driving screen showing which way you are heading.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Without a GPS fix it freezes pointing north rather than disappearing, so treat a compass that never moves as no reading at all.</source>
-        <translation>&lt;b&gt;Adicione à tela de condução uma bússola que mostra sua direção.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sem um sinal de GPS, ela fica parada apontando para o norte em vez de desaparecer; portanto, considere uma bússola que não se move como ausência de leitura.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Add a button to the driving screen that switches your following distance between Aggressive, Standard and Relaxed without going into the menus.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This changes how the car actually drives, not just what you see. It also shows which one is active.</source>
-        <translation>&lt;b&gt;Adicione à tela de condução um botão que alterna a distância de seguimento entre Agressivo, Padrão e Relaxado sem abrir os menus.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Isso altera a condução real do carro, não apenas a exibição, e mostra qual perfil está ativo.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show gas and brake indicators on the driving screen so you can see what openpilot is doing with the pedals.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Dynamic" fades them in and out with how hard it is pressing. "Static" shows them fully lit when active and dim when not.</source>
-        <translation>&lt;b&gt;Mostre indicadores de acelerador e freio na tela de condução para ver como o openpilot está acionando os pedais.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Dinâmico" varia a intensidade conforme a força aplicada. "Estático" os mostra totalmente acesos quando ativos e esmaecidos quando inativos.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Turn the steering wheel picture on screen in time with your real steering wheel.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Gire a imagem do volante na tela em sincronia com o volante real.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change how openpilot draws the road ahead, including the driving path, the lane lines and the road edges.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Turning this off falls back to stock openpilot's sizes, though the coloured path edges go away with it.</source>
-        <translation>&lt;b&gt;Altere como o openpilot desenha a pista à frente, incluindo a trajetória, as linhas das faixas e as bordas da pista.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Desativar restaura os tamanhos do openpilot padrão e também remove as bordas coloridas da trajetória.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Make the driving path narrower when openpilot is doing less of the driving, so you can tell at a glance how much control it has.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Full width while openpilot is driving, three quarters while it is only steering for you, and half the rest of the time.</source>
-        <translation>&lt;b&gt;Torne a trajetória mais estreita quando o openpilot estiver controlando menos funções, para indicar visualmente quanto controle ele tem.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Largura total quando o openpilot dirige, três quartos quando controla apenas a direção e metade nos demais momentos.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set how thick the lane lines are drawn on the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The default matches the 4 inch lines actually painted on US roads. This only changes the picture, never where openpilot steers.</source>
-        <translation>&lt;b&gt;Defina a espessura das linhas das faixas na tela de condução.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O padrão corresponde às linhas de 4 polegadas pintadas nas vias dos EUA. Isso só altera a imagem, nunca o ponto para onde o openpilot esterça.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set how thick the coloured stripe down each side of the driving path is, which is what tells you which mode openpilot is in.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The default is a fifth of the path width. Set it to zero to hide the stripe entirely.&lt;br&gt;&lt;br&gt;Blue means navigation is steering, light blue means openpilot is only steering for you, green is normal driving, orange is Experimental Mode, red is Traffic Mode, and yellow means you have overridden Conditional Experimental Mode.</source>
-        <translation>&lt;b&gt;Defina a espessura da faixa colorida em cada lado da trajetória, que indica o modo atual do openpilot.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O padrão é um quinto da largura da trajetória. Defina como zero para ocultar completamente a faixa.&lt;br&gt;&lt;br&gt;Azul indica que a navegação controla a direção; azul-claro, que o openpilot controla apenas a direção; verde, condução normal; laranja, Modo experimental; vermelho, Modo trânsito; e amarelo, que você substituiu o Modo experimental condicional.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set how wide the driving path is drawn ahead of your car.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The default of 6.1 feet is roughly the width of a real car.</source>
-        <translation>&lt;b&gt;Defina a largura da trajetória desenhada à frente do carro.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O padrão de 6,1 pés corresponde aproximadamente à largura de um carro real.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set how thick the road edges are drawn on the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The default is half a lane line.</source>
-        <translation>&lt;b&gt;Defina a espessura das bordas da pista na tela de condução.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O padrão é metade da espessura de uma linha de faixa.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Draw the path, lane lines and road edges as far ahead as the model can see, instead of stopping short.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The far end is the model's best guess, so it wanders more the further out it goes.</source>
-        <translation>&lt;b&gt;Desenhe a trajetória, as linhas das faixas e as bordas da pista até o ponto mais distante que o modelo consegue enxergar, em vez de interrompê-las antes.&lt;/b&gt;&lt;br&gt;&lt;br&gt;A parte mais distante é a melhor estimativa do modelo e fica menos precisa quanto mais longe estiver.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change what navigation shows on the driving screen, from the map itself to speed limit signs.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Some of these need map data downloaded under "Maps and Navigation" before they show anything.</source>
-        <translation>&lt;b&gt;Altere o que a navegação mostra na tela de condução, desde o mapa até as placas de limite de velocidade.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Algumas opções exigem dados baixados em "Mapas e navegação" antes de exibirem algo.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Make the map on the driving screen bigger so it is easier to read at a glance.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Aumente o mapa na tela de condução para facilitar a leitura rápida.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose how the navigation map looks, from plain streets to satellite imagery.&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Stock openpilot&lt;/b&gt;: Default comma.ai style&lt;br&gt;&lt;b&gt;FrogPilot&lt;/b&gt;: Official FrogPilot map style&lt;br&gt;&lt;b&gt;Mapbox Streets&lt;/b&gt;: Standard street-focused view&lt;br&gt;&lt;b&gt;Mapbox Outdoors&lt;/b&gt;: Emphasizes outdoor and terrain features&lt;br&gt;&lt;b&gt;Mapbox Light&lt;/b&gt;: Minimalist, bright theme&lt;br&gt;&lt;b&gt;Mapbox Dark&lt;/b&gt;: Minimalist, dark theme&lt;br&gt;&lt;b&gt;Mapbox Navigation Day&lt;/b&gt;: Optimized for daytime navigation&lt;br&gt;&lt;b&gt;Mapbox Navigation Night&lt;/b&gt;: Optimized for nighttime navigation&lt;br&gt;&lt;b&gt;Mapbox Satellite&lt;/b&gt;: Satellite imagery only&lt;br&gt;&lt;b&gt;Mapbox Satellite Streets&lt;/b&gt;: Hybrid satellite imagery with street labels&lt;br&gt;&lt;b&gt;Mapbox Traffic Night&lt;/b&gt;: Dark theme emphasizing traffic conditions&lt;br&gt;&lt;b&gt;Mike's Personalized Style&lt;/b&gt;: Customized hybrid satellite view</source>
-        <translation>&lt;b&gt;Escolha a aparência do mapa de navegação, de ruas simples a imagens de satélite.&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;openpilot padrão&lt;/b&gt;: estilo padrão da comma.ai&lt;br&gt;&lt;b&gt;FrogPilot&lt;/b&gt;: estilo oficial de mapa do FrogPilot&lt;br&gt;&lt;b&gt;Mapbox Streets&lt;/b&gt;: visualização padrão com foco nas ruas&lt;br&gt;&lt;b&gt;Mapbox Outdoors&lt;/b&gt;: destaca áreas externas e o relevo&lt;br&gt;&lt;b&gt;Mapbox Light&lt;/b&gt;: tema claro e minimalista&lt;br&gt;&lt;b&gt;Mapbox Dark&lt;/b&gt;: tema escuro e minimalista&lt;br&gt;&lt;b&gt;Mapbox Navigation Day&lt;/b&gt;: otimizado para navegação diurna&lt;br&gt;&lt;b&gt;Mapbox Navigation Night&lt;/b&gt;: otimizado para navegação noturna&lt;br&gt;&lt;b&gt;Mapbox Satellite&lt;/b&gt;: somente imagens de satélite&lt;br&gt;&lt;b&gt;Mapbox Satellite Streets&lt;/b&gt;: imagens de satélite com nomes das ruas&lt;br&gt;&lt;b&gt;Mapbox Traffic Night&lt;/b&gt;: tema escuro com destaque para o trânsito&lt;br&gt;&lt;b&gt;Estilo personalizado do Mike&lt;/b&gt;: visualização de satélite híbrida personalizada</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show the name of the road you are on along the bottom of the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It comes from downloaded map data, so it stays blank on roads you have not downloaded.</source>
-        <translation>&lt;b&gt;Mostre na parte inferior da tela de condução o nome da via atual.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O nome vem dos dados de mapa baixados e fica em branco em vias cujos dados não foram baixados.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show the posted speed limit as a sign in the top-left corner of the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The limit comes from your car's dashboard where it can read one, and from your downloaded map data otherwise.</source>
-        <translation>&lt;b&gt;Mostre o limite de velocidade da via em uma placa no canto superior esquerdo da tela de condução.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Quando disponível, o limite vem do painel do carro; caso contrário, vem dos dados de mapa baixados.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Draw speed limit signs in the round European style instead of the rectangular American one.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Needs "Show Speed Limits" or "Speed Limit Controller" switched on, or the sign disappears instead of changing shape. It never changes the limit openpilot reads.</source>
-        <translation>&lt;b&gt;Desenhe as placas de limite de velocidade no estilo europeu redondo, em vez do estilo americano retangular.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Requer "Mostrar limites de velocidade" ou "Controlador do limite de velocidade" ativado; caso contrário, a placa desaparece em vez de mudar de formato. A opção nunca altera o limite lido pelo openpilot.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Pick which camera you watch, and a couple of smaller driving screen touches that did not fit anywhere else.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Escolha qual câmera será exibida e alguns pequenos ajustes da tela de condução que não se encaixam em outro lugar.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose which camera the driving screen shows, from the wide one to the driver-facing one.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot keeps using every camera to drive no matter which one you put on screen.</source>
-        <translation>&lt;b&gt;Escolha qual câmera aparece na tela de condução, da câmera ampla à câmera voltada para o motorista.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O openpilot continua usando todas as câmeras para dirigir, independentemente da exibida.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch the driving screen to the driver camera whenever you put the car in reverse.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This is not a backup camera. It faces you, not the road behind.</source>
-        <translation>&lt;b&gt;Mude a tela de condução para a câmera do motorista sempre que engatar a ré.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Esta não é uma câmera de ré: ela aponta para você, não para a pista atrás do carro.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Replace your speed with a running timer once you come to a complete stop, so you can see how long you have been waiting.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Substitua a velocidade por um cronômetro ao parar completamente, para mostrar há quanto tempo você está esperando.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source> cm</source>
-        <translation> cm</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set how thick the lane lines are drawn on the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The default matches the 10 cm lines actually painted on roads. This only changes the picture, never where openpilot steers.</source>
-        <translation>&lt;b&gt;Defina a espessura das linhas das faixas na tela de condução.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O padrão corresponde às linhas de 10 cm pintadas nas vias. Isso só altera a imagem, nunca o ponto para onde o openpilot esterça.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set how wide the driving path is drawn ahead of your car.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The default of 1.9 meters is roughly the width of a real car.</source>
-        <translation>&lt;b&gt;Defina a largura da trajetória desenhada à frente do carro.&lt;/b&gt;&lt;br&gt;&lt;br&gt;O padrão de 1,9 metro corresponde aproximadamente à largura de um carro real.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Fall back to Mapbox for the speed limit when neither your dashboard nor your downloaded maps know one.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Needs your Public Mapbox Key set up under "Maps and Navigation" and a working internet connection.</source>
-        <translation>&lt;b&gt;Use o Mapbox como fonte alternativa do limite de velocidade quando nem o painel do carro nem os mapas baixados tiverem um.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Requer que sua chave pública do Mapbox esteja configurada em "Mapas e navegação" e uma conexão funcional com a internet.</translation>
+        <source>No Thanks</source>
+        <translation>Não, obrigado</translation>
     </message>
 </context>
 <context>
-    <name>FrogPilotWheelPanel</name>
+    <name>FrogPilotStats</name>
     <message>
-        <source>Distance Button</source>
-        <translation>Botão de distância</translation>
+        <source>%1 km</source>
+        <translation>%1 km</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mile(s)</source>
+        <translation>
+            <numerusform>%n milha</numerusform>
+            <numerusform>%n milhas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n hour(s)</source>
+        <translation>
+            <numerusform>%n hora</numerusform>
+            <numerusform>%n horas</numerusform>
+        </translation>
     </message>
     <message>
-        <source>&lt;b&gt;Action performed when the "Distance" button is pressed.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Ação executada ao pressionar o botão "Distância".&lt;/b&gt;</translation>
+        <source>,</source>
+        <translation>.</translation>
     </message>
     <message>
-        <source>Distance Button (Long Press)</source>
-        <translation>Botão de distância (toque longo)</translation>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n minute(s)</source>
+        <translation>
+            <numerusform>%n minuto</numerusform>
+            <numerusform>%n minutos</numerusform>
+        </translation>
     </message>
     <message>
-        <source>Distance Button (Very Long Press)</source>
-        <translation>Botão de distância (toque muito longo)</translation>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Action performed when the "Distance" button is pressed for more than 2.5 seconds.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Ação executada ao pressionar o botão "Distância" por mais de 2,5 segundos.&lt;/b&gt;</translation>
+        <source>.</source>
+        <translation>,</translation>
     </message>
     <message>
-        <source>LKAS Button</source>
-        <translation>Botão LKAS</translation>
+        <source>%1 m/s²</source>
+        <translation>%1 m/s²</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Action performed when the "LKAS" button is pressed.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Ação executada ao pressionar o botão "LKAS".&lt;/b&gt;</translation>
+        <source>That is %1 of the way around the Earth.</source>
+        <translation>Isso equivale a %1 de uma volta ao redor da Terra.</translation>
     </message>
     <message>
-        <source>No Action</source>
-        <translation>Nenhuma ação</translation>
+        <source>That is %1 times around the Earth.</source>
+        <translation>Em voltas ao redor da Terra, isso dá %1.</translation>
     </message>
     <message>
-        <source>Pause Steering</source>
-        <translation>Pausar direção</translation>
+        <source>%1 km/h</source>
+        <translation>%1 km/h</translation>
     </message>
     <message>
-        <source>Change "Personality Profile"</source>
-        <translation>Alterar "Perfil de condução"</translation>
+        <source>%1 mph</source>
+        <translation>%1 mph</translation>
     </message>
     <message>
-        <source>Force openpilot to Coast</source>
-        <translation>Forçar o openpilot a rodar livremente</translation>
+        <source>This stat was added later, so it only covers your last %1 of driving.</source>
+        <translation>Esta estatística foi adicionada depois, então só abrange suas viagens mais recentes, que somam %1 de condução.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n meter(s)</source>
+        <translation>
+            <numerusform>%n metro</numerusform>
+            <numerusform>%n metros</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n foot(s)</source>
+        <translation>
+            <numerusform>%n pé</numerusform>
+            <numerusform>%n pés</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>FrogPilotStatsWidget</name>
+    <message>
+        <source>KM</source>
+        <translation>km</translation>
     </message>
     <message>
-        <source>Pause Acceleration/Braking</source>
-        <translation>Pausar aceleração/frenagem</translation>
+        <source>Miles</source>
+        <translation>Milhas</translation>
     </message>
     <message>
-        <source>Toggle "Experimental Mode" On/Off</source>
-        <translation>Ativar/desativar "Modo experimental"</translation>
+        <source>Drives</source>
+        <translation>Viagens</translation>
     </message>
     <message>
-        <source>Toggle "Traffic Mode" On/Off</source>
-        <translation>Ativar/desativar "Modo trânsito"</translation>
+        <source>Hours</source>
+        <translation>Horas</translation>
     </message>
     <message>
-        <source>SELECT</source>
-        <translation>SELECIONAR</translation>
+        <source>--</source>
+        <translation>--</translation>
     </message>
     <message>
-        <source>Select a function to assign to this button</source>
-        <translation>Selecione uma função para atribuir a este botão</translation>
+        <source>ALL TIME</source>
+        <translation>TOTAL</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Action performed when the "Distance" button is pressed for more than 0.5 seconds.&lt;/b&gt;&lt;br&gt;&lt;br&gt;On GM cars the hold is 0.75 seconds instead.</source>
-        <translation>&lt;b&gt;Ação executada ao pressionar o botão "Distância" por mais de 0,5 segundo.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Em carros GM, o tempo é 0,75 segundo.</translation>
+        <source>PAST WEEK</source>
+        <translation>ÚLTIMOS 7 DIAS</translation>
+    </message>
+    <message>
+        <source>FROGPILOT</source>
+        <translation>FROGPILOT</translation>
+    </message>
+</context>
+<context>
+    <name>InitialCruiseSpeedControl</name>
+    <message>
+        <source>-</source>
+        <translation>-</translation>
+    </message>
+    <message>
+        <source>+</source>
+        <translation>+</translation>
+    </message>
+    <message>
+        <source>km/h</source>
+        <translation>km/h</translation>
+    </message>
+    <message>
+        <source>mph</source>
+        <translation>mph</translation>
     </message>
 </context>
 <context>
@@ -5190,10 +1018,6 @@ Continue somente se souber o que essas configurações fazem.</translation>
             <numerusform>Necessita no mínimo %n caractere!</numerusform>
             <numerusform>Necessita no mínimo %n caracteres!</numerusform>
         </translation>
-    </message>
-    <message>
-        <source>Characters: %1/%2</source>
-        <translation>Caracteres: %1/%2</translation>
     </message>
 </context>
 <context>
@@ -5225,8 +1049,8 @@ Continue somente se souber o que essas configurações fazem.</translation>
         <translation>NAVEGAÇÃO</translation>
     </message>
     <message>
-        <source>Manage at %1</source>
-        <translation>Gerencie em %1</translation>
+        <source>Manage at connect.comma.ai</source>
+        <translation>Gerencie em connect.comma.ai</translation>
     </message>
 </context>
 <context>
@@ -5266,8 +1090,8 @@ Continue somente se souber o que essas configurações fazem.</translation>
         <translation>Insira a senha</translation>
     </message>
     <message>
-        <source>for "%1"</source>
-        <translation>para "%1"</translation>
+        <source>for &quot;%1&quot;</source>
+        <translation>para &quot;%1&quot;</translation>
     </message>
     <message>
         <source>Wrong password</source>
@@ -5277,11 +1101,11 @@ Continue somente se souber o que essas configurações fazem.</translation>
 <context>
     <name>OffroadAlert</name>
     <message>
-        <source>Immediately connect to the internet to check for updates. If you do not connect to the internet, openpilot won't engage in %1</source>
+        <source>Immediately connect to the internet to check for updates. If you do not connect to the internet, openpilot won&apos;t engage in %1</source>
         <translation>Conecte-se imediatamente à internet para verificar se há atualizações. Se você não se conectar à internet em %1 não será possível acionar o openpilot.</translation>
     </message>
     <message>
-        <source>Connect to internet to check for updates. openpilot won't automatically start until it connects to internet to check for updates.</source>
+        <source>Connect to internet to check for updates. openpilot won&apos;t automatically start until it connects to internet to check for updates.</source>
         <translation>Conecte-se à internet para verificar se há atualizações. O openpilot não será iniciado automaticamente até que ele se conecte à internet para verificar se há atualizações.</translation>
     </message>
     <message>
@@ -5291,11 +1115,11 @@ Continue somente se souber o que essas configurações fazem.</translation>
 %1</translation>
     </message>
     <message>
-        <source>Taking camera snapshots. System won't start until finished.</source>
+        <source>Taking camera snapshots. System won&apos;t start until finished.</source>
         <translation>Tirando fotos da câmera. O sistema não será iniciado até terminar.</translation>
     </message>
     <message>
-        <source>An update to your device's operating system is downloading in the background. You will be prompted to update when it's ready to install.</source>
+        <source>An update to your device&apos;s operating system is downloading in the background. You will be prompted to update when it&apos;s ready to install.</source>
         <translation>Uma atualização para o sistema operacional do seu dispositivo está sendo baixada em segundo plano. Você será solicitado a atualizar quando estiver pronto para instalar.</translation>
     </message>
     <message>
@@ -5308,23 +1132,47 @@ Continue somente se souber o que essas configurações fazem.</translation>
     </message>
     <message>
         <source>Unsupported NVMe drive detected. Device may draw significantly more power and overheat due to the unsupported NVMe.</source>
-        <translation>Unidade NVMe não suportada detectada. O dispositivo pode consumir significativamente mais energia e superaquecer por causa da unidade NVMe não suportada.</translation>
+        <translation>Unidade NVMe não suportada detectada. O dispositivo pode consumir significativamente mais energia e superaquecimento devido ao NVMe não suportado.</translation>
     </message>
     <message>
         <source>openpilot was unable to identify your car. Your car is either unsupported or its ECUs are not recognized. Please submit a pull request to add the firmware versions to the proper vehicle. Need help? Join discord.comma.ai.</source>
-        <translation>O openpilot não conseguiu identificar o seu carro. Seu carro não é suportado ou suas ECUs não são reconhecidas. Envie um pull request para adicionar as versões de firmware ao veículo adequado. Precisa de ajuda? Acesse discord.comma.ai.</translation>
+        <translation>O openpilot não conseguiu identificar o seu carro. Seu carro não é suportado ou seus ECUs não são reconhecidos. Envie um pull request para adicionar as versões de firmware ao veículo adequado. Precisa de ajuda? Junte-se discord.comma.ai.</translation>
     </message>
     <message>
         <source>openpilot was unable to identify your car. Check integrity of cables and ensure all connections are secure, particularly that the comma power is fully inserted in the OBD-II port of the vehicle. Need help? Join discord.comma.ai.</source>
-        <translation>O openpilot não conseguiu identificar o seu carro. Verifique a integridade dos cabos e certifique-se de que todas as conexões estejam seguras, especialmente se o comma power está totalmente inserido na porta OBD-II do veículo. Precisa de ajuda? Acesse discord.comma.ai.</translation>
+        <translation>O openpilot não conseguiu identificar o seu carro. Verifique a integridade dos cabos e certifique-se de que todas as conexões estejam seguras, especialmente se o comma power está totalmente inserido na porta OBD-II do veículo. Precisa de ajuda? Junte-se discord.comma.ai.</translation>
     </message>
     <message>
-        <source>openpilot detected a change in the device's mounting position. Ensure the device is fully seated in the mount and the mount is firmly secured to the windshield.</source>
+        <source>openpilot detected a change in the device&apos;s mounting position. Ensure the device is fully seated in the mount and the mount is firmly secured to the windshield.</source>
         <translation>O openpilot detectou uma mudança na posição de montagem do dispositivo. Verifique se o dispositivo está totalmente encaixado no suporte e se o suporte está firmemente preso ao para-brisa.</translation>
     </message>
     <message>
         <source>Device temperature too high. System cooling down before starting. Current internal component temperature: %1</source>
         <translation>Temperatura do dispositivo muito alta. O sistema está sendo resfriado antes de iniciar. A temperatura atual do componente interno é: %1</translation>
+    </message>
+    <message>
+        <source>openpilot slows this car without using the brakes. This is normal for this car. openpilot lets off the accelerator instead, which slows this car less than hard braking. It may slow less when the battery is nearly full or cold. It can fail to see the car ahead, and it often slows too late when that car brakes firmly to a stop. You must brake for curves, red lights, and stop signs. openpilot only slows for them when &quot;Experimental Mode&quot; is on, and it can miss them or be late. Brake early, and do not wait for a warning. Pressing the brake pedal or using the regen paddle turns openpilot off, steering included.</source>
+        <translation>O openpilot reduz a velocidade deste carro sem usar os freios. Isso é normal neste carro. Em vez de frear, o openpilot solta o acelerador, o que reduz a velocidade menos do que uma frenagem forte. A redução pode ser menor quando a bateria está fria ou quase cheia. O openpilot pode não detectar o carro à frente e, muitas vezes, reduz a velocidade tarde demais quando esse carro freia com firmeza até parar. Você precisa frear em curvas, sinais vermelhos e sinais de parada. O openpilot só reduz a velocidade nesses locais com o “Modo Experimental” ativado e pode reduzir a velocidade tarde demais ou não detectá-los. Freie com antecedência e não espere por um aviso. O openpilot se desativa, inclusive o controle da direção, quando você pisa no pedal do freio ou usa a alavanca de frenagem regenerativa.</translation>
+    </message>
+    <message>
+        <source>No signal from your comma Pedal. openpilot uses this add-on to press the gas, so openpilot stayed off. Check the pedal&apos;s plugs, then start the car again. If the pedal is removed or broken, openpilot can run without it. On some cars, openpilot then only steers, so you must brake. On others, openpilot may turn off at low speeds. Tap to use openpilot without the pedal, from the next start until the pedal works again.</source>
+        <translation>Sem sinal do seu comma Pedal. O openpilot usa esse acessório para acelerar, por isso o openpilot permaneceu desativado. Verifique os conectores do comma Pedal. Depois, ligue o carro novamente. Se o comma Pedal foi removido ou está com defeito, o openpilot pode funcionar sem ele. Em alguns carros, o openpilot passa a controlar apenas a direção, então você precisa frear. Em outros, o openpilot pode se desativar em baixa velocidade. Toque para usar o openpilot sem o comma Pedal a partir da próxima vez que você ligar o carro, até que o comma Pedal volte a funcionar.</translation>
+    </message>
+    <message>
+        <source>Uploads ignored due to a potential detected safety policy violation. Contact comma.ai/support if you believe this was made in error.</source>
+        <translation>Os uploads estão sendo ignorados porque foi detectada uma possível violação da política de segurança. Entre em contato com o suporte em comma.ai/support se você acredita que houve um erro.</translation>
+    </message>
+    <message>
+        <source>Your SmartDSU&apos;s old software stops openpilot on long drives. The SmartDSU is the add-on part in your car that lets openpilot control the gas and brakes. About 71 minutes after you start the car, openpilot stops steering, accelerating, and braking, with no early warning. Your screen shows &quot;TAKE CONTROL IMMEDIATELY&quot; and &quot;Harness Relay Malfunction&quot;, and you must take over at once. Your brake pedal still works, but your car&apos;s own Automatic Emergency Braking (AEB) can stop working, even if you were not using openpilot. To avoid this, park and turn the car off and on before the 71 minutes are up. If it happens, do the same as soon as you can park safely. Newer software for the SmartDSU should fix this, but updating openpilot does not. Some SmartDSUs may not be able to use it, so ask whoever made or sold yours. After the SmartDSU is updated, this notice goes away when you start your next drive.</source>
+        <translation>O software antigo da sua SmartDSU desativa o openpilot em viagens longas. A SmartDSU é o acessório instalado no seu carro que permite ao openpilot controlar o acelerador e os freios. Cerca de 71 minutos depois que você liga o carro, o openpilot para de controlar a direção, de acelerar e de frear, sem aviso prévio. A tela mostra “TAKE CONTROL IMMEDIATELY” e “Harness Relay Malfunction”, e você precisa assumir o controle imediatamente. O pedal do freio continua funcionando, mas a frenagem automática de emergência (AEB) do seu carro pode parar de funcionar, mesmo que você não esteja usando o openpilot. Para evitar isso, antes que os 71 minutos se completem, estacione, desligue o carro e ligue-o novamente. Se isso acontecer, siga os mesmos passos assim que puder estacionar com segurança. Um software mais recente para a SmartDSU deve corrigir o problema, mas atualizar o openpilot não o corrige. Algumas SmartDSUs talvez não consigam usar esse software, então consulte quem fabricou ou vendeu a sua. Depois que a SmartDSU for atualizada, este aviso desaparecerá quando você iniciar a próxima viagem.</translation>
+    </message>
+    <message>
+        <source>openpilot does not recognize your car, so it only records your drives. If your exact car is in FrogPilot&apos;s list, you can select it yourself. In settings, open &quot;FrogPilot&quot;, then &quot;VEHICLE SETTINGS&quot; beside &quot;Vehicle Settings&quot;, then &quot;Car Model&quot;.</source>
+        <translation>O openpilot não reconhece o seu carro, então apenas grava suas viagens. Se a lista do FrogPilot tiver exatamente o seu carro, você pode selecioná-lo manualmente. Nas configurações, abra “FrogPilot”, depois “CONFIGURAÇÕES DO VEÍCULO” ao lado de “Configurações do Veículo” e, por fim, “Modelo do Carro”.</translation>
+    </message>
+    <message>
+        <source>The newest version of the &quot;%1&quot; branch was not installed, because it does not run on your device. Your device stays on the version it has now. To switch, select another branch in the Software settings.</source>
+        <translation>A versão mais recente da branch “%1” não foi instalada porque não funciona no seu dispositivo. O dispositivo continua com a versão atual. Para mudar de branch, selecione outra na página “Software” das configurações.</translation>
     </message>
 </context>
 <context>
@@ -5341,6 +1189,10 @@ Continue somente se souber o que essas configurações fazem.</translation>
         <source> ALERT</source>
         <translation> ALERTA</translation>
     </message>
+    <message>
+        <source>dddd, MMMM d</source>
+        <translation>dddd, d &apos;de&apos; MMMM</translation>
+    </message>
 </context>
 <context>
     <name>OnroadAlerts</name>
@@ -5354,46 +1206,38 @@ Continue somente se souber o que essas configurações fazem.</translation>
     </message>
     <message>
         <source>TAKE CONTROL IMMEDIATELY</source>
-        <translation>ASSUMA O CONTROLE IMEDIATAMENTE</translation>
+        <translation>ASSUMA IMEDIATAMENTE</translation>
     </message>
     <message>
         <source>Controls Unresponsive</source>
-        <translation>Controles sem resposta</translation>
+        <translation>Controles Não Respondem</translation>
     </message>
     <message>
         <source>Reboot Device</source>
         <translation>Reinicie o Dispositivo</translation>
     </message>
-    <message>
-        <source>openpilot crashed</source>
-        <translation>O openpilot falhou</translation>
-    </message>
-    <message>
-        <source>Please post the "Error Log" in the FrogPilot Discord!</source>
-        <translation>Publique o "Registro de erros" no Discord do FrogPilot!</translation>
-    </message>
-    <message>
-        <source>openpilot crashed 💩</source>
-        <translation>O openpilot falhou 💩</translation>
-    </message>
 </context>
 <context>
     <name>PairingPopup</name>
     <message>
-        <source>Click "add new device" and scan the QR code on the right</source>
-        <translation>Clique em “adicionar novo dispositivo” e escaneie o código QR à direita</translation>
+        <source>Pair your device to your comma account</source>
+        <translation>Pareie seu dispositivo à sua conta comma</translation>
     </message>
     <message>
-        <source>Pair your device to your %1 account</source>
-        <translation>Pareie o dispositivo com sua conta %1</translation>
+        <source>Go to https://connect.comma.ai on your phone</source>
+        <translation>navegue até https://connect.comma.ai no seu telefone</translation>
     </message>
     <message>
-        <source>Go to https://%1 on your phone</source>
-        <translation>Acesse https://%1 no celular</translation>
+        <source>Click &quot;add new device&quot; and scan the QR code on the right</source>
+        <translation>Clique &quot;add new device&quot; e escaneie o QR code a seguir</translation>
     </message>
     <message>
-        <source>Bookmark %1 to your home screen to use it like an app</source>
-        <translation>Adicione %1 à tela inicial para usá-lo como um aplicativo</translation>
+        <source>Bookmark connect.comma.ai to your home screen to use it like an app</source>
+        <translation>Salve connect.comma.ai como sua página inicial para utilizar como um app</translation>
+    </message>
+    <message>
+        <source>Please connect to Wi-Fi to complete initial pairing</source>
+        <translation>Conecte-se ao Wi-Fi para concluir o pareamento inicial</translation>
     </message>
 </context>
 <context>
@@ -5427,7 +1271,7 @@ Continue somente se souber o que essas configurações fazem.</translation>
     </message>
     <message>
         <source>24/7 LTE connectivity</source>
-        <translation>Conectividade LTE 24 horas por dia, 7 dias por semana</translation>
+        <translation>Conectividade LTE (só nos EUA)</translation>
     </message>
     <message>
         <source>Turn-by-turn navigation</source>
@@ -5451,6 +1295,10 @@ Continue somente se souber o que essas configurações fazem.</translation>
 </context>
 <context>
     <name>QObject</name>
+    <message>
+        <source>Reboot</source>
+        <translation>Reiniciar</translation>
+    </message>
     <message>
         <source>Exit</source>
         <translation>Sair</translation>
@@ -5497,63 +1345,23 @@ Continue somente se souber o que essas configurações fazem.</translation>
         <translation>agora</translation>
     </message>
     <message>
-        <source>Restore</source>
-        <translation>Restaurar</translation>
-    </message>
-    <message>
         <source>FrogPilot</source>
         <translation>FrogPilot</translation>
-    </message>
-    <message>
-        <source>0 MB</source>
-        <translation>0 MB</translation>
-    </message>
-    <message>
-        <source> GB</source>
-        <translation> GB</translation>
-    </message>
-    <message>
-        <source> MB</source>
-        <translation> MB</translation>
-    </message>
-    <message>
-        <source> hour </source>
-        <translation> hora </translation>
-    </message>
-    <message>
-        <source> hours </source>
-        <translation> horas </translation>
-    </message>
-    <message>
-        <source> minute </source>
-        <translation> minuto </translation>
-    </message>
-    <message>
-        <source> minutes </source>
-        <translation> minutos </translation>
-    </message>
-    <message>
-        <source> second</source>
-        <translation> segundo</translation>
-    </message>
-    <message>
-        <source> seconds</source>
-        <translation> segundos</translation>
     </message>
 </context>
 <context>
     <name>Reset</name>
     <message>
         <source>Reset failed. Reboot to try again.</source>
-        <translation>Falha ao redefinir. Reinicie o dispositivo e tente novamente.</translation>
+        <translation>Reset falhou. Reinicie para tentar novamente.</translation>
     </message>
     <message>
         <source>Are you sure you want to reset your device?</source>
-        <translation>Tem certeza de que deseja redefinir o dispositivo?</translation>
+        <translation>Tem certeza que quer resetar seu dispositivo?</translation>
     </message>
     <message>
         <source>System Reset</source>
-        <translation>Redefinição do sistema</translation>
+        <translation>Resetar Sistema</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -5569,28 +1377,17 @@ Continue somente se souber o que essas configurações fazem.</translation>
     </message>
     <message>
         <source>Unable to mount data partition. Partition may be corrupted. Press confirm to erase and reset your device.</source>
-        <translation>Não foi possível montar a partição de dados. A partição pode estar corrompida. Pressione “Confirmar” para apagar os dados e redefinir o dispositivo.</translation>
+        <translation>Não é possível montar a partição de dados. Partição corrompida. Confirme para apagar e redefinir o dispositivo.</translation>
     </message>
     <message>
         <source>Resetting device...
 This may take up to a minute.</source>
-        <translation>Redefinindo o dispositivo...
+        <translation>Redefinindo o dispositivo
 Isso pode levar até um minuto.</translation>
     </message>
     <message>
         <source>System reset triggered. Press confirm to erase all content and settings. Press cancel to resume boot.</source>
-        <translation>Redefinição do sistema iniciada. Pressione “Confirmar” para apagar todo o conteúdo e todas as configurações. Pressione “Cancelar” para retomar a inicialização.</translation>
-    </message>
-</context>
-<context>
-    <name>ScreenRecorder</name>
-    <message>
-        <source>RECORDING</source>
-        <translation>GRAVANDO</translation>
-    </message>
-    <message>
-        <source>RECORD</source>
-        <translation>GRAVAR</translation>
+        <translation>Reinicialização do sistema acionada. Pressione confirmar para apagar todo o conteúdo e configurações. Pressione cancel para retomar a inicialização.</translation>
     </message>
 </context>
 <context>
@@ -5619,40 +1416,16 @@ Isso pode levar até um minuto.</translation>
         <source>FrogPilot</source>
         <translation>FrogPilot</translation>
     </message>
-    <message>
-        <source>Welcome to FrogPilot! Since you're new to openpilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>Boas-vindas ao FrogPilot! Como você ainda não conhece o openpilot, o conjunto "Mínimo" foi aplicado, mas pode ser alterado a qualquer momento pelo botão "Nível de ajuste"!</translation>
-    </message>
-    <message>
-        <source>Welcome to FrogPilot! Since you're new to FrogPilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>Boas-vindas ao FrogPilot! Como você ainda não conhece o FrogPilot, o conjunto "Mínimo" foi aplicado, mas pode ser alterado a qualquer momento pelo botão "Nível de ajuste"!</translation>
-    </message>
-    <message>
-        <source>Since you're fairly new to FrogPilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>Como você ainda tem pouca experiência com o FrogPilot, o conjunto "Mínimo" foi aplicado, mas pode ser alterado a qualquer momento pelo botão "Nível de ajuste"!</translation>
-    </message>
-    <message>
-        <source>Since you're experienced with openpilot, the "Standard" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>Como você tem experiência com o openpilot, o conjunto "Padrão" foi aplicado, mas pode ser alterado a qualquer momento pelo botão "Nível de ajuste"!</translation>
-    </message>
-    <message>
-        <source>Since you're experienced with FrogPilot, the "Standard" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>Como você tem experiência com o FrogPilot, o conjunto "Padrão" foi aplicado, mas pode ser alterado a qualquer momento pelo botão "Nível de ajuste"!</translation>
-    </message>
-    <message>
-        <source>Since you're very experienced with FrogPilot, the "Advanced" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>Como você tem muita experiência com o FrogPilot, o conjunto "Avançado" foi aplicado, mas pode ser alterado a qualquer momento pelo botão "Nível de ajuste"!</translation>
-    </message>
 </context>
 <context>
     <name>Setup</name>
     <message>
         <source>WARNING: Low Voltage</source>
-        <translation>ALERTA: Tensão baixa</translation>
+        <translation>ALERTA: Baixa Voltagem</translation>
     </message>
     <message>
         <source>Power your device in a car with a harness or proceed at your own risk.</source>
-        <translation>Conecte o dispositivo a um chicote veicular ou prossiga por sua conta e risco.</translation>
+        <translation>Ligue seu dispositivo em um carro com um chicote ou prossiga por sua conta e risco.</translation>
     </message>
     <message>
         <source>Power off</source>
@@ -5664,11 +1437,11 @@ Isso pode levar até um minuto.</translation>
     </message>
     <message>
         <source>Getting Started</source>
-        <translation>Primeiros passos</translation>
+        <translation>Começando</translation>
     </message>
     <message>
         <source>Before we get on the road, let’s finish installation and cover some details.</source>
-        <translation>Antes de pegarmos a estrada, vamos concluir a instalação e ver alguns detalhes.</translation>
+        <translation>Antes de pegarmos a estrada, vamos terminar a instalação e cobrir alguns detalhes.</translation>
     </message>
     <message>
         <source>Connect to Wi-Fi</source>
@@ -5684,35 +1457,35 @@ Isso pode levar até um minuto.</translation>
     </message>
     <message>
         <source>Waiting for internet</source>
-        <translation>Aguardando conexão com a internet</translation>
+        <translation>Esperando pela internet</translation>
     </message>
     <message>
         <source>Enter URL</source>
-        <translation>Insira a URL</translation>
+        <translation>Preencher URL</translation>
     </message>
     <message>
         <source>for Custom Software</source>
-        <translation>para software personalizado</translation>
+        <translation>para o Software Customizado</translation>
     </message>
     <message>
         <source>Downloading...</source>
-        <translation>Baixando…</translation>
+        <translation>Baixando...</translation>
     </message>
     <message>
         <source>Download Failed</source>
-        <translation>Falha no download</translation>
+        <translation>Download Falhou</translation>
     </message>
     <message>
         <source>Ensure the entered URL is valid, and the device’s internet connection is good.</source>
-        <translation>Verifique se a URL inserida é válida e se o dispositivo tem uma conexão estável com a internet.</translation>
+        <translation>Garanta que a URL inserida é valida, e uma boa conexão à internet.</translation>
     </message>
     <message>
         <source>Reboot device</source>
-        <translation>Reiniciar dispositivo</translation>
+        <translation>Reiniciar Dispositivo</translation>
     </message>
     <message>
         <source>Start over</source>
-        <translation>Recomeçar</translation>
+        <translation>Inicializar</translation>
     </message>
     <message>
         <source>No custom software found at this URL.</source>
@@ -5724,11 +1497,11 @@ Isso pode levar até um minuto.</translation>
     </message>
     <message>
         <source>Select a language</source>
-        <translation>Selecione um idioma</translation>
+        <translation>Selecione o Idioma</translation>
     </message>
     <message>
         <source>Choose Software to Install</source>
-        <translation>Escolha o software a ser instalado</translation>
+        <translation>Escolha o Software a ser Instalado</translation>
     </message>
     <message>
         <source>openpilot</source>
@@ -5736,7 +1509,7 @@ Isso pode levar até um minuto.</translation>
     </message>
     <message>
         <source>Custom Software</source>
-        <translation>Software personalizado</translation>
+        <translation>Software Customizado</translation>
     </message>
 </context>
 <context>
@@ -5747,22 +1520,18 @@ Isso pode levar até um minuto.</translation>
     </message>
     <message>
         <source>Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer.</source>
-        <translation>Pareie seu dispositivo com comma connect (connect.comma.ai) e resgate sua oferta de comma prime.</translation>
+        <translation>Pareie seu dispositivo com comma connect (connect.comma.ai) e reivindique sua oferta de comma prime.</translation>
     </message>
     <message>
         <source>Pair device</source>
         <translation>Parear dispositivo</translation>
-    </message>
-    <message>
-        <source>Pair your device with Konik connect (stable.konik.ai).</source>
-        <translation>Pareie seu dispositivo com Konik connect (stable.konik.ai).</translation>
     </message>
 </context>
 <context>
     <name>Sidebar</name>
     <message>
         <source>CONNECT</source>
-        <translation>CONNECT</translation>
+        <translation>CONEXÃO</translation>
     </message>
     <message>
         <source>OFFLINE</source>
@@ -5840,44 +1609,24 @@ Isso pode levar até um minuto.</translation>
         <source>5G</source>
         <translation>5G</translation>
     </message>
-    <message>
-        <source>GPU</source>
-        <translation>GPU</translation>
-    </message>
-    <message>
-        <source>CPU</source>
-        <translation>CPU</translation>
-    </message>
-    <message>
-        <source> GB</source>
-        <translation> GB</translation>
-    </message>
-    <message>
-        <source>MEMORY</source>
-        <translation>MEMÓRIA</translation>
-    </message>
-    <message>
-        <source>LEFT</source>
-        <translation>LIVRE</translation>
-    </message>
-    <message>
-        <source>USED</source>
-        <translation>USADO</translation>
-    </message>
 </context>
 <context>
     <name>SoftwarePanel</name>
     <message>
+        <source>Updates are only downloaded while the car is off.</source>
+        <translation>Atualizações baixadas durante o motor desligado.</translation>
+    </message>
+    <message>
         <source>Current Version</source>
-        <translation>Versão atual</translation>
+        <translation>Versão Atual</translation>
     </message>
     <message>
         <source>Download</source>
-        <translation>Baixar</translation>
+        <translation>Download</translation>
     </message>
     <message>
         <source>Install Update</source>
-        <translation>Instalar atualização</translation>
+        <translation>Instalar Atualização</translation>
     </message>
     <message>
         <source>INSTALL</source>
@@ -5885,11 +1634,11 @@ Isso pode levar até um minuto.</translation>
     </message>
     <message>
         <source>Target Branch</source>
-        <translation>Branch de destino</translation>
+        <translation>Alterar Branch</translation>
     </message>
     <message>
         <source>SELECT</source>
-        <translation>SELECIONAR</translation>
+        <translation>SELECIONE</translation>
     </message>
     <message>
         <source>Select a branch</source>
@@ -5905,7 +1654,7 @@ Isso pode levar até um minuto.</translation>
     </message>
     <message>
         <source>Are you sure you want to uninstall?</source>
-        <translation>Tem certeza de que deseja desinstalar?</translation>
+        <translation>Tem certeza que quer desinstalar?</translation>
     </message>
     <message>
         <source>CHECK</source>
@@ -5916,8 +1665,12 @@ Isso pode levar até um minuto.</translation>
         <translation>Desinstalar</translation>
     </message>
     <message>
+        <source>Disengage to Uninstall</source>
+        <translation>Desacione para Desinstalar</translation>
+    </message>
+    <message>
         <source>failed to check for update</source>
-        <translation>falha ao verificar atualizações</translation>
+        <translation>falha ao verificar por atualizações</translation>
     </message>
     <message>
         <source>up to date, last checked %1</source>
@@ -5936,75 +1689,19 @@ Isso pode levar até um minuto.</translation>
         <translation>nunca</translation>
     </message>
     <message>
-        <source>Updates are only downloaded while the car is off or in park.</source>
-        <translation>As atualizações só são baixadas quando o carro está desligado ou na posição de estacionamento.</translation>
-    </message>
-    <message>
-        <source>Automatically Update FrogPilot</source>
-        <translation>Atualizar o FrogPilot automaticamente</translation>
-    </message>
-    <message>
-        <source>FrogPilot will automatically update itself and it's assets when you're offroad and have an active internet connection.</source>
-        <translation>O FrogPilot atualizará automaticamente o software e seus recursos quando o carro não estiver em condução e houver uma conexão ativa com a internet.</translation>
-    </message>
-    <message>
-        <source>This branch must be downloaded before switching. Would you like to download it now?</source>
-        <translation>Esta branch precisa ser baixada antes da troca. Deseja baixá-la agora?</translation>
-    </message>
-    <message>
-        <source>Error Log</source>
-        <translation>Registro de erros</translation>
-    </message>
-    <message>
-        <source>VIEW</source>
-        <translation>VER</translation>
-    </message>
-    <message>
-        <source>View the error log for openpilot crashes.</source>
-        <translation>Exibir o registro de erros das falhas do openpilot.</translation>
-    </message>
-    <message>
-        <source>Do you want to perform a full factory reset? All saved assets and settings will be permanently deleted!</source>
-        <translation>Deseja realizar uma redefinição completa de fábrica? Todos os recursos e todas as configurações salvos serão excluídos permanentemente!</translation>
-    </message>
-    <message>
-        <source>This is a complete factory reset and cannot be undone. Are you absolutely sure you want to continue?</source>
-        <translation>Esta é uma redefinição completa de fábrica e não pode ser desfeita. Tem certeza absoluta de que deseja continuar?</translation>
-    </message>
-    <message>
-        <source>downloading…</source>
-        <translation>baixando…</translation>
-    </message>
-    <message>
-        <source>checking…</source>
-        <translation>verificando…</translation>
-    </message>
-    <message>
-        <source>waiting for vehicle to go offroad...</source>
-        <translation>aguardando o veículo sair do estado de condução…</translation>
-    </message>
-    <message>
-        <source>finalizing update...</source>
-        <translation>finalizando a atualização…</translation>
-    </message>
-    <message>
-        <source>Share FrogPilot Data</source>
-        <translation>Compartilhar dados do FrogPilot</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Help improve FrogPilot by sharing basic usage stats and filtered driving logs.&lt;/b&gt;&lt;br&gt;&lt;br&gt;We do our best to remove personal information before anything is uploaded. For usage stats, we never send your exact location. We send only a general city, state, and country. Smaller towns are replaced with a nearby major city when possible, or a broader regional location otherwise. Stats are linked to your FrogPilot device ID and include details about your device, software version, car, FrogPilot settings, and driving totals.&lt;br&gt;&lt;br&gt;Driving logs are filtered on your device before upload. They do not include camera footage or images, your FrogPilot device ID, account details, SSH keys, or the exact GPS, VIN, and date/time fields we can identify. Each drive also gets a separate random ID.&lt;br&gt;&lt;br&gt;The one exception is raw CAN data from your car. We keep it because it helps improve vehicle support and discover new signals, but some cars may include details such as GPS, VIN, date/time, or driver and passenger status in that data.&lt;br&gt;&lt;br&gt;Turn this off at any time to stop both uploads.</source>
-        <translation>&lt;b&gt;Ajude a melhorar o FrogPilot compartilhando estatísticas básicas de uso e registros de condução filtrados.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Fazemos o possível para remover informações pessoais antes que qualquer conteúdo seja enviado. Nas estatísticas de uso, nunca enviamos sua localização exata. Enviamos apenas informações gerais de cidade, estado e país. Sempre que possível, cidades pequenas são substituídas por uma cidade grande próxima; caso contrário, usamos uma localização regional mais ampla. As estatísticas são vinculadas ao ID do seu dispositivo FrogPilot e incluem detalhes sobre o dispositivo, a versão do software, o carro, as configurações do FrogPilot e os totais de condução.&lt;br&gt;&lt;br&gt;Os registros de condução são filtrados no seu dispositivo antes do envio. Eles não incluem filmagens ou imagens das câmeras, o ID do seu dispositivo FrogPilot, dados da conta, chaves SSH nem os campos exatos de GPS, VIN e data/hora que conseguimos identificar. Cada trajeto também recebe um ID aleatório separado.&lt;br&gt;&lt;br&gt;A única exceção são os dados CAN brutos do carro. Nós os mantemos porque ajudam a melhorar o suporte a veículos e a descobrir novos sinais, mas alguns carros podem incluir nesses dados informações como GPS, VIN, data/hora ou o status do motorista e dos passageiros.&lt;br&gt;&lt;br&gt;Desative esta opção a qualquer momento para interromper os dois envios.</translation>
+        <source>Failed to get available branches. Ensure you&apos;re connected to the internet and try again.</source>
+        <translation>Não foi possível obter as branches disponíveis. Verifique se você está conectado à internet e tente novamente.</translation>
     </message>
 </context>
 <context>
     <name>SshControl</name>
     <message>
         <source>SSH Keys</source>
-        <translation>Chaves SSH</translation>
+        <translation>Chave SSH</translation>
     </message>
     <message>
         <source>Warning: This grants SSH access to all public keys in your GitHub settings. Never enter a GitHub username other than your own. A comma employee will NEVER ask you to add their GitHub username.</source>
-        <translation>Aviso: isso concede acesso SSH a todas as chaves públicas nas suas configurações do GitHub. Nunca insira um nome de usuário do GitHub que não seja o seu. Um funcionário da comma NUNCA pedirá que você adicione o nome de usuário dele no GitHub.</translation>
+        <translation>Aviso: isso concede acesso SSH a todas as chaves públicas nas configurações do GitHub. Nunca insira um nome de usuário do GitHub que não seja o seu. Um funcionário da comma NUNCA pedirá que você adicione seu nome de usuário do GitHub.</translation>
     </message>
     <message>
         <source>ADD</source>
@@ -6023,16 +1720,16 @@ Isso pode levar até um minuto.</translation>
         <translation>REMOVER</translation>
     </message>
     <message>
-        <source>Username '%1' has no keys on GitHub</source>
-        <translation>Usuário “%1” não possui chaves no GitHub</translation>
+        <source>Username &apos;%1&apos; has no keys on GitHub</source>
+        <translation>Usuário &quot;%1” não possui chaves no GitHub</translation>
     </message>
     <message>
         <source>Request timed out</source>
         <translation>A solicitação expirou</translation>
     </message>
     <message>
-        <source>Username '%1' doesn't exist on GitHub</source>
-        <translation>Usuário '%1' não existe no GitHub</translation>
+        <source>Username &apos;%1&apos; doesn&apos;t exist on GitHub</source>
+        <translation>Usuário &apos;%1&apos; não existe no GitHub</translation>
     </message>
 </context>
 <context>
@@ -6046,11 +1743,11 @@ Isso pode levar até um minuto.</translation>
     <name>TermsPage</name>
     <message>
         <source>Terms &amp; Conditions</source>
-        <translation>Termos e Condições</translation>
+        <translation>Termos &amp; Condições</translation>
     </message>
     <message>
         <source>Decline</source>
-        <translation>Recusar</translation>
+        <translation>Declinar</translation>
     </message>
     <message>
         <source>Scroll to accept</source>
@@ -6068,44 +1765,40 @@ Isso pode levar até um minuto.</translation>
         <translation>Ativar openpilot</translation>
     </message>
     <message>
-        <source>Use the openpilot system for adaptive cruise control and lane keep driver assistance. Your attention is required at all times to use this feature. Changing this setting takes effect when the car is powered off.</source>
-        <translation>Use o sistema openpilot para controle de cruzeiro adaptativo e assistência ao motorista de manutenção de faixa. Sua atenção é necessária o tempo todo para usar esse recurso. A alteração desta configuração tem efeito quando o carro é desligado.</translation>
-    </message>
-    <message>
         <source>Enable Lane Departure Warnings</source>
-        <translation>Ativar avisos de saída de faixa</translation>
+        <translation>Ativar Avisos de Saída de Faixa</translation>
     </message>
     <message>
         <source>Receive alerts to steer back into the lane when your vehicle drifts over a detected lane line without a turn signal activated while driving over 31 mph (50 km/h).</source>
-        <translation>Receba alertas para voltar à faixa quando o veículo cruzar uma linha de faixa detectada sem a seta acionada, em velocidades acima de 31 mph (50 km/h).</translation>
+        <translation>Receba alertas para voltar para a pista se o seu veículo sair da faixa e a seta não tiver sido acionada previamente quando em velocidades superiores a 50 km/h.</translation>
     </message>
     <message>
         <source>Use Metric System</source>
-        <translation>Usar sistema métrico</translation>
+        <translation>Usar Sistema Métrico</translation>
     </message>
     <message>
         <source>Display speed in km/h instead of mph.</source>
-        <translation>Exibir a velocidade em km/h em vez de mph.</translation>
+        <translation>Exibir velocidade em km/h invés de mph.</translation>
     </message>
     <message>
         <source>Record and Upload Driver Camera</source>
-        <translation>Gravar e enviar imagens da câmera do motorista</translation>
+        <translation>Gravar e Upload Câmera Motorista</translation>
     </message>
     <message>
         <source>Upload data from the driver facing camera and help improve the driver monitoring algorithm.</source>
-        <translation>Envie dados da câmera voltada para o motorista e ajude a melhorar o algoritmo de monitoramento do motorista.</translation>
+        <translation>Upload dados da câmera voltada para o motorista e ajude a melhorar o algoritmo de monitoramentor.</translation>
     </message>
     <message>
         <source>Disengage on Accelerator Pedal</source>
-        <translation>Desativar ao pressionar o acelerador</translation>
+        <translation>Desacionar com Pedal do Acelerador</translation>
     </message>
     <message>
         <source>When enabled, pressing the accelerator pedal will disengage openpilot.</source>
-        <translation>Quando esta opção estiver ativada, pressionar o acelerador desativará o openpilot.</translation>
+        <translation>Quando ativado, pressionar o pedal do acelerador desacionará o openpilot.</translation>
     </message>
     <message>
         <source>Show ETA in 24h Format</source>
-        <translation>Mostrar previsão de chegada no formato de 24 horas</translation>
+        <translation>Mostrar ETA em Formato 24h</translation>
     </message>
     <message>
         <source>Use 24h format instead of am/pm</source>
@@ -6113,7 +1806,7 @@ Isso pode levar até um minuto.</translation>
     </message>
     <message>
         <source>Show Map on Left Side of UI</source>
-        <translation>Exibir mapa no lado esquerdo</translation>
+        <translation>Exibir Mapa no Lado Esquerdo</translation>
     </message>
     <message>
         <source>Show map on left side when in split screen view.</source>
@@ -6121,86 +1814,114 @@ Isso pode levar até um minuto.</translation>
     </message>
     <message>
         <source>Experimental Mode</source>
-        <translation>Modo experimental</translation>
+        <translation>Modo Experimental</translation>
     </message>
     <message>
-        <source>openpilot defaults to driving in &lt;b&gt;chill mode&lt;/b&gt;. Experimental mode enables &lt;b&gt;alpha-level features&lt;/b&gt; that aren't ready for chill mode. Experimental features are listed below:</source>
-        <translation>Por padrão, o openpilot dirige no &lt;b&gt;modo relaxado&lt;/b&gt;. O Modo experimental ativa &lt;b&gt;recursos em fase alfa&lt;/b&gt; que ainda não estão prontos para o modo relaxado. Os recursos experimentais estão listados abaixo:</translation>
+        <source>openpilot defaults to driving in &lt;b&gt;chill mode&lt;/b&gt;. Experimental mode enables &lt;b&gt;alpha-level features&lt;/b&gt; that aren&apos;t ready for chill mode. Experimental features are listed below:</source>
+        <translation>openpilot por padrão funciona em &lt;b&gt;modo chill&lt;/b&gt;. modo Experimental ativa &lt;b&gt;recursos de nível-embrionário&lt;/b&gt; que não estão prontos para o modo chill. Recursos experimentais estão listados abaixo:</translation>
     </message>
     <message>
         <source>Let the driving model control the gas and brakes. openpilot will drive as it thinks a human would, including stopping for red lights and stop signs. Since the driving model decides the speed to drive, the set speed will only act as an upper bound. This is an alpha quality feature; mistakes should be expected.</source>
-        <translation>Deixe o modelo de condução controlar o acelerador e os freios. O openpilot tentará dirigir como uma pessoa, inclusive parando em semáforos vermelhos e placas de pare. Como o modelo de condução decide a velocidade, a velocidade definida funciona apenas como limite máximo. Este recurso está em fase alfa; erros devem ser esperados.</translation>
+        <translation>Deixe o modelo de IA controlar o acelerador e os freios. O openpilot irá dirigir como pensa que um humano faria, incluindo parar em sinais vermelhos e sinais de parada. Uma vez que o modelo de condução decide a velocidade a conduzir, a velocidade definida apenas funcionará como um limite superior. Este é um recurso de qualidade embrionária; erros devem ser esperados.</translation>
     </message>
     <message>
         <source>New Driving Visualization</source>
-        <translation>Nova visualização de condução</translation>
+        <translation>Nova Visualização de Condução</translation>
     </message>
     <message>
-        <source>Experimental mode is currently unavailable on this car since the car's stock ACC is used for longitudinal control.</source>
-        <translation>O Modo experimental não está disponível neste carro porque o ACC original do veículo é usado para o controle longitudinal.</translation>
+        <source>Experimental mode is currently unavailable on this car since the car&apos;s stock ACC is used for longitudinal control.</source>
+        <translation>O modo Experimental está atualmente indisponível para este carro já que o ACC original do carro é usado para controle longitudinal.</translation>
     </message>
     <message>
         <source>openpilot longitudinal control may come in a future update.</source>
-        <translation>O controle longitudinal do openpilot poderá ser disponibilizado em uma atualização futura.</translation>
+        <translation>O controle longitudinal openpilot poderá vir em uma atualização futura.</translation>
+    </message>
+    <message>
+        <source>An alpha version of openpilot longitudinal control can be tested, along with Experimental mode, on non-release branches.</source>
+        <translation>Uma versão embrionária do controle longitudinal openpilot pode ser testada em conjunto com o modo Experimental, em branches que não sejam de produção.</translation>
     </message>
     <message>
         <source>openpilot Longitudinal Control (Alpha)</source>
-        <translation>Controle longitudinal do openpilot (alfa)</translation>
+        <translation>Controle Longitudinal openpilot (Embrionário)</translation>
     </message>
     <message>
         <source>WARNING: openpilot longitudinal control is in alpha for this car and will disable Automatic Emergency Braking (AEB).</source>
-        <translation>AVISO: o controle longitudinal do openpilot está em fase alfa neste carro e desativará a frenagem automática de emergência (AEB).</translation>
+        <translation>AVISO: o controle longitudinal openpilot está em estado embrionário para este carro e desativará a Frenagem Automática de Emergência (AEB).</translation>
     </message>
     <message>
-        <source>On this car, openpilot defaults to the car's built-in ACC instead of openpilot's longitudinal control. Enable this to switch to openpilot longitudinal control. Enabling Experimental mode is recommended when enabling openpilot longitudinal control alpha.</source>
-        <translation>Neste carro, o openpilot usa por padrão o ACC integrado do veículo, em vez do controle longitudinal do openpilot. Ative esta opção para usar o controle longitudinal do openpilot. Recomenda-se ativar o Modo experimental ao habilitar o controle longitudinal em fase alfa.</translation>
+        <source>On this car, openpilot defaults to the car&apos;s built-in ACC instead of openpilot&apos;s longitudinal control. Enable this to switch to openpilot longitudinal control. Enabling Experimental mode is recommended when enabling openpilot longitudinal control alpha.</source>
+        <translation>Neste carro, o openpilot tem como padrão o ACC embutido do carro em vez do controle longitudinal do openpilot. Habilite isso para alternar para o controle longitudinal openpilot. Recomenda-se ativar o modo Experimental ao ativar o embrionário controle longitudinal openpilot.</translation>
     </message>
     <message>
         <source>Aggressive</source>
-        <translation>Agressivo</translation>
+        <translation>Disputa</translation>
     </message>
     <message>
         <source>Standard</source>
-        <translation>Padrão</translation>
+        <translation>Neutro</translation>
     </message>
     <message>
         <source>Relaxed</source>
-        <translation>Relaxado</translation>
+        <translation>Calmo</translation>
     </message>
     <message>
         <source>Driving Personality</source>
-        <translation>Perfil de condução</translation>
+        <translation>Temperamento de Direção</translation>
     </message>
     <message>
         <source>Enable the openpilot longitudinal control (alpha) toggle to allow Experimental mode.</source>
-        <translation>Ative a opção “Controle longitudinal do openpilot (alfa)” para permitir o Modo experimental.</translation>
+        <translation>Habilite o controle longitudinal (embrionário) openpilot para permitir o modo Experimental.</translation>
     </message>
     <message>
         <source>End-to-End Longitudinal Control</source>
-        <translation>Controle longitudinal de ponta a ponta</translation>
+        <translation>Controle Longitudinal de Ponta a Ponta</translation>
     </message>
     <message>
         <source>Standard is recommended. In aggressive mode, openpilot will follow lead cars closer and be more aggressive with the gas and brake. In relaxed mode openpilot will stay further away from lead cars. On supported cars, you can cycle through these personalities with your steering wheel distance button.</source>
-        <translation>O perfil Padrão é o recomendado. No perfil Agressivo, o openpilot segue o veículo à frente mais de perto e acelera e freia com mais intensidade. No perfil Relaxado, ele mantém uma distância maior. Em carros compatíveis, você pode alternar esses perfis com o botão de distância do volante.</translation>
+        <translation>Neutro é o recomendado. No modo disputa o openpilot seguirá o carro da frente mais de perto e será mais agressivo com a aceleração e frenagem. No modo calmo o openpilot se manterá mais longe do carro da frente. Em carros compatíveis, você pode alternar esses temperamentos com o botão de distância do volante.</translation>
     </message>
     <message>
         <source>The driving visualization will transition to the road-facing wide-angle camera at low speeds to better show some turns. The Experimental mode logo will also be shown in the top right corner.</source>
         <translation>A visualização de condução fará a transição para a câmera grande angular voltada para a estrada em baixas velocidades para mostrar melhor algumas curvas. O logotipo do modo Experimental também será mostrado no canto superior direito.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;WARNING: openpilot cannot stop this car or slow it quickly, so you must brake for sharp curves, red lights, stop signs, and stopped, braking, or much slower traffic.&lt;/b&gt;&lt;br&gt;&lt;br&gt;When this is on, openpilot steers and also controls your speed, by raising and lowering your cruise control&apos;s speed. It slows gradually for slower traffic ahead, without using the brakes. You could hit stopped traffic while openpilot is still on, so brake as soon as you see it. When the traffic ahead is gone, openpilot speeds back up to the speed you set.&lt;br&gt;&lt;br&gt;When &quot;Experimental Mode&quot; is also on, openpilot tries to slow for curves, red lights, and stop signs too. It can miss them, and it slows just as gradually, so you must still brake for them.&lt;br&gt;&lt;br&gt;openpilot turns off, steering included, when you brake, when you use the regen paddle, or below about 25 mph (40 km/h). A chime usually plays, and you must then steer and control your speed. To turn openpilot back on, press SET above about 25 mph (40 km/h), with cruise control switched on.&lt;br&gt;&lt;br&gt;When this is off, openpilot only steers. Your cruise control holds the speed you set and does not slow for traffic.&lt;br&gt;&lt;br&gt;If this car has automatic emergency braking (AEB), this setting does not change it. Turn this setting off before you move the device to another car. If it stays on, openpilot may control that car&apos;s gas and brakes and turn off its AEB.&lt;br&gt;&lt;br&gt;Alpha means this is an early version that is not fully tested.&lt;br&gt;&lt;br&gt;A change to this setting takes effect the next time you start the car.</source>
+        <translation>&lt;b&gt;AVISO: o openpilot não consegue parar este carro nem reduzir a velocidade rapidamente, então você precisa frear em curvas fechadas, sinais vermelhos e sinais de parada, e quando os veículos à frente estiverem parados, freando ou muito mais lentos.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Com esta opção ativada, o openpilot controla a direção e também a velocidade, aumentando e diminuindo a velocidade do controle de cruzeiro. Se o trânsito à frente estiver mais lento, o openpilot reduz a velocidade aos poucos, sem usar os freios. Com o openpilot ainda ativado, você pode bater em veículos parados, então freie assim que os avistar. Quando não há mais trânsito à frente, o openpilot volta a acelerar até a velocidade que você definiu.&lt;br&gt;&lt;br&gt;Com o “Modo Experimental” também ativado, o openpilot tenta reduzir a velocidade também em curvas, sinais vermelhos e sinais de parada. Ele pode não detectá-los, e a redução de velocidade é igualmente gradual, então você ainda precisa frear nesses locais.&lt;br&gt;&lt;br&gt;O openpilot se desativa, inclusive o controle da direção, quando você freia, quando usa a alavanca de frenagem regenerativa ou quando a velocidade fica abaixo de cerca de 40 km/h (25 mph). A partir daí, você precisa controlar a direção e a velocidade. Normalmente toca um aviso sonoro. Para ativar o openpilot de novo, pressione SET com a velocidade acima de cerca de 40 km/h (25 mph) e o controle de cruzeiro ligado.&lt;br&gt;&lt;br&gt;Com esta opção desativada, o openpilot só controla a direção. O controle de cruzeiro mantém a velocidade que você definiu e não a reduz por causa dos veículos à frente.&lt;br&gt;&lt;br&gt;Se este carro tiver Frenagem Automática de Emergência (AEB), esta opção não altera esse sistema. Desative esta opção antes de passar o dispositivo para outro carro. Se ela continuar ativada, o openpilot poderá controlar o acelerador e os freios desse outro carro e desativar a AEB dele.&lt;br&gt;&lt;br&gt;“Embrionário” significa que esta é uma versão inicial que ainda não foi totalmente testada.&lt;br&gt;&lt;br&gt;Mudanças nesta opção passam a valer na próxima vez que você ligar o carro.</translation>
+    </message>
+    <message>
+        <source>Use the openpilot system for adaptive cruise control and lane keep driver assistance. Your attention is required at all times to use this feature.</source>
+        <translation>Use o sistema openpilot para controle de cruzeiro adaptativo e assistência ao motorista de manutenção de faixa. Sua atenção é necessária o tempo todo para usar esse recurso.</translation>
+    </message>
+    <message>
+        <source>Initial Max Speed</source>
+        <translation>Velocidade Máxima Inicial</translation>
+    </message>
+    <message>
+        <source>Max speed when engaging openpilot. If you are already driving faster, your current speed is used. Resume restores the previous max speed. Changes apply the next time you engage.</source>
+        <translation>Velocidade máxima ao acionar o openpilot. Se você já estiver dirigindo mais rápido, sua velocidade atual será usada. O botão Retomar restaura a velocidade máxima anterior. As alterações passam a valer na próxima vez que você acionar o openpilot.</translation>
+    </message>
+    <message>
+        <source> Changing this setting will restart openpilot if the car is powered on.</source>
+        <translation> Alterar esta configuração reiniciará o openpilot se o carro estiver ligado.</translation>
+    </message>
+    <message>
+        <source>Experimental Mode is not available because openpilot cannot control this car&apos;s speed. The car&apos;s own cruise control holds the speed you set, and it does not slow for traffic.</source>
+        <translation>O Modo Experimental não está disponível porque o openpilot não consegue controlar a velocidade deste carro. O controle de cruzeiro do próprio carro mantém a velocidade que você definiu e não a reduz por causa dos veículos à frente.</translation>
     </message>
 </context>
 <context>
     <name>Updater</name>
     <message>
         <source>Update Required</source>
-        <translation>Atualização necessária</translation>
+        <translation>Atualização Necessária</translation>
     </message>
     <message>
         <source>An operating system update is required. Connect your device to Wi-Fi for the fastest update experience. The download size is approximately 1GB.</source>
-        <translation>É necessária uma atualização do sistema operacional. Conecte o dispositivo ao Wi-Fi para baixar mais rapidamente. O download tem aproximadamente 1 GB.</translation>
+        <translation>Uma atualização do sistema operacional é necessária. Conecte seu dispositivo ao Wi-Fi para a experiência de atualização mais rápida. O tamanho do download é de aproximadamente 1GB.</translation>
     </message>
     <message>
         <source>Connect to Wi-Fi</source>
-        <translation>Conectar ao Wi-Fi</translation>
+        <translation>Conecte-se ao Wi-Fi</translation>
     </message>
     <message>
         <source>Install</source>
@@ -6212,7 +1933,7 @@ Isso pode levar até um minuto.</translation>
     </message>
     <message>
         <source>Loading...</source>
-        <translation>Carregando…</translation>
+        <translation>Carregando...</translation>
     </message>
     <message>
         <source>Reboot</source>
@@ -6231,7 +1952,7 @@ Isso pode levar até um minuto.</translation>
     </message>
     <message>
         <source>Connect to Wi-Fi to upload driving data and help improve openpilot</source>
-        <translation>Conecte-se ao Wi-Fi para enviar dados de condução e ajudar a melhorar o openpilot</translation>
+        <translation>Conecte se ao Wi-Fi para realizar upload de dados de condução e ajudar a melhorar o openpilot</translation>
     </message>
     <message>
         <source>Open Settings</source>
@@ -6239,38 +1960,30 @@ Isso pode levar até um minuto.</translation>
     </message>
     <message>
         <source>Ready to upload</source>
-        <translation>Pronto para enviar</translation>
+        <translation>Pronto para upload</translation>
     </message>
     <message>
         <source>Training data will be pulled periodically while your device is on Wi-Fi</source>
-        <translation>Os dados de treinamento serão enviados periodicamente enquanto o dispositivo estiver conectado ao Wi-Fi</translation>
-    </message>
-    <message>
-        <source>Uploading disabled</source>
-        <translation>Envios desativados</translation>
-    </message>
-    <message>
-        <source>Toggle off the "Turn Off Data Uploads" toggle to re-enable uploads.</source>
-        <translation>Desative a opção "Desativar envios de dados" para reativar os envios.</translation>
+        <translation>Os dados de treinamento serão extraídos periodicamente enquanto o dispositivo estiver no Wi-Fi</translation>
     </message>
 </context>
 <context>
     <name>WifiUI</name>
     <message>
         <source>Scanning for networks...</source>
-        <translation>Procurando redes…</translation>
+        <translation>Procurando redes...</translation>
     </message>
     <message>
         <source>CONNECTING...</source>
-        <translation>CONECTANDO…</translation>
+        <translation>CONECTANDO...</translation>
     </message>
     <message>
         <source>FORGET</source>
         <translation>ESQUECER</translation>
     </message>
     <message>
-        <source>Forget Wi-Fi Network "%1"?</source>
-        <translation>Esquecer a rede Wi-Fi “%1”?</translation>
+        <source>Forget Wi-Fi Network &quot;%1&quot;?</source>
+        <translation>Esquecer Rede Wi-Fi &quot;%1&quot;?</translation>
     </message>
     <message>
         <source>Forget</source>

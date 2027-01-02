@@ -36,7 +36,7 @@ void PairingQRWidget::hideEvent(QHideEvent *event) {
 
 void PairingQRWidget::refresh() {
   QString pairToken = CommaApi::create_jwt({{"pair", true}});
-  QString qrString = (useKonikServer() ? "https://stable.konik.ai/?pair=" : "https://connect.comma.ai/?pair=") + pairToken;
+  QString qrString = "https://connect.comma.ai/?pair=" + pairToken;
   this->updateQrCode(qrString);
   update();
 }
@@ -89,12 +89,10 @@ PairingPopup::PairingPopup(QWidget *parent) : DialogBase(parent) {
 
     vlayout->addSpacing(30);
 
-    QLabel *title = new QLabel(tr("Pair your device to your %1 account").arg(useKonikServer() ? "Konik" : "comma"), this);
+    QLabel *title = new QLabel(tr("Pair your device to your comma account"), this);
     title->setStyleSheet("font-size: 75px; color: black;");
     title->setWordWrap(true);
     vlayout->addWidget(title);
-
-    QString serverUrl = useKonikServer() ? "stable.konik.ai" : "connect.comma.ai";
 
     QLabel *instructions = new QLabel(QString(R"(
       <ol type='1' style='margin-left: 15px;'>
@@ -102,9 +100,9 @@ PairingPopup::PairingPopup(QWidget *parent) : DialogBase(parent) {
         <li style='margin-bottom: 50px;'>%2</li>
         <li style='margin-bottom: 50px;'>%3</li>
       </ol>
-    )").arg(tr("Go to https://%1 on your phone").arg(serverUrl))
+    )").arg(tr("Go to https://connect.comma.ai on your phone"))
     .arg(tr("Click \"add new device\" and scan the QR code on the right"))
-    .arg(tr("Bookmark %1 to your home screen to use it like an app").arg(serverUrl)), this);
+    .arg(tr("Bookmark connect.comma.ai to your home screen to use it like an app")), this);
 
     instructions->setStyleSheet("font-size: 47px; font-weight: bold; color: black;");
     instructions->setWordWrap(true);
@@ -116,6 +114,25 @@ PairingPopup::PairingPopup(QWidget *parent) : DialogBase(parent) {
   // QR code
   PairingQRWidget *qr = new PairingQRWidget(this);
   hlayout->addWidget(qr, 1);
+
+  QObject::connect(uiState(), &UIState::primeTypeChanged, this, [this](PrimeType type) {
+    if (type > PrimeType::UNPAIRED) {
+      reject();
+    }
+  });
+  QObject::connect(uiState(), &UIState::uiUpdate, this, [this, frames = 0]() mutable {
+    if (isVisible() && (!uiState()->scene.ignition || ++frames < 5 * 60 * UI_FREQ)) {
+      device()->resetInteractiveTimeout();
+    }
+  });
+}
+
+int PairingPopup::exec() {
+  if (!util::system_time_valid()) {
+    ConfirmationDialog::alert(tr("Please connect to Wi-Fi to complete initial pairing"), parentWidget());
+    return QDialog::Rejected;
+  }
+  return DialogBase::exec();
 }
 
 
@@ -190,7 +207,7 @@ SetupWidget::SetupWidget(QWidget* parent) : QFrame(parent) {
   registrationTitle->setStyleSheet("font-size: 75px; font-weight: bold;");
   finishRegistationLayout->addWidget(registrationTitle);
 
-  QLabel* registrationDescription = new QLabel(useKonikServer() ? tr("Pair your device with Konik connect (stable.konik.ai).") : tr("Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer."));
+  QLabel* registrationDescription = new QLabel(tr("Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer."));
   registrationDescription->setWordWrap(true);
   registrationDescription->setStyleSheet("font-size: 50px; font-weight: light;");
   finishRegistationLayout->addWidget(registrationDescription);
@@ -258,6 +275,7 @@ SetupWidget::SetupWidget(QWidget* parent) : QFrame(parent) {
     RequestRepeater* repeater = new RequestRepeater(this, url, "ApiCache_Device", 5);
 
     QObject::connect(repeater, &RequestRepeater::requestDone, this, &SetupWidget::replyFinished);
+    QObject::connect(uiState(), &UIState::devicePanelShown, repeater, &RequestRepeater::startOnroadFetchWindow);
   }
 }
 
@@ -271,6 +289,18 @@ void SetupWidget::replyFinished(const QString &response, bool success) {
   }
 
   QJsonObject json = doc.object();
+
+  // only write when the answer changes, since this runs every 5 seconds
+  Params params;
+  bool uploads_ignored = json["ignore_uploads"].toBool();
+  if (uploads_ignored && params.get("Offroad_UploadsIgnored").empty()) {
+    QString alerts = QString::fromStdString(util::read_file("../controls/lib/alerts_offroad.json"));
+    QJsonObject alert = QJsonDocument::fromJson(alerts.toUtf8()).object()["Offroad_UploadsIgnored"].toObject();
+    params.put("Offroad_UploadsIgnored", QJsonDocument(alert).toJson(QJsonDocument::Compact).toStdString());
+  } else if (!uploads_ignored && !params.get("Offroad_UploadsIgnored").empty()) {
+    params.remove("Offroad_UploadsIgnored");
+  }
+
   bool is_paired = json["is_paired"].toBool();
   PrimeType prime_type = static_cast<PrimeType>(json["prime_type"].toInt());
   uiState()->setPrimeType(is_paired ? prime_type : PrimeType::UNPAIRED);

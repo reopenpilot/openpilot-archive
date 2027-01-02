@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import unittest
+from openpilot.selfdrive.car.nissan.values import CarControllerParams
 from panda import Panda
 from panda.tests.libpanda import libpanda_py
 import panda.tests.safety.common as common
@@ -78,11 +79,14 @@ class TestNissanSafety(common.PandaCarSafetyTest, common.AngleSteeringSafetyTest
         tx = self._tx(self._acc_button_cmd(**args))
         self.assertEqual(tx, should_tx)
 
-  # FrogPilot tests
-  def _toggle_aol(self, toggle_on):
-    # PRO_PILOT, CRUISE_ON is the main on button for X-Trail/Rogue/Altima
-    values = {"CRUISE_ON": 1 if toggle_on else 0}
-    return self.packer.make_can_msg_panda("PRO_PILOT", 2, values)
+  def test_lkas_max_torque(self):
+    # the EPS torque limit the LKAS msg sets is at most what openpilot sends, which the driver can easily overpower
+    for enabled in (True, False):
+      self.safety.set_controls_allowed(enabled)
+      for raw in range(256):
+        values = {"DESIRED_ANGLE": 0, "LKA_ACTIVE": enabled, "MAX_TORQUE": raw * 0.01}
+        should_tx = raw * 0.01 <= CarControllerParams.LKAS_MAX_TORQUE
+        self.assertEqual(should_tx, self._tx(self.packer.make_can_msg_panda("LKAS", 0, values)), raw)
 
 
 class TestNissanSafetyAltEpsBus(TestNissanSafety):
@@ -117,12 +121,6 @@ class TestNissanLeafSafety(TestNissanSafety):
   # TODO: leaf should use its own safety param
   def test_acc_buttons(self):
     pass
-
-  # FrogPilot tests
-  def _toggle_aol(self, toggle_on):
-    # CRUISE_THROTTLE, CRUISE_AVAILABLE is the main on button for Leaf
-    values = {"CRUISE_AVAILABLE": 1 if toggle_on else 0}
-    return self.packer.make_can_msg_panda("CRUISE_THROTTLE", 0, values)
 
 
 if __name__ == "__main__":

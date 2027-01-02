@@ -1,10 +1,8 @@
-from openpilot.common.conversions import Conversions as CV
-from openpilot.common.realtime import DT_CTRL
 from openpilot.selfdrive.car import make_can_msg
-from openpilot.selfdrive.car.gm.values import CAR, CruiseButtons, CanBus, K2_CC_CAR
+from openpilot.selfdrive.car.gm.values import CAR, EV_CAR, CanBus
 
 
-def create_buttons(packer, CP, bus, idx, button):
+def create_buttons(packer, bus, idx, button):
   values = {
     "ACCButtons": button,
     "RollingCounter": idx,
@@ -16,10 +14,6 @@ def create_buttons(packer, CP, bus, idx, button):
   checksum += values["RollingCounter"] * (0x4ef if values["ACCAlwaysOne"] != 0 else 0x3f0)
   checksum -= int(values["ACCButtons"] - 1) << 4  # not correct if value is 0
   checksum -= 2 * values["DistanceButton"]
-
-  # FrogPilot variables
-  if CP.carFingerprint in K2_CC_CAR:
-    checksum += 0x7e0 + 0x40 * (idx // 2)
 
   values["SteeringButtonChecksum"] = checksum
   return packer.make_can_msg("ASCMSteeringButton", bus, values)
@@ -71,9 +65,7 @@ def create_gas_regen_command(packer, bus, throttle, idx, enabled, at_full_stop):
   }
 
   dat = packer.make_can_msg("ASCMGasRegenCmd", bus, values)[2]
-  values["GasRegenChecksum"] = (((0xff - dat[1]) & 0xff) << 16) | \
-                               (((0xff - dat[2]) & 0xff) << 8) | \
-                               ((0x100 - dat[3] - idx) & 0xff)
+  values["GasRegenChecksum"] = (0x1000000 - int.from_bytes(dat[1:4], "big") - idx) & 0xffffff
 
   return packer.make_can_msg("ASCMGasRegenCmd", bus, values)
 
@@ -82,7 +74,7 @@ def create_friction_brake_command(packer, bus, apply_brake, idx, enabled, near_s
   mode = 0x1
 
   # TODO: Understand this better. Volts and ICE Camera ACC cars are 0x1 when enabled with no brake
-  if enabled and CP.carFingerprint in (CAR.CHEVROLET_BOLT_EUV,):
+  if enabled and CP.carFingerprint in (CAR.CHEVROLET_BOLT_EUV, CAR.CHEVROLET_BOLT_EUV_MODIFIED):
     mode = 0x9
 
   if apply_brake > 0:
@@ -179,43 +171,23 @@ def create_lka_icon_command(bus, active, critical, steer):
   return make_can_msg(0x104c006c, dat, bus)
 
 
-def create_gm_cc_spam_command(packer, controller, CS, actuators, is_metric):
-  if is_metric:
-    _CV = CV.MS_TO_KPH
-    RATE_UP_MAX = 0.04
-    RATE_DOWN_MAX = 0.04
-  else:
-    _CV = CV.MS_TO_MPH
-    RATE_UP_MAX = 0.2
-    RATE_DOWN_MAX = 0.2
+# OPGM variables
+def create_no_acc_buttons(packer, CP, CS, button):
+  if CP.carFingerprint in EV_CAR:
+    return create_buttons(packer, CanBus.POWERTRAIN, (CS.buttons_counter + 1) % 4, button)
 
-  accel = actuators.accel * _CV  # m/s/s to mph/s
-  speedSetPoint = int(round(CS.out.cruiseState.speed * _CV))
+  # A Terrain and a Yukon XL each build the counter and checksum their own way, but repeat their message from four before, apart from the buttons
+  button_msg = CS.button_msgs[0]
 
-  cruiseBtn = CruiseButtons.INIT
-  if speedSetPoint <= int(round(CS.CP.minEnableSpeed * _CV)) and accel < -1:
-    cruiseBtn = CruiseButtons.CANCEL
-    rate = 0.04
-  elif accel < 0:
-    cruiseBtn = CruiseButtons.DECEL_SET
-    if speedSetPoint > (CS.out.vEgo * _CV) + 3.0:  # If accel is changing directions, bring set speed to current speed as fast as possible
-      rate = RATE_DOWN_MAX
-    else:
-      rate = max(-1 / accel, RATE_DOWN_MAX)
-  elif accel > 0:
-    cruiseBtn = CruiseButtons.RES_ACCEL
-    if speedSetPoint < (CS.out.vEgo * _CV) - 3.0:
-      rate = RATE_UP_MAX
-    else:
-      rate = max(1 / accel, RATE_UP_MAX)
-  else:
-    rate = float('inf')
+  checksum = button_msg["SteeringButtonChecksum"]
+  checksum += 16 * (button_msg["ACCButtons"] - button)
+  checksum += 2 * button_msg["DistanceButton"]
 
-  # Check rlogs closely - our message shouldn't show up on the pt bus for us
-  # Or bus 2, since we're forwarding... but I think it does
-  if (cruiseBtn != CruiseButtons.INIT) and ((controller.frame - controller.last_button_frame) * DT_CTRL > rate):
-    controller.last_button_frame = controller.frame
-    idx = (CS.buttons_counter + 1) % 4  # Need to predict the next idx for '22-23 EUV
-    return [create_buttons(packer, CS.CP, CanBus.POWERTRAIN, idx, cruiseBtn)]
-  else:
-    return []
+  values = {
+    "ACCAlwaysOne": button_msg["ACCAlwaysOne"],
+    "ACCButtons": button,
+    "RollingCounter": button_msg["RollingCounter"],
+    "SteeringButtonChecksum": checksum,
+  }
+
+  return packer.make_can_msg("ASCMSteeringButton", CanBus.POWERTRAIN, values)

@@ -6,7 +6,8 @@ import os
 import struct
 import subprocess
 import time
-from collections.abc import Generator
+from collections.abc import Generator, Iterator
+from pathlib import Path
 
 import requests
 
@@ -17,24 +18,54 @@ CAIBX_URL = "https://commadist.azureedge.net/agnosupdate/"
 
 AGNOS_MANIFEST_FILE = "system/hardware/tici/agnos.json"
 
+# FrogPilot variables
+# AGNOS 10.1's and 12.8's bootloaders. comma's newer ones refuse to start a comma 3
+TICI_ABL_HASHES = ("32a2174b5f764e95dfc54cf358ba01752943b1b3b90e626149c3da7d5f1830b6", "eeb89a74c968a5a2ffce96f23158b72e03e2814adf72ef59d1200ba8ea5d2f39")
+
 
 class StreamingDecompressor:
-  def __init__(self, url: str) -> None:
-    self.buf = b""
+  # give up after this long without receiving any data
+  STALL_TIMEOUT = 5 * 60
 
-    self.req = requests.get(url, stream=True, headers={'Accept-Encoding': None}, timeout=60)
-    self.it = self.req.iter_content(chunk_size=1024 * 1024)
+  def __init__(self, url: str) -> None:
+    self.url = url
+    self.buf = b""
+    self.pos = 0  # compressed bytes received, to resume from after a dropped connection
+    self.it: Iterator[bytes] | None = None
     self.decompressor = lzma.LZMADecompressor(format=lzma.FORMAT_AUTO)
     self.eof = False
     self.sha256 = hashlib.sha256()
 
+  def _next_compressed(self) -> bytes:
+    t = time.monotonic()
+    backoff = 1
+    while True:
+      try:
+        if self.it is None:
+          headers = {'Accept-Encoding': 'identity'}
+          if self.pos:
+            headers['Range'] = f'bytes={self.pos}-'
+          req = requests.get(self.url, stream=True, headers=headers, timeout=60)
+          req.raise_for_status()
+          if self.pos and req.status_code != 206:
+            raise requests.exceptions.HTTPError(f"Range request not supported ({req.status_code})", response=req)
+          self.it = req.iter_content(chunk_size=1024 * 1024)
+        chunk = next(self.it, b'')
+        self.pos += len(chunk)
+        return chunk
+      except requests.exceptions.RequestException as e:
+        self.it = None
+        client_error = e.response is not None and e.response.status_code < 500
+        # with nothing received, there's nothing to resume, and flash_agnos_update retries
+        if not self.pos or client_error or time.monotonic() - t > self.STALL_TIMEOUT:
+          raise
+        time.sleep(backoff)
+        backoff = min(backoff * 2, 10)
+
   def read(self, length: int) -> bytes:
     while len(self.buf) < length:
-      self.req.raise_for_status()
-
-      try:
-        compressed = next(self.it)
-      except StopIteration:
+      compressed = self._next_compressed()
+      if not compressed:
         self.eof = True
         break
       out = self.decompressor.decompress(compressed)
@@ -151,7 +182,7 @@ def clear_partition_hash(target_slot_number: int, partition: dict) -> None:
     os.sync()
 
 
-def extract_compressed_image(target_slot_number: int, partition: dict, cloudlog, report_progress):
+def extract_compressed_image(target_slot_number: int, partition: dict, cloudlog):
   path = get_partition_path(target_slot_number, partition)
   downloader = StreamingDecompressor(partition['url'])
 
@@ -168,9 +199,6 @@ def extract_compressed_image(target_slot_number: int, partition: dict, cloudlog,
         last_p = p
         print(f"Installing {partition['name']}: {p}", flush=True)
 
-        # FrogPilot variables
-        report_progress(partition, out.tell())
-
     if raw_hash.hexdigest().lower() != partition['hash_raw'].lower():
       raise Exception(f"Raw hash mismatch '{raw_hash.hexdigest().lower()}'")
 
@@ -183,7 +211,7 @@ def extract_compressed_image(target_slot_number: int, partition: dict, cloudlog,
     os.sync()
 
 
-def extract_casync_image(target_slot_number: int, partition: dict, cloudlog, report_progress):
+def extract_casync_image(target_slot_number: int, partition: dict, cloudlog):
   path = get_partition_path(target_slot_number, partition)
   seed_path = path[:-1] + ('b' if path[-1] == 'a' else 'a')
 
@@ -219,9 +247,6 @@ def extract_casync_image(target_slot_number: int, partition: dict, cloudlog, rep
       last_p = p
       print(f"Installing {partition['name']}: {p}", flush=True)
 
-      # FrogPilot variables
-      report_progress(partition, cur)
-
   stats = casync.extract(target, sources, path, progress)
   cloudlog.error(f'casync done {json.dumps(stats)}')
 
@@ -230,15 +255,11 @@ def extract_casync_image(target_slot_number: int, partition: dict, cloudlog, rep
     raise Exception(f"Raw hash mismatch '{partition['hash_raw'].lower()}'")
 
 
-def flash_partition(target_slot_number: int, partition: dict, cloudlog, standalone, report_progress):
+def flash_partition(target_slot_number: int, partition: dict, cloudlog, standalone=False):
   cloudlog.info(f"Downloading and writing {partition['name']}")
 
   if verify_partition(target_slot_number, partition):
     cloudlog.info(f"Already flashed {partition['name']}")
-
-    # FrogPilot variables
-    report_progress(partition, partition['size'])
-
     return
 
   # Clear hash before flashing in case we get interrupted
@@ -249,9 +270,9 @@ def flash_partition(target_slot_number: int, partition: dict, cloudlog, standalo
   path = get_partition_path(target_slot_number, partition)
 
   if ('casync_caibx' in partition) and not standalone:
-    extract_casync_image(target_slot_number, partition, cloudlog, report_progress)
+    extract_casync_image(target_slot_number, partition, cloudlog)
   else:
-    extract_compressed_image(target_slot_number, partition, cloudlog, report_progress)
+    extract_compressed_image(target_slot_number, partition, cloudlog)
 
   # Write hash after successful flash
   if not full_check:
@@ -261,7 +282,7 @@ def flash_partition(target_slot_number: int, partition: dict, cloudlog, standalo
 
 
 def swap(manifest_path: str, target_slot_number: int, cloudlog) -> None:
-  update = json.load(open(manifest_path))
+  update = load_manifest(manifest_path)
   for partition in update:
     if not partition.get('full_check', False):
       clear_partition_hash(target_slot_number, partition)
@@ -275,20 +296,23 @@ def swap(manifest_path: str, target_slot_number: int, cloudlog) -> None:
       cloudlog.error(f"Swap failed {out}")
 
 
-def flash_agnos_update(manifest_path: str, target_slot_number: int, cloudlog, standalone=False, report_progress=lambda partition, written: None) -> None:
-  update = json.load(open(manifest_path))
+def flash_agnos_update(manifest_path: str, target_slot_number: int, cloudlog, standalone=False) -> None:
+  update = load_manifest(manifest_path)
 
   cloudlog.info(f"Target slot {target_slot_number}")
 
   # set target slot as unbootable
   os.system(f"abctl --set_unbootable {target_slot_number}")
 
+  # wait for udev, which can briefly drop a partition's name before AGNOS 20
+  os.system("sudo udevadm settle")
+
   for partition in update:
     success = False
 
     for retries in range(10):
       try:
-        flash_partition(target_slot_number, partition, cloudlog, standalone, report_progress)
+        flash_partition(target_slot_number, partition, cloudlog, standalone)
         success = True
         break
 
@@ -305,8 +329,30 @@ def flash_agnos_update(manifest_path: str, target_slot_number: int, cloudlog, st
 
 
 def verify_agnos_update(manifest_path: str, target_slot_number: int) -> bool:
-  update = json.load(open(manifest_path))
+  update = load_manifest(manifest_path)
   return all(verify_partition(target_slot_number, partition) for partition in update)
+
+
+# FrogPilot variables
+class FrogPilotUnsupportedManifestError(Exception):
+  pass
+
+
+def load_manifest(manifest_path: str) -> list[dict]:
+  path = Path(manifest_path).resolve()
+
+  with open("/sys/firmware/devicetree/base/model") as f:
+    comma_3 = "comma tici" in f.read()
+
+  if comma_3 and path.with_name("c3_agnos.json").is_file():
+    path = path.with_name("c3_agnos.json")
+
+  update: list[dict] = json.loads(path.read_text())
+
+  if comma_3 and not any(partition["name"] == "abl" and partition["hash_raw"] in TICI_ABL_HASHES for partition in update):
+    raise FrogPilotUnsupportedManifestError(f"{path} can't start a comma 3")
+
+  return update
 
 
 if __name__ == "__main__":

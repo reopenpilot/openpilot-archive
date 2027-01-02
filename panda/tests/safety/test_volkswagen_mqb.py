@@ -114,6 +114,14 @@ class TestVolkswagenMqbSafety(common.PandaCarSafetyTest, common.DriverTorqueStee
       self.assertEqual(brake_pressed, self.safety.get_brake_pressed_prev(),
                        f"expected {brake_pressed=} with {motor_14_signal=} and {esp_05_signal=}")
 
+  def test_driver_torque_unused_bits(self):
+    # the bits between the driver's torque and its sign aren't part of it
+    msg = self._torque_driver_msg(50)
+    msg[0].data[6] ^= 0x1C
+    msg[0].data[0] ^= 0xA8  # what those bits change in the CRC
+    self.assertTrue(self._rx(msg))
+    self.assertEqual(50, self.safety.get_torque_driver_max())
+
   def test_torque_measurements(self):
     # TODO: make this test work with all cars
     self._rx(self._torque_driver_msg(50))
@@ -133,11 +141,6 @@ class TestVolkswagenMqbSafety(common.PandaCarSafetyTest, common.DriverTorqueStee
     self._rx(self._torque_driver_msg(0))
     self.assertEqual(0, self.safety.get_torque_driver_max())
     self.assertEqual(0, self.safety.get_torque_driver_min())
-
-  # FrogPilot tests
-  def _toggle_aol(self, toggle_on):
-    # TSK_06, TSK_Status is the cruise state, 2 is standby
-    return self._tsk_status_msg(False, main_switch=toggle_on)
 
 
 class TestVolkswagenMqbStockSafety(TestVolkswagenMqbSafety):
@@ -195,6 +198,15 @@ class TestVolkswagenMqbLongSafety(TestVolkswagenMqbSafety):
       self.assertFalse(self.safety.get_controls_allowed(), f"controls allowed on {button} rising edge")
       self._rx(self._gra_acc_01_msg(bus=0))
       self.assertTrue(self.safety.get_controls_allowed(), f"controls not allowed on {button} falling edge")
+
+  def test_reengage_resets_heartbeat_mismatches(self):
+    self._rx(self._tsk_status_msg(False, main_switch=True))
+    for button in ["set", "resume"]:
+      self.safety.set_controls_allowed(1)
+      self.safety.set_heartbeat_engaged_mismatches(2)
+      self._rx(self._gra_acc_01_msg(_set=(button == "set"), resume=(button == "resume"), bus=0))
+      self._rx(self._gra_acc_01_msg(bus=0))
+      self.assertEqual(0, self.safety.get_heartbeat_engaged_mismatches())
 
   def test_cancel_button(self):
     # Disable on rising edge of cancel button

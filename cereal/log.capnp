@@ -698,7 +698,6 @@ struct ControlsState @0x97ff69c53601abf1 {
   personality @66 :LongitudinalPersonality;
 
   longControlState @30 :Car.CarControl.Actuators.LongControlState;
-  vPid @2 :Float32;
   vTargetLead @3 :Float32;
   vCruise @22 :Float32;  # actual set speed
   vCruiseCluster @63 :Float32;  # set speed to display in the UI
@@ -729,7 +728,7 @@ struct ControlsState @0x97ff69c53601abf1 {
     debugState @59 :LateralDebugState;
     torqueState @60 :LateralTorqueState;
 
-    curvatureStateDEPRECATED @65 :LateralCurvatureState;
+    curvatureState @65 :LateralCurvatureState;
     lqrStateDEPRECATED @55 :LateralLQRState;
   }
 
@@ -868,38 +867,7 @@ struct ControlsState @0x97ff69c53601abf1 {
   canMonoTimesDEPRECATED @21 :List(UInt64);
   desiredCurvatureRateDEPRECATED @62 :Float32;
   canErrorCounterDEPRECATED @57 :UInt32;
-}
-
-struct DrivingModelData {
-  frameId @0 :UInt32;
-  frameIdExtra @1 :UInt32;
-  frameDropPerc @6 :Float32;
-  modelExecutionTime @7 :Float32;
-
-  action @2 :ModelDataV2.Action;
-
-  laneLineMeta @3 :LaneLineMeta;
-  meta @4 :MetaData;
-
-  path @5 :PolyPath;
-
-  struct PolyPath {
-    xCoefficients @0 :List(Float32);
-    yCoefficients @1 :List(Float32);
-    zCoefficients @2 :List(Float32);
-  }
-
-  struct LaneLineMeta {
-    leftY @0 :Float32;
-    rightY @1 :Float32;
-    leftProb @2 :Float32;
-    rightProb @3 :Float32;
-  }
-
-  struct MetaData {
-    laneChangeState @0 :LaneChangeState;
-    laneChangeDirection @1 :LaneChangeDirection;
-  }
+  vPidDEPRECATED @2 :Float32;
 }
 
 # All SI units and in device frame
@@ -947,7 +915,7 @@ struct ModelDataV2 {
   # Model perceived motion
   temporalPose @21 :Pose;
 
-  navEnabled @22 :Bool;
+  navEnabledDEPRECATED @22 :Bool;
   locationMonoTimeDEPRECATED @24 :UInt64;
 
   # e2e lateral planner
@@ -1253,38 +1221,6 @@ struct LiveLocationKalman {
   }
 
   struct Measurement {
-    value @0 : List(Float64);
-    std @1 : List(Float64);
-    valid @2 : Bool;
-  }
-}
-
-
-struct LivePose {
-  # More info on reference frames:
-  # https://github.com/commaai/openpilot/tree/master/common/transformations
-  orientationNED @0 :XYZMeasurement;
-  velocityDevice @1 :XYZMeasurement;
-  accelerationDevice @2 :XYZMeasurement;
-  angularVelocityDevice @3 :XYZMeasurement;
-
-  inputsOK @4 :Bool = false;
-  posenetOK @5 :Bool = false;
-  sensorsOK @6 :Bool = false;
-
-  filterState @7 :FilterState;
-
-  struct XYZMeasurement {
-    x @0 :Float32;
-    y @1 :Float32;
-    z @2 :Float32;
-    xStd @3 :Float32;
-    yStd @4 :Float32;
-    zStd @5 :Float32;
-    valid @6 :Bool;
-  }
-
-  struct FilterState {
     value @0 : List(Float64);
     std @1 : List(Float64);
     valid @2 : Bool;
@@ -2092,6 +2028,13 @@ struct LiveParametersData {
   roll @14 :Float32;
   filterState @15 :LiveLocationKalman.Measurement;
 
+  reserved16 @16 :Void;
+
+  angleOffsetValid @17 :Bool = true;
+  angleOffsetAverageValid @18 :Bool = true;
+  steerRatioValid @19 :Bool = true;
+  stiffnessFactorValid @20 :Bool = true;
+
   yawRateDEPRECATED @7 :Float32;
 }
 
@@ -2109,6 +2052,7 @@ struct LiveTorqueParametersData {
   points @10 :List(List(Float32));
   version @11 :Int32;
   useParams @12 :Bool;
+  calPerc @13 :Int8;
 }
 
 struct LiveDelayData {
@@ -2119,6 +2063,8 @@ struct LiveDelayData {
   lateralDelayEstimate @3 :Float32;
   lateralDelayEstimateStd @5 :Float32;
   points @4 :List(Float32);
+  calPerc @6 :Int8;
+  version @7 :Int32;
 
   enum Status {
     unestimated @0;
@@ -2300,6 +2246,27 @@ struct Microphone {
   filteredSoundPressureWeightedDb @2 :Float32;
 }
 
+struct DebugAlert {
+}
+
+struct DriverAssistance {
+}
+
+struct DrivingModelData {
+}
+
+struct LivePose {
+}
+
+struct OnroadEvent @0xc4fa6047f024e718 {
+}
+
+struct SelfdriveState {
+}
+
+struct Touch {
+}
+
 struct Event {
   logMonoTime @0 :UInt64;  # nanoseconds
   valid @67 :Bool = true;
@@ -2343,16 +2310,14 @@ struct Event {
     gnssMeasurements @91 :GnssMeasurements;
     liveParameters @61 :LiveParametersData;
     liveTorqueParameters @94 :LiveTorqueParametersData;
-    liveDelay @130 : LiveDelayData;
+    liveDelay @146 : LiveDelayData;
     cameraOdometry @63 :CameraOdometry;
     thumbnail @66: Thumbnail;
     onroadEvents @68: List(Car.CarEvent);
     carParams @69: Car.CarParams;
     driverMonitoringState @71: DriverMonitoringState;
     liveLocationKalman @72 :LiveLocationKalman;
-    livePose @129 :LivePose;
     modelV2 @75 :ModelDataV2;
-    drivingModelData @128 :DrivingModelData;
     driverStateV2 @92 :DriverStateV2;
 
     # camera stuff, each camera state has a matching encode idx
@@ -2402,26 +2367,47 @@ struct Event {
     livestreamWideRoadEncodeData @121 :EncodeData;
     livestreamDriverEncodeData @122 :EncodeData;
 
+    # *********** Custom: reserved for forks ***********
+
+    # DO change the name of the field
+    # DON'T change anything after the "@"
     customReservedRawData0 @124 :Data;
     customReservedRawData1 @125 :Data;
     customReservedRawData2 @126 :Data;
 
-    # *********** Custom: reserved for forks ***********
-    frogpilotAccountState @135 :Custom.FrogPilotAccountState;
-    frogpilotCarParams @108 :Custom.FrogPilotCarParams;
+    # DO change the name of the field and struct
+    # DON'T change the ID (e.g. @107)
+    # DON'T change which struct it points to 
+    customReserved0 @107 :Custom.CustomReserved0;
+    customReserved1 @108 :Custom.CustomReserved1;
     frogpilotCarState @109 :Custom.FrogPilotCarState;
-    frogpilotControlsState @110 :Custom.FrogPilotControlsState;
-    frogpilotDeviceState @111 :Custom.FrogPilotDeviceState;
-    frogpilotModelV2 @112 :Custom.FrogPilotModelDataV2;
-    frogpilotNavigation @113 :Custom.FrogPilotNavigation;
-    frogpilotOnroadEvents @114: List(Custom.FrogPilotCarEvent);
-    frogpilotPlan @115 :Custom.FrogPilotPlan;
-    frogpilotProcessState @131 :Custom.FrogPilotProcessState;
-    frogpilotRadarState @116 :Custom.FrogPilotRadarState;
-    frogpilotSignReading @133 :Custom.FrogPilotSignReading;
-    frogpilotUIEvent @107 :Custom.FrogPilotUIEvent;
-    frogpilotUIRequest @132 :Custom.FrogPilotUIRequest;
-    thePondRequest @134 :Custom.ThePondRequest;
+    customReserved3 @110 :Custom.CustomReserved3;
+    customReserved4 @111 :Custom.CustomReserved4;
+    frogpilotOnroadEvents @112 :Custom.FrogPilotOnroadEvent;
+    frogpilotToggles @113 :Custom.FrogPilotToggles;
+    frogpilotUIRequest @114 :Custom.FrogPilotUIRequest;
+    frogpilotLongitudinalPlan @115 :Custom.FrogPilotLongitudinalPlan;
+    customReserved9 @116 :Custom.CustomReserved9;
+    customReserved10 @136 :Custom.CustomReserved10;
+    customReserved11 @137 :Custom.CustomReserved11;
+    customReserved12 @138 :Custom.CustomReserved12;
+    customReserved13 @139 :Custom.CustomReserved13;
+    customReserved14 @140 :Custom.CustomReserved14;
+    customReserved15 @141 :Custom.CustomReserved15;
+    realfastCarState @142 :Custom.RealFastCarState;
+    customReserved17 @143 :Custom.CustomReserved17;
+    customReserved18 @144 :Custom.CustomReserved18;
+    customReserved19 @145 :Custom.CustomReserved19;
+
+    # Newer openpilot's messages, which 0.9.7 doesn't send
+    reserved128 @128 :DrivingModelData;
+    reserved129 @129 :LivePose;
+    reserved130 @130 :SelfdriveState;
+    reserved131 @131 :Car.RadarData;
+    reserved132 @132 :DriverAssistance;
+    reserved133 @133 :DebugAlert;
+    reserved134 @134 :List(OnroadEvent);
+    reserved135 @135 :List(Touch);
 
     # *********** legacy + deprecated ***********
     model @9 :Legacy.ModelData; # TODO: rename modelV2 and mark this as deprecated
@@ -2462,6 +2448,6 @@ struct Event {
     driverStateDEPRECATED @59 :DriverStateDEPRECATED;
     sensorEventsDEPRECATED @11 :List(SensorEventData);
     lateralPlanDEPRECATED @64 :LateralPlan;
-    navModel @104 :NavModelData;
+    navModelDEPRECATED @104 :NavModelData;
   }
 }

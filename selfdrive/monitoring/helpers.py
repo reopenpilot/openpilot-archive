@@ -6,10 +6,9 @@ from openpilot.selfdrive.controls.lib.events import Events
 from openpilot.common.numpy_fast import interp
 from openpilot.common.realtime import DT_DMON
 from openpilot.common.filter_simple import FirstOrderFilter
+from openpilot.common.params import Params
 from openpilot.common.stat_live import RunningStatFilter
 from openpilot.common.transformations.camera import DEVICE_CAMERAS
-
-from openpilot.frogpilot.common import frogpilot_variables
 
 EventName = car.CarEvent.EventName
 
@@ -152,14 +151,17 @@ class DriverMonitoring:
     self.wheel_on_right_last = None
     self.wheel_on_right_default = rhd_saved
     self.face_detected = False
-    self.terminal_alert_cnt = 0
-    self.terminal_time = 0
     self.step_change = 0.
     self.active_monitoring_mode = True
     self.is_model_uncertain = False
     self.hi_stds = 0
     self.threshold_pre = self.settings._DISTRACTED_PRE_TIME_TILL_TERMINAL / self.settings._DISTRACTED_TIME
     self.threshold_prompt = self.settings._DISTRACTED_PROMPT_TIME_TILL_TERMINAL / self.settings._DISTRACTED_TIME
+
+    self.params = Params()
+    self.too_distracted = self.params.get_bool("DriverTooDistracted")
+    self.terminal_alert_cnt = int(self.params.get("DriverTerminalAlerts") or 0)
+    self.terminal_time = int(self.params.get("DriverTerminalTime") or 0)
 
     self._reset_awareness()
     self._set_timers(active_monitoring=True)
@@ -244,7 +246,7 @@ class DriverMonitoring:
 
     return distracted_types
 
-  def _update_states(self, driver_state, cal_rpy, car_speed, op_engaged, always_on_lateral_active=False):
+  def _update_states(self, driver_state, cal_rpy, car_speed, op_engaged):
     rhd_pred = driver_state.wheelOnRightProb
     # calibrates only when there's movement and either face detected
     if car_speed > self.settings._WHEELPOS_CALIB_MIN_SPEED and (driver_state.leftDriverData.faceProb > self.settings._FACE_THRESHOLD or
@@ -287,8 +289,7 @@ class DriverMonitoring:
 
     # update offseter
     # only update when driver is actively driving the car above a certain speed
-    if self.face_detected and car_speed > self.settings._POSE_CALIB_MIN_SPEED and self.pose.low_std and \
-       (not (always_on_lateral_active or op_engaged) or not self.driver_distracted):
+    if self.face_detected and car_speed > self.settings._POSE_CALIB_MIN_SPEED and self.pose.low_std and (not op_engaged or not self.driver_distracted):
       self.pose.pitch_offseter.push_and_update(self.pose.pitch)
       self.pose.yaw_offseter.push_and_update(self.pose.yaw)
       self.ee1_offseter.push_and_update(self.eev1)
@@ -308,10 +309,15 @@ class DriverMonitoring:
 
   def _update_events(self, driver_engaged, op_engaged, standstill, wrong_gear, car_speed):
     self._reset_events()
-    # Block engaging after max number of distrations or when alert active
+    # Block engaging until ignition cycle after max number or time of distractions
     if self.terminal_alert_cnt >= self.settings._MAX_TERMINAL_ALERTS or \
-       self.terminal_time >= self.settings._MAX_TERMINAL_DURATION or \
-       self.always_on and self.awareness <= self.threshold_prompt:
+       self.terminal_time >= self.settings._MAX_TERMINAL_DURATION:
+      if not self.too_distracted:
+        self.params.put_bool_nonblocking("DriverTooDistracted", True)
+      self.too_distracted = True
+
+    # Always-on distraction lockout is temporary
+    if self.too_distracted or (self.always_on and self.awareness <= self.threshold_prompt):
       self.current_events.add(EventName.tooDistracted)
 
     always_on_valid = self.always_on and not wrong_gear
@@ -360,6 +366,10 @@ class DriverMonitoring:
       self.terminal_time += 1
       if awareness_prev > 0.:
         self.terminal_alert_cnt += 1
+      # Saved so that monitoring starting over mid-drive doesn't start the count over
+      if awareness_prev > 0. or self.terminal_time % int(1 / self.settings._DT_DMON) == 0:
+        self.params.put_nonblocking("DriverTerminalAlerts", str(self.terminal_alert_cnt))
+        self.params.put_nonblocking("DriverTerminalTime", str(self.terminal_time))
     elif self.awareness <= self.threshold_prompt:
       # prompt orange alert
       alert = EventName.promptDriverDistracted if self.active_monitoring_mode else EventName.promptDriverUnresponsive
@@ -395,9 +405,6 @@ class DriverMonitoring:
     return dat
 
   def run_step(self, sm):
-    # FrogPilot variables
-    always_on_lateral_active = sm['frogpilotCarState'].alwaysOnLateralAllowed and sm['carState'].gearShifter not in frogpilot_variables.NON_DRIVING_GEARS
-
     # Set strictness
     self._set_policy(
       model_data=sm['modelV2'],
@@ -409,14 +416,13 @@ class DriverMonitoring:
       driver_state=sm['driverStateV2'],
       cal_rpy=sm['liveCalibration'].rpyCalib,
       car_speed=sm['carState'].vEgo,
-      op_engaged=sm['controlsState'].enabled,
-      always_on_lateral_active=always_on_lateral_active
+      op_engaged=sm['controlsState'].enabled
     )
 
     # Update distraction events
     self._update_events(
       driver_engaged=sm['carState'].steeringPressed or sm['carState'].gasPressed,
-      op_engaged=sm['controlsState'].enabled or always_on_lateral_active,
+      op_engaged=sm['controlsState'].enabled,
       standstill=sm['carState'].standstill,
       wrong_gear=sm['carState'].gearShifter in [car.CarState.GearShifter.reverse, car.CarState.GearShifter.park],
       car_speed=sm['carState'].vEgo

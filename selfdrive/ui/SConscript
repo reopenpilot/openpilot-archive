@@ -1,9 +1,9 @@
 import os
 import json
-Import('qt_env', 'arch', 'common', 'messaging', 'visionipc', 'transformations')
+Import('qt_env', 'arch', 'common', 'messaging', 'visionipc', 'transformations', 'msgq_python', 'opendbc_python', 'pandad_python')
 
 base_libs = [common, messaging, visionipc, transformations,
-             'm', 'OpenCL', 'ssl', 'crypto', 'pthread', 'avcodec', 'avformat', 'avutil', 'yuv'] + qt_env["LIBS"]
+             'm', 'OpenCL', 'ssl', 'crypto', 'pthread'] + qt_env["LIBS"]
 
 if arch == 'larch64':
   base_libs.append('EGL')
@@ -24,16 +24,16 @@ widgets_src = ["ui.cc", "qt/widgets/input.cc", "qt/widgets/wifi.cc",
                "qt/widgets/scrollview.cc", "qt/widgets/cameraview.cc", "#third_party/qrcode/QrCode.cc",
                "qt/request_repeater.cc", "qt/qt_window.cc", "qt/network/networking.cc", "qt/network/wifi_manager.cc"]
 
-frogpilot_widgets_src = ["../../frogpilot/ui/qt/widgets/frogpilot_controls.cc"]
-
-widgets_src += frogpilot_widgets_src
-
 qt_env['CPPDEFINES'] = []
 if maps:
   base_libs += ['QMapLibre']
   widgets_src += ["qt/maps/map_helpers.cc", "qt/maps/map_settings.cc", "qt/maps/map.cc", "qt/maps/map_panel.cc",
                   "qt/maps/map_eta.cc", "qt/maps/map_instructions.cc"]
   qt_env['CPPDEFINES'] += ["ENABLE_MAPS"]
+
+# FrogPilot variables
+widgets_src += ["#frogpilot/selfdrive/ui/frogpilot_ui.cc", "#frogpilot/selfdrive/ui/qt/frogpilot_animation.cc",
+                "#frogpilot/selfdrive/ui/qt/frogpilot_theme.cc", "#frogpilot/selfdrive/ui/qt/widgets/frogpilot_restore_button.cc"]
 
 widgets = qt_env.Library("qt_widgets", widgets_src, LIBS=base_libs)
 Export('widgets')
@@ -46,23 +46,12 @@ qt_src = ["main.cc", "qt/sidebar.cc", "qt/body.cc",
           "qt/onroad/onroad_home.cc", "qt/onroad/annotated_camera.cc",
           "qt/onroad/buttons.cc", "qt/onroad/alerts.cc"]
 
-frogpilot_src = ["../../frogpilot/ui/frogpilot_ui.cc", "../../frogpilot/ui/qt/offroad/data_settings.cc",
-                 "../../frogpilot/ui/qt/offroad/device_settings.cc", "../../frogpilot/ui/qt/offroad/frogpilot_settings.cc",
-                 "../../frogpilot/ui/qt/offroad/lateral_settings.cc", "../../frogpilot/ui/qt/offroad/longitudinal_settings.cc",
-                 "../../frogpilot/ui/qt/offroad/maps_settings.cc", "../../frogpilot/ui/qt/offroad/model_settings.cc",
-                 "../../frogpilot/ui/qt/offroad/navigation_settings.cc", "../../frogpilot/ui/qt/offroad/sounds_settings.cc",
-                 "../../frogpilot/ui/qt/offroad/theme_settings.cc", "../../frogpilot/ui/qt/offroad/utilities.cc",
-                 "../../frogpilot/ui/qt/offroad/vehicle_settings.cc", "../../frogpilot/ui/qt/offroad/visual_settings.cc",
-                 "../../frogpilot/ui/qt/offroad/wheel_settings.cc", "../../frogpilot/ui/qt/onroad/frogpilot_annotated_camera.cc",
-                 "../../frogpilot/ui/qt/onroad/frogpilot_buttons.cc", "../../frogpilot/ui/qt/onroad/frogpilot_onroad.cc",
-                 "../../frogpilot/ui/qt/widgets/developer_sidebar.cc", "../../frogpilot/ui/qt/widgets/drive_stats.cc",
-                 "../../frogpilot/ui/qt/widgets/drive_summary.cc", "../../frogpilot/ui/qt/widgets/model_reviewer.cc",
-                 "../../frogpilot/ui/qt/widgets/navigation_functions.cc",
-                 "../../frogpilot/ui/screenrecorder/screen_encoder.cc",
-                 "../../frogpilot/ui/screenrecorder/recorder_engine.cc",
-                 "../../frogpilot/ui/screenrecorder/screenrecorder.cc"]
-
-qt_src += frogpilot_src
+# FrogPilot variables
+qt_src += ["#frogpilot/selfdrive/ui/frogpilot_stats.cc", "#frogpilot/selfdrive/ui/qt/offroad/frogpilot_error_log.cc",
+           "#frogpilot/selfdrive/ui/qt/offroad/frogpilot_onboarding.cc", "#frogpilot/selfdrive/ui/qt/offroad/frogpilot_settings.cc",
+           "#frogpilot/selfdrive/ui/qt/onroad/frogpilot_annotated_camera.cc",
+           "#frogpilot/selfdrive/ui/qt/onroad/frogpilot_turn_signal_renderer.cc", "#frogpilot/selfdrive/ui/qt/widgets/frogpilot_controls.cc",
+           "#frogpilot/selfdrive/ui/qt/widgets/frogpilot_home_button.cc", "#frogpilot/selfdrive/ui/qt/widgets/frogpilot_stats_widget.cc"]
 
 # build translation files
 with open(File("translations/languages.json").abspath) as f:
@@ -102,7 +91,17 @@ qt_env.Program("_spinner", ["qt/spinner.cc"], LIBS=qt_libs)
 qt_env.Program("ui", qt_src + [asset_obj], LIBS=qt_libs)
 if GetOption('extras'):
   qt_src.remove("main.cc")  # replaced by test_runner
-  qt_env.Program('tests/test_translations', [asset_obj, 'tests/test_runner.cc', 'tests/test_translations.cc'] + qt_src, LIBS=qt_libs)
+  qt_env.Program('tests/test_translations', [asset_obj, '#frogpilot/selfdrive/ui/tests/test_annotated_camera.cc',
+                                             '#frogpilot/selfdrive/ui/tests/test_cameraview.cc', '#frogpilot/selfdrive/ui/tests/test_custom_themes.cc',
+                                             '#frogpilot/selfdrive/ui/tests/test_frogpilot_restore_button.cc',
+                                             '#frogpilot/selfdrive/ui/tests/test_frogpilot_stats_widget.cc',
+                                             '#frogpilot/selfdrive/ui/tests/test_keyboard.cc', '#frogpilot/selfdrive/ui/tests/test_network.cc',
+                                             '#frogpilot/selfdrive/ui/tests/test_offroad_alerts.cc',
+                                             '#frogpilot/selfdrive/ui/tests/test_prime.cc', '#frogpilot/selfdrive/ui/tests/test_settings.cc',
+                                             '#frogpilot/selfdrive/ui/tests/test_toggles.cc', '#frogpilot/selfdrive/ui/tests/test_ui.cc',
+                                             '#frogpilot/selfdrive/ui/tests/test_util.cc', '#opgm/selfdrive/ui/tests/test_offroad_alerts.cc',
+                                             '#opgm/selfdrive/ui/tests/test_toggles.cc', 'tests/test_runner.cc', 'tests/test_translations.cc'] + qt_src,
+                 LIBS=qt_libs)
   qt_env.Program('tests/ui_snapshot', [asset_obj, "tests/ui_snapshot.cc"] + qt_src, LIBS=qt_libs)
 
 
@@ -149,3 +148,9 @@ if GetOption('extras') and arch != "Darwin":
 # build watch3
 if arch in ['x86_64', 'aarch64', 'Darwin'] or GetOption('extras'):
   qt_env.Program("watch3", ["watch3.cc"], LIBS=qt_libs + ['common', 'json11', 'msgq', 'visionipc'])
+
+# FrogPilot variables
+car_picks = qt_env.Command("#frogpilot/selfdrive/ui/qt/offroad/frogpilot_car_picks.json",
+                           ["#frogpilot/selfdrive/ui/frogpilot_car_picks.py", "#selfdrive/car/__init__.py", "#selfdrive/car/docs_definitions.py",
+                            "#selfdrive/car/values.py", Glob("#selfdrive/car/*/values.py")], "frogpilot/selfdrive/ui/frogpilot_car_picks.py")
+qt_env.Depends(car_picks, [msgq_python, opendbc_python, pandad_python])

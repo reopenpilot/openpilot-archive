@@ -7,6 +7,8 @@
 #include "selfdrive/ui/qt/offroad/onboarding.h"
 #include "selfdrive/ui/qt/offroad/settings.h"
 
+#include "frogpilot/selfdrive/ui/qt/offroad/frogpilot_onboarding.h"
+
 class MainWindow : public QWidget {
   Q_OBJECT
 
@@ -18,11 +20,14 @@ private:
   void openSettings(int index = 0, const QString &param = "");
   void closeSettings();
 
+  // FrogPilot variables
+  void askToShareData();
+
   QStackedLayout *main_layout;
   HomeWindow *homeWindow;
   SettingsWindow *settingsWindow;
   OnboardingWindow *onboardingWindow;
 
   // FrogPilot variables
-  Params params;
+  FrogPilotShareDataPage *share_data_page;
 };

@@ -1,4 +1,6 @@
-from cereal import car, custom
+from collections import deque
+
+from cereal import car
 from opendbc.can.can_define import CANDefine
 from opendbc.can.parser import CANParser
 from openpilot.common.conversions import Conversions as CV
@@ -10,96 +12,80 @@ GearShifter = car.CarState.GearShifter
 TransmissionType = car.CarParams.TransmissionType
 
 
-# FrogPilot variables
-MAX_SPEED_DELTA = 2.0
-
-# Traffic signals for Speed Limit Controller
-def calculate_speed_limit(cp_cam):
-  speed_limit_unit = cp_cam.vl["Traffic_RecognitnData"]["TsrVlUnitMsgTxt_D_Rq"]
-  speed_limit_value = cp_cam.vl["Traffic_RecognitnData"]["TsrVLim1MsgTxt_D_Rq"]
-
-  if speed_limit_value > 250:
-    return 0
-  elif speed_limit_unit == 1:
-    return speed_limit_value * CV.KPH_TO_MS
-  elif speed_limit_unit == 2:
-    return speed_limit_value * CV.MPH_TO_MS
-  else:
-    return 0
-
-
 class CarState(CarStateBase):
-  def __init__(self, CP, FPCP):
-    super().__init__(CP, FPCP)
+  def __init__(self, CP):
+    super().__init__(CP)
     can_define = CANDefine(DBC[CP.carFingerprint]["pt"])
     if CP.transmissionType == TransmissionType.automatic:
       # FrogPilot variables
-      if CP.flags & FordFlags.ALT_STEER_ANGLE:
+      if CP.flags & FordFlags.RETROFIT:
         self.shifter_values = can_define.dv["TransGearData"]["GearLvrPos_D_Actl"]
       else:
-        self.shifter_values = can_define.dv["Gear_Shift_by_Wire_FD1"]["TrnRng_D_RqGsm"]
+        self.shifter_values = can_define.dv["PowertrainData_10"]["TrnRng_D_Rq"]
+
+    if CP.flags & FordFlags.CANFD:
+      self.cluster_min_speed = CV.KPH_TO_MS * 1.5
+      self.cluster_speed_hyst_gap = CV.KPH_TO_MS / 2.
 
     self.vehicle_sensors_valid = False
 
     self.prev_distance_button = 0
     self.distance_button = 0
+    self.speeds = deque([0.0, 0.0], maxlen=2)
 
-    # FrogPilot variables
-    self.steering_angle_offset_deg = 0.
-
-  def update(self, cp, cp_cam, frogpilot_toggles):
+  def update(self, cp, cp_cam):
     ret = car.CarState.new_message()
-    fp_ret = custom.FrogPilotCarState.new_message()
 
     # Occasionally on startup, the ABS module recalibrates the steering pinion offset, so we need to block engagement
     # The vehicle usually recovers out of this state within a minute of normal driving
     # FrogPilot variables
-    if self.CP.flags & FordFlags.ALT_STEER_ANGLE:
-      self.vehicle_sensors_valid = (
-        int((cp.vl["ParkAid_Data"]["ExtSteeringAngleReq2"] + 1000) * 10) not in (32766, 32767)
-        and cp.vl["ParkAid_Data"]["EPASExtAngleStatReq"] == 0
-        and cp.vl["ParkAid_Data"]["ApaSys_D_Stat"] in (0, 1)
-      )
-    else:
+    if not self.CP.flags & FordFlags.RETROFIT:
       self.vehicle_sensors_valid = cp.vl["SteeringPinion_Data"]["StePinCompAnEst_D_Qf"] == 3
 
     # car speed
     ret.vEgoRaw = cp.vl["BrakeSysFeatures"]["Veh_V_ActlBrk"] * CV.KPH_TO_MS
     ret.vEgo, ret.aEgo = self.update_speed_kf(ret.vEgoRaw)
+    self.speeds.extend(v * CV.KPH_TO_MS for v in cp.vl_all["BrakeSysFeatures"]["Veh_V_ActlBrk"])
     ret.yawRate = cp.vl["Yaw_Data_FD1"]["VehYaw_W_Actl"]
     ret.standstill = cp.vl["DesiredTorqBrk"]["VehStop_D_Stat"] == 1
+    if self.CP.flags & FordFlags.CANFD:
+      # both are 0 on a car that doesn't send them, which leaves the dash speed at vEgo
+      ret.vEgoCluster = (ret.vEgoRaw * cp.vl["Cluster_Info_3_FD1"]["DISPLAY_SPEED_SCALING"] / 100. +
+                         cp.vl["Cluster_Info_3_FD1"]["DISPLAY_SPEED_OFFSET"] * CV.KPH_TO_MS)
 
     # gas pedal
-    ret.gas = cp.vl["EngVehicleSpThrottle"]["ApedPos_Pc_ActlArb"] / 100.
-    ret.gasPressed = ret.gas > 1e-6
+    ret.gasPressed = cp.vl["EngVehicleSpThrottle"]["ApedPos_Pc_ActlArb"] / 100. > 1e-6
 
     # brake pedal
-    ret.brake = cp.vl["BrakeSnData_4"]["BrkTot_Tq_Actl"] / 32756.  # torque in Nm
     ret.brakePressed = cp.vl["EngBrakeData"]["BpedDrvAppl_D_Actl"] == 2
     ret.parkingBrake = cp.vl["DesiredTorqBrk"]["PrkBrkStatus"] in (1, 2)
 
     # steering wheel
     # FrogPilot variables
-    if self.CP.flags & FordFlags.ALT_STEER_ANGLE:
-      steering_angle_init = cp.vl["SteeringPinion_Data_Alt"]["StePinRelInit_An_Sns"]
-      if self.vehicle_sensors_valid:
-        steering_angle_est = cp.vl["ParkAid_Data"]["ExtSteeringAngleReq2"]
-        self.steering_angle_offset_deg = steering_angle_est - steering_angle_init
-      ret.steeringAngleDeg = steering_angle_init + self.steering_angle_offset_deg
+    if self.CP.flags & FordFlags.RETROFIT:
+      ret.steeringAngleDeg = cp.vl["ParkAid_Data"]["ExtSteeringAngleReq2"]
+      # Only seen to be real in park assist's state 0. A request makes it park assist's target, and above 2276.5 it's unknown or invalid
+      self.vehicle_sensors_valid = (cp.vl["ParkAid_Data"]["ApaSys_D_Stat"] == 0 and cp.vl["ParkAid_Data"]["EPASExtAngleStatReq"] == 0 and
+                                    ret.steeringAngleDeg <= 2276.5)
     else:
       ret.steeringAngleDeg = cp.vl["SteeringPinion_Data"]["StePinComp_An_Est"]
+
     ret.steeringTorque = cp.vl["EPAS_INFO"]["SteeringColumnTorque"]
     ret.steeringPressed = self.update_steering_pressed(abs(ret.steeringTorque) > CarControllerParams.STEER_DRIVER_ALLOWANCE, 5)
     ret.steerFaultTemporary = cp.vl["EPAS_INFO"]["EPAS_Failure"] == 1
     ret.steerFaultPermanent = cp.vl["EPAS_INFO"]["EPAS_Failure"] in (2, 3)
     ret.espDisabled = cp.vl["Cluster_Info1_FD1"]["DrvSlipCtlMde_D_Rq"] != 0  # 0 is default mode
+    ret.espActive = bool(cp.vl["DesiredTorqBrk"]["AbsActv_B_Actl"])
 
     if self.CP.flags & FordFlags.CANFD:
       # this signal is always 0 on non-CAN FD cars
       ret.steerFaultTemporary |= cp.vl["Lane_Assist_Data3_FD1"]["LatCtlSte_D_Stat"] not in (1, 2, 3)
 
     # cruise state
-    is_metric = cp.vl["INSTRUMENT_PANEL"]["METRIC_UNITS"] == 1 if not self.CP.flags & FordFlags.CANFD else False
+    if self.CP.flags & FordFlags.CANFD:
+      is_metric = cp.vl["Cluster_Info1_FD1"]["MetricActv_B_Actl"] == 1
+    else:
+      is_metric = cp.vl["INSTRUMENT_PANEL"]["METRIC_UNITS"] == 1
     ret.cruiseState.speed = cp.vl["EngBrakeData"]["Veh_V_DsplyCcSet"] * (CV.KPH_TO_MS if is_metric else CV.MPH_TO_MS)
     ret.cruiseState.enabled = cp.vl["EngBrakeData"]["CcStat_D_Actl"] in (4, 5)
     ret.cruiseState.available = cp.vl["EngBrakeData"]["CcStat_D_Actl"] in (3, 4, 5)
@@ -112,10 +98,11 @@ class CarState(CarStateBase):
     # gear
     if self.CP.transmissionType == TransmissionType.automatic:
       # FrogPilot variables
-      if self.CP.flags & FordFlags.ALT_STEER_ANGLE:
+      if self.CP.flags & FordFlags.RETROFIT:
         gear = self.shifter_values.get(cp.vl["TransGearData"]["GearLvrPos_D_Actl"])
       else:
-        gear = self.shifter_values.get(cp.vl["Gear_Shift_by_Wire_FD1"]["TrnRng_D_RqGsm"])
+        gear = self.shifter_values.get(cp.vl["PowertrainData_10"]["TrnRng_D_Rq"])
+
       ret.gearShifter = self.parse_gear_shifter(gear)
     elif self.CP.transmissionType == TransmissionType.manual:
       ret.clutchPressed = cp.vl["Engine_Clutch_Data"]["CluPdlPos_Pc_Meas"] > 0
@@ -153,19 +140,10 @@ class CarState(CarStateBase):
     self.acc_tja_status_stock_values = cp_cam.vl["ACCDATA_3"]
     self.lkas_status_stock_values = cp_cam.vl["IPMA_Data"]
 
-    # FrogPilot CarState functions
-    if self.CP.flags & FordFlags.CANFD:
-      fp_ret.dashboardSpeedLimit = calculate_speed_limit(cp_cam)
-
-    fp_ret.speedSensorsDisagree = abs(cp.vl["EngVehicleSpThrottle2"]["Veh_V_ActlEng"] * CV.KPH_TO_MS - ret.vEgoRaw) > MAX_SPEED_DELTA
-
-    self.lkas_previously_enabled = self.lkas_enabled
-    self.lkas_enabled = ret.genericToggle
-
-    return ret, fp_ret
+    return ret
 
   @staticmethod
-  def get_can_parser(CP, FPCP):
+  def get_can_parser(CP):
     messages = [
       # sig_address, frequency
       ("VehicleOperatingModes", 100),
@@ -176,26 +154,17 @@ class CarState(CarStateBase):
       ("BrakeSnData_4", 50),
       ("EngBrakeData", 10),
       ("Cluster_Info1_FD1", 10),
+      ("SteeringPinion_Data", 100),
       ("EPAS_INFO", 50),
       ("Steering_Data_FD1", 10),
       ("BodyInfo_3_FD1", 2),
       ("RCMStatusMessage2_FD1", 10),
     ]
 
-    if CP.flags & FordFlags.ALT_STEER_ANGLE:
-      messages += [
-        ("ParkAid_Data", 50),
-        ("SteeringPinion_Data_Alt", 100),
-        ("TransGearData", 10),
-      ]
-    else:
-      messages += [
-        ("SteeringPinion_Data", 100),
-      ]
-
     if CP.flags & FordFlags.CANFD:
       messages += [
         ("Lane_Assist_Data3_FD1", 33),
+        ("Cluster_Info_3_FD1", 0),
       ]
     else:
       messages += [
@@ -204,7 +173,7 @@ class CarState(CarStateBase):
 
     if CP.transmissionType == TransmissionType.automatic:
       messages += [
-        ("Gear_Shift_by_Wire_FD1", 10),
+        ("PowertrainData_10", 10),
       ]
     elif CP.transmissionType == TransmissionType.manual:
       messages += [
@@ -219,14 +188,18 @@ class CarState(CarStateBase):
       ]
 
     # FrogPilot variables
-    messages += [
-      ("EngVehicleSpThrottle2", 50),
-    ]
+    if CP.flags & FordFlags.RETROFIT:
+      messages.append(("ParkAid_Data", 50))
+      messages.remove(("SteeringPinion_Data", 100))
+
+      if CP.transmissionType == TransmissionType.automatic:
+        messages.append(("TransGearData", 50))
+        messages.remove(("PowertrainData_10", 10))
 
     return CANParser(DBC[CP.carFingerprint]["pt"], messages, CanBus(CP).main)
 
   @staticmethod
-  def get_cam_can_parser(CP, FPCP):
+  def get_cam_can_parser(CP):
     messages = [
       # sig_address, frequency
       ("ACCDATA", 50),
@@ -234,11 +207,6 @@ class CarState(CarStateBase):
       ("ACCDATA_3", 5),
       ("IPMA_Data", 1),
     ]
-
-    if CP.flags & FordFlags.CANFD:
-      messages += [
-        ("Traffic_RecognitnData", 1),
-      ]
 
     if CP.enableBsm and CP.flags & FordFlags.CANFD:
       messages += [

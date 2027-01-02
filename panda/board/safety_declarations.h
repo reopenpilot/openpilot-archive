@@ -11,6 +11,7 @@
 #define SET_TX_MSGS(tx, config) ((config).tx_msgs = (tx), \
                                  (config).tx_msgs_len = sizeof((tx)) / sizeof((tx)[0]))
 #define UPDATE_VEHICLE_SPEED(val_ms) (update_sample(&vehicle_speed, ROUND((val_ms) * VEHICLE_SPEED_FACTOR)))
+#define UPDATE_VEHICLE_SPEED_2(val_ms) (update_sample(&vehicle_speed_2, ROUND((val_ms) * VEHICLE_SPEED_FACTOR)))
 
 uint32_t GET_BYTES(const CANPacket_t *msg, int start, int len) {
   uint32_t ret = 0U;
@@ -27,6 +28,7 @@ const uint8_t MAX_MISSED_MSGS = 10U;
 #define MAX_SAMPLE_VALS 6
 // used to represent floating point vehicle speed in a sample_t
 #define VEHICLE_SPEED_FACTOR 100.0
+#define MAX_RT_INTERVAL 250000U
 
 
 // sample struct that keeps 6 samples in memory
@@ -55,7 +57,10 @@ typedef enum {
 
 typedef struct {
   // torque cmd limits
-  const int max_steer;
+  const int max_steer;  // this upper limit is always enforced
+  const bool dynamic_max_torque;  // use max_torque_lookup to apply torque limit based on speed
+  const struct lookup_t max_torque_lookup;
+
   const int max_rate_up;
   const int max_rate_down;
   const int max_rt_delta;
@@ -77,15 +82,33 @@ typedef struct {
   const bool has_steer_req_tolerance;
 
   // angle cmd limits
+  const int max_angle;                   // used by steer_angle_cmd_checks_vm
   const float angle_deg_to_can;
   const struct lookup_t angle_rate_up_lookup;
   const struct lookup_t angle_rate_down_lookup;
   const int max_angle_error;             // used to limit error between meas and cmd while enabled
   const float angle_error_min_speed;     // minimum speed to start limiting angle error
 
+  const bool angle_is_curvature;         // if true, we can apply max lateral acceleration limits
   const bool enforce_angle_error;        // enables max_angle_error check
   const bool inactive_angle_is_zero;     // if false, enforces angle near meas when disabled (default)
+  const uint32_t frequency;              // Hz, used by steer_angle_cmd_checks_vm
 } SteeringLimits;
+
+// parameters for lateral accel/jerk angle limiting using a simple vehicle model
+typedef struct {
+  const float slip_factor;
+  const float steer_ratio;
+  const float wheelbase;
+} AngleSteeringParams;
+
+typedef struct {
+  // curvature cmd limits
+  const int max_curvature;               // rad/m * curvature_to_can
+  const float curvature_to_can;          // CAN units per rad/m
+  const uint32_t frequency;              // Hz
+  const int max_steer_power;
+} CurvatureSteeringLimits;
 
 typedef struct {
   // acceleration cmd limits
@@ -198,21 +221,24 @@ void relay_malfunction_set(void);
 void relay_malfunction_reset(void);
 bool steer_torque_cmd_checks(int desired_torque, int steer_req, const SteeringLimits limits);
 bool steer_angle_cmd_checks(int desired_angle, bool steer_control_enabled, const SteeringLimits limits);
+bool steer_angle_cmd_checks_vm(int desired_angle, bool steer_control_enabled, const SteeringLimits limits, const AngleSteeringParams params);
+int rt_max_msgs(const uint32_t frequency);
+bool rt_curvature_rate_limit_check(const CurvatureSteeringLimits limits);
+bool steer_curvature_cmd_checks(int desired_curvature, int steer_power, bool steer_control_enabled, const CurvatureSteeringLimits limits);
 bool longitudinal_accel_checks(int desired_accel, const LongitudinalLimits limits);
 bool longitudinal_speed_checks(int desired_speed, const LongitudinalLimits limits);
 bool longitudinal_gas_checks(int desired_gas, const LongitudinalLimits limits);
 bool longitudinal_transmission_rpm_checks(int desired_transmission_rpm, const LongitudinalLimits limits);
 bool longitudinal_brake_checks(int desired_brake, const LongitudinalLimits limits);
-bool longitudinal_interceptor_checks(const CANPacket_t *to_send);
+void enter_controls(void);
 void pcm_cruise_check(bool cruise_engaged);
+void speed_mismatch_check(const float speed_2);
 
 void safety_tick(const safety_config *safety_config);
 
 // This can be set by the safety hooks
 bool controls_allowed = false;
 bool relay_malfunction = false;
-bool enable_gas_interceptor = false;
-int gas_interceptor_prev = 0;
 bool gas_pressed = false;
 bool gas_pressed_prev = false;
 bool brake_pressed = false;
@@ -220,14 +246,17 @@ bool brake_pressed_prev = false;
 bool regen_braking = false;
 bool regen_braking_prev = false;
 bool cruise_engaged_prev = false;
+bool steering_disengage = false;
+bool steering_disengage_prev = false;
 struct sample_t vehicle_speed;
+struct sample_t vehicle_speed_2;
 bool vehicle_moving = false;
 bool acc_main_on = false;  // referred to as "ACC off" in ISO 15622:2018
-bool lkas_on = false;
-bool lkas_pressed_prev = false;
 int cruise_button_prev = 0;
-int cruise_main_prev = 0;
 bool safety_rx_checks_invalid = false;
+
+// OPGM variables
+bool enable_gas_interceptor = false;
 
 // for safety modes with torque steering control
 int desired_torque_last = 0;       // last desired steer torque
@@ -244,9 +273,22 @@ bool heartbeat_engaged = false;             // openpilot enabled, passed in hear
 uint32_t heartbeat_engaged_mismatches = 0;  // count of mismatches between heartbeat_engaged and controls_allowed
 
 // for safety modes with angle steering control
-uint32_t ts_angle_last = 0;
+uint32_t rt_angle_msgs = 0;
+uint32_t ts_angle_check_last = 0;
 int desired_angle_last = 0;
 struct sample_t angle_meas;         // last 6 steer angles/curvatures
+
+// for safety modes with curvature steering control
+typedef struct {
+  int desired_last;
+  uint32_t rt_msgs;
+  uint32_t rt_msgs_prev;
+  uint32_t ts_check_last;
+  int steer_power_last;
+  struct sample_t meas;          // last 6 steer curvatures
+} CurvatureSteeringState;
+
+CurvatureSteeringState curvature_state;
 
 // This can be set with a USB command
 // It enables features that allow alternative experiences, like not disengaging on gas press
@@ -273,5 +315,14 @@ uint32_t safety_mode_cnt = 0U;
 // allow 1s of transition timeout after relay changes state before assessing malfunctioning
 const uint32_t RELAY_TRNS_TIMEOUT = 1U;
 
-// Always on Lateral
-#define ALT_EXP_ALWAYS_ON_LATERAL 32
+// OPGM variables
+#define GAS_INTERCEPTOR_RX_CHECK {.msg = {{0x201, 0, 6, .check_checksum = true, .max_counter = 15U, .frequency = 50U}, { 0 }, { 0 }}},
+
+bool longitudinal_interceptor_checks(const CANPacket_t *to_send);
+
+int gas_interceptor_get_gas(const CANPacket_t *to_push);
+
+uint8_t gas_interceptor_get_counter(const CANPacket_t *to_push);
+
+uint32_t gas_interceptor_compute_checksum(const CANPacket_t *to_push);
+uint32_t gas_interceptor_get_checksum(const CANPacket_t *to_push);

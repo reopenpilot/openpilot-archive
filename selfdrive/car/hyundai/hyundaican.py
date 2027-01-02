@@ -3,10 +3,25 @@ from openpilot.selfdrive.car.hyundai.values import CAR, HyundaiFlags
 
 hyundai_checksum = crcmod.mkCrcFun(0x11D, initCrc=0xFD, rev=False, xorOut=0xdf)
 
-def create_lkas11(packer, frame, CP, apply_steer, steer_req,
+
+def create_lkas11(packer, frame, CP, CAN, apply_steer, steer_req,
                   torque_fault, lkas11, sys_warning, sys_state, enabled,
                   left_lane, right_lane,
                   left_lane_depart, right_lane_depart):
+  if CP.flags & HyundaiFlags.CAN_CANFD_BLENDED:
+    # the packer sets the checksum
+    return packer.make_can_msg("LKAS11", CAN.ECAN, {
+      "CF_Lkas_LdwsActivemode": int(left_lane) + (int(right_lane) << 1),
+      "CF_Lkas_LdwsLHWarning": left_lane_depart,
+      "CF_Lkas_LdwsRHWarning": right_lane_depart,
+      "CR_Lkas_StrToqReq": apply_steer,
+      "CF_Lkas_ActToi": steer_req,
+      "CF_Lkas_ToiFlt": torque_fault,  # seems to allow actuation on CR_Lkas_StrToqReq
+      "CF_Lkas_FcwOpt_USM": 2 if enabled else 1,
+      "CF_Lkas_MsgCount": frame % 0xF,
+      "NEW_SIGNAL_5": 100,
+    })
+
   values = {s: lkas11[s] for s in [
     "CF_Lkas_LdwsActivemode",
     "CF_Lkas_LdwsSysState",
@@ -33,12 +48,14 @@ def create_lkas11(packer, frame, CP, apply_steer, steer_req,
   values["CF_Lkas_ToiFlt"] = torque_fault  # seems to allow actuation on CR_Lkas_StrToqReq
   values["CF_Lkas_MsgCount"] = frame % 0x10
 
-  if CP.carFingerprint in (CAR.HYUNDAI_SONATA, CAR.HYUNDAI_PALISADE, CAR.KIA_NIRO_EV, CAR.KIA_NIRO_HEV_2021, CAR.HYUNDAI_SANTA_FE,
+  if CP.carFingerprint in (CAR.HYUNDAI_SONATA, CAR.HYUNDAI_PALISADE, CAR.KIA_NIRO_EV, CAR.KIA_NIRO_HEV_2021, CAR.KIA_NIRO_PHEV_2022, CAR.HYUNDAI_SANTA_FE,
                            CAR.HYUNDAI_IONIQ_EV_2020, CAR.HYUNDAI_IONIQ_PHEV, CAR.KIA_SELTOS, CAR.HYUNDAI_ELANTRA_2021, CAR.GENESIS_G70_2020,
                            CAR.HYUNDAI_ELANTRA_HEV_2021, CAR.HYUNDAI_SONATA_HYBRID, CAR.HYUNDAI_KONA_EV, CAR.HYUNDAI_KONA_HEV, CAR.HYUNDAI_KONA_EV_2022,
-                           CAR.HYUNDAI_SANTA_FE_2022, CAR.KIA_K5_2021, CAR.HYUNDAI_IONIQ_HEV_2022, CAR.HYUNDAI_SANTA_FE_HEV_2022,
-                           CAR.HYUNDAI_SANTA_FE_PHEV_2022, CAR.KIA_STINGER_2022, CAR.KIA_K5_HEV_2020, CAR.KIA_CEED,
-                           CAR.HYUNDAI_AZERA_6TH_GEN, CAR.HYUNDAI_AZERA_DIESEL_6TH_GEN, CAR.HYUNDAI_AZERA_HEV_6TH_GEN, CAR.HYUNDAI_CUSTIN_1ST_GEN):
+                           CAR.HYUNDAI_SANTA_FE_2022, CAR.KIA_K5_2021, CAR.HYUNDAI_IONIQ_HEV_2022, CAR.HYUNDAI_SANTA_FE_HEV_2022, CAR.GENESIS_G70_2026,
+                           CAR.HYUNDAI_SANTA_FE_PHEV_2022, CAR.KIA_STINGER_2022, CAR.KIA_K5_HEV_2020, CAR.KIA_CEED, CAR.KIA_CEED_PHEV,
+                           CAR.HYUNDAI_AZERA_6TH_GEN, CAR.HYUNDAI_AZERA_HEV_6TH_GEN, CAR.HYUNDAI_CUSTIN_1ST_GEN,
+                           CAR.HYUNDAI_ELANTRA_2024, CAR.HYUNDAI_ELANTRA_HEV_2024, CAR.KIA_NIRO_PLUS_EV, CAR.KIA_SELTOS_2023,
+                           CAR.KIA_CEED_SPORTSWAGON, CAR.HYUNDAI_SONATA_LF_HYBRID):
     values["CF_Lkas_LdwsActivemode"] = int(left_lane) + (int(right_lane) << 1)
     values["CF_Lkas_LdwsOpt_USM"] = 2
 
@@ -57,7 +74,7 @@ def create_lkas11(packer, frame, CP, apply_steer, steer_req,
     values["CF_Lkas_SysWarning"] = 4 if sys_warning else 0
 
   # Likely cars lacking the ability to show individual lane lines in the dash
-  elif CP.carFingerprint in (CAR.KIA_OPTIMA_G4, CAR.KIA_OPTIMA_G4_FL):
+  elif CP.carFingerprint in (CAR.KIA_OPTIMA_G4, CAR.KIA_OPTIMA_G4_FL, CAR.KIA_OPTIMA_G4_MODIFIED):
     # SysWarning 4 = keep hands on wheel + beep
     values["CF_Lkas_SysWarning"] = 4 if sys_warning else 0
 
@@ -72,7 +89,7 @@ def create_lkas11(packer, frame, CP, apply_steer, steer_req,
     values["CF_Lkas_LdwsActivemode"] = 0
     values["CF_Lkas_FcwOpt_USM"] = 0
 
-  elif CP.carFingerprint == CAR.HYUNDAI_GENESIS:
+  elif CP.carFingerprint in (CAR.HYUNDAI_GENESIS, CAR.HYUNDAI_GENESIS_MODIFIED):
     # This field is actually LdwsActivemode
     # Genesis and Optima fault when forwarding while engaged
     values["CF_Lkas_LdwsActivemode"] = 2
@@ -95,7 +112,7 @@ def create_lkas11(packer, frame, CP, apply_steer, steer_req,
   return packer.make_can_msg("LKAS11", 0, values)
 
 
-def create_clu11(packer, frame, clu11, button, CP):
+def create_clu11(packer, frame, clu11, button, CP, CAN):
   values = {s: clu11[s] for s in [
     "CF_Clu_CruiseSwState",
     "CF_Clu_CruiseSwMain",
@@ -113,24 +130,47 @@ def create_clu11(packer, frame, clu11, button, CP):
   values["CF_Clu_CruiseSwState"] = button
   values["CF_Clu_AliveCnt1"] = frame % 0x10
   # send buttons to camera on camera-scc based cars
-  bus = 2 if CP.flags & HyundaiFlags.CAMERA_SCC else 0
+  bus = CAN.CAM if CP.flags & HyundaiFlags.CAMERA_SCC else CAN.ECAN
   return packer.make_can_msg("CLU11", bus, values)
 
 
-def create_lfahda_mfc(packer, enabled, hda_set_speed=0):
+def create_mdps12(packer, frame, mdps12, CAN):
+  # The radar's collision warning faults when the camera sees the MDPS torque interface active for another controller,
+  # so the camera gets the MDPS status with that interface idle
+  values = mdps12 | {
+    "CF_Mdps_ToiUnavail": 1,
+    "CF_Mdps_ToiActive": 0,
+    "CF_Mdps_MsgCount2": frame % 0x100,
+    "CF_Mdps_Chksum2": 0,
+  }
+  # Checksum of all other bytes
+  values["CF_Mdps_Chksum2"] = sum(packer.make_can_msg("MDPS12", CAN.CAM, values)[2]) % 256
+  return packer.make_can_msg("MDPS12", CAN.CAM, values)
+
+
+def create_lfahda_mfc(packer, frame, enabled, CP, CAN, hda_set_speed=0):
+  if CP.flags & HyundaiFlags.CAN_CANFD_BLENDED:
+    return packer.make_can_msg("LFAHDA_MFC", CAN.ECAN, {
+      "COUNTER": frame // 5 % 0xF,
+      "LFA_Icon_State": 2 if enabled else 0,
+    })
+
   values = {
     "LFA_Icon_State": 2 if enabled else 0,
     "HDA_Active": 1 if hda_set_speed else 0,
     "HDA_Icon_State": 2 if hda_set_speed else 0,
     "HDA_VSetReq": hda_set_speed,
   }
-  return packer.make_can_msg("LFAHDA_MFC", 0, values)
+  addr, _, dat, bus = packer.make_can_msg("LFAHDA_MFC", 0, values)
+  if CP.flags & HyundaiFlags.CAN_REFRESH_MSGS:
+    dat = dat.ljust(8, b"\x00")
+  return [addr, 0, dat, bus]
 
-def create_acc_commands(packer, enabled, accel, upper_jerk, idx, hud_control, set_speed, stopping, long_override, use_fca, main_on):
+def create_acc_commands(packer, enabled, accel, upper_jerk, idx, hud_control, set_speed, stopping, long_override, use_fca, CP):
   commands = []
 
   scc11_values = {
-    "MainMode_ACC": 1 if main_on else 0,
+    "MainMode_ACC": 1,
     "TauGapSet": hud_control.leadDistanceBars,
     "VSetDis": set_speed if enabled else 0,
     "AliveCounterACC": idx % 0x10,
@@ -172,22 +212,29 @@ def create_acc_commands(packer, enabled, accel, upper_jerk, idx, hud_control, se
   commands.append(packer.make_can_msg("SCC14", 0, scc14_values))
 
   # Only send FCA11 on cars where it exists on the bus
-  if use_fca:
+  # On Camera SCC cars, FCA11 is not disabled, so we forward stock FCA11 back to the car forward hooks
+  if use_fca and not (CP.flags & HyundaiFlags.CAMERA_SCC):
     # note that some vehicles most likely have an alternate checksum/counter definition
     # https://github.com/commaai/opendbc/commit/9ddcdb22c4929baf310295e832668e6e7fcfa602
     fca11_values = {
-      "CR_FCA_Alive": idx % 0xF,
       "PAINT1_Status": 1,
       "FCA_DrvSetStatus": 1,
       "FCA_Status": 1,  # AEB disabled
     }
-    fca11_dat = packer.make_can_msg("FCA11", 0, fca11_values)[2]
-    fca11_values["CR_FCA_ChkSum"] = hyundai_checksum(fca11_dat[:7])
+    if CP.carFingerprint == CAR.HYUNDAI_IONIQ_HEV_2022:
+      # the last byte is a 4-bit counter, then a 4-bit checksum that brings the sum of all nibbles to a multiple of 16
+      fca11_values["CR_FCA_ChkSum"] = idx % 0xF
+      fca11_dat = packer.make_can_msg("FCA11", 0, fca11_values)[2]
+      fca11_values["CR_FCA_ChkSum"] += (-sum((b >> 4) + (b & 0xF) for b in fca11_dat) % 0x10) << 4
+    else:
+      fca11_values["CR_FCA_Alive"] = idx % 0xF
+      fca11_dat = packer.make_can_msg("FCA11", 0, fca11_values)[2]
+      fca11_values["CR_FCA_ChkSum"] = hyundai_checksum(fca11_dat[:7])
     commands.append(packer.make_can_msg("FCA11", 0, fca11_values))
 
   return commands
 
-def create_acc_opt(packer):
+def create_acc_opt(packer, CP):
   commands = []
 
   scc13_values = {
@@ -198,11 +245,14 @@ def create_acc_opt(packer):
   commands.append(packer.make_can_msg("SCC13", 0, scc13_values))
 
   # TODO: this needs to be detected and conditionally sent on unsupported long cars
-  fca12_values = {
-    "FCA_DrvSetState": 2,
-    "FCA_USM": 1, # AEB disabled
-  }
-  commands.append(packer.make_can_msg("FCA12", 0, fca12_values))
+  # On Camera SCC cars, FCA12 is not disabled, so we forward stock FCA12 back to the car forward hooks
+  # Genesis G80 doesn't have FCA12, SCC12 tells it that AEB is disabled
+  if not (CP.flags & HyundaiFlags.CAMERA_SCC) and CP.carFingerprint != CAR.GENESIS_G80:
+    fca12_values = {
+      "FCA_DrvSetState": 2,
+      "FCA_USM": 1, # AEB disabled
+    }
+    commands.append(packer.make_can_msg("FCA12", 0, fca12_values))
 
   return commands
 

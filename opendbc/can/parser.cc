@@ -109,6 +109,8 @@ CANParser::CANParser(int abus, const std::string& dbc_name, const std::vector<st
 
     MessageState &state = message_states[address];
     state.address = address;
+    state.ignore_checksum = dbc->ignore_checksum;
+    state.ignore_counter = dbc->ignore_counter;
     // state.check_frequency = op.check_frequency,
 
     // msg is not valid if a message isn't received for 10 consecutive steps
@@ -267,11 +269,18 @@ void CANParser::UpdateValid(uint64_t nanos) {
 
   bool _valid = true;
   bool _counters_valid = true;
+
+  // FrogPilot variables
+  invalid_messages.clear();
+
   for (const auto& kv : message_states) {
     const auto& state = kv.second;
 
     if (state.counter_fail >= MAX_BAD_COUNTER) {
       _counters_valid = false;
+
+      // FrogPilot variables
+      invalid_messages.insert(state.name);
     }
 
     const bool missing = state.last_seen_nanos == 0;
@@ -285,6 +294,9 @@ void CANParser::UpdateValid(uint64_t nanos) {
         }
       }
       _valid = false;
+
+      // FrogPilot variables
+      invalid_messages.insert(state.name);
     }
   }
   can_invalid_cnt = _valid ? 0 : (can_invalid_cnt + 1);

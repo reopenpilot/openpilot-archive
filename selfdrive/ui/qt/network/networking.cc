@@ -92,7 +92,7 @@ void Networking::connectToNetwork(const Network n) {
 }
 
 void Networking::wrongPassword(const QString &ssid) {
-  if (wifi->seenNetworks.contains(ssid)) {
+  if (isVisible() && wifi->seenNetworks.contains(ssid)) {
     const Network &n = wifi->seenNetworks.value(ssid);
     QString pass = InputDialog::getText(tr("Wrong password"), this, tr("for \"%1\"").arg(QString::fromUtf8(n.ssid)), true, 8);
     if (!pass.isEmpty()) {
@@ -127,24 +127,15 @@ AdvancedNetworking::AdvancedNetworking(QWidget* parent, WifiManager* wifi): QWid
 
   ListWidget *list = new ListWidget(this);
   // Enable tethering layout
-  // FrogPilot variables
-  std::vector<QString> tetheringSelection{tr("Off"), tr("Always"), tr("Only Onroad"), tr("Until Reboot")};
-
-  tetheringToggle = new ButtonParamControl("TetheringEnabled", tr("Enable Tethering"),
-                                           tr("Share your device's internet connection with other devices all the time, only while driving, or until the device reboots."),
-                                           "", tetheringSelection);
-
-  QButtonGroup *buttonGroup = tetheringToggle->findChild<QButtonGroup *>();
-
+  tetheringToggle = new ToggleControl(tr("Enable Tethering"), "", "", wifi->isTetheringEnabled());
   list->addItem(tetheringToggle);
-  QObject::connect(buttonGroup, QOverload<int>::of(&QButtonGroup::buttonClicked), [this](int id) {
-    toggleTethering(id);
-  });
+  QObject::connect(tetheringToggle, &ToggleControl::toggleFlipped, this, &AdvancedNetworking::toggleTethering);
 
   // Change tethering password
   ButtonControl *editPasswordButton = new ButtonControl(tr("Tethering Password"), tr("EDIT"));
   connect(editPasswordButton, &ButtonControl::clicked, [=]() {
-    QString pass = InputDialog::getText(tr("Enter new tethering password"), this, "", true, 8, wifi->getTetheringPassword());
+    // WPA2 passphrases are 8 to 63 characters, NetworkManager rejects anything else
+    QString pass = InputDialog::getText(tr("Enter new tethering password"), this, "", true, 8, wifi->getTetheringPassword(), 63);
     if (!pass.isEmpty()) {
       wifi->changeTetheringPassword(pass);
     }
@@ -183,14 +174,36 @@ AdvancedNetworking::AdvancedNetworking(QWidget* parent, WifiManager* wifi): QWid
   });
   list->addItem(editApnButton);
 
-  // Metered toggle
+  // Cellular metered toggle (prime lite or none)
   const bool metered = params.getBool("GsmMetered");
-  meteredToggle = new ToggleControl(tr("Cellular Metered"), tr("Prevent large data uploads when on a metered connection"), "", metered);
-  QObject::connect(meteredToggle, &SshToggle::toggleFlipped, [=](bool state) {
+  cellularMeteredToggle = new ToggleControl(tr("Cellular Metered"), tr("Prevent large data uploads when on a metered connection"), "", metered);
+  QObject::connect(cellularMeteredToggle, &SshToggle::toggleFlipped, [=](bool state) {
     params.putBool("GsmMetered", state);
     wifi->updateGsmSettings(params.getBool("GsmRoaming"), QString::fromStdString(params.get("GsmApn")), state);
   });
-  list->addItem(meteredToggle);
+  list->addItem(cellularMeteredToggle);
+
+  // Wi-Fi metered toggle
+  std::vector<QString> metered_button_texts{tr("default"), tr("metered"), tr("unmetered")};
+  wifiMeteredToggle = new MultiButtonControl(tr("Wi-Fi Network Metered"), tr("Prevent large data uploads when on a metered Wi-Fi connection"), "", metered_button_texts);
+  QObject::connect(wifiMeteredToggle, &MultiButtonControl::buttonClicked, [=](int id) {
+    wifiMeteredToggle->setEnabled(false);
+    MeteredType metered = MeteredType::UNKNOWN;
+    if (id == NM_METERED_YES) {
+      metered = MeteredType::YES;
+    } else if (id == NM_METERED_NO) {
+      metered = MeteredType::NO;
+    }
+    auto pending_call = wifi->setCurrentNetworkMetered(metered);
+    if (pending_call) {
+      QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(*pending_call);
+      QObject::connect(watcher, &QDBusPendingCallWatcher::finished, this, [=]() {
+        refresh();
+        watcher->deleteLater();
+      });
+    }
+  });
+  list->addItem(wifiMeteredToggle);
 
   // Hidden Network
   hiddenNetworkButton = new ButtonControl(tr("Hidden Network"), tr("CONNECT"));
@@ -218,7 +231,7 @@ AdvancedNetworking::AdvancedNetworking(QWidget* parent, WifiManager* wifi): QWid
     bool gsmVisible = prime_type == PrimeType::NONE || prime_type == PrimeType::LITE;
     roamingToggle->setVisible(gsmVisible);
     editApnButton->setVisible(gsmVisible);
-    meteredToggle->setVisible(gsmVisible);
+    cellularMeteredToggle->setVisible(gsmVisible);
   });
 
   main_layout->addWidget(new ScrollView(list, this));
@@ -228,12 +241,26 @@ AdvancedNetworking::AdvancedNetworking(QWidget* parent, WifiManager* wifi): QWid
 void AdvancedNetworking::refresh() {
   ipLabel->setText(wifi->ipv4_address);
   tetheringToggle->setEnabled(true);
+
+  if (wifi->isTetheringEnabled() || wifi->ipv4_address == "") {
+    wifiMeteredToggle->setEnabled(false);
+    wifiMeteredToggle->setCheckedButton(0);
+  } else if (wifi->ipv4_address != "") {
+    MeteredType metered = wifi->currentNetworkMetered();
+    wifiMeteredToggle->setEnabled(true);
+    wifiMeteredToggle->setCheckedButton(static_cast<int>(metered));
+  }
+
   update();
 }
 
-void AdvancedNetworking::toggleTethering(int id) {
-  frogpilotUIState()->setTethering(id);
+void AdvancedNetworking::toggleTethering(bool enabled) {
+  wifi->setTetheringEnabled(enabled);
   tetheringToggle->setEnabled(false);
+  if (enabled) {
+    wifiMeteredToggle->setEnabled(false);
+    wifiMeteredToggle->setCheckedButton(0);
+  }
 }
 
 // WifiUI functions

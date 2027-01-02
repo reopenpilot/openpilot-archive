@@ -25,7 +25,7 @@ public:
 protected:
   void showEvent(QShowEvent *event) override;
 
-  // FrogPilot widgets
+  // FrogPilot variables
   void hideEvent(QHideEvent *event) override;
 
 signals:
@@ -34,27 +34,11 @@ signals:
   void showDriverView();
   void expandToggleDescription(const QString &param);
 
-  // FrogPilot signals
-  void closePanel();
-  void closeSubPanel();
-  void closeSubSubPanel();
-  void closeSubSubSubPanel();
-
 private:
   QPushButton *sidebar_alert_widget;
   QWidget *sidebar_widget;
   QButtonGroup *nav_btns;
   QStackedWidget *panel_widget;
-
-  // FrogPilot variables
-  void closeAllPanels();
-
-  bool panelOpen = false;
-  bool subPanelOpen = false;
-  bool subSubPanelOpen = false;
-  bool subSubSubPanelOpen = false;
-
-  Params params;
 };
 
 class DevicePanel : public ListWidget {
@@ -73,8 +57,34 @@ private slots:
   void updateCalibDescription();
 
 private:
+  void resetCalibration();
+
   Params params;
   ButtonControl *pair_device;
+  ButtonControl *resetCalibBtn;
+  bool reset_onroad = false;
+};
+
+class InitialCruiseSpeedControl : public AbstractControl {
+  Q_OBJECT
+
+public:
+  InitialCruiseSpeedControl(const QString &title, const QString &desc, const QString &icon);
+
+  void refresh();
+
+protected:
+  virtual void adjustSpeed(int delta);
+
+  int speed = 0;
+
+  double conversion = 1.;
+
+  Params params;
+
+  QLabel speed_label;
+  QPushButton decrease_btn;
+  QPushButton increase_btn;
 };
 
 class TogglesPanel : public ListWidget {
@@ -83,15 +93,8 @@ public:
   explicit TogglesPanel(SettingsWindow *parent);
   void showEvent(QShowEvent *event) override;
 
-signals:
-  // FrogPilot signals
-  void updateMetric(bool metric, bool bootRun=false);
-
 public slots:
   void expandToggleDescription(const QString &param);
-
-  // FrogPilot variables
-  void refreshMetric(bool metric);
 
 private slots:
   void updateState(const UIState &s);
@@ -100,6 +103,7 @@ private:
   Params params;
   std::map<std::string, ParamControl*> toggles;
   ButtonParamControl *long_personality_setting;
+  InitialCruiseSpeedControl *initial_cruise_speed;
 
   void updateToggles();
 };
@@ -126,5 +130,5 @@ private:
   ParamWatcher *fs_watch;
 
   // FrogPilot variables
-  bool previous_parked = false;
+  LabelControl *device_id_label;
 };

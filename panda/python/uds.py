@@ -475,9 +475,21 @@ class IsoTpMessage():
 
     if rx_data[0] >> 4 == ISOTP_FRAME_TYPE.SINGLE:
       assert self.rx_dat == b"" or self.rx_done, "isotp - rx: single frame with active frame"
-      self.rx_len = rx_data[0] & 0x0F
-      assert self.rx_len < self.max_len, f"isotp - rx: invalid single frame length: {self.rx_len}"
-      self.rx_dat = rx_data[1:1 + self.rx_len]
+
+      # "if the first byte is 0x00, then it's a CAN-FD SF, and the second byte specifies the size of the data."
+      # - https://en.wikipedia.org/wiki/CAN_FD
+      if rx_data[0] & 0x0F == 0 and len(rx_data) > 8:
+        self.rx_len = rx_data[1]
+        offset = 2
+        # TODO: update self.max_len for CAN FD
+        max_len = 62 if self._can_client.sub_addr is None else 61
+        assert self.rx_len <= max_len, f"isotp - rx: invalid single frame length: {self.rx_len}"
+      else:
+        self.rx_len = rx_data[0] & 0x0F
+        offset = 1
+        assert self.rx_len < self.max_len, f"isotp - rx: invalid single frame length: {self.rx_len}"
+
+      self.rx_dat = rx_data[offset:offset + self.rx_len]
       self.rx_idx = 0
       self.rx_done = True
       if self.debug:
@@ -485,6 +497,7 @@ class IsoTpMessage():
       return ISOTP_FRAME_TYPE.SINGLE
 
     elif rx_data[0] >> 4 == ISOTP_FRAME_TYPE.FIRST:
+      # TODO: support CAN FD first frames
       # Once a first frame is received, further frames must be consecutive
       assert self.rx_dat == b"" or self.rx_done, "isotp - rx: first frame with active frame"
       self.rx_len = ((rx_data[0] & 0x0F) << 8) + rx_data[1]
@@ -573,6 +586,15 @@ def get_rx_addr_for_tx_addr(tx_addr, rx_offset=0x8):
     return (tx_addr & 0xFFFF0000) + (tx_addr << 8 & 0xFF00) + (tx_addr >> 8 & 0xFF)
 
   raise ValueError(f"invalid tx_addr: {tx_addr}")
+
+
+def _check_response_id(resp: bytes, expected_id: int, id_name: str = 'data identifier') -> bytes:
+  # verify the response echoes the requested identifier, return the payload after it
+  resp_id = struct.unpack('!H', resp[0:2])[0] if len(resp) >= 2 else None
+  if resp_id != expected_id:
+    resp_id_hex = hex(resp_id) if resp_id is not None else None
+    raise ValueError(f'invalid response {id_name}: {resp_id_hex} expected: {hex(expected_id)}')
+  return resp[2:]
 
 
 class UdsClient():
@@ -737,10 +759,7 @@ class UdsClient():
     # TODO: support list of identifiers
     data = struct.pack('!H', data_identifier_type)
     resp = self._uds_request(SERVICE_TYPE.READ_DATA_BY_IDENTIFIER, subfunction=None, data=data)
-    resp_id = struct.unpack('!H', resp[0:2])[0] if len(resp) >= 2 else None
-    if resp_id != data_identifier_type:
-      raise ValueError(f'invalid response data identifier: {hex(resp_id)} expected: {hex(data_identifier_type)}')
-    return resp[2:]
+    return _check_response_id(resp, data_identifier_type)
 
   def read_memory_by_address(self, memory_address: int, memory_size: int, memory_address_bytes: int = 4, memory_size_bytes: int = 1):
     if memory_address_bytes < 1 or memory_address_bytes > 4:
@@ -762,9 +781,7 @@ class UdsClient():
   def read_scaling_data_by_identifier(self, data_identifier_type: DATA_IDENTIFIER_TYPE):
     data = struct.pack('!H', data_identifier_type)
     resp = self._uds_request(SERVICE_TYPE.READ_SCALING_DATA_BY_IDENTIFIER, subfunction=None, data=data)
-    resp_id = struct.unpack('!H', resp[0:2])[0] if len(resp) >= 2 else None
-    if resp_id != data_identifier_type:
-      raise ValueError(f'invalid response data identifier: {hex(resp_id)}')
+    _check_response_id(resp, data_identifier_type)
     return resp[2:]  # TODO: parse the response
 
   def read_data_by_periodic_identifier(self, transmission_mode_type: TRANSMISSION_MODE_TYPE, periodic_data_identifier: int):
@@ -801,9 +818,7 @@ class UdsClient():
   def write_data_by_identifier(self, data_identifier_type: DATA_IDENTIFIER_TYPE, data_record: bytes):
     data = struct.pack('!H', data_identifier_type) + data_record
     resp = self._uds_request(SERVICE_TYPE.WRITE_DATA_BY_IDENTIFIER, subfunction=None, data=data)
-    resp_id = struct.unpack('!H', resp[0:2])[0] if len(resp) >= 2 else None
-    if resp_id != data_identifier_type:
-      raise ValueError(f'invalid response data identifier: {hex(resp_id)}')
+    _check_response_id(resp, data_identifier_type)
 
   def write_memory_by_address(self, memory_address: int, memory_size: int, data_record: bytes, memory_address_bytes: int = 4, memory_size_bytes: int = 1):
     if memory_address_bytes < 1 or memory_address_bytes > 4:
@@ -868,18 +883,12 @@ class UdsClient():
                                          control_option_record: bytes = b'', control_enable_mask_record: bytes = b''):
     data = struct.pack('!H', data_identifier_type) + bytes([control_parameter_type]) + control_option_record + control_enable_mask_record
     resp = self._uds_request(SERVICE_TYPE.INPUT_OUTPUT_CONTROL_BY_IDENTIFIER, subfunction=None, data=data)
-    resp_id = struct.unpack('!H', resp[0:2])[0] if len(resp) >= 2 else None
-    if resp_id != data_identifier_type:
-      raise ValueError(f'invalid response data identifier: {hex(resp_id)}')
-    return resp[2:]
+    return _check_response_id(resp, data_identifier_type)
 
   def routine_control(self, routine_control_type: ROUTINE_CONTROL_TYPE, routine_identifier_type: ROUTINE_IDENTIFIER_TYPE, routine_option_record: bytes = b''):
     data = struct.pack('!H', routine_identifier_type) + routine_option_record
     resp = self._uds_request(SERVICE_TYPE.ROUTINE_CONTROL, subfunction=routine_control_type, data=data)
-    resp_id = struct.unpack('!H', resp[0:2])[0] if len(resp) >= 2 else None
-    if resp_id != routine_identifier_type:
-      raise ValueError(f'invalid response routine identifier: {hex(resp_id)}')
-    return resp[2:]
+    return _check_response_id(resp, routine_identifier_type, 'routine identifier')
 
   def request_download(self, memory_address: int, memory_size: int, memory_address_bytes: int = 4, memory_size_bytes: int = 4, data_format: int = 0x00):
     data = bytes([data_format])

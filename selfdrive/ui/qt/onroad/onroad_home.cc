@@ -1,5 +1,7 @@
 #include "selfdrive/ui/qt/onroad/onroad_home.h"
 
+#include <cmath>
+
 #include <QPainter>
 #include <QStackedLayout>
 
@@ -9,6 +11,8 @@
 #endif
 
 #include "selfdrive/ui/qt/util.h"
+
+const float STEER_FROM_STOP_MAX_SPEED = 0.5;  // m/s, Volkswagens that steer from a stop have a minimum of 0.4
 
 OnroadWindow::OnroadWindow(QWidget *parent) : QWidget(parent) {
   QVBoxLayout *main_layout  = new QVBoxLayout(this);
@@ -48,19 +52,9 @@ OnroadWindow::OnroadWindow(QWidget *parent) : QWidget(parent) {
   QObject::connect(uiState(), &UIState::uiUpdate, this, &OnroadWindow::updateState);
   QObject::connect(uiState(), &UIState::offroadTransition, this, &OnroadWindow::offroadTransition);
   QObject::connect(uiState(), &UIState::primeChanged, this, &OnroadWindow::primeChanged);
-
-  // FrogPilot variables
-  frogpilot_onroad = new FrogPilotOnroadWindow(this);
-  frogpilot_onroad->setAttribute(Qt::WA_TransparentForMouseEvents, true);
 }
 
-void OnroadWindow::resizeEvent(QResizeEvent *event) {
-  QWidget::resizeEvent(event);
-
-  frogpilot_onroad->setGeometry(rect());
-}
-
-void OnroadWindow::updateState(const UIState &s, const FrogPilotUIState &fs) {
+void OnroadWindow::updateState(const UIState &s) {
   if (!s.scene.started) {
     return;
   }
@@ -71,10 +65,24 @@ void OnroadWindow::updateState(const UIState &s, const FrogPilotUIState &fs) {
     split->setDirection(QBoxLayout::RightToLeft);
   }
 
-  alerts->updateState(s, fs);
-  nvg->updateState(s, fs);
+  alerts->updateState(s);
+  nvg->updateState(s);
 
-  QColor bgColor = bg_colors[s.status];
+  // openpilot doesn't steer at or below the car's minimum steering speed
+  const SubMaster &sm = *(s.sm);
+  float min_steer_speed = sm["carParams"].getCarParams().getMinSteerSpeed();
+  bool too_slow = min_steer_speed > STEER_FROM_STOP_MAX_SPEED && std::abs(sm["carState"].getCarState().getVEgo()) <= min_steer_speed;
+
+  // RealFast variables
+  too_slow |= !sm["realfastCarState"].getRealfastCarState().getSteeringAvailable();
+
+  QColor bgColor;
+  if (s.status == STATUS_ENGAGED && too_slow && !sm["carControl"].getCarControl().getLatActive()) {
+    bgColor = bg_colors[STATUS_OVERRIDE];
+  } else {
+    bgColor = bg_colors[s.status];
+  }
+
   if (bg != bgColor) {
     // repaint border
     bg = bgColor;
@@ -82,51 +90,15 @@ void OnroadWindow::updateState(const UIState &s, const FrogPilotUIState &fs) {
   }
 
   // FrogPilot variables
-  frogpilot_onroad->bg = bg;
-  frogpilot_onroad->fps = nvg->fps;
-
-  nvg->frogpilot_nvg->alertHeight = alerts->alertHeight;
-
-  frogpilot_onroad->updateState(s, fs);
+  nvg->turn_signal_renderer.alert_size = alerts->getAlertSize();
 }
 
 void OnroadWindow::mousePressEvent(QMouseEvent* e) {
-  FrogPilotUIState &fs = *frogpilotUIState();
-  QJsonObject &frogpilot_toggles = fs.frogpilot_toggles;
-  SubMaster &fpsm = *(fs.sm);
-
-  if (fpsm["frogpilotPlan"].getFrogpilotPlan().getSpeedLimitChanged() && nvg->frogpilot_nvg->newSpeedLimitRect.contains(nvg->mapFrom(this, e->pos()))) {
-    fs.params_memory.putBool("SpeedLimitAccepted", true);
-    return;
-  }
-
 #ifdef ENABLE_MAPS
   if (map != nullptr) {
     bool sidebarVisible = geometry().x() > 0;
-    bool show_map = !sidebarVisible && !frogpilot_toggles.value("hide_map").toBool();
+    bool show_map = !sidebarVisible;
     map->setVisible(show_map && !map->isVisible());
-    if (map->isVisible() && frogpilot_toggles.value("full_map").toBool()) {
-      nvg->frogpilot_nvg->bigMapOpen = false;
-
-      map->setFixedSize(this->size());
-
-      alerts->setVisible(false);
-      nvg->setVisible(false);
-    } else if (map->isVisible() && frogpilot_toggles.value("big_map").toBool()) {
-      nvg->frogpilot_nvg->bigMapOpen = true;
-
-      map->setFixedWidth(topWidget(this)->width() * 3 / 4 - UI_BORDER_SIZE);
-
-      alerts->setVisible(true);
-      nvg->setVisible(true);
-    } else {
-      nvg->frogpilot_nvg->bigMapOpen = false;
-
-      map->setFixedWidth(topWidget(this)->width() / 2 - UI_BORDER_SIZE);
-
-      alerts->setVisible(true);
-      nvg->setVisible(true);
-    }
   }
 #endif
   // propagation event to parent(HomeWindow)
@@ -134,13 +106,6 @@ void OnroadWindow::mousePressEvent(QMouseEvent* e) {
 }
 
 void OnroadWindow::createMapWidget() {
-  FrogPilotUIState &fs = *frogpilotUIState();
-  QJsonObject &frogpilot_toggles = fs.frogpilot_toggles;
-
-  if (frogpilot_toggles.value("hide_map").toBool()) {
-    return;
-  }
-
 #ifdef ENABLE_MAPS
   auto m = new MapPanel(get_mapbox_settings());
   map = m;
@@ -158,17 +123,12 @@ void OnroadWindow::createMapWidget() {
 void OnroadWindow::offroadTransition(bool offroad) {
 #ifdef ENABLE_MAPS
   if (!offroad) {
-    if (map == nullptr && !MAPBOX_TOKEN.isEmpty()) {
+    if (map == nullptr && (uiState()->hasPrime() || !MAPBOX_TOKEN.isEmpty())) {
       createMapWidget();
     }
   }
 #endif
   alerts->clear();
-  if (!offroad) {
-    alerts->enableFerg = util::random_int(0, 1) == 1;
-  } else {
-    alerts->displayFerg = false;
-  }
 }
 
 void OnroadWindow::primeChanged(bool prime) {

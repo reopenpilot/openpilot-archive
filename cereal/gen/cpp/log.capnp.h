@@ -296,10 +296,6 @@ CAPNP_DECLARE_SCHEMA(a2e4ea88ac9980f1);
 CAPNP_DECLARE_SCHEMA(ad9d8095c06f7c61);
 CAPNP_DECLARE_SCHEMA(a63a46f0f2889b2d);
 CAPNP_DECLARE_SCHEMA(fd5b914d6b444695);
-CAPNP_DECLARE_SCHEMA(e8f9ba819993a776);
-CAPNP_DECLARE_SCHEMA(ca1e4710874d12b5);
-CAPNP_DECLARE_SCHEMA(996ef0369d7e5625);
-CAPNP_DECLARE_SCHEMA(a0cfcfa4ed19ac5d);
 CAPNP_DECLARE_SCHEMA(c3cbae1fd505ae80);
 CAPNP_DECLARE_SCHEMA(c4713f6b0d36abe9);
 CAPNP_DECLARE_SCHEMA(a444ed2b2187af28);
@@ -353,9 +349,6 @@ enum class Status_8e4dc8cc4b51fc01: uint16_t {
 };
 CAPNP_DECLARE_ENUM(Status, 8e4dc8cc4b51fc01);
 CAPNP_DECLARE_SCHEMA(bf23f9ed66dace1c);
-CAPNP_DECLARE_SCHEMA(c24ca2b57206b44d);
-CAPNP_DECLARE_SCHEMA(f9c93a8733ccd82b);
-CAPNP_DECLARE_SCHEMA(dacbb6c4e0cb5f66);
 CAPNP_DECLARE_SCHEMA(af85387b3f681406);
 CAPNP_DECLARE_SCHEMA(b0b85613f19e6d28);
 CAPNP_DECLARE_SCHEMA(f189c8c5bf2ce087);
@@ -522,6 +515,13 @@ CAPNP_DECLARE_SCHEMA(be09e615b2507e26);
 CAPNP_DECLARE_SCHEMA(cf9aeab355dd85f0);
 CAPNP_DECLARE_SCHEMA(fe346a9de48d9b50);
 CAPNP_DECLARE_SCHEMA(dc24138990726023);
+CAPNP_DECLARE_SCHEMA(f585f6ba1d678656);
+CAPNP_DECLARE_SCHEMA(9b669f73a9c1cfbc);
+CAPNP_DECLARE_SCHEMA(e8f9ba819993a776);
+CAPNP_DECLARE_SCHEMA(c24ca2b57206b44d);
+CAPNP_DECLARE_SCHEMA(c4fa6047f024e718);
+CAPNP_DECLARE_SCHEMA(b52430dc48f4a83b);
+CAPNP_DECLARE_SCHEMA(8795cd2944faeab6);
 CAPNP_DECLARE_SCHEMA(d314cfd957229c11);
 
 }  // namespace schemas
@@ -1156,74 +1156,11 @@ struct ControlsState::LateralControlState {
     ANGLE_STATE,
     DEBUG_STATE,
     TORQUE_STATE,
-    CURVATURE_STATE_D_E_P_R_E_C_A_T_E_D,
+    CURVATURE_STATE,
   };
 
   struct _capnpPrivate {
     CAPNP_DECLARE_STRUCT_HEADER(fd5b914d6b444695, 24, 6)
-    #if !CAPNP_LITE
-    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
-    #endif  // !CAPNP_LITE
-  };
-};
-
-struct DrivingModelData {
-  DrivingModelData() = delete;
-
-  class Reader;
-  class Builder;
-  class Pipeline;
-  struct PolyPath;
-  struct LaneLineMeta;
-  struct MetaData;
-
-  struct _capnpPrivate {
-    CAPNP_DECLARE_STRUCT_HEADER(e8f9ba819993a776, 2, 4)
-    #if !CAPNP_LITE
-    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
-    #endif  // !CAPNP_LITE
-  };
-};
-
-struct DrivingModelData::PolyPath {
-  PolyPath() = delete;
-
-  class Reader;
-  class Builder;
-  class Pipeline;
-
-  struct _capnpPrivate {
-    CAPNP_DECLARE_STRUCT_HEADER(ca1e4710874d12b5, 0, 3)
-    #if !CAPNP_LITE
-    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
-    #endif  // !CAPNP_LITE
-  };
-};
-
-struct DrivingModelData::LaneLineMeta {
-  LaneLineMeta() = delete;
-
-  class Reader;
-  class Builder;
-  class Pipeline;
-
-  struct _capnpPrivate {
-    CAPNP_DECLARE_STRUCT_HEADER(996ef0369d7e5625, 2, 0)
-    #if !CAPNP_LITE
-    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
-    #endif  // !CAPNP_LITE
-  };
-};
-
-struct DrivingModelData::MetaData {
-  MetaData() = delete;
-
-  class Reader;
-  class Builder;
-  class Pipeline;
-
-  struct _capnpPrivate {
-    CAPNP_DECLARE_STRUCT_HEADER(a0cfcfa4ed19ac5d, 1, 0)
     #if !CAPNP_LITE
     static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
     #endif  // !CAPNP_LITE
@@ -1512,53 +1449,6 @@ struct LiveLocationKalman::Measurement {
 
   struct _capnpPrivate {
     CAPNP_DECLARE_STRUCT_HEADER(bf23f9ed66dace1c, 1, 2)
-    #if !CAPNP_LITE
-    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
-    #endif  // !CAPNP_LITE
-  };
-};
-
-struct LivePose {
-  LivePose() = delete;
-
-  class Reader;
-  class Builder;
-  class Pipeline;
-  struct XYZMeasurement;
-  struct FilterState;
-
-  struct _capnpPrivate {
-    CAPNP_DECLARE_STRUCT_HEADER(c24ca2b57206b44d, 1, 5)
-    #if !CAPNP_LITE
-    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
-    #endif  // !CAPNP_LITE
-  };
-};
-
-struct LivePose::XYZMeasurement {
-  XYZMeasurement() = delete;
-
-  class Reader;
-  class Builder;
-  class Pipeline;
-
-  struct _capnpPrivate {
-    CAPNP_DECLARE_STRUCT_HEADER(f9c93a8733ccd82b, 4, 0)
-    #if !CAPNP_LITE
-    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
-    #endif  // !CAPNP_LITE
-  };
-};
-
-struct LivePose::FilterState {
-  FilterState() = delete;
-
-  class Reader;
-  class Builder;
-  class Pipeline;
-
-  struct _capnpPrivate {
-    CAPNP_DECLARE_STRUCT_HEADER(dacbb6c4e0cb5f66, 1, 2)
     #if !CAPNP_LITE
     static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
     #endif  // !CAPNP_LITE
@@ -2505,6 +2395,111 @@ struct Microphone {
   };
 };
 
+struct DebugAlert {
+  DebugAlert() = delete;
+
+  class Reader;
+  class Builder;
+  class Pipeline;
+
+  struct _capnpPrivate {
+    CAPNP_DECLARE_STRUCT_HEADER(f585f6ba1d678656, 0, 0)
+    #if !CAPNP_LITE
+    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
+    #endif  // !CAPNP_LITE
+  };
+};
+
+struct DriverAssistance {
+  DriverAssistance() = delete;
+
+  class Reader;
+  class Builder;
+  class Pipeline;
+
+  struct _capnpPrivate {
+    CAPNP_DECLARE_STRUCT_HEADER(9b669f73a9c1cfbc, 0, 0)
+    #if !CAPNP_LITE
+    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
+    #endif  // !CAPNP_LITE
+  };
+};
+
+struct DrivingModelData {
+  DrivingModelData() = delete;
+
+  class Reader;
+  class Builder;
+  class Pipeline;
+
+  struct _capnpPrivate {
+    CAPNP_DECLARE_STRUCT_HEADER(e8f9ba819993a776, 0, 0)
+    #if !CAPNP_LITE
+    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
+    #endif  // !CAPNP_LITE
+  };
+};
+
+struct LivePose {
+  LivePose() = delete;
+
+  class Reader;
+  class Builder;
+  class Pipeline;
+
+  struct _capnpPrivate {
+    CAPNP_DECLARE_STRUCT_HEADER(c24ca2b57206b44d, 0, 0)
+    #if !CAPNP_LITE
+    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
+    #endif  // !CAPNP_LITE
+  };
+};
+
+struct OnroadEvent {
+  OnroadEvent() = delete;
+
+  class Reader;
+  class Builder;
+  class Pipeline;
+
+  struct _capnpPrivate {
+    CAPNP_DECLARE_STRUCT_HEADER(c4fa6047f024e718, 0, 0)
+    #if !CAPNP_LITE
+    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
+    #endif  // !CAPNP_LITE
+  };
+};
+
+struct SelfdriveState {
+  SelfdriveState() = delete;
+
+  class Reader;
+  class Builder;
+  class Pipeline;
+
+  struct _capnpPrivate {
+    CAPNP_DECLARE_STRUCT_HEADER(b52430dc48f4a83b, 0, 0)
+    #if !CAPNP_LITE
+    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
+    #endif  // !CAPNP_LITE
+  };
+};
+
+struct Touch {
+  Touch() = delete;
+
+  class Reader;
+  class Builder;
+  class Pipeline;
+
+  struct _capnpPrivate {
+    CAPNP_DECLARE_STRUCT_HEADER(8795cd2944faeab6, 0, 0)
+    #if !CAPNP_LITE
+    static constexpr ::capnp::_::RawBrandedSchema const* brand() { return &schema->defaultBrand; }
+    #endif  // !CAPNP_LITE
+  };
+};
+
 struct Event {
   Event() = delete;
 
@@ -2614,19 +2609,19 @@ struct Event {
     ACCELEROMETER2,
     UI_DEBUG,
     MICROPHONE,
-    NAV_MODEL,
+    NAV_MODEL_D_E_P_R_E_C_A_T_E_D,
     MAP_RENDER_STATE,
     UI_PLAN,
-    FROGPILOT_CAR_CONTROL,
-    FROGPILOT_CAR_PARAMS,
+    CUSTOM_RESERVED0,
+    CUSTOM_RESERVED1,
     FROGPILOT_CAR_STATE,
-    FROGPILOT_CONTROLS_STATE,
-    FROGPILOT_DEVICE_STATE,
-    FROGPILOT_MODEL_V2,
-    FROGPILOT_NAVIGATION,
+    CUSTOM_RESERVED3,
+    CUSTOM_RESERVED4,
     FROGPILOT_ONROAD_EVENTS,
-    FROGPILOT_PLAN,
-    FROGPILOT_RADAR_STATE,
+    FROGPILOT_TOGGLES,
+    FROGPILOT_U_I_REQUEST,
+    FROGPILOT_LONGITUDINAL_PLAN,
+    CUSTOM_RESERVED9,
     LIVESTREAM_ROAD_ENCODE_IDX,
     LIVESTREAM_WIDE_ROAD_ENCODE_IDX,
     LIVESTREAM_DRIVER_ENCODE_IDX,
@@ -2638,8 +2633,24 @@ struct Event {
     CUSTOM_RESERVED_RAW_DATA1,
     CUSTOM_RESERVED_RAW_DATA2,
     CAR_OUTPUT,
-    DRIVING_MODEL_DATA,
-    LIVE_POSE,
+    RESERVED128,
+    RESERVED129,
+    RESERVED130,
+    RESERVED131,
+    RESERVED132,
+    RESERVED133,
+    RESERVED134,
+    RESERVED135,
+    CUSTOM_RESERVED10,
+    CUSTOM_RESERVED11,
+    CUSTOM_RESERVED12,
+    CUSTOM_RESERVED13,
+    CUSTOM_RESERVED14,
+    CUSTOM_RESERVED15,
+    REALFAST_CAR_STATE,
+    CUSTOM_RESERVED17,
+    CUSTOM_RESERVED18,
+    CUSTOM_RESERVED19,
     LIVE_DELAY,
   };
 
@@ -6853,7 +6864,7 @@ public:
 
   inline float getAEgoDEPRECATED() const;
 
-  inline float getVPid() const;
+  inline float getVPidDEPRECATED() const;
 
   inline float getVTargetLead() const;
 
@@ -7010,8 +7021,8 @@ public:
   inline float getAEgoDEPRECATED();
   inline void setAEgoDEPRECATED(float value);
 
-  inline float getVPid();
-  inline void setVPid(float value);
+  inline float getVPidDEPRECATED();
+  inline void setVPidDEPRECATED(float value);
 
   inline float getVTargetLead();
   inline void setVTargetLead(float value);
@@ -8079,9 +8090,9 @@ public:
   inline bool hasTorqueState() const;
   inline  ::cereal::ControlsState::LateralTorqueState::Reader getTorqueState() const;
 
-  inline bool isCurvatureStateDEPRECATED() const;
-  inline bool hasCurvatureStateDEPRECATED() const;
-  inline  ::cereal::ControlsState::LateralCurvatureState::Reader getCurvatureStateDEPRECATED() const;
+  inline bool isCurvatureState() const;
+  inline bool hasCurvatureState() const;
+  inline  ::cereal::ControlsState::LateralCurvatureState::Reader getCurvatureState() const;
 
 private:
   ::capnp::_::StructReader _reader;
@@ -8160,13 +8171,13 @@ public:
   inline void adoptTorqueState(::capnp::Orphan< ::cereal::ControlsState::LateralTorqueState>&& value);
   inline ::capnp::Orphan< ::cereal::ControlsState::LateralTorqueState> disownTorqueState();
 
-  inline bool isCurvatureStateDEPRECATED();
-  inline bool hasCurvatureStateDEPRECATED();
-  inline  ::cereal::ControlsState::LateralCurvatureState::Builder getCurvatureStateDEPRECATED();
-  inline void setCurvatureStateDEPRECATED( ::cereal::ControlsState::LateralCurvatureState::Reader value);
-  inline  ::cereal::ControlsState::LateralCurvatureState::Builder initCurvatureStateDEPRECATED();
-  inline void adoptCurvatureStateDEPRECATED(::capnp::Orphan< ::cereal::ControlsState::LateralCurvatureState>&& value);
-  inline ::capnp::Orphan< ::cereal::ControlsState::LateralCurvatureState> disownCurvatureStateDEPRECATED();
+  inline bool isCurvatureState();
+  inline bool hasCurvatureState();
+  inline  ::cereal::ControlsState::LateralCurvatureState::Builder getCurvatureState();
+  inline void setCurvatureState( ::cereal::ControlsState::LateralCurvatureState::Reader value);
+  inline  ::cereal::ControlsState::LateralCurvatureState::Builder initCurvatureState();
+  inline void adoptCurvatureState(::capnp::Orphan< ::cereal::ControlsState::LateralCurvatureState>&& value);
+  inline ::capnp::Orphan< ::cereal::ControlsState::LateralCurvatureState> disownCurvatureState();
 
 private:
   ::capnp::_::StructBuilder _builder;
@@ -8181,417 +8192,6 @@ private:
 class ControlsState::LateralControlState::Pipeline {
 public:
   typedef LateralControlState Pipelines;
-
-  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
-  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
-      : _typeless(kj::mv(typeless)) {}
-
-private:
-  ::capnp::AnyPointer::Pipeline _typeless;
-  friend class ::capnp::PipelineHook;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-};
-#endif  // !CAPNP_LITE
-
-class DrivingModelData::Reader {
-public:
-  typedef DrivingModelData Reads;
-
-  Reader() = default;
-  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
-
-  inline ::capnp::MessageSize totalSize() const {
-    return _reader.totalSize().asPublic();
-  }
-
-#if !CAPNP_LITE
-  inline ::kj::StringTree toString() const {
-    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
-  }
-#endif  // !CAPNP_LITE
-
-  inline  ::uint32_t getFrameId() const;
-
-  inline  ::uint32_t getFrameIdExtra() const;
-
-  inline bool hasAction() const;
-  inline  ::cereal::ModelDataV2::Action::Reader getAction() const;
-
-  inline bool hasLaneLineMeta() const;
-  inline  ::cereal::DrivingModelData::LaneLineMeta::Reader getLaneLineMeta() const;
-
-  inline bool hasMeta() const;
-  inline  ::cereal::DrivingModelData::MetaData::Reader getMeta() const;
-
-  inline bool hasPath() const;
-  inline  ::cereal::DrivingModelData::PolyPath::Reader getPath() const;
-
-  inline float getFrameDropPerc() const;
-
-  inline float getModelExecutionTime() const;
-
-private:
-  ::capnp::_::StructReader _reader;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::_::PointerHelpers;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::List;
-  friend class ::capnp::MessageBuilder;
-  friend class ::capnp::Orphanage;
-};
-
-class DrivingModelData::Builder {
-public:
-  typedef DrivingModelData Builds;
-
-  Builder() = delete;  // Deleted to discourage incorrect usage.
-                       // You can explicitly initialize to nullptr instead.
-  inline Builder(decltype(nullptr)) {}
-  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
-  inline operator Reader() const { return Reader(_builder.asReader()); }
-  inline Reader asReader() const { return *this; }
-
-  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
-#if !CAPNP_LITE
-  inline ::kj::StringTree toString() const { return asReader().toString(); }
-#endif  // !CAPNP_LITE
-
-  inline  ::uint32_t getFrameId();
-  inline void setFrameId( ::uint32_t value);
-
-  inline  ::uint32_t getFrameIdExtra();
-  inline void setFrameIdExtra( ::uint32_t value);
-
-  inline bool hasAction();
-  inline  ::cereal::ModelDataV2::Action::Builder getAction();
-  inline void setAction( ::cereal::ModelDataV2::Action::Reader value);
-  inline  ::cereal::ModelDataV2::Action::Builder initAction();
-  inline void adoptAction(::capnp::Orphan< ::cereal::ModelDataV2::Action>&& value);
-  inline ::capnp::Orphan< ::cereal::ModelDataV2::Action> disownAction();
-
-  inline bool hasLaneLineMeta();
-  inline  ::cereal::DrivingModelData::LaneLineMeta::Builder getLaneLineMeta();
-  inline void setLaneLineMeta( ::cereal::DrivingModelData::LaneLineMeta::Reader value);
-  inline  ::cereal::DrivingModelData::LaneLineMeta::Builder initLaneLineMeta();
-  inline void adoptLaneLineMeta(::capnp::Orphan< ::cereal::DrivingModelData::LaneLineMeta>&& value);
-  inline ::capnp::Orphan< ::cereal::DrivingModelData::LaneLineMeta> disownLaneLineMeta();
-
-  inline bool hasMeta();
-  inline  ::cereal::DrivingModelData::MetaData::Builder getMeta();
-  inline void setMeta( ::cereal::DrivingModelData::MetaData::Reader value);
-  inline  ::cereal::DrivingModelData::MetaData::Builder initMeta();
-  inline void adoptMeta(::capnp::Orphan< ::cereal::DrivingModelData::MetaData>&& value);
-  inline ::capnp::Orphan< ::cereal::DrivingModelData::MetaData> disownMeta();
-
-  inline bool hasPath();
-  inline  ::cereal::DrivingModelData::PolyPath::Builder getPath();
-  inline void setPath( ::cereal::DrivingModelData::PolyPath::Reader value);
-  inline  ::cereal::DrivingModelData::PolyPath::Builder initPath();
-  inline void adoptPath(::capnp::Orphan< ::cereal::DrivingModelData::PolyPath>&& value);
-  inline ::capnp::Orphan< ::cereal::DrivingModelData::PolyPath> disownPath();
-
-  inline float getFrameDropPerc();
-  inline void setFrameDropPerc(float value);
-
-  inline float getModelExecutionTime();
-  inline void setModelExecutionTime(float value);
-
-private:
-  ::capnp::_::StructBuilder _builder;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-  friend class ::capnp::Orphanage;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::_::PointerHelpers;
-};
-
-#if !CAPNP_LITE
-class DrivingModelData::Pipeline {
-public:
-  typedef DrivingModelData Pipelines;
-
-  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
-  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
-      : _typeless(kj::mv(typeless)) {}
-
-  inline  ::cereal::ModelDataV2::Action::Pipeline getAction();
-  inline  ::cereal::DrivingModelData::LaneLineMeta::Pipeline getLaneLineMeta();
-  inline  ::cereal::DrivingModelData::MetaData::Pipeline getMeta();
-  inline  ::cereal::DrivingModelData::PolyPath::Pipeline getPath();
-private:
-  ::capnp::AnyPointer::Pipeline _typeless;
-  friend class ::capnp::PipelineHook;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-};
-#endif  // !CAPNP_LITE
-
-class DrivingModelData::PolyPath::Reader {
-public:
-  typedef PolyPath Reads;
-
-  Reader() = default;
-  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
-
-  inline ::capnp::MessageSize totalSize() const {
-    return _reader.totalSize().asPublic();
-  }
-
-#if !CAPNP_LITE
-  inline ::kj::StringTree toString() const {
-    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
-  }
-#endif  // !CAPNP_LITE
-
-  inline bool hasXCoefficients() const;
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader getXCoefficients() const;
-
-  inline bool hasYCoefficients() const;
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader getYCoefficients() const;
-
-  inline bool hasZCoefficients() const;
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader getZCoefficients() const;
-
-private:
-  ::capnp::_::StructReader _reader;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::_::PointerHelpers;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::List;
-  friend class ::capnp::MessageBuilder;
-  friend class ::capnp::Orphanage;
-};
-
-class DrivingModelData::PolyPath::Builder {
-public:
-  typedef PolyPath Builds;
-
-  Builder() = delete;  // Deleted to discourage incorrect usage.
-                       // You can explicitly initialize to nullptr instead.
-  inline Builder(decltype(nullptr)) {}
-  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
-  inline operator Reader() const { return Reader(_builder.asReader()); }
-  inline Reader asReader() const { return *this; }
-
-  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
-#if !CAPNP_LITE
-  inline ::kj::StringTree toString() const { return asReader().toString(); }
-#endif  // !CAPNP_LITE
-
-  inline bool hasXCoefficients();
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder getXCoefficients();
-  inline void setXCoefficients( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value);
-  inline void setXCoefficients(::kj::ArrayPtr<const float> value);
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder initXCoefficients(unsigned int size);
-  inline void adoptXCoefficients(::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value);
-  inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> disownXCoefficients();
-
-  inline bool hasYCoefficients();
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder getYCoefficients();
-  inline void setYCoefficients( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value);
-  inline void setYCoefficients(::kj::ArrayPtr<const float> value);
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder initYCoefficients(unsigned int size);
-  inline void adoptYCoefficients(::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value);
-  inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> disownYCoefficients();
-
-  inline bool hasZCoefficients();
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder getZCoefficients();
-  inline void setZCoefficients( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value);
-  inline void setZCoefficients(::kj::ArrayPtr<const float> value);
-  inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder initZCoefficients(unsigned int size);
-  inline void adoptZCoefficients(::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value);
-  inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> disownZCoefficients();
-
-private:
-  ::capnp::_::StructBuilder _builder;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-  friend class ::capnp::Orphanage;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::_::PointerHelpers;
-};
-
-#if !CAPNP_LITE
-class DrivingModelData::PolyPath::Pipeline {
-public:
-  typedef PolyPath Pipelines;
-
-  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
-  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
-      : _typeless(kj::mv(typeless)) {}
-
-private:
-  ::capnp::AnyPointer::Pipeline _typeless;
-  friend class ::capnp::PipelineHook;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-};
-#endif  // !CAPNP_LITE
-
-class DrivingModelData::LaneLineMeta::Reader {
-public:
-  typedef LaneLineMeta Reads;
-
-  Reader() = default;
-  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
-
-  inline ::capnp::MessageSize totalSize() const {
-    return _reader.totalSize().asPublic();
-  }
-
-#if !CAPNP_LITE
-  inline ::kj::StringTree toString() const {
-    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
-  }
-#endif  // !CAPNP_LITE
-
-  inline float getLeftY() const;
-
-  inline float getRightY() const;
-
-  inline float getLeftProb() const;
-
-  inline float getRightProb() const;
-
-private:
-  ::capnp::_::StructReader _reader;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::_::PointerHelpers;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::List;
-  friend class ::capnp::MessageBuilder;
-  friend class ::capnp::Orphanage;
-};
-
-class DrivingModelData::LaneLineMeta::Builder {
-public:
-  typedef LaneLineMeta Builds;
-
-  Builder() = delete;  // Deleted to discourage incorrect usage.
-                       // You can explicitly initialize to nullptr instead.
-  inline Builder(decltype(nullptr)) {}
-  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
-  inline operator Reader() const { return Reader(_builder.asReader()); }
-  inline Reader asReader() const { return *this; }
-
-  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
-#if !CAPNP_LITE
-  inline ::kj::StringTree toString() const { return asReader().toString(); }
-#endif  // !CAPNP_LITE
-
-  inline float getLeftY();
-  inline void setLeftY(float value);
-
-  inline float getRightY();
-  inline void setRightY(float value);
-
-  inline float getLeftProb();
-  inline void setLeftProb(float value);
-
-  inline float getRightProb();
-  inline void setRightProb(float value);
-
-private:
-  ::capnp::_::StructBuilder _builder;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-  friend class ::capnp::Orphanage;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::_::PointerHelpers;
-};
-
-#if !CAPNP_LITE
-class DrivingModelData::LaneLineMeta::Pipeline {
-public:
-  typedef LaneLineMeta Pipelines;
-
-  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
-  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
-      : _typeless(kj::mv(typeless)) {}
-
-private:
-  ::capnp::AnyPointer::Pipeline _typeless;
-  friend class ::capnp::PipelineHook;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-};
-#endif  // !CAPNP_LITE
-
-class DrivingModelData::MetaData::Reader {
-public:
-  typedef MetaData Reads;
-
-  Reader() = default;
-  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
-
-  inline ::capnp::MessageSize totalSize() const {
-    return _reader.totalSize().asPublic();
-  }
-
-#if !CAPNP_LITE
-  inline ::kj::StringTree toString() const {
-    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
-  }
-#endif  // !CAPNP_LITE
-
-  inline  ::cereal::LaneChangeState getLaneChangeState() const;
-
-  inline  ::cereal::LaneChangeDirection getLaneChangeDirection() const;
-
-private:
-  ::capnp::_::StructReader _reader;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::_::PointerHelpers;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::List;
-  friend class ::capnp::MessageBuilder;
-  friend class ::capnp::Orphanage;
-};
-
-class DrivingModelData::MetaData::Builder {
-public:
-  typedef MetaData Builds;
-
-  Builder() = delete;  // Deleted to discourage incorrect usage.
-                       // You can explicitly initialize to nullptr instead.
-  inline Builder(decltype(nullptr)) {}
-  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
-  inline operator Reader() const { return Reader(_builder.asReader()); }
-  inline Reader asReader() const { return *this; }
-
-  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
-#if !CAPNP_LITE
-  inline ::kj::StringTree toString() const { return asReader().toString(); }
-#endif  // !CAPNP_LITE
-
-  inline  ::cereal::LaneChangeState getLaneChangeState();
-  inline void setLaneChangeState( ::cereal::LaneChangeState value);
-
-  inline  ::cereal::LaneChangeDirection getLaneChangeDirection();
-  inline void setLaneChangeDirection( ::cereal::LaneChangeDirection value);
-
-private:
-  ::capnp::_::StructBuilder _builder;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-  friend class ::capnp::Orphanage;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::_::PointerHelpers;
-};
-
-#if !CAPNP_LITE
-class DrivingModelData::MetaData::Pipeline {
-public:
-  typedef MetaData Pipelines;
 
   inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
   inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
@@ -8829,11 +8429,11 @@ public:
   inline bool hasTemporalPose() const;
   inline  ::cereal::ModelDataV2::Pose::Reader getTemporalPose() const;
 
-  inline bool getNavEnabled() const;
+  inline bool getNavEnabledDEPRECATED() const;
 
   inline  ::cereal::ModelDataV2::ConfidenceClass getConfidence() const;
 
-  inline  ::uint64_t getLocationMonoTime() const;
+  inline  ::uint64_t getLocationMonoTimeDEPRECATED() const;
 
   inline bool hasLateralPlannerSolutionDEPRECATED() const;
   inline  ::cereal::ModelDataV2::LateralPlannerSolution::Reader getLateralPlannerSolutionDEPRECATED() const;
@@ -8998,14 +8598,14 @@ public:
   inline void adoptTemporalPose(::capnp::Orphan< ::cereal::ModelDataV2::Pose>&& value);
   inline ::capnp::Orphan< ::cereal::ModelDataV2::Pose> disownTemporalPose();
 
-  inline bool getNavEnabled();
-  inline void setNavEnabled(bool value);
+  inline bool getNavEnabledDEPRECATED();
+  inline void setNavEnabledDEPRECATED(bool value);
 
   inline  ::cereal::ModelDataV2::ConfidenceClass getConfidence();
   inline void setConfidence( ::cereal::ModelDataV2::ConfidenceClass value);
 
-  inline  ::uint64_t getLocationMonoTime();
-  inline void setLocationMonoTime( ::uint64_t value);
+  inline  ::uint64_t getLocationMonoTimeDEPRECATED();
+  inline void setLocationMonoTimeDEPRECATED( ::uint64_t value);
 
   inline bool hasLateralPlannerSolutionDEPRECATED();
   inline  ::cereal::ModelDataV2::LateralPlannerSolution::Builder getLateralPlannerSolutionDEPRECATED();
@@ -11511,351 +11111,6 @@ private:
 class LiveLocationKalman::Measurement::Pipeline {
 public:
   typedef Measurement Pipelines;
-
-  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
-  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
-      : _typeless(kj::mv(typeless)) {}
-
-private:
-  ::capnp::AnyPointer::Pipeline _typeless;
-  friend class ::capnp::PipelineHook;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-};
-#endif  // !CAPNP_LITE
-
-class LivePose::Reader {
-public:
-  typedef LivePose Reads;
-
-  Reader() = default;
-  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
-
-  inline ::capnp::MessageSize totalSize() const {
-    return _reader.totalSize().asPublic();
-  }
-
-#if !CAPNP_LITE
-  inline ::kj::StringTree toString() const {
-    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
-  }
-#endif  // !CAPNP_LITE
-
-  inline bool hasOrientationNED() const;
-  inline  ::cereal::LivePose::XYZMeasurement::Reader getOrientationNED() const;
-
-  inline bool hasVelocityDevice() const;
-  inline  ::cereal::LivePose::XYZMeasurement::Reader getVelocityDevice() const;
-
-  inline bool hasAccelerationDevice() const;
-  inline  ::cereal::LivePose::XYZMeasurement::Reader getAccelerationDevice() const;
-
-  inline bool hasAngularVelocityDevice() const;
-  inline  ::cereal::LivePose::XYZMeasurement::Reader getAngularVelocityDevice() const;
-
-  inline bool getInputsOK() const;
-
-  inline bool getPosenetOK() const;
-
-  inline bool getSensorsOK() const;
-
-  inline bool hasFilterState() const;
-  inline  ::cereal::LivePose::FilterState::Reader getFilterState() const;
-
-private:
-  ::capnp::_::StructReader _reader;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::_::PointerHelpers;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::List;
-  friend class ::capnp::MessageBuilder;
-  friend class ::capnp::Orphanage;
-};
-
-class LivePose::Builder {
-public:
-  typedef LivePose Builds;
-
-  Builder() = delete;  // Deleted to discourage incorrect usage.
-                       // You can explicitly initialize to nullptr instead.
-  inline Builder(decltype(nullptr)) {}
-  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
-  inline operator Reader() const { return Reader(_builder.asReader()); }
-  inline Reader asReader() const { return *this; }
-
-  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
-#if !CAPNP_LITE
-  inline ::kj::StringTree toString() const { return asReader().toString(); }
-#endif  // !CAPNP_LITE
-
-  inline bool hasOrientationNED();
-  inline  ::cereal::LivePose::XYZMeasurement::Builder getOrientationNED();
-  inline void setOrientationNED( ::cereal::LivePose::XYZMeasurement::Reader value);
-  inline  ::cereal::LivePose::XYZMeasurement::Builder initOrientationNED();
-  inline void adoptOrientationNED(::capnp::Orphan< ::cereal::LivePose::XYZMeasurement>&& value);
-  inline ::capnp::Orphan< ::cereal::LivePose::XYZMeasurement> disownOrientationNED();
-
-  inline bool hasVelocityDevice();
-  inline  ::cereal::LivePose::XYZMeasurement::Builder getVelocityDevice();
-  inline void setVelocityDevice( ::cereal::LivePose::XYZMeasurement::Reader value);
-  inline  ::cereal::LivePose::XYZMeasurement::Builder initVelocityDevice();
-  inline void adoptVelocityDevice(::capnp::Orphan< ::cereal::LivePose::XYZMeasurement>&& value);
-  inline ::capnp::Orphan< ::cereal::LivePose::XYZMeasurement> disownVelocityDevice();
-
-  inline bool hasAccelerationDevice();
-  inline  ::cereal::LivePose::XYZMeasurement::Builder getAccelerationDevice();
-  inline void setAccelerationDevice( ::cereal::LivePose::XYZMeasurement::Reader value);
-  inline  ::cereal::LivePose::XYZMeasurement::Builder initAccelerationDevice();
-  inline void adoptAccelerationDevice(::capnp::Orphan< ::cereal::LivePose::XYZMeasurement>&& value);
-  inline ::capnp::Orphan< ::cereal::LivePose::XYZMeasurement> disownAccelerationDevice();
-
-  inline bool hasAngularVelocityDevice();
-  inline  ::cereal::LivePose::XYZMeasurement::Builder getAngularVelocityDevice();
-  inline void setAngularVelocityDevice( ::cereal::LivePose::XYZMeasurement::Reader value);
-  inline  ::cereal::LivePose::XYZMeasurement::Builder initAngularVelocityDevice();
-  inline void adoptAngularVelocityDevice(::capnp::Orphan< ::cereal::LivePose::XYZMeasurement>&& value);
-  inline ::capnp::Orphan< ::cereal::LivePose::XYZMeasurement> disownAngularVelocityDevice();
-
-  inline bool getInputsOK();
-  inline void setInputsOK(bool value);
-
-  inline bool getPosenetOK();
-  inline void setPosenetOK(bool value);
-
-  inline bool getSensorsOK();
-  inline void setSensorsOK(bool value);
-
-  inline bool hasFilterState();
-  inline  ::cereal::LivePose::FilterState::Builder getFilterState();
-  inline void setFilterState( ::cereal::LivePose::FilterState::Reader value);
-  inline  ::cereal::LivePose::FilterState::Builder initFilterState();
-  inline void adoptFilterState(::capnp::Orphan< ::cereal::LivePose::FilterState>&& value);
-  inline ::capnp::Orphan< ::cereal::LivePose::FilterState> disownFilterState();
-
-private:
-  ::capnp::_::StructBuilder _builder;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-  friend class ::capnp::Orphanage;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::_::PointerHelpers;
-};
-
-#if !CAPNP_LITE
-class LivePose::Pipeline {
-public:
-  typedef LivePose Pipelines;
-
-  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
-  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
-      : _typeless(kj::mv(typeless)) {}
-
-  inline  ::cereal::LivePose::XYZMeasurement::Pipeline getOrientationNED();
-  inline  ::cereal::LivePose::XYZMeasurement::Pipeline getVelocityDevice();
-  inline  ::cereal::LivePose::XYZMeasurement::Pipeline getAccelerationDevice();
-  inline  ::cereal::LivePose::XYZMeasurement::Pipeline getAngularVelocityDevice();
-  inline  ::cereal::LivePose::FilterState::Pipeline getFilterState();
-private:
-  ::capnp::AnyPointer::Pipeline _typeless;
-  friend class ::capnp::PipelineHook;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-};
-#endif  // !CAPNP_LITE
-
-class LivePose::XYZMeasurement::Reader {
-public:
-  typedef XYZMeasurement Reads;
-
-  Reader() = default;
-  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
-
-  inline ::capnp::MessageSize totalSize() const {
-    return _reader.totalSize().asPublic();
-  }
-
-#if !CAPNP_LITE
-  inline ::kj::StringTree toString() const {
-    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
-  }
-#endif  // !CAPNP_LITE
-
-  inline float getX() const;
-
-  inline float getY() const;
-
-  inline float getZ() const;
-
-  inline float getXStd() const;
-
-  inline float getYStd() const;
-
-  inline float getZStd() const;
-
-  inline bool getValid() const;
-
-private:
-  ::capnp::_::StructReader _reader;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::_::PointerHelpers;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::List;
-  friend class ::capnp::MessageBuilder;
-  friend class ::capnp::Orphanage;
-};
-
-class LivePose::XYZMeasurement::Builder {
-public:
-  typedef XYZMeasurement Builds;
-
-  Builder() = delete;  // Deleted to discourage incorrect usage.
-                       // You can explicitly initialize to nullptr instead.
-  inline Builder(decltype(nullptr)) {}
-  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
-  inline operator Reader() const { return Reader(_builder.asReader()); }
-  inline Reader asReader() const { return *this; }
-
-  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
-#if !CAPNP_LITE
-  inline ::kj::StringTree toString() const { return asReader().toString(); }
-#endif  // !CAPNP_LITE
-
-  inline float getX();
-  inline void setX(float value);
-
-  inline float getY();
-  inline void setY(float value);
-
-  inline float getZ();
-  inline void setZ(float value);
-
-  inline float getXStd();
-  inline void setXStd(float value);
-
-  inline float getYStd();
-  inline void setYStd(float value);
-
-  inline float getZStd();
-  inline void setZStd(float value);
-
-  inline bool getValid();
-  inline void setValid(bool value);
-
-private:
-  ::capnp::_::StructBuilder _builder;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-  friend class ::capnp::Orphanage;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::_::PointerHelpers;
-};
-
-#if !CAPNP_LITE
-class LivePose::XYZMeasurement::Pipeline {
-public:
-  typedef XYZMeasurement Pipelines;
-
-  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
-  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
-      : _typeless(kj::mv(typeless)) {}
-
-private:
-  ::capnp::AnyPointer::Pipeline _typeless;
-  friend class ::capnp::PipelineHook;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-};
-#endif  // !CAPNP_LITE
-
-class LivePose::FilterState::Reader {
-public:
-  typedef FilterState Reads;
-
-  Reader() = default;
-  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
-
-  inline ::capnp::MessageSize totalSize() const {
-    return _reader.totalSize().asPublic();
-  }
-
-#if !CAPNP_LITE
-  inline ::kj::StringTree toString() const {
-    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
-  }
-#endif  // !CAPNP_LITE
-
-  inline bool hasValue() const;
-  inline  ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Reader getValue() const;
-
-  inline bool hasStd() const;
-  inline  ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Reader getStd() const;
-
-  inline bool getValid() const;
-
-private:
-  ::capnp::_::StructReader _reader;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::_::PointerHelpers;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::List;
-  friend class ::capnp::MessageBuilder;
-  friend class ::capnp::Orphanage;
-};
-
-class LivePose::FilterState::Builder {
-public:
-  typedef FilterState Builds;
-
-  Builder() = delete;  // Deleted to discourage incorrect usage.
-                       // You can explicitly initialize to nullptr instead.
-  inline Builder(decltype(nullptr)) {}
-  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
-  inline operator Reader() const { return Reader(_builder.asReader()); }
-  inline Reader asReader() const { return *this; }
-
-  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
-#if !CAPNP_LITE
-  inline ::kj::StringTree toString() const { return asReader().toString(); }
-#endif  // !CAPNP_LITE
-
-  inline bool hasValue();
-  inline  ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Builder getValue();
-  inline void setValue( ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Reader value);
-  inline void setValue(::kj::ArrayPtr<const double> value);
-  inline  ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Builder initValue(unsigned int size);
-  inline void adoptValue(::capnp::Orphan< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>&& value);
-  inline ::capnp::Orphan< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>> disownValue();
-
-  inline bool hasStd();
-  inline  ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Builder getStd();
-  inline void setStd( ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Reader value);
-  inline void setStd(::kj::ArrayPtr<const double> value);
-  inline  ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Builder initStd(unsigned int size);
-  inline void adoptStd(::capnp::Orphan< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>&& value);
-  inline ::capnp::Orphan< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>> disownStd();
-
-  inline bool getValid();
-  inline void setValid(bool value);
-
-private:
-  ::capnp::_::StructBuilder _builder;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::ToDynamic_;
-  friend class ::capnp::Orphanage;
-  template <typename, ::capnp::Kind>
-  friend struct ::capnp::_::PointerHelpers;
-};
-
-#if !CAPNP_LITE
-class LivePose::FilterState::Pipeline {
-public:
-  typedef FilterState Pipelines;
 
   inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
   inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
@@ -17529,6 +16784,16 @@ public:
   inline bool hasFilterState() const;
   inline  ::cereal::LiveLocationKalman::Measurement::Reader getFilterState() const;
 
+  inline  ::capnp::Void getReserved16() const;
+
+  inline bool getAngleOffsetValid() const;
+
+  inline bool getAngleOffsetAverageValid() const;
+
+  inline bool getSteerRatioValid() const;
+
+  inline bool getStiffnessFactorValid() const;
+
 private:
   ::capnp::_::StructReader _reader;
   template <typename, ::capnp::Kind>
@@ -17609,6 +16874,21 @@ public:
   inline void adoptFilterState(::capnp::Orphan< ::cereal::LiveLocationKalman::Measurement>&& value);
   inline ::capnp::Orphan< ::cereal::LiveLocationKalman::Measurement> disownFilterState();
 
+  inline  ::capnp::Void getReserved16();
+  inline void setReserved16( ::capnp::Void value = ::capnp::VOID);
+
+  inline bool getAngleOffsetValid();
+  inline void setAngleOffsetValid(bool value);
+
+  inline bool getAngleOffsetAverageValid();
+  inline void setAngleOffsetAverageValid(bool value);
+
+  inline bool getSteerRatioValid();
+  inline void setSteerRatioValid(bool value);
+
+  inline bool getStiffnessFactorValid();
+  inline void setStiffnessFactorValid(bool value);
+
 private:
   ::capnp::_::StructBuilder _builder;
   template <typename, ::capnp::Kind>
@@ -17679,6 +16959,8 @@ public:
   inline  ::int32_t getVersion() const;
 
   inline bool getUseParams() const;
+
+  inline  ::int8_t getCalPerc() const;
 
 private:
   ::capnp::_::StructReader _reader;
@@ -17752,6 +17034,9 @@ public:
   inline bool getUseParams();
   inline void setUseParams(bool value);
 
+  inline  ::int8_t getCalPerc();
+  inline void setCalPerc( ::int8_t value);
+
 private:
   ::capnp::_::StructBuilder _builder;
   template <typename, ::capnp::Kind>
@@ -17808,6 +17093,10 @@ public:
 
   inline float getLateralDelayEstimateStd() const;
 
+  inline  ::int8_t getCalPerc() const;
+
+  inline  ::int32_t getVersion() const;
+
 private:
   ::capnp::_::StructReader _reader;
   template <typename, ::capnp::Kind>
@@ -17858,6 +17147,12 @@ public:
 
   inline float getLateralDelayEstimateStd();
   inline void setLateralDelayEstimateStd(float value);
+
+  inline  ::int8_t getCalPerc();
+  inline void setCalPerc( ::int8_t value);
+
+  inline  ::int32_t getVersion();
+  inline void setVersion( ::int32_t value);
 
 private:
   ::capnp::_::StructBuilder _builder;
@@ -19810,6 +19105,503 @@ private:
 };
 #endif  // !CAPNP_LITE
 
+class DebugAlert::Reader {
+public:
+  typedef DebugAlert Reads;
+
+  Reader() = default;
+  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
+
+  inline ::capnp::MessageSize totalSize() const {
+    return _reader.totalSize().asPublic();
+  }
+
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const {
+    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
+  }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructReader _reader;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::List;
+  friend class ::capnp::MessageBuilder;
+  friend class ::capnp::Orphanage;
+};
+
+class DebugAlert::Builder {
+public:
+  typedef DebugAlert Builds;
+
+  Builder() = delete;  // Deleted to discourage incorrect usage.
+                       // You can explicitly initialize to nullptr instead.
+  inline Builder(decltype(nullptr)) {}
+  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
+  inline operator Reader() const { return Reader(_builder.asReader()); }
+  inline Reader asReader() const { return *this; }
+
+  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const { return asReader().toString(); }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructBuilder _builder;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  friend class ::capnp::Orphanage;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+};
+
+#if !CAPNP_LITE
+class DebugAlert::Pipeline {
+public:
+  typedef DebugAlert Pipelines;
+
+  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
+  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
+      : _typeless(kj::mv(typeless)) {}
+
+private:
+  ::capnp::AnyPointer::Pipeline _typeless;
+  friend class ::capnp::PipelineHook;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+};
+#endif  // !CAPNP_LITE
+
+class DriverAssistance::Reader {
+public:
+  typedef DriverAssistance Reads;
+
+  Reader() = default;
+  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
+
+  inline ::capnp::MessageSize totalSize() const {
+    return _reader.totalSize().asPublic();
+  }
+
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const {
+    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
+  }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructReader _reader;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::List;
+  friend class ::capnp::MessageBuilder;
+  friend class ::capnp::Orphanage;
+};
+
+class DriverAssistance::Builder {
+public:
+  typedef DriverAssistance Builds;
+
+  Builder() = delete;  // Deleted to discourage incorrect usage.
+                       // You can explicitly initialize to nullptr instead.
+  inline Builder(decltype(nullptr)) {}
+  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
+  inline operator Reader() const { return Reader(_builder.asReader()); }
+  inline Reader asReader() const { return *this; }
+
+  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const { return asReader().toString(); }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructBuilder _builder;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  friend class ::capnp::Orphanage;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+};
+
+#if !CAPNP_LITE
+class DriverAssistance::Pipeline {
+public:
+  typedef DriverAssistance Pipelines;
+
+  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
+  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
+      : _typeless(kj::mv(typeless)) {}
+
+private:
+  ::capnp::AnyPointer::Pipeline _typeless;
+  friend class ::capnp::PipelineHook;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+};
+#endif  // !CAPNP_LITE
+
+class DrivingModelData::Reader {
+public:
+  typedef DrivingModelData Reads;
+
+  Reader() = default;
+  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
+
+  inline ::capnp::MessageSize totalSize() const {
+    return _reader.totalSize().asPublic();
+  }
+
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const {
+    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
+  }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructReader _reader;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::List;
+  friend class ::capnp::MessageBuilder;
+  friend class ::capnp::Orphanage;
+};
+
+class DrivingModelData::Builder {
+public:
+  typedef DrivingModelData Builds;
+
+  Builder() = delete;  // Deleted to discourage incorrect usage.
+                       // You can explicitly initialize to nullptr instead.
+  inline Builder(decltype(nullptr)) {}
+  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
+  inline operator Reader() const { return Reader(_builder.asReader()); }
+  inline Reader asReader() const { return *this; }
+
+  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const { return asReader().toString(); }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructBuilder _builder;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  friend class ::capnp::Orphanage;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+};
+
+#if !CAPNP_LITE
+class DrivingModelData::Pipeline {
+public:
+  typedef DrivingModelData Pipelines;
+
+  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
+  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
+      : _typeless(kj::mv(typeless)) {}
+
+private:
+  ::capnp::AnyPointer::Pipeline _typeless;
+  friend class ::capnp::PipelineHook;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+};
+#endif  // !CAPNP_LITE
+
+class LivePose::Reader {
+public:
+  typedef LivePose Reads;
+
+  Reader() = default;
+  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
+
+  inline ::capnp::MessageSize totalSize() const {
+    return _reader.totalSize().asPublic();
+  }
+
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const {
+    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
+  }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructReader _reader;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::List;
+  friend class ::capnp::MessageBuilder;
+  friend class ::capnp::Orphanage;
+};
+
+class LivePose::Builder {
+public:
+  typedef LivePose Builds;
+
+  Builder() = delete;  // Deleted to discourage incorrect usage.
+                       // You can explicitly initialize to nullptr instead.
+  inline Builder(decltype(nullptr)) {}
+  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
+  inline operator Reader() const { return Reader(_builder.asReader()); }
+  inline Reader asReader() const { return *this; }
+
+  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const { return asReader().toString(); }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructBuilder _builder;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  friend class ::capnp::Orphanage;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+};
+
+#if !CAPNP_LITE
+class LivePose::Pipeline {
+public:
+  typedef LivePose Pipelines;
+
+  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
+  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
+      : _typeless(kj::mv(typeless)) {}
+
+private:
+  ::capnp::AnyPointer::Pipeline _typeless;
+  friend class ::capnp::PipelineHook;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+};
+#endif  // !CAPNP_LITE
+
+class OnroadEvent::Reader {
+public:
+  typedef OnroadEvent Reads;
+
+  Reader() = default;
+  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
+
+  inline ::capnp::MessageSize totalSize() const {
+    return _reader.totalSize().asPublic();
+  }
+
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const {
+    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
+  }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructReader _reader;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::List;
+  friend class ::capnp::MessageBuilder;
+  friend class ::capnp::Orphanage;
+};
+
+class OnroadEvent::Builder {
+public:
+  typedef OnroadEvent Builds;
+
+  Builder() = delete;  // Deleted to discourage incorrect usage.
+                       // You can explicitly initialize to nullptr instead.
+  inline Builder(decltype(nullptr)) {}
+  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
+  inline operator Reader() const { return Reader(_builder.asReader()); }
+  inline Reader asReader() const { return *this; }
+
+  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const { return asReader().toString(); }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructBuilder _builder;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  friend class ::capnp::Orphanage;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+};
+
+#if !CAPNP_LITE
+class OnroadEvent::Pipeline {
+public:
+  typedef OnroadEvent Pipelines;
+
+  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
+  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
+      : _typeless(kj::mv(typeless)) {}
+
+private:
+  ::capnp::AnyPointer::Pipeline _typeless;
+  friend class ::capnp::PipelineHook;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+};
+#endif  // !CAPNP_LITE
+
+class SelfdriveState::Reader {
+public:
+  typedef SelfdriveState Reads;
+
+  Reader() = default;
+  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
+
+  inline ::capnp::MessageSize totalSize() const {
+    return _reader.totalSize().asPublic();
+  }
+
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const {
+    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
+  }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructReader _reader;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::List;
+  friend class ::capnp::MessageBuilder;
+  friend class ::capnp::Orphanage;
+};
+
+class SelfdriveState::Builder {
+public:
+  typedef SelfdriveState Builds;
+
+  Builder() = delete;  // Deleted to discourage incorrect usage.
+                       // You can explicitly initialize to nullptr instead.
+  inline Builder(decltype(nullptr)) {}
+  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
+  inline operator Reader() const { return Reader(_builder.asReader()); }
+  inline Reader asReader() const { return *this; }
+
+  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const { return asReader().toString(); }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructBuilder _builder;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  friend class ::capnp::Orphanage;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+};
+
+#if !CAPNP_LITE
+class SelfdriveState::Pipeline {
+public:
+  typedef SelfdriveState Pipelines;
+
+  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
+  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
+      : _typeless(kj::mv(typeless)) {}
+
+private:
+  ::capnp::AnyPointer::Pipeline _typeless;
+  friend class ::capnp::PipelineHook;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+};
+#endif  // !CAPNP_LITE
+
+class Touch::Reader {
+public:
+  typedef Touch Reads;
+
+  Reader() = default;
+  inline explicit Reader(::capnp::_::StructReader base): _reader(base) {}
+
+  inline ::capnp::MessageSize totalSize() const {
+    return _reader.totalSize().asPublic();
+  }
+
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const {
+    return ::capnp::_::structString(_reader, *_capnpPrivate::brand());
+  }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructReader _reader;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::List;
+  friend class ::capnp::MessageBuilder;
+  friend class ::capnp::Orphanage;
+};
+
+class Touch::Builder {
+public:
+  typedef Touch Builds;
+
+  Builder() = delete;  // Deleted to discourage incorrect usage.
+                       // You can explicitly initialize to nullptr instead.
+  inline Builder(decltype(nullptr)) {}
+  inline explicit Builder(::capnp::_::StructBuilder base): _builder(base) {}
+  inline operator Reader() const { return Reader(_builder.asReader()); }
+  inline Reader asReader() const { return *this; }
+
+  inline ::capnp::MessageSize totalSize() const { return asReader().totalSize(); }
+#if !CAPNP_LITE
+  inline ::kj::StringTree toString() const { return asReader().toString(); }
+#endif  // !CAPNP_LITE
+
+private:
+  ::capnp::_::StructBuilder _builder;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+  friend class ::capnp::Orphanage;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::_::PointerHelpers;
+};
+
+#if !CAPNP_LITE
+class Touch::Pipeline {
+public:
+  typedef Touch Pipelines;
+
+  inline Pipeline(decltype(nullptr)): _typeless(nullptr) {}
+  inline explicit Pipeline(::capnp::AnyPointer::Pipeline&& typeless)
+      : _typeless(kj::mv(typeless)) {}
+
+private:
+  ::capnp::AnyPointer::Pipeline _typeless;
+  friend class ::capnp::PipelineHook;
+  template <typename, ::capnp::Kind>
+  friend struct ::capnp::ToDynamic_;
+};
+#endif  // !CAPNP_LITE
+
 class Event::Reader {
 public:
   typedef Event Reads;
@@ -20240,9 +20032,9 @@ public:
   inline bool hasMicrophone() const;
   inline  ::cereal::Microphone::Reader getMicrophone() const;
 
-  inline bool isNavModel() const;
-  inline bool hasNavModel() const;
-  inline  ::cereal::NavModelData::Reader getNavModel() const;
+  inline bool isNavModelDEPRECATED() const;
+  inline bool hasNavModelDEPRECATED() const;
+  inline  ::cereal::NavModelData::Reader getNavModelDEPRECATED() const;
 
   inline bool isMapRenderState() const;
   inline bool hasMapRenderState() const;
@@ -20252,45 +20044,45 @@ public:
   inline bool hasUiPlan() const;
   inline  ::cereal::UiPlan::Reader getUiPlan() const;
 
-  inline bool isFrogpilotCarControl() const;
-  inline bool hasFrogpilotCarControl() const;
-  inline  ::cereal::FrogPilotCarControl::Reader getFrogpilotCarControl() const;
+  inline bool isCustomReserved0() const;
+  inline bool hasCustomReserved0() const;
+  inline  ::cereal::CustomReserved0::Reader getCustomReserved0() const;
 
-  inline bool isFrogpilotCarParams() const;
-  inline bool hasFrogpilotCarParams() const;
-  inline  ::cereal::FrogPilotCarParams::Reader getFrogpilotCarParams() const;
+  inline bool isCustomReserved1() const;
+  inline bool hasCustomReserved1() const;
+  inline  ::cereal::CustomReserved1::Reader getCustomReserved1() const;
 
   inline bool isFrogpilotCarState() const;
   inline bool hasFrogpilotCarState() const;
   inline  ::cereal::FrogPilotCarState::Reader getFrogpilotCarState() const;
 
-  inline bool isFrogpilotControlsState() const;
-  inline bool hasFrogpilotControlsState() const;
-  inline  ::cereal::FrogPilotControlsState::Reader getFrogpilotControlsState() const;
+  inline bool isCustomReserved3() const;
+  inline bool hasCustomReserved3() const;
+  inline  ::cereal::CustomReserved3::Reader getCustomReserved3() const;
 
-  inline bool isFrogpilotDeviceState() const;
-  inline bool hasFrogpilotDeviceState() const;
-  inline  ::cereal::FrogPilotDeviceState::Reader getFrogpilotDeviceState() const;
-
-  inline bool isFrogpilotModelV2() const;
-  inline bool hasFrogpilotModelV2() const;
-  inline  ::cereal::FrogPilotModelDataV2::Reader getFrogpilotModelV2() const;
-
-  inline bool isFrogpilotNavigation() const;
-  inline bool hasFrogpilotNavigation() const;
-  inline  ::cereal::FrogPilotNavigation::Reader getFrogpilotNavigation() const;
+  inline bool isCustomReserved4() const;
+  inline bool hasCustomReserved4() const;
+  inline  ::cereal::CustomReserved4::Reader getCustomReserved4() const;
 
   inline bool isFrogpilotOnroadEvents() const;
   inline bool hasFrogpilotOnroadEvents() const;
-  inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader getFrogpilotOnroadEvents() const;
+  inline  ::cereal::FrogPilotOnroadEvent::Reader getFrogpilotOnroadEvents() const;
 
-  inline bool isFrogpilotPlan() const;
-  inline bool hasFrogpilotPlan() const;
-  inline  ::cereal::FrogPilotPlan::Reader getFrogpilotPlan() const;
+  inline bool isFrogpilotToggles() const;
+  inline bool hasFrogpilotToggles() const;
+  inline  ::cereal::FrogPilotToggles::Reader getFrogpilotToggles() const;
 
-  inline bool isFrogpilotRadarState() const;
-  inline bool hasFrogpilotRadarState() const;
-  inline  ::cereal::FrogPilotRadarState::Reader getFrogpilotRadarState() const;
+  inline bool isFrogpilotUIRequest() const;
+  inline bool hasFrogpilotUIRequest() const;
+  inline  ::cereal::FrogPilotUIRequest::Reader getFrogpilotUIRequest() const;
+
+  inline bool isFrogpilotLongitudinalPlan() const;
+  inline bool hasFrogpilotLongitudinalPlan() const;
+  inline  ::cereal::FrogPilotLongitudinalPlan::Reader getFrogpilotLongitudinalPlan() const;
+
+  inline bool isCustomReserved9() const;
+  inline bool hasCustomReserved9() const;
+  inline  ::cereal::CustomReserved9::Reader getCustomReserved9() const;
 
   inline bool isLivestreamRoadEncodeIdx() const;
   inline bool hasLivestreamRoadEncodeIdx() const;
@@ -20336,13 +20128,77 @@ public:
   inline bool hasCarOutput() const;
   inline  ::cereal::CarOutput::Reader getCarOutput() const;
 
-  inline bool isDrivingModelData() const;
-  inline bool hasDrivingModelData() const;
-  inline  ::cereal::DrivingModelData::Reader getDrivingModelData() const;
+  inline bool isReserved128() const;
+  inline bool hasReserved128() const;
+  inline  ::cereal::DrivingModelData::Reader getReserved128() const;
 
-  inline bool isLivePose() const;
-  inline bool hasLivePose() const;
-  inline  ::cereal::LivePose::Reader getLivePose() const;
+  inline bool isReserved129() const;
+  inline bool hasReserved129() const;
+  inline  ::cereal::LivePose::Reader getReserved129() const;
+
+  inline bool isReserved130() const;
+  inline bool hasReserved130() const;
+  inline  ::cereal::SelfdriveState::Reader getReserved130() const;
+
+  inline bool isReserved131() const;
+  inline bool hasReserved131() const;
+  inline  ::cereal::RadarData::Reader getReserved131() const;
+
+  inline bool isReserved132() const;
+  inline bool hasReserved132() const;
+  inline  ::cereal::DriverAssistance::Reader getReserved132() const;
+
+  inline bool isReserved133() const;
+  inline bool hasReserved133() const;
+  inline  ::cereal::DebugAlert::Reader getReserved133() const;
+
+  inline bool isReserved134() const;
+  inline bool hasReserved134() const;
+  inline  ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>::Reader getReserved134() const;
+
+  inline bool isReserved135() const;
+  inline bool hasReserved135() const;
+  inline  ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>::Reader getReserved135() const;
+
+  inline bool isCustomReserved10() const;
+  inline bool hasCustomReserved10() const;
+  inline  ::cereal::CustomReserved10::Reader getCustomReserved10() const;
+
+  inline bool isCustomReserved11() const;
+  inline bool hasCustomReserved11() const;
+  inline  ::cereal::CustomReserved11::Reader getCustomReserved11() const;
+
+  inline bool isCustomReserved12() const;
+  inline bool hasCustomReserved12() const;
+  inline  ::cereal::CustomReserved12::Reader getCustomReserved12() const;
+
+  inline bool isCustomReserved13() const;
+  inline bool hasCustomReserved13() const;
+  inline  ::cereal::CustomReserved13::Reader getCustomReserved13() const;
+
+  inline bool isCustomReserved14() const;
+  inline bool hasCustomReserved14() const;
+  inline  ::cereal::CustomReserved14::Reader getCustomReserved14() const;
+
+  inline bool isCustomReserved15() const;
+  inline bool hasCustomReserved15() const;
+  inline  ::cereal::CustomReserved15::Reader getCustomReserved15() const;
+
+  inline bool isRealfastCarState() const;
+  inline bool hasRealfastCarState() const;
+  inline  ::cereal::RealFastCarState::Reader getRealfastCarState() const;
+
+  inline bool isCustomReserved17() const;
+  inline bool hasCustomReserved17() const;
+  inline  ::cereal::CustomReserved17::Reader getCustomReserved17() const;
+
+  inline bool isCustomReserved18() const;
+  inline bool hasCustomReserved18() const;
+  inline  ::cereal::CustomReserved18::Reader getCustomReserved18() const;
+
+  inline bool isCustomReserved19() const;
+  inline bool hasCustomReserved19() const;
+  inline  ::cereal::CustomReserved19::Reader getCustomReserved19() const;
 
   inline bool isLiveDelay() const;
   inline bool hasLiveDelay() const;
@@ -21199,13 +21055,13 @@ public:
   inline void adoptMicrophone(::capnp::Orphan< ::cereal::Microphone>&& value);
   inline ::capnp::Orphan< ::cereal::Microphone> disownMicrophone();
 
-  inline bool isNavModel();
-  inline bool hasNavModel();
-  inline  ::cereal::NavModelData::Builder getNavModel();
-  inline void setNavModel( ::cereal::NavModelData::Reader value);
-  inline  ::cereal::NavModelData::Builder initNavModel();
-  inline void adoptNavModel(::capnp::Orphan< ::cereal::NavModelData>&& value);
-  inline ::capnp::Orphan< ::cereal::NavModelData> disownNavModel();
+  inline bool isNavModelDEPRECATED();
+  inline bool hasNavModelDEPRECATED();
+  inline  ::cereal::NavModelData::Builder getNavModelDEPRECATED();
+  inline void setNavModelDEPRECATED( ::cereal::NavModelData::Reader value);
+  inline  ::cereal::NavModelData::Builder initNavModelDEPRECATED();
+  inline void adoptNavModelDEPRECATED(::capnp::Orphan< ::cereal::NavModelData>&& value);
+  inline ::capnp::Orphan< ::cereal::NavModelData> disownNavModelDEPRECATED();
 
   inline bool isMapRenderState();
   inline bool hasMapRenderState();
@@ -21223,21 +21079,21 @@ public:
   inline void adoptUiPlan(::capnp::Orphan< ::cereal::UiPlan>&& value);
   inline ::capnp::Orphan< ::cereal::UiPlan> disownUiPlan();
 
-  inline bool isFrogpilotCarControl();
-  inline bool hasFrogpilotCarControl();
-  inline  ::cereal::FrogPilotCarControl::Builder getFrogpilotCarControl();
-  inline void setFrogpilotCarControl( ::cereal::FrogPilotCarControl::Reader value);
-  inline  ::cereal::FrogPilotCarControl::Builder initFrogpilotCarControl();
-  inline void adoptFrogpilotCarControl(::capnp::Orphan< ::cereal::FrogPilotCarControl>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotCarControl> disownFrogpilotCarControl();
+  inline bool isCustomReserved0();
+  inline bool hasCustomReserved0();
+  inline  ::cereal::CustomReserved0::Builder getCustomReserved0();
+  inline void setCustomReserved0( ::cereal::CustomReserved0::Reader value);
+  inline  ::cereal::CustomReserved0::Builder initCustomReserved0();
+  inline void adoptCustomReserved0(::capnp::Orphan< ::cereal::CustomReserved0>&& value);
+  inline ::capnp::Orphan< ::cereal::CustomReserved0> disownCustomReserved0();
 
-  inline bool isFrogpilotCarParams();
-  inline bool hasFrogpilotCarParams();
-  inline  ::cereal::FrogPilotCarParams::Builder getFrogpilotCarParams();
-  inline void setFrogpilotCarParams( ::cereal::FrogPilotCarParams::Reader value);
-  inline  ::cereal::FrogPilotCarParams::Builder initFrogpilotCarParams();
-  inline void adoptFrogpilotCarParams(::capnp::Orphan< ::cereal::FrogPilotCarParams>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotCarParams> disownFrogpilotCarParams();
+  inline bool isCustomReserved1();
+  inline bool hasCustomReserved1();
+  inline  ::cereal::CustomReserved1::Builder getCustomReserved1();
+  inline void setCustomReserved1( ::cereal::CustomReserved1::Reader value);
+  inline  ::cereal::CustomReserved1::Builder initCustomReserved1();
+  inline void adoptCustomReserved1(::capnp::Orphan< ::cereal::CustomReserved1>&& value);
+  inline ::capnp::Orphan< ::cereal::CustomReserved1> disownCustomReserved1();
 
   inline bool isFrogpilotCarState();
   inline bool hasFrogpilotCarState();
@@ -21247,61 +21103,61 @@ public:
   inline void adoptFrogpilotCarState(::capnp::Orphan< ::cereal::FrogPilotCarState>&& value);
   inline ::capnp::Orphan< ::cereal::FrogPilotCarState> disownFrogpilotCarState();
 
-  inline bool isFrogpilotControlsState();
-  inline bool hasFrogpilotControlsState();
-  inline  ::cereal::FrogPilotControlsState::Builder getFrogpilotControlsState();
-  inline void setFrogpilotControlsState( ::cereal::FrogPilotControlsState::Reader value);
-  inline  ::cereal::FrogPilotControlsState::Builder initFrogpilotControlsState();
-  inline void adoptFrogpilotControlsState(::capnp::Orphan< ::cereal::FrogPilotControlsState>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotControlsState> disownFrogpilotControlsState();
+  inline bool isCustomReserved3();
+  inline bool hasCustomReserved3();
+  inline  ::cereal::CustomReserved3::Builder getCustomReserved3();
+  inline void setCustomReserved3( ::cereal::CustomReserved3::Reader value);
+  inline  ::cereal::CustomReserved3::Builder initCustomReserved3();
+  inline void adoptCustomReserved3(::capnp::Orphan< ::cereal::CustomReserved3>&& value);
+  inline ::capnp::Orphan< ::cereal::CustomReserved3> disownCustomReserved3();
 
-  inline bool isFrogpilotDeviceState();
-  inline bool hasFrogpilotDeviceState();
-  inline  ::cereal::FrogPilotDeviceState::Builder getFrogpilotDeviceState();
-  inline void setFrogpilotDeviceState( ::cereal::FrogPilotDeviceState::Reader value);
-  inline  ::cereal::FrogPilotDeviceState::Builder initFrogpilotDeviceState();
-  inline void adoptFrogpilotDeviceState(::capnp::Orphan< ::cereal::FrogPilotDeviceState>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotDeviceState> disownFrogpilotDeviceState();
-
-  inline bool isFrogpilotModelV2();
-  inline bool hasFrogpilotModelV2();
-  inline  ::cereal::FrogPilotModelDataV2::Builder getFrogpilotModelV2();
-  inline void setFrogpilotModelV2( ::cereal::FrogPilotModelDataV2::Reader value);
-  inline  ::cereal::FrogPilotModelDataV2::Builder initFrogpilotModelV2();
-  inline void adoptFrogpilotModelV2(::capnp::Orphan< ::cereal::FrogPilotModelDataV2>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotModelDataV2> disownFrogpilotModelV2();
-
-  inline bool isFrogpilotNavigation();
-  inline bool hasFrogpilotNavigation();
-  inline  ::cereal::FrogPilotNavigation::Builder getFrogpilotNavigation();
-  inline void setFrogpilotNavigation( ::cereal::FrogPilotNavigation::Reader value);
-  inline  ::cereal::FrogPilotNavigation::Builder initFrogpilotNavigation();
-  inline void adoptFrogpilotNavigation(::capnp::Orphan< ::cereal::FrogPilotNavigation>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotNavigation> disownFrogpilotNavigation();
+  inline bool isCustomReserved4();
+  inline bool hasCustomReserved4();
+  inline  ::cereal::CustomReserved4::Builder getCustomReserved4();
+  inline void setCustomReserved4( ::cereal::CustomReserved4::Reader value);
+  inline  ::cereal::CustomReserved4::Builder initCustomReserved4();
+  inline void adoptCustomReserved4(::capnp::Orphan< ::cereal::CustomReserved4>&& value);
+  inline ::capnp::Orphan< ::cereal::CustomReserved4> disownCustomReserved4();
 
   inline bool isFrogpilotOnroadEvents();
   inline bool hasFrogpilotOnroadEvents();
-  inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder getFrogpilotOnroadEvents();
-  inline void setFrogpilotOnroadEvents( ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader value);
-  inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder initFrogpilotOnroadEvents(unsigned int size);
-  inline void adoptFrogpilotOnroadEvents(::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>&& value);
-  inline ::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>> disownFrogpilotOnroadEvents();
+  inline  ::cereal::FrogPilotOnroadEvent::Builder getFrogpilotOnroadEvents();
+  inline void setFrogpilotOnroadEvents( ::cereal::FrogPilotOnroadEvent::Reader value);
+  inline  ::cereal::FrogPilotOnroadEvent::Builder initFrogpilotOnroadEvents();
+  inline void adoptFrogpilotOnroadEvents(::capnp::Orphan< ::cereal::FrogPilotOnroadEvent>&& value);
+  inline ::capnp::Orphan< ::cereal::FrogPilotOnroadEvent> disownFrogpilotOnroadEvents();
 
-  inline bool isFrogpilotPlan();
-  inline bool hasFrogpilotPlan();
-  inline  ::cereal::FrogPilotPlan::Builder getFrogpilotPlan();
-  inline void setFrogpilotPlan( ::cereal::FrogPilotPlan::Reader value);
-  inline  ::cereal::FrogPilotPlan::Builder initFrogpilotPlan();
-  inline void adoptFrogpilotPlan(::capnp::Orphan< ::cereal::FrogPilotPlan>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotPlan> disownFrogpilotPlan();
+  inline bool isFrogpilotToggles();
+  inline bool hasFrogpilotToggles();
+  inline  ::cereal::FrogPilotToggles::Builder getFrogpilotToggles();
+  inline void setFrogpilotToggles( ::cereal::FrogPilotToggles::Reader value);
+  inline  ::cereal::FrogPilotToggles::Builder initFrogpilotToggles();
+  inline void adoptFrogpilotToggles(::capnp::Orphan< ::cereal::FrogPilotToggles>&& value);
+  inline ::capnp::Orphan< ::cereal::FrogPilotToggles> disownFrogpilotToggles();
 
-  inline bool isFrogpilotRadarState();
-  inline bool hasFrogpilotRadarState();
-  inline  ::cereal::FrogPilotRadarState::Builder getFrogpilotRadarState();
-  inline void setFrogpilotRadarState( ::cereal::FrogPilotRadarState::Reader value);
-  inline  ::cereal::FrogPilotRadarState::Builder initFrogpilotRadarState();
-  inline void adoptFrogpilotRadarState(::capnp::Orphan< ::cereal::FrogPilotRadarState>&& value);
-  inline ::capnp::Orphan< ::cereal::FrogPilotRadarState> disownFrogpilotRadarState();
+  inline bool isFrogpilotUIRequest();
+  inline bool hasFrogpilotUIRequest();
+  inline  ::cereal::FrogPilotUIRequest::Builder getFrogpilotUIRequest();
+  inline void setFrogpilotUIRequest( ::cereal::FrogPilotUIRequest::Reader value);
+  inline  ::cereal::FrogPilotUIRequest::Builder initFrogpilotUIRequest();
+  inline void adoptFrogpilotUIRequest(::capnp::Orphan< ::cereal::FrogPilotUIRequest>&& value);
+  inline ::capnp::Orphan< ::cereal::FrogPilotUIRequest> disownFrogpilotUIRequest();
+
+  inline bool isFrogpilotLongitudinalPlan();
+  inline bool hasFrogpilotLongitudinalPlan();
+  inline  ::cereal::FrogPilotLongitudinalPlan::Builder getFrogpilotLongitudinalPlan();
+  inline void setFrogpilotLongitudinalPlan( ::cereal::FrogPilotLongitudinalPlan::Reader value);
+  inline  ::cereal::FrogPilotLongitudinalPlan::Builder initFrogpilotLongitudinalPlan();
+  inline void adoptFrogpilotLongitudinalPlan(::capnp::Orphan< ::cereal::FrogPilotLongitudinalPlan>&& value);
+  inline ::capnp::Orphan< ::cereal::FrogPilotLongitudinalPlan> disownFrogpilotLongitudinalPlan();
+
+  inline bool isCustomReserved9();
+  inline bool hasCustomReserved9();
+  inline  ::cereal::CustomReserved9::Builder getCustomReserved9();
+  inline void setCustomReserved9( ::cereal::CustomReserved9::Reader value);
+  inline  ::cereal::CustomReserved9::Builder initCustomReserved9();
+  inline void adoptCustomReserved9(::capnp::Orphan< ::cereal::CustomReserved9>&& value);
+  inline ::capnp::Orphan< ::cereal::CustomReserved9> disownCustomReserved9();
 
   inline bool isLivestreamRoadEncodeIdx();
   inline bool hasLivestreamRoadEncodeIdx();
@@ -21391,21 +21247,149 @@ public:
   inline void adoptCarOutput(::capnp::Orphan< ::cereal::CarOutput>&& value);
   inline ::capnp::Orphan< ::cereal::CarOutput> disownCarOutput();
 
-  inline bool isDrivingModelData();
-  inline bool hasDrivingModelData();
-  inline  ::cereal::DrivingModelData::Builder getDrivingModelData();
-  inline void setDrivingModelData( ::cereal::DrivingModelData::Reader value);
-  inline  ::cereal::DrivingModelData::Builder initDrivingModelData();
-  inline void adoptDrivingModelData(::capnp::Orphan< ::cereal::DrivingModelData>&& value);
-  inline ::capnp::Orphan< ::cereal::DrivingModelData> disownDrivingModelData();
+  inline bool isReserved128();
+  inline bool hasReserved128();
+  inline  ::cereal::DrivingModelData::Builder getReserved128();
+  inline void setReserved128( ::cereal::DrivingModelData::Reader value);
+  inline  ::cereal::DrivingModelData::Builder initReserved128();
+  inline void adoptReserved128(::capnp::Orphan< ::cereal::DrivingModelData>&& value);
+  inline ::capnp::Orphan< ::cereal::DrivingModelData> disownReserved128();
 
-  inline bool isLivePose();
-  inline bool hasLivePose();
-  inline  ::cereal::LivePose::Builder getLivePose();
-  inline void setLivePose( ::cereal::LivePose::Reader value);
-  inline  ::cereal::LivePose::Builder initLivePose();
-  inline void adoptLivePose(::capnp::Orphan< ::cereal::LivePose>&& value);
-  inline ::capnp::Orphan< ::cereal::LivePose> disownLivePose();
+  inline bool isReserved129();
+  inline bool hasReserved129();
+  inline  ::cereal::LivePose::Builder getReserved129();
+  inline void setReserved129( ::cereal::LivePose::Reader value);
+  inline  ::cereal::LivePose::Builder initReserved129();
+  inline void adoptReserved129(::capnp::Orphan< ::cereal::LivePose>&& value);
+  inline ::capnp::Orphan< ::cereal::LivePose> disownReserved129();
+
+  inline bool isReserved130();
+  inline bool hasReserved130();
+  inline  ::cereal::SelfdriveState::Builder getReserved130();
+  inline void setReserved130( ::cereal::SelfdriveState::Reader value);
+  inline  ::cereal::SelfdriveState::Builder initReserved130();
+  inline void adoptReserved130(::capnp::Orphan< ::cereal::SelfdriveState>&& value);
+  inline ::capnp::Orphan< ::cereal::SelfdriveState> disownReserved130();
+
+  inline bool isReserved131();
+  inline bool hasReserved131();
+  inline  ::cereal::RadarData::Builder getReserved131();
+  inline void setReserved131( ::cereal::RadarData::Reader value);
+  inline  ::cereal::RadarData::Builder initReserved131();
+  inline void adoptReserved131(::capnp::Orphan< ::cereal::RadarData>&& value);
+  inline ::capnp::Orphan< ::cereal::RadarData> disownReserved131();
+
+  inline bool isReserved132();
+  inline bool hasReserved132();
+  inline  ::cereal::DriverAssistance::Builder getReserved132();
+  inline void setReserved132( ::cereal::DriverAssistance::Reader value);
+  inline  ::cereal::DriverAssistance::Builder initReserved132();
+  inline void adoptReserved132(::capnp::Orphan< ::cereal::DriverAssistance>&& value);
+  inline ::capnp::Orphan< ::cereal::DriverAssistance> disownReserved132();
+
+  inline bool isReserved133();
+  inline bool hasReserved133();
+  inline  ::cereal::DebugAlert::Builder getReserved133();
+  inline void setReserved133( ::cereal::DebugAlert::Reader value);
+  inline  ::cereal::DebugAlert::Builder initReserved133();
+  inline void adoptReserved133(::capnp::Orphan< ::cereal::DebugAlert>&& value);
+  inline ::capnp::Orphan< ::cereal::DebugAlert> disownReserved133();
+
+  inline bool isReserved134();
+  inline bool hasReserved134();
+  inline  ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>::Builder getReserved134();
+  inline void setReserved134( ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>::Reader value);
+  inline  ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>::Builder initReserved134(unsigned int size);
+  inline void adoptReserved134(::capnp::Orphan< ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>>&& value);
+  inline ::capnp::Orphan< ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>> disownReserved134();
+
+  inline bool isReserved135();
+  inline bool hasReserved135();
+  inline  ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>::Builder getReserved135();
+  inline void setReserved135( ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>::Reader value);
+  inline  ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>::Builder initReserved135(unsigned int size);
+  inline void adoptReserved135(::capnp::Orphan< ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>>&& value);
+  inline ::capnp::Orphan< ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>> disownReserved135();
+
+  inline bool isCustomReserved10();
+  inline bool hasCustomReserved10();
+  inline  ::cereal::CustomReserved10::Builder getCustomReserved10();
+  inline void setCustomReserved10( ::cereal::CustomReserved10::Reader value);
+  inline  ::cereal::CustomReserved10::Builder initCustomReserved10();
+  inline void adoptCustomReserved10(::capnp::Orphan< ::cereal::CustomReserved10>&& value);
+  inline ::capnp::Orphan< ::cereal::CustomReserved10> disownCustomReserved10();
+
+  inline bool isCustomReserved11();
+  inline bool hasCustomReserved11();
+  inline  ::cereal::CustomReserved11::Builder getCustomReserved11();
+  inline void setCustomReserved11( ::cereal::CustomReserved11::Reader value);
+  inline  ::cereal::CustomReserved11::Builder initCustomReserved11();
+  inline void adoptCustomReserved11(::capnp::Orphan< ::cereal::CustomReserved11>&& value);
+  inline ::capnp::Orphan< ::cereal::CustomReserved11> disownCustomReserved11();
+
+  inline bool isCustomReserved12();
+  inline bool hasCustomReserved12();
+  inline  ::cereal::CustomReserved12::Builder getCustomReserved12();
+  inline void setCustomReserved12( ::cereal::CustomReserved12::Reader value);
+  inline  ::cereal::CustomReserved12::Builder initCustomReserved12();
+  inline void adoptCustomReserved12(::capnp::Orphan< ::cereal::CustomReserved12>&& value);
+  inline ::capnp::Orphan< ::cereal::CustomReserved12> disownCustomReserved12();
+
+  inline bool isCustomReserved13();
+  inline bool hasCustomReserved13();
+  inline  ::cereal::CustomReserved13::Builder getCustomReserved13();
+  inline void setCustomReserved13( ::cereal::CustomReserved13::Reader value);
+  inline  ::cereal::CustomReserved13::Builder initCustomReserved13();
+  inline void adoptCustomReserved13(::capnp::Orphan< ::cereal::CustomReserved13>&& value);
+  inline ::capnp::Orphan< ::cereal::CustomReserved13> disownCustomReserved13();
+
+  inline bool isCustomReserved14();
+  inline bool hasCustomReserved14();
+  inline  ::cereal::CustomReserved14::Builder getCustomReserved14();
+  inline void setCustomReserved14( ::cereal::CustomReserved14::Reader value);
+  inline  ::cereal::CustomReserved14::Builder initCustomReserved14();
+  inline void adoptCustomReserved14(::capnp::Orphan< ::cereal::CustomReserved14>&& value);
+  inline ::capnp::Orphan< ::cereal::CustomReserved14> disownCustomReserved14();
+
+  inline bool isCustomReserved15();
+  inline bool hasCustomReserved15();
+  inline  ::cereal::CustomReserved15::Builder getCustomReserved15();
+  inline void setCustomReserved15( ::cereal::CustomReserved15::Reader value);
+  inline  ::cereal::CustomReserved15::Builder initCustomReserved15();
+  inline void adoptCustomReserved15(::capnp::Orphan< ::cereal::CustomReserved15>&& value);
+  inline ::capnp::Orphan< ::cereal::CustomReserved15> disownCustomReserved15();
+
+  inline bool isRealfastCarState();
+  inline bool hasRealfastCarState();
+  inline  ::cereal::RealFastCarState::Builder getRealfastCarState();
+  inline void setRealfastCarState( ::cereal::RealFastCarState::Reader value);
+  inline  ::cereal::RealFastCarState::Builder initRealfastCarState();
+  inline void adoptRealfastCarState(::capnp::Orphan< ::cereal::RealFastCarState>&& value);
+  inline ::capnp::Orphan< ::cereal::RealFastCarState> disownRealfastCarState();
+
+  inline bool isCustomReserved17();
+  inline bool hasCustomReserved17();
+  inline  ::cereal::CustomReserved17::Builder getCustomReserved17();
+  inline void setCustomReserved17( ::cereal::CustomReserved17::Reader value);
+  inline  ::cereal::CustomReserved17::Builder initCustomReserved17();
+  inline void adoptCustomReserved17(::capnp::Orphan< ::cereal::CustomReserved17>&& value);
+  inline ::capnp::Orphan< ::cereal::CustomReserved17> disownCustomReserved17();
+
+  inline bool isCustomReserved18();
+  inline bool hasCustomReserved18();
+  inline  ::cereal::CustomReserved18::Builder getCustomReserved18();
+  inline void setCustomReserved18( ::cereal::CustomReserved18::Reader value);
+  inline  ::cereal::CustomReserved18::Builder initCustomReserved18();
+  inline void adoptCustomReserved18(::capnp::Orphan< ::cereal::CustomReserved18>&& value);
+  inline ::capnp::Orphan< ::cereal::CustomReserved18> disownCustomReserved18();
+
+  inline bool isCustomReserved19();
+  inline bool hasCustomReserved19();
+  inline  ::cereal::CustomReserved19::Builder getCustomReserved19();
+  inline void setCustomReserved19( ::cereal::CustomReserved19::Reader value);
+  inline  ::cereal::CustomReserved19::Builder initCustomReserved19();
+  inline void adoptCustomReserved19(::capnp::Orphan< ::cereal::CustomReserved19>&& value);
+  inline ::capnp::Orphan< ::cereal::CustomReserved19> disownCustomReserved19();
 
   inline bool isLiveDelay();
   inline bool hasLiveDelay();
@@ -28666,16 +28650,16 @@ inline void ControlsState::Builder::setAEgoDEPRECATED(float value) {
       ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
 }
 
-inline float ControlsState::Reader::getVPid() const {
+inline float ControlsState::Reader::getVPidDEPRECATED() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<2>() * ::capnp::ELEMENTS);
 }
 
-inline float ControlsState::Builder::getVPid() {
+inline float ControlsState::Builder::getVPidDEPRECATED() {
   return _builder.getDataField<float>(
       ::capnp::bounded<2>() * ::capnp::ELEMENTS);
 }
-inline void ControlsState::Builder::setVPid(float value) {
+inline void ControlsState::Builder::setVPidDEPRECATED(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<2>() * ::capnp::ELEMENTS, value);
 }
@@ -30785,468 +30769,58 @@ inline ::capnp::Orphan< ::cereal::ControlsState::LateralTorqueState> ControlsSta
       ::capnp::bounded<5>() * ::capnp::POINTERS));
 }
 
-inline bool ControlsState::LateralControlState::Reader::isCurvatureStateDEPRECATED() const {
-  return which() == ControlsState::LateralControlState::CURVATURE_STATE_D_E_P_R_E_C_A_T_E_D;
+inline bool ControlsState::LateralControlState::Reader::isCurvatureState() const {
+  return which() == ControlsState::LateralControlState::CURVATURE_STATE;
 }
-inline bool ControlsState::LateralControlState::Builder::isCurvatureStateDEPRECATED() {
-  return which() == ControlsState::LateralControlState::CURVATURE_STATE_D_E_P_R_E_C_A_T_E_D;
+inline bool ControlsState::LateralControlState::Builder::isCurvatureState() {
+  return which() == ControlsState::LateralControlState::CURVATURE_STATE;
 }
-inline bool ControlsState::LateralControlState::Reader::hasCurvatureStateDEPRECATED() const {
-  if (which() != ControlsState::LateralControlState::CURVATURE_STATE_D_E_P_R_E_C_A_T_E_D) return false;
+inline bool ControlsState::LateralControlState::Reader::hasCurvatureState() const {
+  if (which() != ControlsState::LateralControlState::CURVATURE_STATE) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS).isNull();
 }
-inline bool ControlsState::LateralControlState::Builder::hasCurvatureStateDEPRECATED() {
-  if (which() != ControlsState::LateralControlState::CURVATURE_STATE_D_E_P_R_E_C_A_T_E_D) return false;
+inline bool ControlsState::LateralControlState::Builder::hasCurvatureState() {
+  if (which() != ControlsState::LateralControlState::CURVATURE_STATE) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::ControlsState::LateralCurvatureState::Reader ControlsState::LateralControlState::Reader::getCurvatureStateDEPRECATED() const {
-  KJ_IREQUIRE((which() == ControlsState::LateralControlState::CURVATURE_STATE_D_E_P_R_E_C_A_T_E_D),
+inline  ::cereal::ControlsState::LateralCurvatureState::Reader ControlsState::LateralControlState::Reader::getCurvatureState() const {
+  KJ_IREQUIRE((which() == ControlsState::LateralControlState::CURVATURE_STATE),
               "Must check which() before get()ing a union member.");
   return ::capnp::_::PointerHelpers< ::cereal::ControlsState::LateralCurvatureState>::get(_reader.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS));
 }
-inline  ::cereal::ControlsState::LateralCurvatureState::Builder ControlsState::LateralControlState::Builder::getCurvatureStateDEPRECATED() {
-  KJ_IREQUIRE((which() == ControlsState::LateralControlState::CURVATURE_STATE_D_E_P_R_E_C_A_T_E_D),
+inline  ::cereal::ControlsState::LateralCurvatureState::Builder ControlsState::LateralControlState::Builder::getCurvatureState() {
+  KJ_IREQUIRE((which() == ControlsState::LateralControlState::CURVATURE_STATE),
               "Must check which() before get()ing a union member.");
   return ::capnp::_::PointerHelpers< ::cereal::ControlsState::LateralCurvatureState>::get(_builder.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS));
 }
-inline void ControlsState::LateralControlState::Builder::setCurvatureStateDEPRECATED( ::cereal::ControlsState::LateralCurvatureState::Reader value) {
+inline void ControlsState::LateralControlState::Builder::setCurvatureState( ::cereal::ControlsState::LateralCurvatureState::Reader value) {
   _builder.setDataField<ControlsState::LateralControlState::Which>(
-      ::capnp::bounded<71>() * ::capnp::ELEMENTS, ControlsState::LateralControlState::CURVATURE_STATE_D_E_P_R_E_C_A_T_E_D);
+      ::capnp::bounded<71>() * ::capnp::ELEMENTS, ControlsState::LateralControlState::CURVATURE_STATE);
   ::capnp::_::PointerHelpers< ::cereal::ControlsState::LateralCurvatureState>::set(_builder.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::ControlsState::LateralCurvatureState::Builder ControlsState::LateralControlState::Builder::initCurvatureStateDEPRECATED() {
+inline  ::cereal::ControlsState::LateralCurvatureState::Builder ControlsState::LateralControlState::Builder::initCurvatureState() {
   _builder.setDataField<ControlsState::LateralControlState::Which>(
-      ::capnp::bounded<71>() * ::capnp::ELEMENTS, ControlsState::LateralControlState::CURVATURE_STATE_D_E_P_R_E_C_A_T_E_D);
+      ::capnp::bounded<71>() * ::capnp::ELEMENTS, ControlsState::LateralControlState::CURVATURE_STATE);
   return ::capnp::_::PointerHelpers< ::cereal::ControlsState::LateralCurvatureState>::init(_builder.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS));
 }
-inline void ControlsState::LateralControlState::Builder::adoptCurvatureStateDEPRECATED(
+inline void ControlsState::LateralControlState::Builder::adoptCurvatureState(
     ::capnp::Orphan< ::cereal::ControlsState::LateralCurvatureState>&& value) {
   _builder.setDataField<ControlsState::LateralControlState::Which>(
-      ::capnp::bounded<71>() * ::capnp::ELEMENTS, ControlsState::LateralControlState::CURVATURE_STATE_D_E_P_R_E_C_A_T_E_D);
+      ::capnp::bounded<71>() * ::capnp::ELEMENTS, ControlsState::LateralControlState::CURVATURE_STATE);
   ::capnp::_::PointerHelpers< ::cereal::ControlsState::LateralCurvatureState>::adopt(_builder.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::ControlsState::LateralCurvatureState> ControlsState::LateralControlState::Builder::disownCurvatureStateDEPRECATED() {
-  KJ_IREQUIRE((which() == ControlsState::LateralControlState::CURVATURE_STATE_D_E_P_R_E_C_A_T_E_D),
+inline ::capnp::Orphan< ::cereal::ControlsState::LateralCurvatureState> ControlsState::LateralControlState::Builder::disownCurvatureState() {
+  KJ_IREQUIRE((which() == ControlsState::LateralControlState::CURVATURE_STATE),
               "Must check which() before get()ing a union member.");
   return ::capnp::_::PointerHelpers< ::cereal::ControlsState::LateralCurvatureState>::disown(_builder.getPointerField(
       ::capnp::bounded<5>() * ::capnp::POINTERS));
-}
-
-inline  ::uint32_t DrivingModelData::Reader::getFrameId() const {
-  return _reader.getDataField< ::uint32_t>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
-}
-
-inline  ::uint32_t DrivingModelData::Builder::getFrameId() {
-  return _builder.getDataField< ::uint32_t>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
-}
-inline void DrivingModelData::Builder::setFrameId( ::uint32_t value) {
-  _builder.setDataField< ::uint32_t>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
-}
-
-inline  ::uint32_t DrivingModelData::Reader::getFrameIdExtra() const {
-  return _reader.getDataField< ::uint32_t>(
-      ::capnp::bounded<1>() * ::capnp::ELEMENTS);
-}
-
-inline  ::uint32_t DrivingModelData::Builder::getFrameIdExtra() {
-  return _builder.getDataField< ::uint32_t>(
-      ::capnp::bounded<1>() * ::capnp::ELEMENTS);
-}
-inline void DrivingModelData::Builder::setFrameIdExtra( ::uint32_t value) {
-  _builder.setDataField< ::uint32_t>(
-      ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
-}
-
-inline bool DrivingModelData::Reader::hasAction() const {
-  return !_reader.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
-}
-inline bool DrivingModelData::Builder::hasAction() {
-  return !_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
-}
-inline  ::cereal::ModelDataV2::Action::Reader DrivingModelData::Reader::getAction() const {
-  return ::capnp::_::PointerHelpers< ::cereal::ModelDataV2::Action>::get(_reader.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-inline  ::cereal::ModelDataV2::Action::Builder DrivingModelData::Builder::getAction() {
-  return ::capnp::_::PointerHelpers< ::cereal::ModelDataV2::Action>::get(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-#if !CAPNP_LITE
-inline  ::cereal::ModelDataV2::Action::Pipeline DrivingModelData::Pipeline::getAction() {
-  return  ::cereal::ModelDataV2::Action::Pipeline(_typeless.getPointerField(0));
-}
-#endif  // !CAPNP_LITE
-inline void DrivingModelData::Builder::setAction( ::cereal::ModelDataV2::Action::Reader value) {
-  ::capnp::_::PointerHelpers< ::cereal::ModelDataV2::Action>::set(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
-}
-inline  ::cereal::ModelDataV2::Action::Builder DrivingModelData::Builder::initAction() {
-  return ::capnp::_::PointerHelpers< ::cereal::ModelDataV2::Action>::init(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-inline void DrivingModelData::Builder::adoptAction(
-    ::capnp::Orphan< ::cereal::ModelDataV2::Action>&& value) {
-  ::capnp::_::PointerHelpers< ::cereal::ModelDataV2::Action>::adopt(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::cereal::ModelDataV2::Action> DrivingModelData::Builder::disownAction() {
-  return ::capnp::_::PointerHelpers< ::cereal::ModelDataV2::Action>::disown(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-
-inline bool DrivingModelData::Reader::hasLaneLineMeta() const {
-  return !_reader.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
-}
-inline bool DrivingModelData::Builder::hasLaneLineMeta() {
-  return !_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
-}
-inline  ::cereal::DrivingModelData::LaneLineMeta::Reader DrivingModelData::Reader::getLaneLineMeta() const {
-  return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::LaneLineMeta>::get(_reader.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS));
-}
-inline  ::cereal::DrivingModelData::LaneLineMeta::Builder DrivingModelData::Builder::getLaneLineMeta() {
-  return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::LaneLineMeta>::get(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS));
-}
-#if !CAPNP_LITE
-inline  ::cereal::DrivingModelData::LaneLineMeta::Pipeline DrivingModelData::Pipeline::getLaneLineMeta() {
-  return  ::cereal::DrivingModelData::LaneLineMeta::Pipeline(_typeless.getPointerField(1));
-}
-#endif  // !CAPNP_LITE
-inline void DrivingModelData::Builder::setLaneLineMeta( ::cereal::DrivingModelData::LaneLineMeta::Reader value) {
-  ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::LaneLineMeta>::set(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS), value);
-}
-inline  ::cereal::DrivingModelData::LaneLineMeta::Builder DrivingModelData::Builder::initLaneLineMeta() {
-  return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::LaneLineMeta>::init(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS));
-}
-inline void DrivingModelData::Builder::adoptLaneLineMeta(
-    ::capnp::Orphan< ::cereal::DrivingModelData::LaneLineMeta>&& value) {
-  ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::LaneLineMeta>::adopt(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::cereal::DrivingModelData::LaneLineMeta> DrivingModelData::Builder::disownLaneLineMeta() {
-  return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::LaneLineMeta>::disown(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS));
-}
-
-inline bool DrivingModelData::Reader::hasMeta() const {
-  return !_reader.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS).isNull();
-}
-inline bool DrivingModelData::Builder::hasMeta() {
-  return !_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS).isNull();
-}
-inline  ::cereal::DrivingModelData::MetaData::Reader DrivingModelData::Reader::getMeta() const {
-  return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::MetaData>::get(_reader.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS));
-}
-inline  ::cereal::DrivingModelData::MetaData::Builder DrivingModelData::Builder::getMeta() {
-  return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::MetaData>::get(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS));
-}
-#if !CAPNP_LITE
-inline  ::cereal::DrivingModelData::MetaData::Pipeline DrivingModelData::Pipeline::getMeta() {
-  return  ::cereal::DrivingModelData::MetaData::Pipeline(_typeless.getPointerField(2));
-}
-#endif  // !CAPNP_LITE
-inline void DrivingModelData::Builder::setMeta( ::cereal::DrivingModelData::MetaData::Reader value) {
-  ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::MetaData>::set(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS), value);
-}
-inline  ::cereal::DrivingModelData::MetaData::Builder DrivingModelData::Builder::initMeta() {
-  return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::MetaData>::init(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS));
-}
-inline void DrivingModelData::Builder::adoptMeta(
-    ::capnp::Orphan< ::cereal::DrivingModelData::MetaData>&& value) {
-  ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::MetaData>::adopt(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::cereal::DrivingModelData::MetaData> DrivingModelData::Builder::disownMeta() {
-  return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::MetaData>::disown(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS));
-}
-
-inline bool DrivingModelData::Reader::hasPath() const {
-  return !_reader.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS).isNull();
-}
-inline bool DrivingModelData::Builder::hasPath() {
-  return !_builder.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS).isNull();
-}
-inline  ::cereal::DrivingModelData::PolyPath::Reader DrivingModelData::Reader::getPath() const {
-  return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::PolyPath>::get(_reader.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS));
-}
-inline  ::cereal::DrivingModelData::PolyPath::Builder DrivingModelData::Builder::getPath() {
-  return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::PolyPath>::get(_builder.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS));
-}
-#if !CAPNP_LITE
-inline  ::cereal::DrivingModelData::PolyPath::Pipeline DrivingModelData::Pipeline::getPath() {
-  return  ::cereal::DrivingModelData::PolyPath::Pipeline(_typeless.getPointerField(3));
-}
-#endif  // !CAPNP_LITE
-inline void DrivingModelData::Builder::setPath( ::cereal::DrivingModelData::PolyPath::Reader value) {
-  ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::PolyPath>::set(_builder.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS), value);
-}
-inline  ::cereal::DrivingModelData::PolyPath::Builder DrivingModelData::Builder::initPath() {
-  return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::PolyPath>::init(_builder.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS));
-}
-inline void DrivingModelData::Builder::adoptPath(
-    ::capnp::Orphan< ::cereal::DrivingModelData::PolyPath>&& value) {
-  ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::PolyPath>::adopt(_builder.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::cereal::DrivingModelData::PolyPath> DrivingModelData::Builder::disownPath() {
-  return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData::PolyPath>::disown(_builder.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS));
-}
-
-inline float DrivingModelData::Reader::getFrameDropPerc() const {
-  return _reader.getDataField<float>(
-      ::capnp::bounded<2>() * ::capnp::ELEMENTS);
-}
-
-inline float DrivingModelData::Builder::getFrameDropPerc() {
-  return _builder.getDataField<float>(
-      ::capnp::bounded<2>() * ::capnp::ELEMENTS);
-}
-inline void DrivingModelData::Builder::setFrameDropPerc(float value) {
-  _builder.setDataField<float>(
-      ::capnp::bounded<2>() * ::capnp::ELEMENTS, value);
-}
-
-inline float DrivingModelData::Reader::getModelExecutionTime() const {
-  return _reader.getDataField<float>(
-      ::capnp::bounded<3>() * ::capnp::ELEMENTS);
-}
-
-inline float DrivingModelData::Builder::getModelExecutionTime() {
-  return _builder.getDataField<float>(
-      ::capnp::bounded<3>() * ::capnp::ELEMENTS);
-}
-inline void DrivingModelData::Builder::setModelExecutionTime(float value) {
-  _builder.setDataField<float>(
-      ::capnp::bounded<3>() * ::capnp::ELEMENTS, value);
-}
-
-inline bool DrivingModelData::PolyPath::Reader::hasXCoefficients() const {
-  return !_reader.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
-}
-inline bool DrivingModelData::PolyPath::Builder::hasXCoefficients() {
-  return !_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
-}
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader DrivingModelData::PolyPath::Reader::getXCoefficients() const {
-  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_reader.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder DrivingModelData::PolyPath::Builder::getXCoefficients() {
-  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-inline void DrivingModelData::PolyPath::Builder::setXCoefficients( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value) {
-  ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
-}
-inline void DrivingModelData::PolyPath::Builder::setXCoefficients(::kj::ArrayPtr<const float> value) {
-  ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
-}
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder DrivingModelData::PolyPath::Builder::initXCoefficients(unsigned int size) {
-  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::init(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), size);
-}
-inline void DrivingModelData::PolyPath::Builder::adoptXCoefficients(
-    ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value) {
-  ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::adopt(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> DrivingModelData::PolyPath::Builder::disownXCoefficients() {
-  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::disown(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-
-inline bool DrivingModelData::PolyPath::Reader::hasYCoefficients() const {
-  return !_reader.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
-}
-inline bool DrivingModelData::PolyPath::Builder::hasYCoefficients() {
-  return !_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
-}
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader DrivingModelData::PolyPath::Reader::getYCoefficients() const {
-  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_reader.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS));
-}
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder DrivingModelData::PolyPath::Builder::getYCoefficients() {
-  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS));
-}
-inline void DrivingModelData::PolyPath::Builder::setYCoefficients( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value) {
-  ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS), value);
-}
-inline void DrivingModelData::PolyPath::Builder::setYCoefficients(::kj::ArrayPtr<const float> value) {
-  ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS), value);
-}
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder DrivingModelData::PolyPath::Builder::initYCoefficients(unsigned int size) {
-  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::init(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS), size);
-}
-inline void DrivingModelData::PolyPath::Builder::adoptYCoefficients(
-    ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value) {
-  ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::adopt(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> DrivingModelData::PolyPath::Builder::disownYCoefficients() {
-  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::disown(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS));
-}
-
-inline bool DrivingModelData::PolyPath::Reader::hasZCoefficients() const {
-  return !_reader.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS).isNull();
-}
-inline bool DrivingModelData::PolyPath::Builder::hasZCoefficients() {
-  return !_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS).isNull();
-}
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader DrivingModelData::PolyPath::Reader::getZCoefficients() const {
-  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_reader.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS));
-}
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder DrivingModelData::PolyPath::Builder::getZCoefficients() {
-  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::get(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS));
-}
-inline void DrivingModelData::PolyPath::Builder::setZCoefficients( ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Reader value) {
-  ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS), value);
-}
-inline void DrivingModelData::PolyPath::Builder::setZCoefficients(::kj::ArrayPtr<const float> value) {
-  ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS), value);
-}
-inline  ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>::Builder DrivingModelData::PolyPath::Builder::initZCoefficients(unsigned int size) {
-  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::init(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS), size);
-}
-inline void DrivingModelData::PolyPath::Builder::adoptZCoefficients(
-    ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>&& value) {
-  ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::adopt(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>> DrivingModelData::PolyPath::Builder::disownZCoefficients() {
-  return ::capnp::_::PointerHelpers< ::capnp::List<float,  ::capnp::Kind::PRIMITIVE>>::disown(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS));
-}
-
-inline float DrivingModelData::LaneLineMeta::Reader::getLeftY() const {
-  return _reader.getDataField<float>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
-}
-
-inline float DrivingModelData::LaneLineMeta::Builder::getLeftY() {
-  return _builder.getDataField<float>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
-}
-inline void DrivingModelData::LaneLineMeta::Builder::setLeftY(float value) {
-  _builder.setDataField<float>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
-}
-
-inline float DrivingModelData::LaneLineMeta::Reader::getRightY() const {
-  return _reader.getDataField<float>(
-      ::capnp::bounded<1>() * ::capnp::ELEMENTS);
-}
-
-inline float DrivingModelData::LaneLineMeta::Builder::getRightY() {
-  return _builder.getDataField<float>(
-      ::capnp::bounded<1>() * ::capnp::ELEMENTS);
-}
-inline void DrivingModelData::LaneLineMeta::Builder::setRightY(float value) {
-  _builder.setDataField<float>(
-      ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
-}
-
-inline float DrivingModelData::LaneLineMeta::Reader::getLeftProb() const {
-  return _reader.getDataField<float>(
-      ::capnp::bounded<2>() * ::capnp::ELEMENTS);
-}
-
-inline float DrivingModelData::LaneLineMeta::Builder::getLeftProb() {
-  return _builder.getDataField<float>(
-      ::capnp::bounded<2>() * ::capnp::ELEMENTS);
-}
-inline void DrivingModelData::LaneLineMeta::Builder::setLeftProb(float value) {
-  _builder.setDataField<float>(
-      ::capnp::bounded<2>() * ::capnp::ELEMENTS, value);
-}
-
-inline float DrivingModelData::LaneLineMeta::Reader::getRightProb() const {
-  return _reader.getDataField<float>(
-      ::capnp::bounded<3>() * ::capnp::ELEMENTS);
-}
-
-inline float DrivingModelData::LaneLineMeta::Builder::getRightProb() {
-  return _builder.getDataField<float>(
-      ::capnp::bounded<3>() * ::capnp::ELEMENTS);
-}
-inline void DrivingModelData::LaneLineMeta::Builder::setRightProb(float value) {
-  _builder.setDataField<float>(
-      ::capnp::bounded<3>() * ::capnp::ELEMENTS, value);
-}
-
-inline  ::cereal::LaneChangeState DrivingModelData::MetaData::Reader::getLaneChangeState() const {
-  return _reader.getDataField< ::cereal::LaneChangeState>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
-}
-
-inline  ::cereal::LaneChangeState DrivingModelData::MetaData::Builder::getLaneChangeState() {
-  return _builder.getDataField< ::cereal::LaneChangeState>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
-}
-inline void DrivingModelData::MetaData::Builder::setLaneChangeState( ::cereal::LaneChangeState value) {
-  _builder.setDataField< ::cereal::LaneChangeState>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
-}
-
-inline  ::cereal::LaneChangeDirection DrivingModelData::MetaData::Reader::getLaneChangeDirection() const {
-  return _reader.getDataField< ::cereal::LaneChangeDirection>(
-      ::capnp::bounded<1>() * ::capnp::ELEMENTS);
-}
-
-inline  ::cereal::LaneChangeDirection DrivingModelData::MetaData::Builder::getLaneChangeDirection() {
-  return _builder.getDataField< ::cereal::LaneChangeDirection>(
-      ::capnp::bounded<1>() * ::capnp::ELEMENTS);
-}
-inline void DrivingModelData::MetaData::Builder::setLaneChangeDirection( ::cereal::LaneChangeDirection value) {
-  _builder.setDataField< ::cereal::LaneChangeDirection>(
-      ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
 }
 
 inline bool XYZTData::Reader::hasX() const {
@@ -32170,16 +31744,16 @@ inline ::capnp::Orphan< ::cereal::ModelDataV2::Pose> ModelDataV2::Builder::disow
       ::capnp::bounded<14>() * ::capnp::POINTERS));
 }
 
-inline bool ModelDataV2::Reader::getNavEnabled() const {
+inline bool ModelDataV2::Reader::getNavEnabledDEPRECATED() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<256>() * ::capnp::ELEMENTS);
 }
 
-inline bool ModelDataV2::Builder::getNavEnabled() {
+inline bool ModelDataV2::Builder::getNavEnabledDEPRECATED() {
   return _builder.getDataField<bool>(
       ::capnp::bounded<256>() * ::capnp::ELEMENTS);
 }
-inline void ModelDataV2::Builder::setNavEnabled(bool value) {
+inline void ModelDataV2::Builder::setNavEnabledDEPRECATED(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<256>() * ::capnp::ELEMENTS, value);
 }
@@ -32198,16 +31772,16 @@ inline void ModelDataV2::Builder::setConfidence( ::cereal::ModelDataV2::Confiden
       ::capnp::bounded<17>() * ::capnp::ELEMENTS, value);
 }
 
-inline  ::uint64_t ModelDataV2::Reader::getLocationMonoTime() const {
+inline  ::uint64_t ModelDataV2::Reader::getLocationMonoTimeDEPRECATED() const {
   return _reader.getDataField< ::uint64_t>(
       ::capnp::bounded<5>() * ::capnp::ELEMENTS);
 }
 
-inline  ::uint64_t ModelDataV2::Builder::getLocationMonoTime() {
+inline  ::uint64_t ModelDataV2::Builder::getLocationMonoTimeDEPRECATED() {
   return _builder.getDataField< ::uint64_t>(
       ::capnp::bounded<5>() * ::capnp::ELEMENTS);
 }
-inline void ModelDataV2::Builder::setLocationMonoTime( ::uint64_t value) {
+inline void ModelDataV2::Builder::setLocationMonoTimeDEPRECATED( ::uint64_t value) {
   _builder.setDataField< ::uint64_t>(
       ::capnp::bounded<5>() * ::capnp::ELEMENTS, value);
 }
@@ -36571,431 +36145,6 @@ inline bool LiveLocationKalman::Measurement::Builder::getValid() {
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
 }
 inline void LiveLocationKalman::Measurement::Builder::setValid(bool value) {
-  _builder.setDataField<bool>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
-}
-
-inline bool LivePose::Reader::hasOrientationNED() const {
-  return !_reader.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
-}
-inline bool LivePose::Builder::hasOrientationNED() {
-  return !_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
-}
-inline  ::cereal::LivePose::XYZMeasurement::Reader LivePose::Reader::getOrientationNED() const {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::get(_reader.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-inline  ::cereal::LivePose::XYZMeasurement::Builder LivePose::Builder::getOrientationNED() {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::get(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-#if !CAPNP_LITE
-inline  ::cereal::LivePose::XYZMeasurement::Pipeline LivePose::Pipeline::getOrientationNED() {
-  return  ::cereal::LivePose::XYZMeasurement::Pipeline(_typeless.getPointerField(0));
-}
-#endif  // !CAPNP_LITE
-inline void LivePose::Builder::setOrientationNED( ::cereal::LivePose::XYZMeasurement::Reader value) {
-  ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::set(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
-}
-inline  ::cereal::LivePose::XYZMeasurement::Builder LivePose::Builder::initOrientationNED() {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::init(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-inline void LivePose::Builder::adoptOrientationNED(
-    ::capnp::Orphan< ::cereal::LivePose::XYZMeasurement>&& value) {
-  ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::adopt(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::cereal::LivePose::XYZMeasurement> LivePose::Builder::disownOrientationNED() {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::disown(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-
-inline bool LivePose::Reader::hasVelocityDevice() const {
-  return !_reader.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
-}
-inline bool LivePose::Builder::hasVelocityDevice() {
-  return !_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
-}
-inline  ::cereal::LivePose::XYZMeasurement::Reader LivePose::Reader::getVelocityDevice() const {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::get(_reader.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS));
-}
-inline  ::cereal::LivePose::XYZMeasurement::Builder LivePose::Builder::getVelocityDevice() {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::get(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS));
-}
-#if !CAPNP_LITE
-inline  ::cereal::LivePose::XYZMeasurement::Pipeline LivePose::Pipeline::getVelocityDevice() {
-  return  ::cereal::LivePose::XYZMeasurement::Pipeline(_typeless.getPointerField(1));
-}
-#endif  // !CAPNP_LITE
-inline void LivePose::Builder::setVelocityDevice( ::cereal::LivePose::XYZMeasurement::Reader value) {
-  ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::set(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS), value);
-}
-inline  ::cereal::LivePose::XYZMeasurement::Builder LivePose::Builder::initVelocityDevice() {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::init(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS));
-}
-inline void LivePose::Builder::adoptVelocityDevice(
-    ::capnp::Orphan< ::cereal::LivePose::XYZMeasurement>&& value) {
-  ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::adopt(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::cereal::LivePose::XYZMeasurement> LivePose::Builder::disownVelocityDevice() {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::disown(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS));
-}
-
-inline bool LivePose::Reader::hasAccelerationDevice() const {
-  return !_reader.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS).isNull();
-}
-inline bool LivePose::Builder::hasAccelerationDevice() {
-  return !_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS).isNull();
-}
-inline  ::cereal::LivePose::XYZMeasurement::Reader LivePose::Reader::getAccelerationDevice() const {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::get(_reader.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS));
-}
-inline  ::cereal::LivePose::XYZMeasurement::Builder LivePose::Builder::getAccelerationDevice() {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::get(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS));
-}
-#if !CAPNP_LITE
-inline  ::cereal::LivePose::XYZMeasurement::Pipeline LivePose::Pipeline::getAccelerationDevice() {
-  return  ::cereal::LivePose::XYZMeasurement::Pipeline(_typeless.getPointerField(2));
-}
-#endif  // !CAPNP_LITE
-inline void LivePose::Builder::setAccelerationDevice( ::cereal::LivePose::XYZMeasurement::Reader value) {
-  ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::set(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS), value);
-}
-inline  ::cereal::LivePose::XYZMeasurement::Builder LivePose::Builder::initAccelerationDevice() {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::init(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS));
-}
-inline void LivePose::Builder::adoptAccelerationDevice(
-    ::capnp::Orphan< ::cereal::LivePose::XYZMeasurement>&& value) {
-  ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::adopt(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::cereal::LivePose::XYZMeasurement> LivePose::Builder::disownAccelerationDevice() {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::disown(_builder.getPointerField(
-      ::capnp::bounded<2>() * ::capnp::POINTERS));
-}
-
-inline bool LivePose::Reader::hasAngularVelocityDevice() const {
-  return !_reader.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS).isNull();
-}
-inline bool LivePose::Builder::hasAngularVelocityDevice() {
-  return !_builder.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS).isNull();
-}
-inline  ::cereal::LivePose::XYZMeasurement::Reader LivePose::Reader::getAngularVelocityDevice() const {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::get(_reader.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS));
-}
-inline  ::cereal::LivePose::XYZMeasurement::Builder LivePose::Builder::getAngularVelocityDevice() {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::get(_builder.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS));
-}
-#if !CAPNP_LITE
-inline  ::cereal::LivePose::XYZMeasurement::Pipeline LivePose::Pipeline::getAngularVelocityDevice() {
-  return  ::cereal::LivePose::XYZMeasurement::Pipeline(_typeless.getPointerField(3));
-}
-#endif  // !CAPNP_LITE
-inline void LivePose::Builder::setAngularVelocityDevice( ::cereal::LivePose::XYZMeasurement::Reader value) {
-  ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::set(_builder.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS), value);
-}
-inline  ::cereal::LivePose::XYZMeasurement::Builder LivePose::Builder::initAngularVelocityDevice() {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::init(_builder.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS));
-}
-inline void LivePose::Builder::adoptAngularVelocityDevice(
-    ::capnp::Orphan< ::cereal::LivePose::XYZMeasurement>&& value) {
-  ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::adopt(_builder.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::cereal::LivePose::XYZMeasurement> LivePose::Builder::disownAngularVelocityDevice() {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::XYZMeasurement>::disown(_builder.getPointerField(
-      ::capnp::bounded<3>() * ::capnp::POINTERS));
-}
-
-inline bool LivePose::Reader::getInputsOK() const {
-  return _reader.getDataField<bool>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
-}
-
-inline bool LivePose::Builder::getInputsOK() {
-  return _builder.getDataField<bool>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
-}
-inline void LivePose::Builder::setInputsOK(bool value) {
-  _builder.setDataField<bool>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
-}
-
-inline bool LivePose::Reader::getPosenetOK() const {
-  return _reader.getDataField<bool>(
-      ::capnp::bounded<1>() * ::capnp::ELEMENTS);
-}
-
-inline bool LivePose::Builder::getPosenetOK() {
-  return _builder.getDataField<bool>(
-      ::capnp::bounded<1>() * ::capnp::ELEMENTS);
-}
-inline void LivePose::Builder::setPosenetOK(bool value) {
-  _builder.setDataField<bool>(
-      ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
-}
-
-inline bool LivePose::Reader::getSensorsOK() const {
-  return _reader.getDataField<bool>(
-      ::capnp::bounded<2>() * ::capnp::ELEMENTS);
-}
-
-inline bool LivePose::Builder::getSensorsOK() {
-  return _builder.getDataField<bool>(
-      ::capnp::bounded<2>() * ::capnp::ELEMENTS);
-}
-inline void LivePose::Builder::setSensorsOK(bool value) {
-  _builder.setDataField<bool>(
-      ::capnp::bounded<2>() * ::capnp::ELEMENTS, value);
-}
-
-inline bool LivePose::Reader::hasFilterState() const {
-  return !_reader.getPointerField(
-      ::capnp::bounded<4>() * ::capnp::POINTERS).isNull();
-}
-inline bool LivePose::Builder::hasFilterState() {
-  return !_builder.getPointerField(
-      ::capnp::bounded<4>() * ::capnp::POINTERS).isNull();
-}
-inline  ::cereal::LivePose::FilterState::Reader LivePose::Reader::getFilterState() const {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::FilterState>::get(_reader.getPointerField(
-      ::capnp::bounded<4>() * ::capnp::POINTERS));
-}
-inline  ::cereal::LivePose::FilterState::Builder LivePose::Builder::getFilterState() {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::FilterState>::get(_builder.getPointerField(
-      ::capnp::bounded<4>() * ::capnp::POINTERS));
-}
-#if !CAPNP_LITE
-inline  ::cereal::LivePose::FilterState::Pipeline LivePose::Pipeline::getFilterState() {
-  return  ::cereal::LivePose::FilterState::Pipeline(_typeless.getPointerField(4));
-}
-#endif  // !CAPNP_LITE
-inline void LivePose::Builder::setFilterState( ::cereal::LivePose::FilterState::Reader value) {
-  ::capnp::_::PointerHelpers< ::cereal::LivePose::FilterState>::set(_builder.getPointerField(
-      ::capnp::bounded<4>() * ::capnp::POINTERS), value);
-}
-inline  ::cereal::LivePose::FilterState::Builder LivePose::Builder::initFilterState() {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::FilterState>::init(_builder.getPointerField(
-      ::capnp::bounded<4>() * ::capnp::POINTERS));
-}
-inline void LivePose::Builder::adoptFilterState(
-    ::capnp::Orphan< ::cereal::LivePose::FilterState>&& value) {
-  ::capnp::_::PointerHelpers< ::cereal::LivePose::FilterState>::adopt(_builder.getPointerField(
-      ::capnp::bounded<4>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::cereal::LivePose::FilterState> LivePose::Builder::disownFilterState() {
-  return ::capnp::_::PointerHelpers< ::cereal::LivePose::FilterState>::disown(_builder.getPointerField(
-      ::capnp::bounded<4>() * ::capnp::POINTERS));
-}
-
-inline float LivePose::XYZMeasurement::Reader::getX() const {
-  return _reader.getDataField<float>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
-}
-
-inline float LivePose::XYZMeasurement::Builder::getX() {
-  return _builder.getDataField<float>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
-}
-inline void LivePose::XYZMeasurement::Builder::setX(float value) {
-  _builder.setDataField<float>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
-}
-
-inline float LivePose::XYZMeasurement::Reader::getY() const {
-  return _reader.getDataField<float>(
-      ::capnp::bounded<1>() * ::capnp::ELEMENTS);
-}
-
-inline float LivePose::XYZMeasurement::Builder::getY() {
-  return _builder.getDataField<float>(
-      ::capnp::bounded<1>() * ::capnp::ELEMENTS);
-}
-inline void LivePose::XYZMeasurement::Builder::setY(float value) {
-  _builder.setDataField<float>(
-      ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
-}
-
-inline float LivePose::XYZMeasurement::Reader::getZ() const {
-  return _reader.getDataField<float>(
-      ::capnp::bounded<2>() * ::capnp::ELEMENTS);
-}
-
-inline float LivePose::XYZMeasurement::Builder::getZ() {
-  return _builder.getDataField<float>(
-      ::capnp::bounded<2>() * ::capnp::ELEMENTS);
-}
-inline void LivePose::XYZMeasurement::Builder::setZ(float value) {
-  _builder.setDataField<float>(
-      ::capnp::bounded<2>() * ::capnp::ELEMENTS, value);
-}
-
-inline float LivePose::XYZMeasurement::Reader::getXStd() const {
-  return _reader.getDataField<float>(
-      ::capnp::bounded<3>() * ::capnp::ELEMENTS);
-}
-
-inline float LivePose::XYZMeasurement::Builder::getXStd() {
-  return _builder.getDataField<float>(
-      ::capnp::bounded<3>() * ::capnp::ELEMENTS);
-}
-inline void LivePose::XYZMeasurement::Builder::setXStd(float value) {
-  _builder.setDataField<float>(
-      ::capnp::bounded<3>() * ::capnp::ELEMENTS, value);
-}
-
-inline float LivePose::XYZMeasurement::Reader::getYStd() const {
-  return _reader.getDataField<float>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS);
-}
-
-inline float LivePose::XYZMeasurement::Builder::getYStd() {
-  return _builder.getDataField<float>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS);
-}
-inline void LivePose::XYZMeasurement::Builder::setYStd(float value) {
-  _builder.setDataField<float>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, value);
-}
-
-inline float LivePose::XYZMeasurement::Reader::getZStd() const {
-  return _reader.getDataField<float>(
-      ::capnp::bounded<5>() * ::capnp::ELEMENTS);
-}
-
-inline float LivePose::XYZMeasurement::Builder::getZStd() {
-  return _builder.getDataField<float>(
-      ::capnp::bounded<5>() * ::capnp::ELEMENTS);
-}
-inline void LivePose::XYZMeasurement::Builder::setZStd(float value) {
-  _builder.setDataField<float>(
-      ::capnp::bounded<5>() * ::capnp::ELEMENTS, value);
-}
-
-inline bool LivePose::XYZMeasurement::Reader::getValid() const {
-  return _reader.getDataField<bool>(
-      ::capnp::bounded<192>() * ::capnp::ELEMENTS);
-}
-
-inline bool LivePose::XYZMeasurement::Builder::getValid() {
-  return _builder.getDataField<bool>(
-      ::capnp::bounded<192>() * ::capnp::ELEMENTS);
-}
-inline void LivePose::XYZMeasurement::Builder::setValid(bool value) {
-  _builder.setDataField<bool>(
-      ::capnp::bounded<192>() * ::capnp::ELEMENTS, value);
-}
-
-inline bool LivePose::FilterState::Reader::hasValue() const {
-  return !_reader.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
-}
-inline bool LivePose::FilterState::Builder::hasValue() {
-  return !_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
-}
-inline  ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Reader LivePose::FilterState::Reader::getValue() const {
-  return ::capnp::_::PointerHelpers< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>::get(_reader.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-inline  ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Builder LivePose::FilterState::Builder::getValue() {
-  return ::capnp::_::PointerHelpers< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>::get(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-inline void LivePose::FilterState::Builder::setValue( ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Reader value) {
-  ::capnp::_::PointerHelpers< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
-}
-inline void LivePose::FilterState::Builder::setValue(::kj::ArrayPtr<const double> value) {
-  ::capnp::_::PointerHelpers< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
-}
-inline  ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Builder LivePose::FilterState::Builder::initValue(unsigned int size) {
-  return ::capnp::_::PointerHelpers< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>::init(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), size);
-}
-inline void LivePose::FilterState::Builder::adoptValue(
-    ::capnp::Orphan< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>&& value) {
-  ::capnp::_::PointerHelpers< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>::adopt(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>> LivePose::FilterState::Builder::disownValue() {
-  return ::capnp::_::PointerHelpers< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>::disown(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-
-inline bool LivePose::FilterState::Reader::hasStd() const {
-  return !_reader.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
-}
-inline bool LivePose::FilterState::Builder::hasStd() {
-  return !_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS).isNull();
-}
-inline  ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Reader LivePose::FilterState::Reader::getStd() const {
-  return ::capnp::_::PointerHelpers< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>::get(_reader.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS));
-}
-inline  ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Builder LivePose::FilterState::Builder::getStd() {
-  return ::capnp::_::PointerHelpers< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>::get(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS));
-}
-inline void LivePose::FilterState::Builder::setStd( ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Reader value) {
-  ::capnp::_::PointerHelpers< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS), value);
-}
-inline void LivePose::FilterState::Builder::setStd(::kj::ArrayPtr<const double> value) {
-  ::capnp::_::PointerHelpers< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>::set(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS), value);
-}
-inline  ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>::Builder LivePose::FilterState::Builder::initStd(unsigned int size) {
-  return ::capnp::_::PointerHelpers< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>::init(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS), size);
-}
-inline void LivePose::FilterState::Builder::adoptStd(
-    ::capnp::Orphan< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>&& value) {
-  ::capnp::_::PointerHelpers< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>::adopt(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>> LivePose::FilterState::Builder::disownStd() {
-  return ::capnp::_::PointerHelpers< ::capnp::List<double,  ::capnp::Kind::PRIMITIVE>>::disown(_builder.getPointerField(
-      ::capnp::bounded<1>() * ::capnp::POINTERS));
-}
-
-inline bool LivePose::FilterState::Reader::getValid() const {
-  return _reader.getDataField<bool>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
-}
-
-inline bool LivePose::FilterState::Builder::getValid() {
-  return _builder.getDataField<bool>(
-      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
-}
-inline void LivePose::FilterState::Builder::setValid(bool value) {
   _builder.setDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
 }
@@ -46323,6 +45472,76 @@ inline ::capnp::Orphan< ::cereal::LiveLocationKalman::Measurement> LiveParameter
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
+inline  ::capnp::Void LiveParametersData::Reader::getReserved16() const {
+  return _reader.getDataField< ::capnp::Void>(
+      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
+}
+
+inline  ::capnp::Void LiveParametersData::Builder::getReserved16() {
+  return _builder.getDataField< ::capnp::Void>(
+      ::capnp::bounded<0>() * ::capnp::ELEMENTS);
+}
+inline void LiveParametersData::Builder::setReserved16( ::capnp::Void value) {
+  _builder.setDataField< ::capnp::Void>(
+      ::capnp::bounded<0>() * ::capnp::ELEMENTS, value);
+}
+
+inline bool LiveParametersData::Reader::getAngleOffsetValid() const {
+  return _reader.getDataField<bool>(
+      ::capnp::bounded<3>() * ::capnp::ELEMENTS, true);
+}
+
+inline bool LiveParametersData::Builder::getAngleOffsetValid() {
+  return _builder.getDataField<bool>(
+      ::capnp::bounded<3>() * ::capnp::ELEMENTS, true);
+}
+inline void LiveParametersData::Builder::setAngleOffsetValid(bool value) {
+  _builder.setDataField<bool>(
+      ::capnp::bounded<3>() * ::capnp::ELEMENTS, value, true);
+}
+
+inline bool LiveParametersData::Reader::getAngleOffsetAverageValid() const {
+  return _reader.getDataField<bool>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, true);
+}
+
+inline bool LiveParametersData::Builder::getAngleOffsetAverageValid() {
+  return _builder.getDataField<bool>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, true);
+}
+inline void LiveParametersData::Builder::setAngleOffsetAverageValid(bool value) {
+  _builder.setDataField<bool>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, value, true);
+}
+
+inline bool LiveParametersData::Reader::getSteerRatioValid() const {
+  return _reader.getDataField<bool>(
+      ::capnp::bounded<5>() * ::capnp::ELEMENTS, true);
+}
+
+inline bool LiveParametersData::Builder::getSteerRatioValid() {
+  return _builder.getDataField<bool>(
+      ::capnp::bounded<5>() * ::capnp::ELEMENTS, true);
+}
+inline void LiveParametersData::Builder::setSteerRatioValid(bool value) {
+  _builder.setDataField<bool>(
+      ::capnp::bounded<5>() * ::capnp::ELEMENTS, value, true);
+}
+
+inline bool LiveParametersData::Reader::getStiffnessFactorValid() const {
+  return _reader.getDataField<bool>(
+      ::capnp::bounded<6>() * ::capnp::ELEMENTS, true);
+}
+
+inline bool LiveParametersData::Builder::getStiffnessFactorValid() {
+  return _builder.getDataField<bool>(
+      ::capnp::bounded<6>() * ::capnp::ELEMENTS, true);
+}
+inline void LiveParametersData::Builder::setStiffnessFactorValid(bool value) {
+  _builder.setDataField<bool>(
+      ::capnp::bounded<6>() * ::capnp::ELEMENTS, value, true);
+}
+
 inline bool LiveTorqueParametersData::Reader::getLiveValid() const {
   return _reader.getDataField<bool>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
@@ -46529,6 +45748,20 @@ inline void LiveTorqueParametersData::Builder::setUseParams(bool value) {
       ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
 }
 
+inline  ::int8_t LiveTorqueParametersData::Reader::getCalPerc() const {
+  return _reader.getDataField< ::int8_t>(
+      ::capnp::bounded<1>() * ::capnp::ELEMENTS);
+}
+
+inline  ::int8_t LiveTorqueParametersData::Builder::getCalPerc() {
+  return _builder.getDataField< ::int8_t>(
+      ::capnp::bounded<1>() * ::capnp::ELEMENTS);
+}
+inline void LiveTorqueParametersData::Builder::setCalPerc( ::int8_t value) {
+  _builder.setDataField< ::int8_t>(
+      ::capnp::bounded<1>() * ::capnp::ELEMENTS, value);
+}
+
 inline float LiveDelayData::Reader::getLateralDelay() const {
   return _reader.getDataField<float>(
       ::capnp::bounded<0>() * ::capnp::ELEMENTS);
@@ -46635,6 +45868,34 @@ inline float LiveDelayData::Builder::getLateralDelayEstimateStd() {
 inline void LiveDelayData::Builder::setLateralDelayEstimateStd(float value) {
   _builder.setDataField<float>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS, value);
+}
+
+inline  ::int8_t LiveDelayData::Reader::getCalPerc() const {
+  return _reader.getDataField< ::int8_t>(
+      ::capnp::bounded<10>() * ::capnp::ELEMENTS);
+}
+
+inline  ::int8_t LiveDelayData::Builder::getCalPerc() {
+  return _builder.getDataField< ::int8_t>(
+      ::capnp::bounded<10>() * ::capnp::ELEMENTS);
+}
+inline void LiveDelayData::Builder::setCalPerc( ::int8_t value) {
+  _builder.setDataField< ::int8_t>(
+      ::capnp::bounded<10>() * ::capnp::ELEMENTS, value);
+}
+
+inline  ::int32_t LiveDelayData::Reader::getVersion() const {
+  return _reader.getDataField< ::int32_t>(
+      ::capnp::bounded<5>() * ::capnp::ELEMENTS);
+}
+
+inline  ::int32_t LiveDelayData::Builder::getVersion() {
+  return _builder.getDataField< ::int32_t>(
+      ::capnp::bounded<5>() * ::capnp::ELEMENTS);
+}
+inline void LiveDelayData::Builder::setVersion( ::int32_t value) {
+  _builder.setDataField< ::int32_t>(
+      ::capnp::bounded<5>() * ::capnp::ELEMENTS, value);
 }
 
 inline bool LiveMapDataDEPRECATED::Reader::getSpeedLimitValid() const {
@@ -54239,55 +53500,55 @@ inline ::capnp::Orphan< ::cereal::Microphone> Event::Builder::disownMicrophone()
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isNavModel() const {
-  return which() == Event::NAV_MODEL;
+inline bool Event::Reader::isNavModelDEPRECATED() const {
+  return which() == Event::NAV_MODEL_D_E_P_R_E_C_A_T_E_D;
 }
-inline bool Event::Builder::isNavModel() {
-  return which() == Event::NAV_MODEL;
+inline bool Event::Builder::isNavModelDEPRECATED() {
+  return which() == Event::NAV_MODEL_D_E_P_R_E_C_A_T_E_D;
 }
-inline bool Event::Reader::hasNavModel() const {
-  if (which() != Event::NAV_MODEL) return false;
+inline bool Event::Reader::hasNavModelDEPRECATED() const {
+  if (which() != Event::NAV_MODEL_D_E_P_R_E_C_A_T_E_D) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasNavModel() {
-  if (which() != Event::NAV_MODEL) return false;
+inline bool Event::Builder::hasNavModelDEPRECATED() {
+  if (which() != Event::NAV_MODEL_D_E_P_R_E_C_A_T_E_D) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::NavModelData::Reader Event::Reader::getNavModel() const {
-  KJ_IREQUIRE((which() == Event::NAV_MODEL),
+inline  ::cereal::NavModelData::Reader Event::Reader::getNavModelDEPRECATED() const {
+  KJ_IREQUIRE((which() == Event::NAV_MODEL_D_E_P_R_E_C_A_T_E_D),
               "Must check which() before get()ing a union member.");
   return ::capnp::_::PointerHelpers< ::cereal::NavModelData>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::NavModelData::Builder Event::Builder::getNavModel() {
-  KJ_IREQUIRE((which() == Event::NAV_MODEL),
+inline  ::cereal::NavModelData::Builder Event::Builder::getNavModelDEPRECATED() {
+  KJ_IREQUIRE((which() == Event::NAV_MODEL_D_E_P_R_E_C_A_T_E_D),
               "Must check which() before get()ing a union member.");
   return ::capnp::_::PointerHelpers< ::cereal::NavModelData>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setNavModel( ::cereal::NavModelData::Reader value) {
+inline void Event::Builder::setNavModelDEPRECATED( ::cereal::NavModelData::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::NAV_MODEL);
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::NAV_MODEL_D_E_P_R_E_C_A_T_E_D);
   ::capnp::_::PointerHelpers< ::cereal::NavModelData>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::NavModelData::Builder Event::Builder::initNavModel() {
+inline  ::cereal::NavModelData::Builder Event::Builder::initNavModelDEPRECATED() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::NAV_MODEL);
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::NAV_MODEL_D_E_P_R_E_C_A_T_E_D);
   return ::capnp::_::PointerHelpers< ::cereal::NavModelData>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptNavModel(
+inline void Event::Builder::adoptNavModelDEPRECATED(
     ::capnp::Orphan< ::cereal::NavModelData>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::NAV_MODEL);
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::NAV_MODEL_D_E_P_R_E_C_A_T_E_D);
   ::capnp::_::PointerHelpers< ::cereal::NavModelData>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::NavModelData> Event::Builder::disownNavModel() {
-  KJ_IREQUIRE((which() == Event::NAV_MODEL),
+inline ::capnp::Orphan< ::cereal::NavModelData> Event::Builder::disownNavModelDEPRECATED() {
+  KJ_IREQUIRE((which() == Event::NAV_MODEL_D_E_P_R_E_C_A_T_E_D),
               "Must check which() before get()ing a union member.");
   return ::capnp::_::PointerHelpers< ::cereal::NavModelData>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
@@ -54401,111 +53662,111 @@ inline ::capnp::Orphan< ::cereal::UiPlan> Event::Builder::disownUiPlan() {
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotCarControl() const {
-  return which() == Event::FROGPILOT_CAR_CONTROL;
+inline bool Event::Reader::isCustomReserved0() const {
+  return which() == Event::CUSTOM_RESERVED0;
 }
-inline bool Event::Builder::isFrogpilotCarControl() {
-  return which() == Event::FROGPILOT_CAR_CONTROL;
+inline bool Event::Builder::isCustomReserved0() {
+  return which() == Event::CUSTOM_RESERVED0;
 }
-inline bool Event::Reader::hasFrogpilotCarControl() const {
-  if (which() != Event::FROGPILOT_CAR_CONTROL) return false;
+inline bool Event::Reader::hasCustomReserved0() const {
+  if (which() != Event::CUSTOM_RESERVED0) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotCarControl() {
-  if (which() != Event::FROGPILOT_CAR_CONTROL) return false;
+inline bool Event::Builder::hasCustomReserved0() {
+  if (which() != Event::CUSTOM_RESERVED0) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotCarControl::Reader Event::Reader::getFrogpilotCarControl() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CAR_CONTROL),
+inline  ::cereal::CustomReserved0::Reader Event::Reader::getCustomReserved0() const {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED0),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved0>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotCarControl::Builder Event::Builder::getFrogpilotCarControl() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CAR_CONTROL),
+inline  ::cereal::CustomReserved0::Builder Event::Builder::getCustomReserved0() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED0),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved0>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotCarControl( ::cereal::FrogPilotCarControl::Reader value) {
+inline void Event::Builder::setCustomReserved0( ::cereal::CustomReserved0::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CAR_CONTROL);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED0);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved0>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotCarControl::Builder Event::Builder::initFrogpilotCarControl() {
+inline  ::cereal::CustomReserved0::Builder Event::Builder::initCustomReserved0() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CAR_CONTROL);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED0);
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved0>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptFrogpilotCarControl(
-    ::capnp::Orphan< ::cereal::FrogPilotCarControl>&& value) {
+inline void Event::Builder::adoptCustomReserved0(
+    ::capnp::Orphan< ::cereal::CustomReserved0>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CAR_CONTROL);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED0);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved0>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotCarControl> Event::Builder::disownFrogpilotCarControl() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CAR_CONTROL),
+inline ::capnp::Orphan< ::cereal::CustomReserved0> Event::Builder::disownCustomReserved0() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED0),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarControl>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved0>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotCarParams() const {
-  return which() == Event::FROGPILOT_CAR_PARAMS;
+inline bool Event::Reader::isCustomReserved1() const {
+  return which() == Event::CUSTOM_RESERVED1;
 }
-inline bool Event::Builder::isFrogpilotCarParams() {
-  return which() == Event::FROGPILOT_CAR_PARAMS;
+inline bool Event::Builder::isCustomReserved1() {
+  return which() == Event::CUSTOM_RESERVED1;
 }
-inline bool Event::Reader::hasFrogpilotCarParams() const {
-  if (which() != Event::FROGPILOT_CAR_PARAMS) return false;
+inline bool Event::Reader::hasCustomReserved1() const {
+  if (which() != Event::CUSTOM_RESERVED1) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotCarParams() {
-  if (which() != Event::FROGPILOT_CAR_PARAMS) return false;
+inline bool Event::Builder::hasCustomReserved1() {
+  if (which() != Event::CUSTOM_RESERVED1) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotCarParams::Reader Event::Reader::getFrogpilotCarParams() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CAR_PARAMS),
+inline  ::cereal::CustomReserved1::Reader Event::Reader::getCustomReserved1() const {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED1),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarParams>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved1>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotCarParams::Builder Event::Builder::getFrogpilotCarParams() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CAR_PARAMS),
+inline  ::cereal::CustomReserved1::Builder Event::Builder::getCustomReserved1() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED1),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarParams>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved1>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotCarParams( ::cereal::FrogPilotCarParams::Reader value) {
+inline void Event::Builder::setCustomReserved1( ::cereal::CustomReserved1::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CAR_PARAMS);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarParams>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED1);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved1>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotCarParams::Builder Event::Builder::initFrogpilotCarParams() {
+inline  ::cereal::CustomReserved1::Builder Event::Builder::initCustomReserved1() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CAR_PARAMS);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarParams>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED1);
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved1>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptFrogpilotCarParams(
-    ::capnp::Orphan< ::cereal::FrogPilotCarParams>&& value) {
+inline void Event::Builder::adoptCustomReserved1(
+    ::capnp::Orphan< ::cereal::CustomReserved1>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CAR_PARAMS);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarParams>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED1);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved1>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotCarParams> Event::Builder::disownFrogpilotCarParams() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CAR_PARAMS),
+inline ::capnp::Orphan< ::cereal::CustomReserved1> Event::Builder::disownCustomReserved1() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED1),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotCarParams>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved1>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
@@ -54563,219 +53824,111 @@ inline ::capnp::Orphan< ::cereal::FrogPilotCarState> Event::Builder::disownFrogp
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotControlsState() const {
-  return which() == Event::FROGPILOT_CONTROLS_STATE;
+inline bool Event::Reader::isCustomReserved3() const {
+  return which() == Event::CUSTOM_RESERVED3;
 }
-inline bool Event::Builder::isFrogpilotControlsState() {
-  return which() == Event::FROGPILOT_CONTROLS_STATE;
+inline bool Event::Builder::isCustomReserved3() {
+  return which() == Event::CUSTOM_RESERVED3;
 }
-inline bool Event::Reader::hasFrogpilotControlsState() const {
-  if (which() != Event::FROGPILOT_CONTROLS_STATE) return false;
+inline bool Event::Reader::hasCustomReserved3() const {
+  if (which() != Event::CUSTOM_RESERVED3) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotControlsState() {
-  if (which() != Event::FROGPILOT_CONTROLS_STATE) return false;
+inline bool Event::Builder::hasCustomReserved3() {
+  if (which() != Event::CUSTOM_RESERVED3) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotControlsState::Reader Event::Reader::getFrogpilotControlsState() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CONTROLS_STATE),
+inline  ::cereal::CustomReserved3::Reader Event::Reader::getCustomReserved3() const {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED3),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotControlsState>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved3>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotControlsState::Builder Event::Builder::getFrogpilotControlsState() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CONTROLS_STATE),
+inline  ::cereal::CustomReserved3::Builder Event::Builder::getCustomReserved3() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED3),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotControlsState>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved3>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotControlsState( ::cereal::FrogPilotControlsState::Reader value) {
+inline void Event::Builder::setCustomReserved3( ::cereal::CustomReserved3::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CONTROLS_STATE);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotControlsState>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED3);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved3>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotControlsState::Builder Event::Builder::initFrogpilotControlsState() {
+inline  ::cereal::CustomReserved3::Builder Event::Builder::initCustomReserved3() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CONTROLS_STATE);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotControlsState>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED3);
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved3>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptFrogpilotControlsState(
-    ::capnp::Orphan< ::cereal::FrogPilotControlsState>&& value) {
+inline void Event::Builder::adoptCustomReserved3(
+    ::capnp::Orphan< ::cereal::CustomReserved3>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_CONTROLS_STATE);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotControlsState>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED3);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved3>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotControlsState> Event::Builder::disownFrogpilotControlsState() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_CONTROLS_STATE),
+inline ::capnp::Orphan< ::cereal::CustomReserved3> Event::Builder::disownCustomReserved3() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED3),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotControlsState>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved3>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotDeviceState() const {
-  return which() == Event::FROGPILOT_DEVICE_STATE;
+inline bool Event::Reader::isCustomReserved4() const {
+  return which() == Event::CUSTOM_RESERVED4;
 }
-inline bool Event::Builder::isFrogpilotDeviceState() {
-  return which() == Event::FROGPILOT_DEVICE_STATE;
+inline bool Event::Builder::isCustomReserved4() {
+  return which() == Event::CUSTOM_RESERVED4;
 }
-inline bool Event::Reader::hasFrogpilotDeviceState() const {
-  if (which() != Event::FROGPILOT_DEVICE_STATE) return false;
+inline bool Event::Reader::hasCustomReserved4() const {
+  if (which() != Event::CUSTOM_RESERVED4) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotDeviceState() {
-  if (which() != Event::FROGPILOT_DEVICE_STATE) return false;
+inline bool Event::Builder::hasCustomReserved4() {
+  if (which() != Event::CUSTOM_RESERVED4) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotDeviceState::Reader Event::Reader::getFrogpilotDeviceState() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_DEVICE_STATE),
+inline  ::cereal::CustomReserved4::Reader Event::Reader::getCustomReserved4() const {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED4),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotDeviceState>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved4>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotDeviceState::Builder Event::Builder::getFrogpilotDeviceState() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_DEVICE_STATE),
+inline  ::cereal::CustomReserved4::Builder Event::Builder::getCustomReserved4() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED4),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotDeviceState>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved4>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotDeviceState( ::cereal::FrogPilotDeviceState::Reader value) {
+inline void Event::Builder::setCustomReserved4( ::cereal::CustomReserved4::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_DEVICE_STATE);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotDeviceState>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED4);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved4>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotDeviceState::Builder Event::Builder::initFrogpilotDeviceState() {
+inline  ::cereal::CustomReserved4::Builder Event::Builder::initCustomReserved4() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_DEVICE_STATE);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotDeviceState>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED4);
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved4>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptFrogpilotDeviceState(
-    ::capnp::Orphan< ::cereal::FrogPilotDeviceState>&& value) {
+inline void Event::Builder::adoptCustomReserved4(
+    ::capnp::Orphan< ::cereal::CustomReserved4>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_DEVICE_STATE);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotDeviceState>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED4);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved4>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotDeviceState> Event::Builder::disownFrogpilotDeviceState() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_DEVICE_STATE),
+inline ::capnp::Orphan< ::cereal::CustomReserved4> Event::Builder::disownCustomReserved4() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED4),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotDeviceState>::disown(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-
-inline bool Event::Reader::isFrogpilotModelV2() const {
-  return which() == Event::FROGPILOT_MODEL_V2;
-}
-inline bool Event::Builder::isFrogpilotModelV2() {
-  return which() == Event::FROGPILOT_MODEL_V2;
-}
-inline bool Event::Reader::hasFrogpilotModelV2() const {
-  if (which() != Event::FROGPILOT_MODEL_V2) return false;
-  return !_reader.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
-}
-inline bool Event::Builder::hasFrogpilotModelV2() {
-  if (which() != Event::FROGPILOT_MODEL_V2) return false;
-  return !_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
-}
-inline  ::cereal::FrogPilotModelDataV2::Reader Event::Reader::getFrogpilotModelV2() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_MODEL_V2),
-              "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotModelDataV2>::get(_reader.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-inline  ::cereal::FrogPilotModelDataV2::Builder Event::Builder::getFrogpilotModelV2() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_MODEL_V2),
-              "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotModelDataV2>::get(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-inline void Event::Builder::setFrogpilotModelV2( ::cereal::FrogPilotModelDataV2::Reader value) {
-  _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_MODEL_V2);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotModelDataV2>::set(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
-}
-inline  ::cereal::FrogPilotModelDataV2::Builder Event::Builder::initFrogpilotModelV2() {
-  _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_MODEL_V2);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotModelDataV2>::init(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-inline void Event::Builder::adoptFrogpilotModelV2(
-    ::capnp::Orphan< ::cereal::FrogPilotModelDataV2>&& value) {
-  _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_MODEL_V2);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotModelDataV2>::adopt(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::cereal::FrogPilotModelDataV2> Event::Builder::disownFrogpilotModelV2() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_MODEL_V2),
-              "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotModelDataV2>::disown(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-
-inline bool Event::Reader::isFrogpilotNavigation() const {
-  return which() == Event::FROGPILOT_NAVIGATION;
-}
-inline bool Event::Builder::isFrogpilotNavigation() {
-  return which() == Event::FROGPILOT_NAVIGATION;
-}
-inline bool Event::Reader::hasFrogpilotNavigation() const {
-  if (which() != Event::FROGPILOT_NAVIGATION) return false;
-  return !_reader.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
-}
-inline bool Event::Builder::hasFrogpilotNavigation() {
-  if (which() != Event::FROGPILOT_NAVIGATION) return false;
-  return !_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
-}
-inline  ::cereal::FrogPilotNavigation::Reader Event::Reader::getFrogpilotNavigation() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_NAVIGATION),
-              "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotNavigation>::get(_reader.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-inline  ::cereal::FrogPilotNavigation::Builder Event::Builder::getFrogpilotNavigation() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_NAVIGATION),
-              "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotNavigation>::get(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-inline void Event::Builder::setFrogpilotNavigation( ::cereal::FrogPilotNavigation::Reader value) {
-  _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_NAVIGATION);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotNavigation>::set(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
-}
-inline  ::cereal::FrogPilotNavigation::Builder Event::Builder::initFrogpilotNavigation() {
-  _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_NAVIGATION);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotNavigation>::init(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS));
-}
-inline void Event::Builder::adoptFrogpilotNavigation(
-    ::capnp::Orphan< ::cereal::FrogPilotNavigation>&& value) {
-  _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_NAVIGATION);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotNavigation>::adopt(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
-}
-inline ::capnp::Orphan< ::cereal::FrogPilotNavigation> Event::Builder::disownFrogpilotNavigation() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_NAVIGATION),
-              "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotNavigation>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved4>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
@@ -54795,149 +53948,257 @@ inline bool Event::Builder::hasFrogpilotOnroadEvents() {
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader Event::Reader::getFrogpilotOnroadEvents() const {
+inline  ::cereal::FrogPilotOnroadEvent::Reader Event::Reader::getFrogpilotOnroadEvents() const {
   KJ_IREQUIRE((which() == Event::FROGPILOT_ONROAD_EVENTS),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotOnroadEvent>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder Event::Builder::getFrogpilotOnroadEvents() {
+inline  ::cereal::FrogPilotOnroadEvent::Builder Event::Builder::getFrogpilotOnroadEvents() {
   KJ_IREQUIRE((which() == Event::FROGPILOT_ONROAD_EVENTS),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotOnroadEvent>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotOnroadEvents( ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Reader value) {
+inline void Event::Builder::setFrogpilotOnroadEvents( ::cereal::FrogPilotOnroadEvent::Reader value) {
   _builder.setDataField<Event::Which>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_ONROAD_EVENTS);
-  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::set(_builder.getPointerField(
+  ::capnp::_::PointerHelpers< ::cereal::FrogPilotOnroadEvent>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>::Builder Event::Builder::initFrogpilotOnroadEvents(unsigned int size) {
+inline  ::cereal::FrogPilotOnroadEvent::Builder Event::Builder::initFrogpilotOnroadEvents() {
   _builder.setDataField<Event::Which>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_ONROAD_EVENTS);
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::init(_builder.getPointerField(
-      ::capnp::bounded<0>() * ::capnp::POINTERS), size);
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotOnroadEvent>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 inline void Event::Builder::adoptFrogpilotOnroadEvents(
-    ::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>&& value) {
+    ::capnp::Orphan< ::cereal::FrogPilotOnroadEvent>&& value) {
   _builder.setDataField<Event::Which>(
       ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_ONROAD_EVENTS);
-  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::adopt(_builder.getPointerField(
+  ::capnp::_::PointerHelpers< ::cereal::FrogPilotOnroadEvent>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>> Event::Builder::disownFrogpilotOnroadEvents() {
+inline ::capnp::Orphan< ::cereal::FrogPilotOnroadEvent> Event::Builder::disownFrogpilotOnroadEvents() {
   KJ_IREQUIRE((which() == Event::FROGPILOT_ONROAD_EVENTS),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::FrogPilotCarEvent,  ::capnp::Kind::STRUCT>>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotOnroadEvent>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotPlan() const {
-  return which() == Event::FROGPILOT_PLAN;
+inline bool Event::Reader::isFrogpilotToggles() const {
+  return which() == Event::FROGPILOT_TOGGLES;
 }
-inline bool Event::Builder::isFrogpilotPlan() {
-  return which() == Event::FROGPILOT_PLAN;
+inline bool Event::Builder::isFrogpilotToggles() {
+  return which() == Event::FROGPILOT_TOGGLES;
 }
-inline bool Event::Reader::hasFrogpilotPlan() const {
-  if (which() != Event::FROGPILOT_PLAN) return false;
+inline bool Event::Reader::hasFrogpilotToggles() const {
+  if (which() != Event::FROGPILOT_TOGGLES) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotPlan() {
-  if (which() != Event::FROGPILOT_PLAN) return false;
+inline bool Event::Builder::hasFrogpilotToggles() {
+  if (which() != Event::FROGPILOT_TOGGLES) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotPlan::Reader Event::Reader::getFrogpilotPlan() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_PLAN),
+inline  ::cereal::FrogPilotToggles::Reader Event::Reader::getFrogpilotToggles() const {
+  KJ_IREQUIRE((which() == Event::FROGPILOT_TOGGLES),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotPlan>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotToggles>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotPlan::Builder Event::Builder::getFrogpilotPlan() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_PLAN),
+inline  ::cereal::FrogPilotToggles::Builder Event::Builder::getFrogpilotToggles() {
+  KJ_IREQUIRE((which() == Event::FROGPILOT_TOGGLES),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotPlan>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotToggles>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotPlan( ::cereal::FrogPilotPlan::Reader value) {
+inline void Event::Builder::setFrogpilotToggles( ::cereal::FrogPilotToggles::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_PLAN);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotPlan>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_TOGGLES);
+  ::capnp::_::PointerHelpers< ::cereal::FrogPilotToggles>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotPlan::Builder Event::Builder::initFrogpilotPlan() {
+inline  ::cereal::FrogPilotToggles::Builder Event::Builder::initFrogpilotToggles() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_PLAN);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotPlan>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_TOGGLES);
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotToggles>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptFrogpilotPlan(
-    ::capnp::Orphan< ::cereal::FrogPilotPlan>&& value) {
+inline void Event::Builder::adoptFrogpilotToggles(
+    ::capnp::Orphan< ::cereal::FrogPilotToggles>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_PLAN);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotPlan>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_TOGGLES);
+  ::capnp::_::PointerHelpers< ::cereal::FrogPilotToggles>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotPlan> Event::Builder::disownFrogpilotPlan() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_PLAN),
+inline ::capnp::Orphan< ::cereal::FrogPilotToggles> Event::Builder::disownFrogpilotToggles() {
+  KJ_IREQUIRE((which() == Event::FROGPILOT_TOGGLES),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotPlan>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotToggles>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isFrogpilotRadarState() const {
-  return which() == Event::FROGPILOT_RADAR_STATE;
+inline bool Event::Reader::isFrogpilotUIRequest() const {
+  return which() == Event::FROGPILOT_U_I_REQUEST;
 }
-inline bool Event::Builder::isFrogpilotRadarState() {
-  return which() == Event::FROGPILOT_RADAR_STATE;
+inline bool Event::Builder::isFrogpilotUIRequest() {
+  return which() == Event::FROGPILOT_U_I_REQUEST;
 }
-inline bool Event::Reader::hasFrogpilotRadarState() const {
-  if (which() != Event::FROGPILOT_RADAR_STATE) return false;
+inline bool Event::Reader::hasFrogpilotUIRequest() const {
+  if (which() != Event::FROGPILOT_U_I_REQUEST) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasFrogpilotRadarState() {
-  if (which() != Event::FROGPILOT_RADAR_STATE) return false;
+inline bool Event::Builder::hasFrogpilotUIRequest() {
+  if (which() != Event::FROGPILOT_U_I_REQUEST) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::FrogPilotRadarState::Reader Event::Reader::getFrogpilotRadarState() const {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_RADAR_STATE),
+inline  ::cereal::FrogPilotUIRequest::Reader Event::Reader::getFrogpilotUIRequest() const {
+  KJ_IREQUIRE((which() == Event::FROGPILOT_U_I_REQUEST),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState>::get(_reader.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotUIRequest>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::FrogPilotRadarState::Builder Event::Builder::getFrogpilotRadarState() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_RADAR_STATE),
+inline  ::cereal::FrogPilotUIRequest::Builder Event::Builder::getFrogpilotUIRequest() {
+  KJ_IREQUIRE((which() == Event::FROGPILOT_U_I_REQUEST),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState>::get(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotUIRequest>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setFrogpilotRadarState( ::cereal::FrogPilotRadarState::Reader value) {
+inline void Event::Builder::setFrogpilotUIRequest( ::cereal::FrogPilotUIRequest::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_RADAR_STATE);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState>::set(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_U_I_REQUEST);
+  ::capnp::_::PointerHelpers< ::cereal::FrogPilotUIRequest>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::FrogPilotRadarState::Builder Event::Builder::initFrogpilotRadarState() {
+inline  ::cereal::FrogPilotUIRequest::Builder Event::Builder::initFrogpilotUIRequest() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_RADAR_STATE);
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState>::init(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_U_I_REQUEST);
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotUIRequest>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptFrogpilotRadarState(
-    ::capnp::Orphan< ::cereal::FrogPilotRadarState>&& value) {
+inline void Event::Builder::adoptFrogpilotUIRequest(
+    ::capnp::Orphan< ::cereal::FrogPilotUIRequest>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_RADAR_STATE);
-  ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState>::adopt(_builder.getPointerField(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_U_I_REQUEST);
+  ::capnp::_::PointerHelpers< ::cereal::FrogPilotUIRequest>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::FrogPilotRadarState> Event::Builder::disownFrogpilotRadarState() {
-  KJ_IREQUIRE((which() == Event::FROGPILOT_RADAR_STATE),
+inline ::capnp::Orphan< ::cereal::FrogPilotUIRequest> Event::Builder::disownFrogpilotUIRequest() {
+  KJ_IREQUIRE((which() == Event::FROGPILOT_U_I_REQUEST),
               "Must check which() before get()ing a union member.");
-  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotRadarState>::disown(_builder.getPointerField(
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotUIRequest>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isFrogpilotLongitudinalPlan() const {
+  return which() == Event::FROGPILOT_LONGITUDINAL_PLAN;
+}
+inline bool Event::Builder::isFrogpilotLongitudinalPlan() {
+  return which() == Event::FROGPILOT_LONGITUDINAL_PLAN;
+}
+inline bool Event::Reader::hasFrogpilotLongitudinalPlan() const {
+  if (which() != Event::FROGPILOT_LONGITUDINAL_PLAN) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasFrogpilotLongitudinalPlan() {
+  if (which() != Event::FROGPILOT_LONGITUDINAL_PLAN) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::FrogPilotLongitudinalPlan::Reader Event::Reader::getFrogpilotLongitudinalPlan() const {
+  KJ_IREQUIRE((which() == Event::FROGPILOT_LONGITUDINAL_PLAN),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotLongitudinalPlan>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::FrogPilotLongitudinalPlan::Builder Event::Builder::getFrogpilotLongitudinalPlan() {
+  KJ_IREQUIRE((which() == Event::FROGPILOT_LONGITUDINAL_PLAN),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotLongitudinalPlan>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setFrogpilotLongitudinalPlan( ::cereal::FrogPilotLongitudinalPlan::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_LONGITUDINAL_PLAN);
+  ::capnp::_::PointerHelpers< ::cereal::FrogPilotLongitudinalPlan>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::FrogPilotLongitudinalPlan::Builder Event::Builder::initFrogpilotLongitudinalPlan() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_LONGITUDINAL_PLAN);
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotLongitudinalPlan>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptFrogpilotLongitudinalPlan(
+    ::capnp::Orphan< ::cereal::FrogPilotLongitudinalPlan>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::FROGPILOT_LONGITUDINAL_PLAN);
+  ::capnp::_::PointerHelpers< ::cereal::FrogPilotLongitudinalPlan>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::FrogPilotLongitudinalPlan> Event::Builder::disownFrogpilotLongitudinalPlan() {
+  KJ_IREQUIRE((which() == Event::FROGPILOT_LONGITUDINAL_PLAN),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::FrogPilotLongitudinalPlan>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isCustomReserved9() const {
+  return which() == Event::CUSTOM_RESERVED9;
+}
+inline bool Event::Builder::isCustomReserved9() {
+  return which() == Event::CUSTOM_RESERVED9;
+}
+inline bool Event::Reader::hasCustomReserved9() const {
+  if (which() != Event::CUSTOM_RESERVED9) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasCustomReserved9() {
+  if (which() != Event::CUSTOM_RESERVED9) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::CustomReserved9::Reader Event::Reader::getCustomReserved9() const {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED9),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved9>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::CustomReserved9::Builder Event::Builder::getCustomReserved9() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED9),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved9>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setCustomReserved9( ::cereal::CustomReserved9::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED9);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved9>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::CustomReserved9::Builder Event::Builder::initCustomReserved9() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED9);
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved9>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptCustomReserved9(
+    ::capnp::Orphan< ::cereal::CustomReserved9>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED9);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved9>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::CustomReserved9> Event::Builder::disownCustomReserved9() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED9),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved9>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
@@ -55535,111 +54796,975 @@ inline ::capnp::Orphan< ::cereal::CarOutput> Event::Builder::disownCarOutput() {
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isDrivingModelData() const {
-  return which() == Event::DRIVING_MODEL_DATA;
+inline bool Event::Reader::isReserved128() const {
+  return which() == Event::RESERVED128;
 }
-inline bool Event::Builder::isDrivingModelData() {
-  return which() == Event::DRIVING_MODEL_DATA;
+inline bool Event::Builder::isReserved128() {
+  return which() == Event::RESERVED128;
 }
-inline bool Event::Reader::hasDrivingModelData() const {
-  if (which() != Event::DRIVING_MODEL_DATA) return false;
+inline bool Event::Reader::hasReserved128() const {
+  if (which() != Event::RESERVED128) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasDrivingModelData() {
-  if (which() != Event::DRIVING_MODEL_DATA) return false;
+inline bool Event::Builder::hasReserved128() {
+  if (which() != Event::RESERVED128) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::DrivingModelData::Reader Event::Reader::getDrivingModelData() const {
-  KJ_IREQUIRE((which() == Event::DRIVING_MODEL_DATA),
+inline  ::cereal::DrivingModelData::Reader Event::Reader::getReserved128() const {
+  KJ_IREQUIRE((which() == Event::RESERVED128),
               "Must check which() before get()ing a union member.");
   return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::DrivingModelData::Builder Event::Builder::getDrivingModelData() {
-  KJ_IREQUIRE((which() == Event::DRIVING_MODEL_DATA),
+inline  ::cereal::DrivingModelData::Builder Event::Builder::getReserved128() {
+  KJ_IREQUIRE((which() == Event::RESERVED128),
               "Must check which() before get()ing a union member.");
   return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setDrivingModelData( ::cereal::DrivingModelData::Reader value) {
+inline void Event::Builder::setReserved128( ::cereal::DrivingModelData::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::DRIVING_MODEL_DATA);
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED128);
   ::capnp::_::PointerHelpers< ::cereal::DrivingModelData>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::DrivingModelData::Builder Event::Builder::initDrivingModelData() {
+inline  ::cereal::DrivingModelData::Builder Event::Builder::initReserved128() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::DRIVING_MODEL_DATA);
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED128);
   return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptDrivingModelData(
+inline void Event::Builder::adoptReserved128(
     ::capnp::Orphan< ::cereal::DrivingModelData>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::DRIVING_MODEL_DATA);
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED128);
   ::capnp::_::PointerHelpers< ::cereal::DrivingModelData>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::DrivingModelData> Event::Builder::disownDrivingModelData() {
-  KJ_IREQUIRE((which() == Event::DRIVING_MODEL_DATA),
+inline ::capnp::Orphan< ::cereal::DrivingModelData> Event::Builder::disownReserved128() {
+  KJ_IREQUIRE((which() == Event::RESERVED128),
               "Must check which() before get()ing a union member.");
   return ::capnp::_::PointerHelpers< ::cereal::DrivingModelData>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 
-inline bool Event::Reader::isLivePose() const {
-  return which() == Event::LIVE_POSE;
+inline bool Event::Reader::isReserved129() const {
+  return which() == Event::RESERVED129;
 }
-inline bool Event::Builder::isLivePose() {
-  return which() == Event::LIVE_POSE;
+inline bool Event::Builder::isReserved129() {
+  return which() == Event::RESERVED129;
 }
-inline bool Event::Reader::hasLivePose() const {
-  if (which() != Event::LIVE_POSE) return false;
+inline bool Event::Reader::hasReserved129() const {
+  if (which() != Event::RESERVED129) return false;
   return !_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline bool Event::Builder::hasLivePose() {
-  if (which() != Event::LIVE_POSE) return false;
+inline bool Event::Builder::hasReserved129() {
+  if (which() != Event::RESERVED129) return false;
   return !_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
 }
-inline  ::cereal::LivePose::Reader Event::Reader::getLivePose() const {
-  KJ_IREQUIRE((which() == Event::LIVE_POSE),
+inline  ::cereal::LivePose::Reader Event::Reader::getReserved129() const {
+  KJ_IREQUIRE((which() == Event::RESERVED129),
               "Must check which() before get()ing a union member.");
   return ::capnp::_::PointerHelpers< ::cereal::LivePose>::get(_reader.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline  ::cereal::LivePose::Builder Event::Builder::getLivePose() {
-  KJ_IREQUIRE((which() == Event::LIVE_POSE),
+inline  ::cereal::LivePose::Builder Event::Builder::getReserved129() {
+  KJ_IREQUIRE((which() == Event::RESERVED129),
               "Must check which() before get()ing a union member.");
   return ::capnp::_::PointerHelpers< ::cereal::LivePose>::get(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::setLivePose( ::cereal::LivePose::Reader value) {
+inline void Event::Builder::setReserved129( ::cereal::LivePose::Reader value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::LIVE_POSE);
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED129);
   ::capnp::_::PointerHelpers< ::cereal::LivePose>::set(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), value);
 }
-inline  ::cereal::LivePose::Builder Event::Builder::initLivePose() {
+inline  ::cereal::LivePose::Builder Event::Builder::initReserved129() {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::LIVE_POSE);
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED129);
   return ::capnp::_::PointerHelpers< ::cereal::LivePose>::init(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
-inline void Event::Builder::adoptLivePose(
+inline void Event::Builder::adoptReserved129(
     ::capnp::Orphan< ::cereal::LivePose>&& value) {
   _builder.setDataField<Event::Which>(
-      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::LIVE_POSE);
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED129);
   ::capnp::_::PointerHelpers< ::cereal::LivePose>::adopt(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
 }
-inline ::capnp::Orphan< ::cereal::LivePose> Event::Builder::disownLivePose() {
-  KJ_IREQUIRE((which() == Event::LIVE_POSE),
+inline ::capnp::Orphan< ::cereal::LivePose> Event::Builder::disownReserved129() {
+  KJ_IREQUIRE((which() == Event::RESERVED129),
               "Must check which() before get()ing a union member.");
   return ::capnp::_::PointerHelpers< ::cereal::LivePose>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isReserved130() const {
+  return which() == Event::RESERVED130;
+}
+inline bool Event::Builder::isReserved130() {
+  return which() == Event::RESERVED130;
+}
+inline bool Event::Reader::hasReserved130() const {
+  if (which() != Event::RESERVED130) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasReserved130() {
+  if (which() != Event::RESERVED130) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::SelfdriveState::Reader Event::Reader::getReserved130() const {
+  KJ_IREQUIRE((which() == Event::RESERVED130),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::SelfdriveState>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::SelfdriveState::Builder Event::Builder::getReserved130() {
+  KJ_IREQUIRE((which() == Event::RESERVED130),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::SelfdriveState>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setReserved130( ::cereal::SelfdriveState::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED130);
+  ::capnp::_::PointerHelpers< ::cereal::SelfdriveState>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::SelfdriveState::Builder Event::Builder::initReserved130() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED130);
+  return ::capnp::_::PointerHelpers< ::cereal::SelfdriveState>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptReserved130(
+    ::capnp::Orphan< ::cereal::SelfdriveState>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED130);
+  ::capnp::_::PointerHelpers< ::cereal::SelfdriveState>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::SelfdriveState> Event::Builder::disownReserved130() {
+  KJ_IREQUIRE((which() == Event::RESERVED130),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::SelfdriveState>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isReserved131() const {
+  return which() == Event::RESERVED131;
+}
+inline bool Event::Builder::isReserved131() {
+  return which() == Event::RESERVED131;
+}
+inline bool Event::Reader::hasReserved131() const {
+  if (which() != Event::RESERVED131) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasReserved131() {
+  if (which() != Event::RESERVED131) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::RadarData::Reader Event::Reader::getReserved131() const {
+  KJ_IREQUIRE((which() == Event::RESERVED131),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::RadarData>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::RadarData::Builder Event::Builder::getReserved131() {
+  KJ_IREQUIRE((which() == Event::RESERVED131),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::RadarData>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setReserved131( ::cereal::RadarData::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED131);
+  ::capnp::_::PointerHelpers< ::cereal::RadarData>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::RadarData::Builder Event::Builder::initReserved131() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED131);
+  return ::capnp::_::PointerHelpers< ::cereal::RadarData>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptReserved131(
+    ::capnp::Orphan< ::cereal::RadarData>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED131);
+  ::capnp::_::PointerHelpers< ::cereal::RadarData>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::RadarData> Event::Builder::disownReserved131() {
+  KJ_IREQUIRE((which() == Event::RESERVED131),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::RadarData>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isReserved132() const {
+  return which() == Event::RESERVED132;
+}
+inline bool Event::Builder::isReserved132() {
+  return which() == Event::RESERVED132;
+}
+inline bool Event::Reader::hasReserved132() const {
+  if (which() != Event::RESERVED132) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasReserved132() {
+  if (which() != Event::RESERVED132) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::DriverAssistance::Reader Event::Reader::getReserved132() const {
+  KJ_IREQUIRE((which() == Event::RESERVED132),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::DriverAssistance>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::DriverAssistance::Builder Event::Builder::getReserved132() {
+  KJ_IREQUIRE((which() == Event::RESERVED132),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::DriverAssistance>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setReserved132( ::cereal::DriverAssistance::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED132);
+  ::capnp::_::PointerHelpers< ::cereal::DriverAssistance>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::DriverAssistance::Builder Event::Builder::initReserved132() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED132);
+  return ::capnp::_::PointerHelpers< ::cereal::DriverAssistance>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptReserved132(
+    ::capnp::Orphan< ::cereal::DriverAssistance>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED132);
+  ::capnp::_::PointerHelpers< ::cereal::DriverAssistance>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::DriverAssistance> Event::Builder::disownReserved132() {
+  KJ_IREQUIRE((which() == Event::RESERVED132),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::DriverAssistance>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isReserved133() const {
+  return which() == Event::RESERVED133;
+}
+inline bool Event::Builder::isReserved133() {
+  return which() == Event::RESERVED133;
+}
+inline bool Event::Reader::hasReserved133() const {
+  if (which() != Event::RESERVED133) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasReserved133() {
+  if (which() != Event::RESERVED133) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::DebugAlert::Reader Event::Reader::getReserved133() const {
+  KJ_IREQUIRE((which() == Event::RESERVED133),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::DebugAlert>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::DebugAlert::Builder Event::Builder::getReserved133() {
+  KJ_IREQUIRE((which() == Event::RESERVED133),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::DebugAlert>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setReserved133( ::cereal::DebugAlert::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED133);
+  ::capnp::_::PointerHelpers< ::cereal::DebugAlert>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::DebugAlert::Builder Event::Builder::initReserved133() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED133);
+  return ::capnp::_::PointerHelpers< ::cereal::DebugAlert>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptReserved133(
+    ::capnp::Orphan< ::cereal::DebugAlert>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED133);
+  ::capnp::_::PointerHelpers< ::cereal::DebugAlert>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::DebugAlert> Event::Builder::disownReserved133() {
+  KJ_IREQUIRE((which() == Event::RESERVED133),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::DebugAlert>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isReserved134() const {
+  return which() == Event::RESERVED134;
+}
+inline bool Event::Builder::isReserved134() {
+  return which() == Event::RESERVED134;
+}
+inline bool Event::Reader::hasReserved134() const {
+  if (which() != Event::RESERVED134) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasReserved134() {
+  if (which() != Event::RESERVED134) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>::Reader Event::Reader::getReserved134() const {
+  KJ_IREQUIRE((which() == Event::RESERVED134),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>::Builder Event::Builder::getReserved134() {
+  KJ_IREQUIRE((which() == Event::RESERVED134),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setReserved134( ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED134);
+  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>::Builder Event::Builder::initReserved134(unsigned int size) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED134);
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), size);
+}
+inline void Event::Builder::adoptReserved134(
+    ::capnp::Orphan< ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED134);
+  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>> Event::Builder::disownReserved134() {
+  KJ_IREQUIRE((which() == Event::RESERVED134),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::OnroadEvent,  ::capnp::Kind::STRUCT>>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isReserved135() const {
+  return which() == Event::RESERVED135;
+}
+inline bool Event::Builder::isReserved135() {
+  return which() == Event::RESERVED135;
+}
+inline bool Event::Reader::hasReserved135() const {
+  if (which() != Event::RESERVED135) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasReserved135() {
+  if (which() != Event::RESERVED135) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>::Reader Event::Reader::getReserved135() const {
+  KJ_IREQUIRE((which() == Event::RESERVED135),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>::Builder Event::Builder::getReserved135() {
+  KJ_IREQUIRE((which() == Event::RESERVED135),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setReserved135( ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED135);
+  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>::Builder Event::Builder::initReserved135(unsigned int size) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED135);
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), size);
+}
+inline void Event::Builder::adoptReserved135(
+    ::capnp::Orphan< ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::RESERVED135);
+  ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>> Event::Builder::disownReserved135() {
+  KJ_IREQUIRE((which() == Event::RESERVED135),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::capnp::List< ::cereal::Touch,  ::capnp::Kind::STRUCT>>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isCustomReserved10() const {
+  return which() == Event::CUSTOM_RESERVED10;
+}
+inline bool Event::Builder::isCustomReserved10() {
+  return which() == Event::CUSTOM_RESERVED10;
+}
+inline bool Event::Reader::hasCustomReserved10() const {
+  if (which() != Event::CUSTOM_RESERVED10) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasCustomReserved10() {
+  if (which() != Event::CUSTOM_RESERVED10) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::CustomReserved10::Reader Event::Reader::getCustomReserved10() const {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED10),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved10>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::CustomReserved10::Builder Event::Builder::getCustomReserved10() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED10),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved10>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setCustomReserved10( ::cereal::CustomReserved10::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED10);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved10>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::CustomReserved10::Builder Event::Builder::initCustomReserved10() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED10);
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved10>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptCustomReserved10(
+    ::capnp::Orphan< ::cereal::CustomReserved10>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED10);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved10>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::CustomReserved10> Event::Builder::disownCustomReserved10() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED10),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved10>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isCustomReserved11() const {
+  return which() == Event::CUSTOM_RESERVED11;
+}
+inline bool Event::Builder::isCustomReserved11() {
+  return which() == Event::CUSTOM_RESERVED11;
+}
+inline bool Event::Reader::hasCustomReserved11() const {
+  if (which() != Event::CUSTOM_RESERVED11) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasCustomReserved11() {
+  if (which() != Event::CUSTOM_RESERVED11) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::CustomReserved11::Reader Event::Reader::getCustomReserved11() const {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED11),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved11>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::CustomReserved11::Builder Event::Builder::getCustomReserved11() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED11),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved11>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setCustomReserved11( ::cereal::CustomReserved11::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED11);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved11>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::CustomReserved11::Builder Event::Builder::initCustomReserved11() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED11);
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved11>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptCustomReserved11(
+    ::capnp::Orphan< ::cereal::CustomReserved11>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED11);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved11>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::CustomReserved11> Event::Builder::disownCustomReserved11() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED11),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved11>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isCustomReserved12() const {
+  return which() == Event::CUSTOM_RESERVED12;
+}
+inline bool Event::Builder::isCustomReserved12() {
+  return which() == Event::CUSTOM_RESERVED12;
+}
+inline bool Event::Reader::hasCustomReserved12() const {
+  if (which() != Event::CUSTOM_RESERVED12) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasCustomReserved12() {
+  if (which() != Event::CUSTOM_RESERVED12) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::CustomReserved12::Reader Event::Reader::getCustomReserved12() const {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED12),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved12>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::CustomReserved12::Builder Event::Builder::getCustomReserved12() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED12),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved12>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setCustomReserved12( ::cereal::CustomReserved12::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED12);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved12>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::CustomReserved12::Builder Event::Builder::initCustomReserved12() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED12);
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved12>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptCustomReserved12(
+    ::capnp::Orphan< ::cereal::CustomReserved12>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED12);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved12>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::CustomReserved12> Event::Builder::disownCustomReserved12() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED12),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved12>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isCustomReserved13() const {
+  return which() == Event::CUSTOM_RESERVED13;
+}
+inline bool Event::Builder::isCustomReserved13() {
+  return which() == Event::CUSTOM_RESERVED13;
+}
+inline bool Event::Reader::hasCustomReserved13() const {
+  if (which() != Event::CUSTOM_RESERVED13) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasCustomReserved13() {
+  if (which() != Event::CUSTOM_RESERVED13) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::CustomReserved13::Reader Event::Reader::getCustomReserved13() const {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED13),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved13>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::CustomReserved13::Builder Event::Builder::getCustomReserved13() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED13),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved13>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setCustomReserved13( ::cereal::CustomReserved13::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED13);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved13>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::CustomReserved13::Builder Event::Builder::initCustomReserved13() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED13);
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved13>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptCustomReserved13(
+    ::capnp::Orphan< ::cereal::CustomReserved13>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED13);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved13>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::CustomReserved13> Event::Builder::disownCustomReserved13() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED13),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved13>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isCustomReserved14() const {
+  return which() == Event::CUSTOM_RESERVED14;
+}
+inline bool Event::Builder::isCustomReserved14() {
+  return which() == Event::CUSTOM_RESERVED14;
+}
+inline bool Event::Reader::hasCustomReserved14() const {
+  if (which() != Event::CUSTOM_RESERVED14) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasCustomReserved14() {
+  if (which() != Event::CUSTOM_RESERVED14) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::CustomReserved14::Reader Event::Reader::getCustomReserved14() const {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED14),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved14>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::CustomReserved14::Builder Event::Builder::getCustomReserved14() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED14),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved14>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setCustomReserved14( ::cereal::CustomReserved14::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED14);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved14>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::CustomReserved14::Builder Event::Builder::initCustomReserved14() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED14);
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved14>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptCustomReserved14(
+    ::capnp::Orphan< ::cereal::CustomReserved14>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED14);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved14>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::CustomReserved14> Event::Builder::disownCustomReserved14() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED14),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved14>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isCustomReserved15() const {
+  return which() == Event::CUSTOM_RESERVED15;
+}
+inline bool Event::Builder::isCustomReserved15() {
+  return which() == Event::CUSTOM_RESERVED15;
+}
+inline bool Event::Reader::hasCustomReserved15() const {
+  if (which() != Event::CUSTOM_RESERVED15) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasCustomReserved15() {
+  if (which() != Event::CUSTOM_RESERVED15) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::CustomReserved15::Reader Event::Reader::getCustomReserved15() const {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED15),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved15>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::CustomReserved15::Builder Event::Builder::getCustomReserved15() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED15),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved15>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setCustomReserved15( ::cereal::CustomReserved15::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED15);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved15>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::CustomReserved15::Builder Event::Builder::initCustomReserved15() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED15);
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved15>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptCustomReserved15(
+    ::capnp::Orphan< ::cereal::CustomReserved15>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED15);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved15>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::CustomReserved15> Event::Builder::disownCustomReserved15() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED15),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved15>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isRealfastCarState() const {
+  return which() == Event::REALFAST_CAR_STATE;
+}
+inline bool Event::Builder::isRealfastCarState() {
+  return which() == Event::REALFAST_CAR_STATE;
+}
+inline bool Event::Reader::hasRealfastCarState() const {
+  if (which() != Event::REALFAST_CAR_STATE) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasRealfastCarState() {
+  if (which() != Event::REALFAST_CAR_STATE) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::RealFastCarState::Reader Event::Reader::getRealfastCarState() const {
+  KJ_IREQUIRE((which() == Event::REALFAST_CAR_STATE),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::RealFastCarState>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::RealFastCarState::Builder Event::Builder::getRealfastCarState() {
+  KJ_IREQUIRE((which() == Event::REALFAST_CAR_STATE),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::RealFastCarState>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setRealfastCarState( ::cereal::RealFastCarState::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::REALFAST_CAR_STATE);
+  ::capnp::_::PointerHelpers< ::cereal::RealFastCarState>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::RealFastCarState::Builder Event::Builder::initRealfastCarState() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::REALFAST_CAR_STATE);
+  return ::capnp::_::PointerHelpers< ::cereal::RealFastCarState>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptRealfastCarState(
+    ::capnp::Orphan< ::cereal::RealFastCarState>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::REALFAST_CAR_STATE);
+  ::capnp::_::PointerHelpers< ::cereal::RealFastCarState>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::RealFastCarState> Event::Builder::disownRealfastCarState() {
+  KJ_IREQUIRE((which() == Event::REALFAST_CAR_STATE),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::RealFastCarState>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isCustomReserved17() const {
+  return which() == Event::CUSTOM_RESERVED17;
+}
+inline bool Event::Builder::isCustomReserved17() {
+  return which() == Event::CUSTOM_RESERVED17;
+}
+inline bool Event::Reader::hasCustomReserved17() const {
+  if (which() != Event::CUSTOM_RESERVED17) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasCustomReserved17() {
+  if (which() != Event::CUSTOM_RESERVED17) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::CustomReserved17::Reader Event::Reader::getCustomReserved17() const {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED17),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved17>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::CustomReserved17::Builder Event::Builder::getCustomReserved17() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED17),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved17>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setCustomReserved17( ::cereal::CustomReserved17::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED17);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved17>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::CustomReserved17::Builder Event::Builder::initCustomReserved17() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED17);
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved17>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptCustomReserved17(
+    ::capnp::Orphan< ::cereal::CustomReserved17>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED17);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved17>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::CustomReserved17> Event::Builder::disownCustomReserved17() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED17),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved17>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isCustomReserved18() const {
+  return which() == Event::CUSTOM_RESERVED18;
+}
+inline bool Event::Builder::isCustomReserved18() {
+  return which() == Event::CUSTOM_RESERVED18;
+}
+inline bool Event::Reader::hasCustomReserved18() const {
+  if (which() != Event::CUSTOM_RESERVED18) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasCustomReserved18() {
+  if (which() != Event::CUSTOM_RESERVED18) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::CustomReserved18::Reader Event::Reader::getCustomReserved18() const {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED18),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved18>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::CustomReserved18::Builder Event::Builder::getCustomReserved18() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED18),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved18>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setCustomReserved18( ::cereal::CustomReserved18::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED18);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved18>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::CustomReserved18::Builder Event::Builder::initCustomReserved18() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED18);
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved18>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptCustomReserved18(
+    ::capnp::Orphan< ::cereal::CustomReserved18>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED18);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved18>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::CustomReserved18> Event::Builder::disownCustomReserved18() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED18),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved18>::disown(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+
+inline bool Event::Reader::isCustomReserved19() const {
+  return which() == Event::CUSTOM_RESERVED19;
+}
+inline bool Event::Builder::isCustomReserved19() {
+  return which() == Event::CUSTOM_RESERVED19;
+}
+inline bool Event::Reader::hasCustomReserved19() const {
+  if (which() != Event::CUSTOM_RESERVED19) return false;
+  return !_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline bool Event::Builder::hasCustomReserved19() {
+  if (which() != Event::CUSTOM_RESERVED19) return false;
+  return !_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS).isNull();
+}
+inline  ::cereal::CustomReserved19::Reader Event::Reader::getCustomReserved19() const {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED19),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved19>::get(_reader.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline  ::cereal::CustomReserved19::Builder Event::Builder::getCustomReserved19() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED19),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved19>::get(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::setCustomReserved19( ::cereal::CustomReserved19::Reader value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED19);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved19>::set(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), value);
+}
+inline  ::cereal::CustomReserved19::Builder Event::Builder::initCustomReserved19() {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED19);
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved19>::init(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS));
+}
+inline void Event::Builder::adoptCustomReserved19(
+    ::capnp::Orphan< ::cereal::CustomReserved19>&& value) {
+  _builder.setDataField<Event::Which>(
+      ::capnp::bounded<4>() * ::capnp::ELEMENTS, Event::CUSTOM_RESERVED19);
+  ::capnp::_::PointerHelpers< ::cereal::CustomReserved19>::adopt(_builder.getPointerField(
+      ::capnp::bounded<0>() * ::capnp::POINTERS), kj::mv(value));
+}
+inline ::capnp::Orphan< ::cereal::CustomReserved19> Event::Builder::disownCustomReserved19() {
+  KJ_IREQUIRE((which() == Event::CUSTOM_RESERVED19),
+              "Must check which() before get()ing a union member.");
+  return ::capnp::_::PointerHelpers< ::cereal::CustomReserved19>::disown(_builder.getPointerField(
       ::capnp::bounded<0>() * ::capnp::POINTERS));
 }
 

@@ -2,6 +2,7 @@ from collections import defaultdict
 
 from cereal import messaging
 from openpilot.selfdrive.car.fingerprints import MIGRATION
+from openpilot.selfdrive.car.gm.values import GMSafetyFlags
 from openpilot.selfdrive.test.process_replay.vision_meta import meta_from_encode_index
 from openpilot.selfdrive.car.toyota.values import EPS_SCALE
 from openpilot.system.manager.process_config import managed_processes
@@ -15,6 +16,7 @@ def migrate_all(lr, old_logtime=False, manager_states=False, panda_states=False,
   msgs = migrate_gpsLocation(msgs)
   msgs = migrate_deviceState(msgs)
   msgs = migrate_carOutput(msgs)
+  msgs = migrate_liveDelay(msgs)
   if manager_states:
     msgs = migrate_managerState(msgs)
   if panda_states:
@@ -87,10 +89,30 @@ def migrate_carOutput(lr):
   return all_msgs
 
 
+def migrate_liveDelay(lr):
+  # migration needed only for routes before liveDelay, when steering used the car's own delay
+  if any(msg.which() == "liveDelay" for msg in lr):
+    return lr
+
+  CP = next((msg.carParams for msg in lr if msg.which() == "carParams"), None)
+
+  all_msgs = []
+  for msg in lr:
+    if msg.which() == "liveTorqueParameters":
+      new_msg = messaging.new_message("liveDelay", valid=msg.valid, logMonoTime=msg.logMonoTime)
+      new_msg.liveDelay.lateralDelay = CP.steerActuatorDelay + 0.2
+      all_msgs.append(new_msg.as_reader())
+    all_msgs.append(msg)
+  return all_msgs
+
+
 def migrate_pandaStates(lr):
   all_msgs = []
   # TODO: safety param migration should be handled automatically
   safety_param_migration = {
+    "CHEVROLET_BOLT_EUV": GMSafetyFlags.EV.value | Panda.FLAG_GM_HW_CAM,
+    "CHEVROLET_VOLT": GMSafetyFlags.EV.value,
+    "SUBARU_OUTBACK": Panda.FLAG_SUBARU_GEN2 | Panda.FLAG_SUBARU_RAISED_TORQUE,
     "TOYOTA_PRIUS": EPS_SCALE["TOYOTA_PRIUS"] | Panda.FLAG_TOYOTA_STOCK_LONGITUDINAL,
     "TOYOTA_RAV4": EPS_SCALE["TOYOTA_RAV4"] | Panda.FLAG_TOYOTA_ALT_BRAKE | Panda.FLAG_TOYOTA_GAS_INTERCEPTOR,
     "KIA_EV6": Panda.FLAG_HYUNDAI_EV_GAS | Panda.FLAG_HYUNDAI_CANFD_HDA2,

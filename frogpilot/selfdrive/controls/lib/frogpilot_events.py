@@ -1,223 +1,144 @@
-#!/usr/bin/env python3
-import random
+import cereal.messaging as messaging
 
-from openpilot.common.conversions import Conversions as CV
-from openpilot.common.realtime import DT_MDL
-from openpilot.selfdrive.controls.lib.desire_helper import TurnDirection
-from openpilot.selfdrive.controls.lib.events import ET, EVENT_NAME, FROGPILOT_EVENT_NAME, EventName, FrogPilotEventName, Events
-from openpilot.selfdrive.controls.lib.vehicle_model import ACCELERATION_DUE_TO_GRAVITY
+from cereal import car, custom
+from openpilot.common.realtime import DT_CTRL
+from openpilot.selfdrive.controls.lib.events import ET, Alert, AlertCallbackType, AlertSize, AlertStatus, AudibleAlert, EngagementAlert, Events, \
+                                                    ImmediateDisableAlert, NoEntryAlert, NormalPermanentAlert, Priority, StartupAlert, VisualAlert, \
+                                                    process_not_running_alert, soft_disable_alert, user_soft_disable_alert
 
-from openpilot.frogpilot.common.frogpilot_variables import CRUISING_SPEED, NON_DRIVING_GEARS, params, params_memory
+from openpilot.frogpilot.common import frogpilot_variables
 
-DEJA_VU_G_FORCE = 0.75
-RANDOM_EVENTS_CHANCE = 0.01 * DT_MDL
+EventName = custom.FrogPilotOnroadEvent.OnroadEvent.EventName
 
-class FrogPilotEvents:
-  def __init__(self, FrogPilotPlanner, error_log, ThemeManager):
-    self.frogpilot_planner = FrogPilotPlanner
-    self.theme_manager = ThemeManager
 
-    self.error_log = error_log
+# get event name from enum
+FROGPILOT_EVENT_NAME = {v: k for k, v in EventName.schema.enumerants.items()}
 
-    self.events = Events(frogpilot=True)
 
-    self.always_on_lateral_enabled_previously = False
-    self.previous_traffic_mode = False
-    self.random_event_playing = False
-    self.startup_seen = False
-    self.stopped_for_light = False
+class FrogPilotEvents(Events):
+  def __init__(self):
+    self.events: list[int] = []
+    self.static_events: list[int] = []
+    self.event_counters = dict.fromkeys(FROGPILOT_EVENTS.keys(), 0)
 
-    self.max_acceleration = 0
-    self.random_event_timer = 0
-    self.tracked_lead_distance = 0
+  def contains(self, event_type: str) -> bool:
+    return any(event_type in FROGPILOT_EVENTS.get(e, {}) for e in self.events)
 
-    self.played_events = set()
+  def create_alerts(self, event_types: list[str], callback_args=None):
+    if callback_args is None:
+      callback_args = []
 
-  def update(self, v_cruise, sm, frogpilot_toggles):
-    current_alert = sm["controlsState"].alertType
-    current_frogpilot_alert = sm["frogpilotControlsState"].alertType
+    ret = []
+    for e in self.events:
+      types = FROGPILOT_EVENTS[e].keys()
+      for et in event_types:
+        if et in types:
+          alert = FROGPILOT_EVENTS[e][et]
+          if not isinstance(alert, Alert):
+            alert = alert(*callback_args)
 
-    alerts_empty = all(sm[state].alertText1 == "" and sm[state].alertText2 == "" for state in ["controlsState", "frogpilotControlsState"])
+          if DT_CTRL * (self.event_counters[e] + 1) >= alert.creation_delay:
+            alert.alert_type = f"{FROGPILOT_EVENT_NAME[e]}/{et}"
+            alert.event_type = et
 
-    self.events.clear()
+            # A sound only starts when it changes, so holding this one would silence comma's lane departure warning, which uses it too
+            if e == EventName.cruiseStillOn and DT_CTRL * self.event_counters[e] >= frogpilot_variables.CRUISE_STILL_ON_CHIME_TIME:
+              alert.audible_alert = AudibleAlert.none
 
-    if self.random_event_playing:
-      self.random_event_timer += DT_MDL
+            ret.append(alert)
+    return ret
 
-      if self.random_event_timer >= 5:
-        self.theme_manager.update_wheel_image(frogpilot_toggles.wheel_image)
-        params_memory.put_bool("UpdateWheelImage", True)
+  def to_msg(self):
+    ret = []
+    for event_name in self.events:
+      event = custom.FrogPilotOnroadEvent.OnroadEvent.new_message()
+      event.name = event_name
+      for event_type in FROGPILOT_EVENTS.get(event_name, {}):
+        setattr(event, event_type, True)
+      ret.append(event)
+    return ret
 
-        self.random_event_playing = False
-        self.random_event_timer = 0
 
-    acceleration = sm["carControl"].actuators.accel
+def cruise_still_on_alert(CP: car.CarParams, CS: car.CarState, sm: messaging.SubMaster, metric: bool, soft_disable_time: int, personality) -> Alert:
+  # Never over driver monitoring, whose first alerts are also LOW
+  if any(event.permanent for event in sm["driverMonitoringState"].events):
+    priority = Priority.LOWER
+  else:
+    priority = Priority.LOW
 
-    if sm["carControl"].longActive:
-      self.max_acceleration = max(acceleration, self.max_acceleration)
-    else:
-      self.max_acceleration = 0
+  return Alert(
+    "Steer Now",
+    "openpilot Is Off, but Cruise Is Still On",
+    AlertStatus.userPrompt, AlertSize.mid,
+    priority, VisualAlert.steerRequired, AudibleAlert.prompt, .1)
 
-    if self.error_log.is_file():
-      if frogpilot_toggles.random_events:
-        self.events.add(FrogPilotEventName.openpilotCrashedRandomEvent)
-      else:
-        self.events.add(FrogPilotEventName.openpilotCrashed)
 
-    if self.frogpilot_planner.frogpilot_vcruise.forcing_stop:
-      self.events.add(FrogPilotEventName.forcingStop)
+def openpilot_crashed_alert(permanent: bool = False) -> AlertCallbackType:
+  def func(CP: car.CarParams, CS: car.CarState, sm: messaging.SubMaster, metric: bool, soft_disable_time: int, personality) -> Alert:
+    alert: Alert = process_not_running_alert(permanent)(CP, CS, sm, metric, soft_disable_time, personality)
+    alert.alert_text_1 = "openpilot crashed"
+    alert.alert_text_2 = 'When parked, post the "Error Log" in the FrogPilot Discord!'
 
-    if not self.frogpilot_planner.tracking_lead and sm["carState"].standstill and sm["carState"].gearShifter not in NON_DRIVING_GEARS:
-      if not self.frogpilot_planner.model_stopped and self.stopped_for_light and frogpilot_toggles.green_light_alert:
-        self.events.add(FrogPilotEventName.greenLight)
+    return alert
+  return func
 
-      self.stopped_for_light = self.frogpilot_planner.cem.stop_light_detected
-    else:
-      self.stopped_for_light = False
 
-    if "holidayActive" not in self.played_events and self.startup_seen and alerts_empty and len(self.events) == 0 and frogpilot_toggles.current_holiday_theme != "stock":
-      self.events.add(FrogPilotEventName.holidayActive)
+FROGPILOT_EVENTS: dict[int, dict[str, Alert | AlertCallbackType]] = {
+  EventName.bookmarkNotSaved: {
+    ET.PERMANENT: NormalPermanentAlert("Bookmark Not Saved", '"Pause Drive Recording" is on', duration=3.),
+  },
 
-      self.played_events.add("holidayActive")
+  EventName.brakingUnavailable: {
+    ET.NO_ENTRY: NoEntryAlert("Needs L or One-Pedal Driving"),
+    ET.SOFT_DISABLE: user_soft_disable_alert("Go Back to L or One-Pedal Driving"),
+  },
 
-    if self.frogpilot_planner.tracking_lead and sm["carState"].standstill and sm["carState"].gearShifter not in NON_DRIVING_GEARS and frogpilot_toggles.lead_departing_alert:
-      if self.tracked_lead_distance == 0:
-        self.tracked_lead_distance = self.frogpilot_planner.lead_one.dRel
+  EventName.cruiseStillOn: {
+    ET.PERMANENT: cruise_still_on_alert,
+  },
 
-      lead_departing = self.frogpilot_planner.lead_one.dRel - self.tracked_lead_distance > 1
-      lead_departing &= self.frogpilot_planner.lead_one.vLead > 1
+  EventName.dashcamCruiseOn: {
+    ET.PERMANENT: NoEntryAlert("The car's cruise is on. You steer and brake.", alert_text_1="openpilot does not steer this car yet"),
+  },
 
-      if lead_departing:
-        self.events.add(FrogPilotEventName.leadDeparting)
-    else:
-      self.tracked_lead_distance = 0
+  EventName.openpilotCrashed: {
+    ET.NO_ENTRY: openpilot_crashed_alert(),
+    ET.PERMANENT: openpilot_crashed_alert(permanent=True),
+    ET.SOFT_DISABLE: soft_disable_alert("openpilot crashed"),
+  },
 
-    if "torqueNNLoad" not in self.played_events and self.startup_seen and alerts_empty and len(self.events) == 0 and params.get("NNFFModelName", encoding="utf-8") is not None and frogpilot_toggles.nnff:
-      self.events.add(FrogPilotEventName.torqueNNLoad)
+  EventName.pedalBrakeHold: {
+    ET.NO_ENTRY: NoEntryAlert("Brake Hold Active"),
+    ET.USER_DISABLE: EngagementAlert(AudibleAlert.disengage),
+  },
 
-      self.played_events.add("torqueNNLoad")
+  EventName.pedalFault: {
+    ET.NO_ENTRY: NoEntryAlert("comma Pedal Fault: Check Connections"),
+    ET.SOFT_DISABLE: soft_disable_alert("comma Pedal Fault: Check Connections"),
+  },
 
-    if not self.random_event_playing and frogpilot_toggles.random_events:
-      if "accel30" not in self.played_events and 3.5 > self.max_acceleration >= 3.0 and acceleration < 1.5:
-        self.events.add(FrogPilotEventName.accel30)
+  EventName.pedalLost: {
+    ET.IMMEDIATE_DISABLE: ImmediateDisableAlert("No Signal From comma Pedal"),
+    ET.PERMANENT: Alert(
+      "No Signal From comma Pedal: Check Plugs",
+      "",
+      AlertStatus.normal, AlertSize.small,
+      Priority.LOW, VisualAlert.none, AudibleAlert.none, 1., creation_delay=1.),
+  },
 
-        self.theme_manager.update_wheel_image("weeb_wheel", random_event=True)
-        params_memory.put_bool("UpdateWheelImage", True)
+  EventName.pedalMissing: {
+    ET.PERMANENT: NormalPermanentAlert("No Signal From comma Pedal", "openpilot Unavailable This Drive"),
+  },
 
-        self.random_event_playing = True
-        self.max_acceleration = 0
-        self.played_events.add("accel30")
+  EventName.regenLimited: {
+    ET.WARNING: Alert(
+      "BRAKE!",
+      "Not Enough Regen",
+      AlertStatus.critical, AlertSize.full,
+      Priority.HIGH, VisualAlert.fcw, AudibleAlert.warningSoft, 1., creation_delay=frogpilot_variables.REGEN_LIMITED_DELAY),
+  },
 
-      elif "accel35" not in self.played_events and 4.0 > self.max_acceleration >= 3.5 and acceleration < 1.5:
-        self.events.add(FrogPilotEventName.accel35)
-
-        self.theme_manager.update_wheel_image("tree_fiddy", random_event=True)
-        params_memory.put_bool("UpdateWheelImage", True)
-
-        self.random_event_playing = True
-        self.max_acceleration = 0
-        self.played_events.add("accel35")
-
-      elif "accel40" not in self.played_events and self.max_acceleration >= 4.0 and acceleration < 1.5:
-        self.events.add(FrogPilotEventName.accel40)
-
-        self.theme_manager.update_wheel_image("great_scott", random_event=True)
-        params_memory.put_bool("UpdateWheelImage", True)
-
-        self.random_event_playing = True
-        self.max_acceleration = 0
-        self.played_events.add("accel40")
-
-      if "dejaVuCurve" not in self.played_events and sm["carState"].vEgo > CRUISING_SPEED:
-        if abs(self.frogpilot_planner.lateral_acceleration) >= DEJA_VU_G_FORCE * ACCELERATION_DUE_TO_GRAVITY:
-          self.events.add(FrogPilotEventName.dejaVuCurve)
-
-          self.random_event_playing = True
-          self.played_events.add("dejaVuCurve")
-
-      if "hal9000" not in self.played_events and (ET.NO_ENTRY in current_alert or ET.NO_ENTRY in current_frogpilot_alert):
-        self.events.add(FrogPilotEventName.hal9000)
-
-        self.random_event_playing = True
-        self.played_events.add("hal9000")
-
-      if f"{EVENT_NAME[EventName.steerSaturated]}/" in current_alert or f"{FROGPILOT_EVENT_NAME[FrogPilotEventName.goatSteerSaturated]}/" in current_frogpilot_alert:
-        event_choices = []
-        if "firefoxSteerSaturated" not in self.played_events:
-          event_choices.append("firefoxSteerSaturated")
-        if "goatSteerSaturated" not in self.played_events:
-          event_choices.append("goatSteerSaturated")
-        if "thisIsFineSteerSaturated" not in self.played_events:
-          event_choices.append("thisIsFineSteerSaturated")
-
-        if event_choices and random.random() < RANDOM_EVENTS_CHANCE:
-          event_choice = random.choice(event_choices)
-
-          if event_choice == "firefoxSteerSaturated":
-            self.events.add(FrogPilotEventName.firefoxSteerSaturated)
-
-            self.theme_manager.update_wheel_image("firefox", random_event=True)
-            params_memory.put_bool("UpdateWheelImage", True)
-          elif event_choice == "goatSteerSaturated":
-            self.events.add(FrogPilotEventName.goatSteerSaturated)
-
-            self.theme_manager.update_wheel_image("goat", random_event=True)
-            params_memory.put_bool("UpdateWheelImage", True)
-          elif event_choice == "thisIsFineSteerSaturated":
-            self.events.add(FrogPilotEventName.thisIsFineSteerSaturated)
-
-            self.theme_manager.update_wheel_image("this_is_fine", random_event=True)
-            params_memory.put_bool("UpdateWheelImage", True)
-
-          self.random_event_playing = True
-          self.played_events.add(event_choice)
-
-      if "vCruise69" not in self.played_events and 70 > max(sm["controlsState"].vCruise, sm["controlsState"].vCruiseCluster) * (1 if frogpilot_toggles.is_metric else CV.KPH_TO_MPH) >= 69:
-        self.events.add(FrogPilotEventName.vCruise69)
-
-        self.random_event_playing = True
-        self.played_events.add("vCruise69")
-
-      if f"{EVENT_NAME[EventName.fcw]}/" in current_alert or f"{EVENT_NAME[EventName.stockAeb]}/" in current_alert:
-        event_choices = []
-        if "toBeContinued" not in self.played_events:
-          event_choices.append("toBeContinued")
-        if "yourFrogTriedToKillMe" not in self.played_events:
-          event_choices.append("yourFrogTriedToKillMe")
-
-        if event_choices:
-          event_choice = random.choice(event_choices)
-          if event_choice == "toBeContinued":
-            self.events.add(FrogPilotEventName.toBeContinued)
-          elif event_choice == "yourFrogTriedToKillMe":
-            self.events.add(FrogPilotEventName.yourFrogTriedToKillMe)
-
-          self.random_event_playing = True
-          self.played_events.add(event_choice)
-
-      if "youveGotMail" not in self.played_events and sm["frogpilotCarState"].alwaysOnLateralEnabled and not self.always_on_lateral_enabled_previously:
-        if random.random() < RANDOM_EVENTS_CHANCE / DT_MDL:
-          self.events.add(FrogPilotEventName.youveGotMail)
-
-          self.random_event_playing = True
-          self.played_events.add("youveGotMail")
-
-      self.always_on_lateral_enabled_previously = sm["frogpilotCarState"].alwaysOnLateralEnabled
-
-    if self.frogpilot_planner.frogpilot_vcruise.slc.speed_limit_changed_timer == DT_MDL and frogpilot_toggles.speed_limit_changed_alert:
-      self.events.add(FrogPilotEventName.speedLimitChanged)
-
-    self.startup_seen |= sm["frogpilotControlsState"].alertText1 == frogpilot_toggles.startup_alert_top and sm["frogpilotControlsState"].alertText2 == frogpilot_toggles.startup_alert_bottom
-
-    if sm["frogpilotCarState"].trafficModeEnabled != self.previous_traffic_mode:
-      if self.previous_traffic_mode:
-        self.events.add(FrogPilotEventName.trafficModeInactive)
-      else:
-        self.events.add(FrogPilotEventName.trafficModeActive)
-
-      self.previous_traffic_mode = sm["frogpilotCarState"].trafficModeEnabled
-
-    if sm["frogpilotModelV2"].turnDirection == TurnDirection.turnLeft:
-      self.events.add(FrogPilotEventName.turningLeft)
-    elif sm["frogpilotModelV2"].turnDirection == TurnDirection.turnRight:
-      self.events.add(FrogPilotEventName.turningRight)
+  EventName.steeringOnly: {
+    ET.PERMANENT: StartupAlert("openpilot only steers", "The car's cruise holds its speed. Brake for slower cars."),
+  },
+}

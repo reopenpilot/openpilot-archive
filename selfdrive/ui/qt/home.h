@@ -16,7 +16,7 @@
 #include "selfdrive/ui/qt/widgets/offroad_alerts.h"
 #include "selfdrive/ui/ui.h"
 
-#include "frogpilot/ui/qt/widgets/developer_sidebar.h"
+#include "frogpilot/selfdrive/ui/qt/widgets/frogpilot_stats_widget.h"
 
 class OffroadHome : public QFrame {
   Q_OBJECT
@@ -43,7 +43,8 @@ private:
   QPushButton* update_notif;
 
   // FrogPilot variables
-  ElidedLabel* date;
+  ElidedLabel *date;
+  FrogPilotStatsWidget *stats_widget;
 };
 
 class HomeWindow : public QWidget {
@@ -58,7 +59,7 @@ signals:
 
 public slots:
   void offroadTransition(bool offroad);
-  void showDriverView(bool show, bool started=false);
+  void showDriverView(bool show);
   void showSidebar(bool show);
   void showMapPanel(bool show);
 
@@ -74,11 +75,6 @@ private:
   DriverViewWindow *driver_view;
   QStackedLayout *slayout;
 
-  // FrogPilot variables
-  Params params;
-
-  DeveloperSidebar *developer_sidebar;
-
 private slots:
-  void updateState(const UIState &s, const FrogPilotUIState &fs);
+  void updateState(const UIState &s);
 };

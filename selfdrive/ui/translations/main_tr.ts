@@ -13,14 +13,22 @@
     </message>
     <message>
         <source>Reboot and Update</source>
-        <translation>Güncelle ve Yeniden Başlat</translation>
+        <translation>Güncelle ve Yeniden başlat</translation>
+    </message>
+    <message>
+        <source>Do Not Show Again</source>
+        <translation>Bir daha gösterme</translation>
+    </message>
+    <message>
+        <source>Use openpilot Without Pedal</source>
+        <translation>openpilot&apos;u comma Pedal Olmadan Kullan</translation>
     </message>
 </context>
 <context>
     <name>AdvancedNetworking</name>
     <message>
         <source>Back</source>
-        <translation>Geri</translation>
+        <translation>Geri dön</translation>
     </message>
     <message>
         <source>Enable Tethering</source>
@@ -36,7 +44,7 @@
     </message>
     <message>
         <source>Enter new tethering password</source>
-        <translation>Yeni erişim noktası parolasını girin</translation>
+        <translation>Kişisel erişim noktasının yeni parolasını girin</translation>
     </message>
     <message>
         <source>IP Address</source>
@@ -44,15 +52,15 @@
     </message>
     <message>
         <source>Enable Roaming</source>
-        <translation>Hücresel Dolaşımı Etkinleştir</translation>
+        <translation>Hücresel veri aç</translation>
     </message>
     <message>
         <source>APN Setting</source>
-        <translation>APN Ayarı</translation>
+        <translation>APN Ayarları</translation>
     </message>
     <message>
         <source>Enter APN</source>
-        <translation>APN'yi girin</translation>
+        <translation>APN Gir</translation>
     </message>
     <message>
         <source>leave blank for automatic configuration</source>
@@ -60,11 +68,11 @@
     </message>
     <message>
         <source>Cellular Metered</source>
-        <translation>Ölçümlü Hücresel Bağlantı</translation>
+        <translation>Ölçülü Hücresel</translation>
     </message>
     <message>
         <source>Prevent large data uploads when on a metered connection</source>
-        <translation>Ölçümlü bağlantı kullanırken büyük veri yüklemelerini engelleyin</translation>
+        <translation>Ölçülü bir bağlantıdayken büyük veri yüklemelerini engelle</translation>
     </message>
     <message>
         <source>Hidden Network</source>
@@ -72,54 +80,54 @@
     </message>
     <message>
         <source>CONNECT</source>
-        <translation>BAĞLAN</translation>
+        <translation>BAĞLANTI</translation>
     </message>
     <message>
         <source>Enter SSID</source>
-        <translation>SSID'yi girin</translation>
+        <translation>APN Gir</translation>
     </message>
     <message>
         <source>Enter password</source>
         <translation>Parolayı girin</translation>
     </message>
     <message>
-        <source>for "%1"</source>
-        <translation>"%1" için</translation>
+        <source>for &quot;%1&quot;</source>
+        <translation>için &quot;%1&quot;</translation>
     </message>
     <message>
-        <source>Off</source>
-        <translation>Kapalı</translation>
+        <source>default</source>
+        <translation>varsayılan</translation>
     </message>
     <message>
-        <source>Always</source>
-        <translation>Her Zaman</translation>
+        <source>metered</source>
+        <translation>ölçülü</translation>
     </message>
     <message>
-        <source>Only Onroad</source>
-        <translation>Yalnızca Sürüşte</translation>
+        <source>unmetered</source>
+        <translation>ölçülü değil</translation>
     </message>
     <message>
-        <source>Until Reboot</source>
-        <translation>Yeniden Başlatılana Kadar</translation>
+        <source>Wi-Fi Network Metered</source>
+        <translation>Ölçülü Wi-Fi Ağı</translation>
     </message>
     <message>
-        <source>Share your device's internet connection with other devices, either all the time or only while driving.</source>
-        <translation>Cihazınızın internet bağlantısını diğer cihazlarla her zaman veya yalnızca sürüş sırasında paylaşın.</translation>
+        <source>Prevent large data uploads when on a metered Wi-Fi connection</source>
+        <translation>Ölçülü bir Wi-Fi bağlantısındayken büyük veri yüklemelerini engelle</translation>
     </message>
 </context>
 <context>
     <name>AnnotatedCameraWidget</name>
     <message>
         <source>km/h</source>
-        <translation>km/sa</translation>
+        <translation>km/h</translation>
     </message>
     <message>
         <source>mph</source>
-        <translation>mil/sa</translation>
+        <translation>mph</translation>
     </message>
     <message>
         <source>MAX</source>
-        <translation>AZAMİ</translation>
+        <translation>MAKS</translation>
     </message>
     <message>
         <source>SPEED</source>
@@ -127,7 +135,11 @@
     </message>
     <message>
         <source>LIMIT</source>
-        <translation>SINIRI</translation>
+        <translation>LİMİT</translation>
+    </message>
+    <message>
+        <source>SET</source>
+        <translation>SET</translation>
     </message>
 </context>
 <context>
@@ -138,14 +150,14 @@
     </message>
     <message>
         <source>Cancel</source>
-        <translation>İptal</translation>
+        <translation>Vazgeç</translation>
     </message>
 </context>
 <context>
     <name>DeclinePage</name>
     <message>
         <source>You must accept the Terms and Conditions in order to use openpilot.</source>
-        <translation>openpilot'ı kullanmak için Şartlar ve Koşullar'ı kabul etmelisiniz.</translation>
+        <translation>Openpilotu kullanmak için Kullanıcı Koşullarını kabul etmelisiniz.</translation>
     </message>
     <message>
         <source>Back</source>
@@ -153,7 +165,7 @@
     </message>
     <message>
         <source>Decline, uninstall %1</source>
-        <translation>Reddet ve %1 yazılımını kaldır</translation>
+        <translation>Reddet, Kurulumu kaldır. %1</translation>
     </message>
 </context>
 <context>
@@ -180,93 +192,22 @@
     </message>
     <message>
         <source>No %1 location set</source>
-        <translation>%1 konumu ayarlanmadı</translation>
-    </message>
-</context>
-<context>
-    <name>DeveloperSidebar</name>
-    <message>
-        <source> m/s²</source>
-        <translation> m/s²</translation>
-    </message>
-    <message>
-        <source> ft/s²</source>
-        <translation> ft/s²</translation>
-    </message>
-    <message>
-        <source>ACCEL</source>
-        <translation>İVME</translation>
-    </message>
-    <message>
-        <source>ACCEL JERK</source>
-        <translation>İVME DEĞİŞİMİ</translation>
-    </message>
-    <message>
-        <source>ACT ACCEL</source>
-        <translation>GERÇEK İVME</translation>
-    </message>
-    <message>
-        <source>DANGER JERK</source>
-        <translation>TEHLİKE SARSIMI</translation>
-    </message>
-    <message>
-        <source>STEER DELAY</source>
-        <translation>DİREKSİYON GECİKMESİ</translation>
-    </message>
-    <message>
-        <source>FRICTION</source>
-        <translation>SÜRTÜNME</translation>
-    </message>
-    <message>
-        <source>LAT ACCEL</source>
-        <translation>YANAL İVME</translation>
-    </message>
-    <message>
-        <source>LATERAL %</source>
-        <translation>YANAL %</translation>
-    </message>
-    <message>
-        <source>LONG %</source>
-        <translation>BOYUNA %</translation>
-    </message>
-    <message>
-        <source>MAX ACCEL</source>
-        <translation>AZAMİ İVME</translation>
-    </message>
-    <message>
-        <source>SPEED JERK</source>
-        <translation>HIZ SARSIMI</translation>
-    </message>
-    <message>
-        <source>STEER ANGLE</source>
-        <translation>DİREKSİYON AÇISI</translation>
-    </message>
-    <message>
-        <source>STEER RATIO</source>
-        <translation>DİREKSİYON ORANI</translation>
-    </message>
-    <message>
-        <source>STEER STIFF</source>
-        <translation>DİREKSİYON SERTLİĞİ</translation>
-    </message>
-    <message>
-        <source>TORQUE %</source>
-        <translation>TORK %</translation>
+        <translation>Kayıtlı %1 konumu yok</translation>
     </message>
 </context>
 <context>
     <name>DevicePanel</name>
     <message>
         <source>Dongle ID</source>
-        <translation>Dongle Kimliği</translation>
+        <translation>Adaptör ID</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation>Yok</translation>
+        <translation>N/A</translation>
     </message>
     <message>
         <source>Serial</source>
-        <translation>Seri Numarası</translation>
+        <translation>Seri Numara</translation>
     </message>
     <message>
         <source>Driver Camera</source>
@@ -278,7 +219,7 @@
     </message>
     <message>
         <source>Preview the driver facing camera to ensure that driver monitoring has good visibility. (vehicle must be off)</source>
-        <translation>Sürücü izleme sisteminin sürücüyü net görebildiğinden emin olmak için sürücü kamerasını önizleyin (araç kapalı olmalıdır).</translation>
+        <translation>Sürücü kamerasının görüş açısını test etmek için kamerayı önizleyin (Araç kapalı olmalıdır.) </translation>
     </message>
     <message>
         <source>Reset Calibration</source>
@@ -290,7 +231,7 @@
     </message>
     <message>
         <source>Are you sure you want to reset calibration?</source>
-        <translation>Kalibrasyon ayarını sıfırlamak istediğinizden emin misiniz?</translation>
+        <translation>Kalibrasyon ayarını sıfırlamak istediğinizden emin misiniz? </translation>
     </message>
     <message>
         <source>Review Training Guide</source>
@@ -302,7 +243,7 @@
     </message>
     <message>
         <source>Review the rules, features, and limitations of openpilot</source>
-        <translation>openpilot'ın kurallarını, özelliklerini ve sınırlamalarını gözden geçirin</translation>
+        <translation>openpilot sisteminin kurallarını ve sınırlamalarını gözden geçirin.</translation>
     </message>
     <message>
         <source>Are you sure you want to review the training guide?</source>
@@ -310,15 +251,15 @@
     </message>
     <message>
         <source>Regulatory</source>
-        <translation>Yasal Bilgiler</translation>
+        <translation>Mevzuat</translation>
     </message>
     <message>
         <source>VIEW</source>
-        <translation>GÖRÜNTÜLE</translation>
+        <translation>BAK</translation>
     </message>
     <message>
         <source>Change Language</source>
-        <translation>Dili Değiştir</translation>
+        <translation>Dili değiştir</translation>
     </message>
     <message>
         <source>CHANGE</source>
@@ -334,15 +275,11 @@
     </message>
     <message>
         <source>Power Off</source>
-        <translation>Cihazı Kapat</translation>
-    </message>
-    <message>
-        <source>openpilot requires the device to be mounted within 4° left or right and within 5° up or 9° down. openpilot is continuously calibrating, resetting is rarely required.</source>
-        <translation>openpilot, cihazın sola veya sağa en fazla 4°; yukarı en fazla 5° ya da aşağı en fazla 9° eğimle monte edilmesini gerektirir. openpilot sürekli kalibrasyon yaptığı için kalibrasyonu sıfırlamak nadiren gerekir.</translation>
+        <translation>Sistemi kapat</translation>
     </message>
     <message>
         <source> Your device is pointed %1° %2 and %3° %4.</source>
-        <translation> Cihazınız %1° %2 ve %3° %4 yönüne bakıyor.</translation>
+        <translation> Cihazınız %1° %2 ve %3° %4 yönünde ayarlı</translation>
     </message>
     <message>
         <source>down</source>
@@ -362,19 +299,19 @@
     </message>
     <message>
         <source>Are you sure you want to reboot?</source>
-        <translation>Cihazı yeniden başlatmak istediğinizden emin misiniz?</translation>
+        <translation>Yeniden başlatmak istediğinizden emin misiniz?</translation>
     </message>
     <message>
         <source>Disengage to Reboot</source>
-        <translation>openpilot'ı Devreden Çıkarıp Yeniden Başlat</translation>
+        <translation>Yeniden Başlatmak için Devreden Çıkın</translation>
     </message>
     <message>
         <source>Are you sure you want to power off?</source>
-        <translation>Cihazı kapatmak istediğinizden emin misiniz?</translation>
+        <translation>Kapatmak istediğinizden emin misiniz?</translation>
     </message>
     <message>
         <source>Disengage to Power Off</source>
-        <translation>openpilot'ı Devreden Çıkarıp Cihazı Kapat</translation>
+        <translation>Kapatmak için Devreden Çıkın</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -382,62 +319,55 @@
     </message>
     <message>
         <source>Review</source>
-        <translation>İncele</translation>
+        <translation>Gözden geçir</translation>
     </message>
     <message>
         <source>Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer.</source>
-        <translation>Cihazınızı comma connect (connect.comma.ai) ile eşleştirin ve comma prime teklifinizden yararlanın.</translation>
+        <translation>Cihazınızı comma connect (connect.comma.ai) ile eşleştirin ve comma prime aboneliğine göz atın.</translation>
     </message>
     <message>
         <source>Pair Device</source>
-        <translation>Cihazı Eşleştir</translation>
+        <translation>Cihazı eşleştir</translation>
     </message>
     <message>
         <source>PAIR</source>
         <translation>EŞLEŞTİR</translation>
     </message>
     <message>
-        <source>Pair your device with Konik connect (stable.konik.ai).</source>
-        <translation>Cihazınızı Konik connect (stable.konik.ai) ile eşleştirin.</translation>
-    </message>
-</context>
-<context>
-    <name>DriveStats</name>
-    <message>
-        <source>FROGPILOT</source>
-        <translation>FROGPILOT</translation>
+        <source>Disengage to Reset Calibration</source>
+        <translation>Kalibrasyonu sıfırlamak için openpilot&apos;u devreden çıkarın</translation>
     </message>
     <message>
-        <source>Drives</source>
-        <translation>Sürüşler</translation>
+        <source> Steering torque response calibration is %1% complete.</source>
+        <translation> Direksiyon tork tepkisi kalibrasyonu %%1 tamamlandı.</translation>
     </message>
     <message>
-        <source>Hours</source>
-        <translation>Saat</translation>
+        <source> Steering torque response calibration is complete.</source>
+        <translation> Direksiyon tork tepkisi kalibrasyonu tamamlandı.</translation>
     </message>
     <message>
-        <source>KM</source>
-        <translation>KM</translation>
+        <source>openpilot requires the device to be mounted within 4° left or right and within 5° up or 9° down.</source>
+        <translation>openpilot, cihazın sağa/sola 4° ve yukarı 5° veya aşağı 9° içinde monte edilmesini gerektirir.</translation>
     </message>
     <message>
-        <source>Miles</source>
-        <translation>Mil</translation>
+        <source>
+
+Steering lag calibration is %1% complete.</source>
+        <translation>
+
+Direksiyon gecikmesi kalibrasyonu %%1 tamamlandı.</translation>
     </message>
     <message>
-        <source>ALL TIME (KONIK)</source>
-        <translation>TÜM ZAMANLAR (KONIK)</translation>
+        <source>
+
+Steering lag calibration is complete.</source>
+        <translation>
+
+Direksiyon gecikmesi kalibrasyonu tamamlandı.</translation>
     </message>
     <message>
-        <source>ALL TIME</source>
-        <translation>TÜM ZAMANLAR</translation>
-    </message>
-    <message>
-        <source>PAST WEEK (KONIK)</source>
-        <translation>GEÇEN HAFTA (KONIK)</translation>
-    </message>
-    <message>
-        <source>PAST WEEK</source>
-        <translation>GEÇEN HAFTA</translation>
+        <source>openpilot is continuously calibrating, resetting is rarely required. Resetting calibration will restart openpilot if the car is powered on.</source>
+        <translation>openpilot sürekli olarak kalibrasyon yapar; kalibrasyonu sıfırlamak nadiren gerekir. Kalibrasyonu sıfırlamak, araç çalışıyorsa openpilot&apos;u yeniden başlatacaktır.</translation>
     </message>
 </context>
 <context>
@@ -455,2961 +385,26 @@
     </message>
     <message>
         <source>CHILL MODE ON</source>
-        <translation>SAKİN MOD AÇIK</translation>
+        <translation>CHILL MODU AÇIK</translation>
     </message>
 </context>
 <context>
-    <name>FrogPilotAnnotatedCameraWidget</name>
+    <name>FrogPilotPanel</name>
     <message>
-        <source> meters</source>
-        <translation> metre</translation>
+        <source>Settings Level</source>
+        <translation>Ayar Seviyesi</translation>
     </message>
     <message>
-        <source> m/s</source>
-        <translation> m/s</translation>
+        <source>Switch to &quot;Developer&quot;? It adds settings that can make openpilot drive unsafely if they&apos;re set wrong.&lt;br&gt;&lt;br&gt;If you&apos;ve changed any of them before, your choices are used again. Choosing a lower level hides them and stops using them.</source>
+        <translation>“Geliştirici” seviyesine geçilsin mi? Bu seviyenin eklediği ayarlar, yanlış yapılırsa openpilot&apos;un güvenli olmayan bir şekilde sürmesine yol açabilir.&lt;br&gt;&lt;br&gt;Bu ayarlardan birini daha önce değiştirdiyseniz seçimleriniz yeniden geçerli olur. Daha düşük bir seviyeye geçerseniz bu ayarlar gizlenir ve seçimleriniz artık geçerli olmaz.</translation>
     </message>
     <message>
-        <source> km/h</source>
-        <translation> km/sa</translation>
+        <source>Switch</source>
+        <translation>Geçiş yap</translation>
     </message>
     <message>
-        <source> feet</source>
-        <translation> fit</translation>
-    </message>
-    <message>
-        <source> mph</source>
-        <translation> mil/sa</translation>
-    </message>
-    <message>
-        <source>Vehicle in blind spot</source>
-        <translation>Kör noktada araç</translation>
-    </message>
-    <message>
-        <source>PENDING</source>
-        <translation>BEKLİYOR</translation>
-    </message>
-    <message>
-        <source>LIMIT</source>
-        <translation>SINIR</translation>
-    </message>
-    <message>
-        <source>Desired: %1</source>
-        <translation>İstenen: %1</translation>
-    </message>
-    <message>
-        <source>s</source>
-        <translation>sn</translation>
-    </message>
-    <message>
-        <source>1 minute</source>
-        <translation>1 dakika</translation>
-    </message>
-    <message>
-        <source>%1 minutes</source>
-        <translation>%1 dakika</translation>
-    </message>
-    <message>
-        <source>1 second</source>
-        <translation>1 saniye</translation>
-    </message>
-    <message>
-        <source>%1 seconds</source>
-        <translation>%1 saniye</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotConfirmationDialog</name>
-    <message>
-        <source>Reboot required to take effect.</source>
-        <translation>Değişikliğin uygulanması için yeniden başlatma gerekir.</translation>
-    </message>
-    <message>
-        <source>Reboot Now</source>
-        <translation>Şimdi Yeniden Başlat</translation>
-    </message>
-    <message>
-        <source>Reboot Later</source>
-        <translation>Daha Sonra Yeniden Başlat</translation>
-    </message>
-    <message>
-        <source>Yes</source>
-        <translation>Evet</translation>
-    </message>
-    <message>
-        <source>No</source>
-        <translation>Hayır</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotDataPanel</name>
-    <message>
-        <source>Delete Driving Data</source>
-        <translation>Sürüş Verilerini Sil</translation>
-    </message>
-    <message>
-        <source>DELETE</source>
-        <translation>SİL</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>Sil</translation>
-    </message>
-    <message>
-        <source>Deleting...</source>
-        <translation>Siliniyor...</translation>
-    </message>
-    <message>
-        <source>Deleted!</source>
-        <translation>Silindi!</translation>
-    </message>
-    <message>
-        <source>Delete Error Logs</source>
-        <translation>Hata Günlüklerini Sil</translation>
-    </message>
-    <message>
-        <source>Delete all error logs?</source>
-        <translation>Tüm hata günlükleri silinsin mi?</translation>
-    </message>
-    <message>
-        <source>Screen Recordings</source>
-        <translation>Ekran Kayıtları</translation>
-    </message>
-    <message>
-        <source>DELETE ALL</source>
-        <translation>TÜMÜNÜ SİL</translation>
-    </message>
-    <message>
-        <source>RENAME</source>
-        <translation>YENİDEN ADLANDIR</translation>
-    </message>
-    <message>
-        <source>Choose a screen recording to delete</source>
-        <translation>Silinecek ekran kaydını seçin</translation>
-    </message>
-    <message>
-        <source>Delete this screen recording?</source>
-        <translation>Bu ekran kaydı silinsin mi?</translation>
-    </message>
-    <message>
-        <source>Delete all screen recordings?</source>
-        <translation>Tüm ekran kayıtları silinsin mi?</translation>
-    </message>
-    <message>
-        <source>Delete All</source>
-        <translation>Tümünü Sil</translation>
-    </message>
-    <message>
-        <source>Choose a screen recording to rename</source>
-        <translation>Yeniden adlandırılacak ekran kaydını seçin</translation>
-    </message>
-    <message>
-        <source>Enter a new name</source>
-        <translation>Yeni bir ad girin</translation>
-    </message>
-    <message>
-        <source>Rename Screen Recording</source>
-        <translation>Ekran Kaydını Yeniden Adlandır</translation>
-    </message>
-    <message>
-        <source>Name already in use. Please choose a different name.</source>
-        <translation>Bu ad zaten kullanılıyor. Lütfen farklı bir ad seçin.</translation>
-    </message>
-    <message>
-        <source>Renaming...</source>
-        <translation>Yeniden adlandırılıyor...</translation>
-    </message>
-    <message>
-        <source>Renamed!</source>
-        <translation>Yeniden adlandırıldı!</translation>
-    </message>
-    <message>
-        <source>FrogPilot Backups</source>
-        <translation>FrogPilot Yedekleri</translation>
-    </message>
-    <message>
-        <source>BACKUP</source>
-        <translation>YEDEKLE</translation>
-    </message>
-    <message>
-        <source>RESTORE</source>
-        <translation>GERİ YÜKLE</translation>
-    </message>
-    <message>
-        <source>Enter a name for this backup</source>
-        <translation>Bu yedek için bir ad girin</translation>
-    </message>
-    <message>
-        <source>Backing up...</source>
-        <translation>Yedekleniyor...</translation>
-    </message>
-    <message>
-        <source>Compressing...</source>
-        <translation>Sıkıştırılıyor...</translation>
-    </message>
-    <message>
-        <source>Backup created!</source>
-        <translation>Yedek oluşturuldu!</translation>
-    </message>
-    <message>
-        <source>Choose a FrogPilot backup to delete</source>
-        <translation>Silinecek FrogPilot yedeğini seçin</translation>
-    </message>
-    <message>
-        <source>Delete this backup?</source>
-        <translation>Bu yedek silinsin mi?</translation>
-    </message>
-    <message>
-        <source>Choose a backup to restore</source>
-        <translation>Geri yüklenecek yedeği seçin</translation>
-    </message>
-    <message>
-        <source>Restore this backup?</source>
-        <translation>Bu yedek geri yüklensin mi?</translation>
-    </message>
-    <message>
-        <source>Restore</source>
-        <translation>Geri Yükle</translation>
-    </message>
-    <message>
-        <source>Restoring...</source>
-        <translation>Geri yükleniyor...</translation>
-    </message>
-    <message>
-        <source>Extracting...</source>
-        <translation>Çıkarılıyor...</translation>
-    </message>
-    <message>
-        <source>Restored!</source>
-        <translation>Geri yüklendi!</translation>
-    </message>
-    <message>
-        <source>Rebooting...</source>
-        <translation>Yeniden başlatılıyor...</translation>
-    </message>
-    <message>
-        <source>Choose a backup to delete</source>
-        <translation>Silinecek yedeği seçin</translation>
-    </message>
-    <message>
-        <source>FrogPilot Stats</source>
-        <translation>FrogPilot İstatistikleri</translation>
-    </message>
-    <message>
-        <source>RESET</source>
-        <translation>SIFIRLA</translation>
-    </message>
-    <message>
-        <source>VIEW</source>
-        <translation>GÖRÜNTÜLE</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to reset all of your FrogPilot stats?</source>
-        <translation>Tüm FrogPilot istatistiklerinizi sıfırlamak istediğinizden emin misiniz?</translation>
-    </message>
-    <message>
-        <source>Reset</source>
-        <translation>Sıfırla</translation>
-    </message>
-    <message>
-        <source>Time Using "Always On Lateral"</source>
-        <translation>"Her Zaman Açık Yanal Kontrol" Kullanım Süresi</translation>
-    </message>
-    <message>
-        <source>Favorite Set Speed</source>
-        <translation>En Sık Ayarlanan Hız</translation>
-    </message>
-    <message>
-        <source>Total Disengagements</source>
-        <translation>Toplam Devreden Çıkma</translation>
-    </message>
-    <message>
-        <source>Total Engagements</source>
-        <translation>Toplam Devreye Girme</translation>
-    </message>
-    <message>
-        <source>Time Using "Experimental Mode"</source>
-        <translation>"Deneysel Mod" Kullanım Süresi</translation>
-    </message>
-    <message>
-        <source>Total Frog Chirps</source>
-        <translation>Toplam Kurbağa Cıvıltısı</translation>
-    </message>
-    <message>
-        <source>Total Frog Hops</source>
-        <translation>Toplam Kurbağa Zıplaması</translation>
-    </message>
-    <message>
-        <source>Total Drives</source>
-        <translation>Toplam Sürüş</translation>
-    </message>
-    <message>
-        <source>Total Distance Driven</source>
-        <translation>Toplam Sürüş Mesafesi</translation>
-    </message>
-    <message>
-        <source>Total Driving Time</source>
-        <translation>Toplam Sürüş Süresi</translation>
-    </message>
-    <message>
-        <source>Total Frog Squeaks</source>
-        <translation>Toplam Kurbağa Gıcırtısı</translation>
-    </message>
-    <message>
-        <source>Total Goat Screams</source>
-        <translation>Toplam Keçi Çığlığı</translation>
-    </message>
-    <message>
-        <source>Longest Distance Without an Override</source>
-        <translation>Geçersiz Kılma Olmadan En Uzun Mesafe</translation>
-    </message>
-    <message>
-        <source>Driving Models:</source>
-        <translation>Sürüş Modelleri:</translation>
-    </message>
-    <message>
-        <source>Month</source>
-        <translation>Ay</translation>
-    </message>
-    <message>
-        <source>Total Overrides</source>
-        <translation>Toplam Geçersiz Kılma</translation>
-    </message>
-    <message>
-        <source>Random Events:</source>
-        <translation>Rastgele Olaylar:</translation>
-    </message>
-    <message>
-        <source>Time Stopped</source>
-        <translation>Durma Süresi</translation>
-    </message>
-    <message>
-        <source>Time Spent at Stoplights</source>
-        <translation>Trafik Işıklarında Geçen Süre</translation>
-    </message>
-    <message>
-        <source>UwUs</source>
-        <translation>UwU'lar</translation>
-    </message>
-    <message>
-        <source>Loch Ness Encounters</source>
-        <translation>Loch Ness Karşılaşmaları</translation>
-    </message>
-    <message>
-        <source>Visits to 1955</source>
-        <translation>1955'e Ziyaretler</translation>
-    </message>
-    <message>
-        <source>Deja Vu Moments</source>
-        <translation>Dejavu Anları</translation>
-    </message>
-    <message>
-        <source>Internet Explorer Weeeeeeees</source>
-        <translation>Internet Explorer Vuuuuuu'ları</translation>
-    </message>
-    <message>
-        <source>HAL 9000 Denials</source>
-        <translation>HAL 9000 Retleri</translation>
-    </message>
-    <message>
-        <source>openpilot Crashes</source>
-        <translation>openpilot Çökmeleri</translation>
-    </message>
-    <message>
-        <source>This Is Fine Moments</source>
-        <translation>"This Is Fine" Anları</translation>
-    </message>
-    <message>
-        <source>To Be Continued Moments</source>
-        <translation>"Devam Edecek" Anları</translation>
-    </message>
-    <message>
-        <source>Noices</source>
-        <translation>Noice'lar</translation>
-    </message>
-    <message>
-        <source>Attempted Frog Murders</source>
-        <translation>Kurbağa Cinayeti Girişimleri</translation>
-    </message>
-    <message>
-        <source>Total Mail Received</source>
-        <translation>Alınan Toplam Posta</translation>
-    </message>
-    <message>
-        <source> kilometer</source>
-        <translation> kilometre</translation>
-    </message>
-    <message>
-        <source> kilometers</source>
-        <translation> kilometre</translation>
-    </message>
-    <message>
-        <source> mile</source>
-        <translation> mil</translation>
-    </message>
-    <message>
-        <source> miles</source>
-        <translation> mil</translation>
-    </message>
-    <message>
-        <source> day </source>
-        <translation> gün </translation>
-    </message>
-    <message>
-        <source> days </source>
-        <translation> gün </translation>
-    </message>
-    <message>
-        <source> hour </source>
-        <translation> saat </translation>
-    </message>
-    <message>
-        <source> hours </source>
-        <translation> saat </translation>
-    </message>
-    <message>
-        <source> minute</source>
-        <translation> dakika</translation>
-    </message>
-    <message>
-        <source> minutes</source>
-        <translation> dakika</translation>
-    </message>
-    <message>
-        <source>km/h</source>
-        <translation>km/sa</translation>
-    </message>
-    <message>
-        <source>mph</source>
-        <translation>mil/sa</translation>
-    </message>
-    <message>
-        <source>m/s²</source>
-        <translation>m/s²</translation>
-    </message>
-    <message>
-        <source>Total </source>
-        <translation>Toplam </translation>
-    </message>
-    <message>
-        <source>% of </source>
-        <translation>% </translation>
-    </message>
-    <message>
-        <source>Driving Personalities:</source>
-        <translation>Sürüş Karakterleri:</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Delete every recorded drive to free up space and clear personal footage off the device.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only the minute of footage you flagged while driving is kept, not the rest of that drive, and preserving a drive in "The Pond" keeps just its first minute the same way.</source>
-        <translation>&lt;b&gt;Alan açmak ve kişisel görüntüleri cihazdan temizlemek için kaydedilen tüm sürüşleri silin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sürüş sırasında işaretlediğiniz görüntünün yalnızca bir dakikası korunur, sürüşün geri kalanı korunmaz. "The Pond"da bir sürüşü korumak da aynı şekilde yalnızca ilk dakikasını saklar.</translation>
-    </message>
-    <message>
-        <source>Delete all driving footage and data? Flagged and preserved drives will be kept.</source>
-        <translation>Tüm sürüş görüntüleri ve verileri silinsin mi? İşaretlenen ve korunan sürüşler saklanır.</translation>
-    </message>
-    <message>
-        <source>Delete failed...</source>
-        <translation>Silme başarısız oldu...</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Delete openpilot's saved crash logs.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bug reports sent after deleting won't include crash details until a new crash happens.</source>
-        <translation>&lt;b&gt;openpilot'ın kaydettiği çökme günlüklerini silin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Silme işleminden sonra gönderilen hata raporları, yeni bir çökme yaşanana kadar çökme ayrıntılarını içermez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Delete or rename your recordings of the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Recordings are made with the "Screen Recorder" button on the driving screen. "DELETE ALL" removes every recording at once.</source>
-        <translation>&lt;b&gt;Sürüş ekranı kayıtlarınızı silin veya yeniden adlandırın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Kayıtlar sürüş ekranındaki "Ekran Kaydedici" düğmesiyle oluşturulur. "TÜMÜNÜ SİL" tüm kayıtları tek seferde kaldırır.</translation>
-    </message>
-    <message>
-        <source>Rename failed...</source>
-        <translation>Yeniden adlandırma başarısız oldu...</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Back up the FrogPilot software, restore a backup to go back to that version, or delete ones you no longer need.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Restoring reboots the device on its own and puts the software back exactly as it was when the backup was made, without changing your settings. Automatic updates turn off after a restore until you update manually. "DELETE ALL" also removes the backups FrogPilot makes automatically.</source>
-        <translation>&lt;b&gt;FrogPilot yazılımını yedekleyin, o sürüme dönmek için bir yedeği geri yükleyin veya artık gerekmeyen yedekleri silin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Geri yükleme cihazı kendiliğinden yeniden başlatır ve ayarlarınızı değiştirmeden yazılımı yedeğin oluşturulduğu andaki hâline getirir. Geri yüklemeden sonra siz elle güncelleyene kadar otomatik güncellemeler kapanır. "TÜMÜNÜ SİL", FrogPilot'ın otomatik oluşturduğu yedekleri de kaldırır.</translation>
-    </message>
-    <message>
-        <source>That name can't be used. Names can only use letters, numbers, dashes, periods, and underscores, and "_auto" and "_in_progress" are reserved.</source>
-        <translation>Bu ad kullanılamaz. Adlarda yalnızca harf, rakam, tire, nokta ve alt çizgi kullanılabilir; "_auto" ve "_in_progress" ayrılmıştır.</translation>
-    </message>
-    <message>
-        <source>Compress this backup? It takes a bit longer, but the backup uses much less space.</source>
-        <translation>Bu yedek sıkıştırılsın mı? Biraz daha uzun sürer ancak yedek çok daha az yer kaplar.</translation>
-    </message>
-    <message>
-        <source>Backup failed...</source>
-        <translation>Yedekleme başarısız oldu...</translation>
-    </message>
-    <message>
-        <source>Delete all backups? This includes the backups FrogPilot makes automatically.</source>
-        <translation>Tüm yedekler silinsin mi? FrogPilot'ın otomatik oluşturduğu yedekler de buna dâhildir.</translation>
-    </message>
-    <message>
-        <source>Backups can't be restored while the car is on. Turn the car off and try again.</source>
-        <translation>Araç açıkken yedekler geri yüklenemez. Aracı kapatıp tekrar deneyin.</translation>
-    </message>
-    <message>
-        <source>Restore this backup? The device will reboot on its own once the restore finishes.</source>
-        <translation>Bu yedek geri yüklensin mi? Geri yükleme tamamlandığında cihaz kendiliğinden yeniden başlatılır.</translation>
-    </message>
-    <message>
-        <source>Restore failed...</source>
-        <translation>Geri yükleme başarısız oldu...</translation>
-    </message>
-    <message>
-        <source>Settings Backups</source>
-        <translation>Ayar Yedekleri</translation>
-    </message>
-    <message>
-        <source>Delete all settings backups? This includes the copies FrogPilot saves automatically.</source>
-        <translation>Tüm ayar yedekleri silinsin mi? FrogPilot'ın otomatik kaydettiği kopyalar da buna dâhildir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;See everything FrogPilot has tracked about your driving, or reset the numbers and start over.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Stats can only be reset while the car is off.</source>
-        <translation>&lt;b&gt;FrogPilot'ın sürüşünüz hakkında izlediği her şeyi görün veya değerleri sıfırlayıp baştan başlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;İstatistikler yalnızca araç kapalıyken sıfırlanabilir.</translation>
-    </message>
-    <message>
-        <source>Stats can't be reset while the car is on. Turn the car off and try again.</source>
-        <translation>Araç açıkken istatistikler sıfırlanamaz. Aracı kapatıp tekrar deneyin.</translation>
-    </message>
-    <message>
-        <source>Total Collision Alerts</source>
-        <translation>Toplam Çarpışma Uyarısı</translation>
-    </message>
-    <message>
-        <source>Distance Driven This Month</source>
-        <translation>Bu Ay Sürülen Mesafe</translation>
-    </message>
-    <message>
-        <source>Time Driving (Daytime)</source>
-        <translation>Sürüş Süresi (Gündüz)</translation>
-    </message>
-    <message>
-        <source>Time openpilot Was Steering</source>
-        <translation>openpilot'ın Yönlendirdiği Süre</translation>
-    </message>
-    <message>
-        <source>Time openpilot Controlled the Speed</source>
-        <translation>openpilot'ın Hızı Kontrol Ettiği Süre</translation>
-    </message>
-    <message>
-        <source>Highest openpilot Acceleration</source>
-        <translation>En Yüksek openpilot İvmesi</translation>
-    </message>
-    <message>
-        <source>Time Driving (Nighttime)</source>
-        <translation>Sürüş Süresi (Gece)</translation>
-    </message>
-    <message>
-        <source>Time Driving Manually</source>
-        <translation>Elle Sürüş Süresi</translation>
-    </message>
-    <message>
-        <source>Time Driven (Weather):</source>
-        <translation>Sürüş Süresi (Hava Durumu):</translation>
-    </message>
-    <message>
-        <source>Recording in progress...</source>
-        <translation>Kayıt sürüyor...</translation>
-    </message>
-    <message>
-        <source>That name can't be used. Names can't contain slashes or dots at the start.</source>
-        <translation>Bu ad kullanılamaz. Adlar eğik çizgi içeremez veya noktayla başlayamaz.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Save a copy of your current settings, restore a saved copy, or delete ones you no longer need.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Restoring applies the settings right away with no reboot needed. FrogPilot also saves a copy automatically whenever you change a setting; those show up in the list by date and time, and only the newest few are kept.</source>
-        <translation>&lt;b&gt;Mevcut ayarlarınızın bir kopyasını kaydedin, kaydedilmiş bir kopyayı geri yükleyin veya artık gerekmeyenleri silin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Geri yükleme, yeniden başlatma gerektirmeden ayarları hemen uygular. FrogPilot ayrıca her ayar değiştirdiğinizde otomatik olarak bir kopya kaydeder; bu kopyalar listede tarih ve saate göre görünür ve yalnızca en yeni birkaç kopya tutulur.</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotDevicePanel</name>
-    <message>
-        <source>Device Settings</source>
-        <translation>Cihaz Ayarları</translation>
-    </message>
-    <message>
-        <source>Device Shutdown Timer</source>
-        <translation>Cihaz Kapanma Zamanlayıcısı</translation>
-    </message>
-    <message>
-        <source>Disable Logging</source>
-        <translation>Sürüş Kaydını Devre Dışı Bırak</translation>
-    </message>
-    <message>
-        <source>Disable Uploads</source>
-        <translation>Yüklemeleri Devre Dışı Bırak</translation>
-    </message>
-    <message>
-        <source>High-Quality Recording</source>
-        <translation>Yüksek Kaliteli Kayıt</translation>
-    </message>
-    <message>
-        <source>Low-Voltage Cutoff</source>
-        <translation>Düşük Voltajda Kapatma</translation>
-    </message>
-    <message>
-        <source>Raise Temperature Limits</source>
-        <translation>Sıcaklık Sınırlarını Yükselt</translation>
-    </message>
-    <message>
-        <source>Use Konik Server</source>
-        <translation>Konik Sunucusunu Kullan</translation>
-    </message>
-    <message>
-        <source>Screen Settings</source>
-        <translation>Ekran Ayarları</translation>
-    </message>
-    <message>
-        <source>Screen Brightness (Offroad)</source>
-        <translation>Ekran Parlaklığı (Sürüş Dışı)</translation>
-    </message>
-    <message>
-        <source>Screen Brightness (Onroad)</source>
-        <translation>Ekran Parlaklığı (Sürüşte)</translation>
-    </message>
-    <message>
-        <source>Screen Recorder</source>
-        <translation>Ekran Kaydedici</translation>
-    </message>
-    <message>
-        <source>Screen Timeout (Offroad)</source>
-        <translation>Ekran Zaman Aşımı (Sürüş Dışı)</translation>
-    </message>
-    <message>
-        <source>Screen Timeout (Onroad)</source>
-        <translation>Ekran Zaman Aşımı (Sürüşte)</translation>
-    </message>
-    <message>
-        <source>Standby Mode</source>
-        <translation>Bekleme Modu</translation>
-    </message>
-    <message>
-        <source>5 mins</source>
-        <translation>5 dk</translation>
-    </message>
-    <message>
-        <source> mins</source>
-        <translation> dk</translation>
-    </message>
-    <message>
-        <source> hour</source>
-        <translation> saat</translation>
-    </message>
-    <message>
-        <source> hours</source>
-        <translation> saat</translation>
-    </message>
-    <message>
-        <source>Disable Onroad Only</source>
-        <translation>Yalnızca Sürüşte Devre Dışı Bırak</translation>
-    </message>
-    <message>
-        <source> volts</source>
-        <translation> volt</translation>
-    </message>
-    <message>
-        <source>Screen Off</source>
-        <translation>Ekran Kapalı</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Otomatik</translation>
-    </message>
-    <message>
-        <source>Start Recording</source>
-        <translation>Kaydı Başlat</translation>
-    </message>
-    <message>
-        <source>Stop Recording</source>
-        <translation>Kaydı Durdur</translation>
-    </message>
-    <message>
-        <source> seconds</source>
-        <translation> saniye</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change how the device powers off, handles heat, and records your drives.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Cihazın kapanma, ısıyı yönetme ve sürüşlerinizi kaydetme biçimini değiştirin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How long the device stays on after you finish driving before it shuts itself off.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Shorter times use less of your car's battery. The lowest setting is 5 minutes.</source>
-        <translation>&lt;b&gt;Sürüşü bitirdikten sonra cihazın kendiliğinden kapanmadan önce ne kadar açık kalacağını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha kısa süreler aracınızın aküsünü daha az kullanır. En düşük ayar 5 dakikadır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Stop the device from saving anything from your drives.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Nothing is written to storage, so you won't be able to review your drives later or send a useful bug report.</source>
-        <translation>&lt;b&gt;Cihazın sürüşlerinizden herhangi bir şey kaydetmesini durdurun.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Depolamaya hiçbir şey yazılmaz; bu nedenle sürüşlerinizi daha sonra inceleyemez veya yararlı bir hata raporu gönderemezsiniz.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Stop the device from uploading your drives to "comma connect".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your drives are still saved on the device. comma uses uploads for debugging and official support, so turning this on limits the help they can give. "Disable Onroad Only" pauses uploads while you drive and lets them finish once you park, but only while the device is on Wi-Fi or Ethernet.</source>
-        <translation>&lt;b&gt;Cihazın sürüşlerinizi "comma connect"e yüklemesini durdurun.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sürüşleriniz yine cihazda kaydedilir. comma yüklemeleri hata ayıklama ve resmî destek için kullanır; dolayısıyla bunu açmak sunabilecekleri yardımı sınırlar. "Yalnızca Sürüşte Devre Dışı Bırak", sürüş sırasında yüklemeleri duraklatıp park ettiğinizde tamamlanmalarına izin verir; ancak yalnızca cihaz Wi-Fi veya Ethernet'e bağlıyken.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Record your drives in higher video quality.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This row only appears once "Disable Uploads" is on and "Disable Onroad Only" is off, since the larger files are not meant to be uploaded. The device needs to reboot for it to take effect.</source>
-        <translation>&lt;b&gt;Sürüşlerinizi daha yüksek video kalitesinde kaydedin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Büyük dosyalar yükleme için tasarlanmadığından bu satır yalnızca "Yüklemeleri Devre Dışı Bırak" açık ve "Yalnızca Sürüşte Devre Dışı Bırak" kapalıyken görünür. Değişikliğin uygulanması için cihazın yeniden başlatılması gerekir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Shut the device down when your car's battery drops below the voltage you pick.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This only happens while parked, and keeps the device from draining the battery too far to start the car.</source>
-        <translation>&lt;b&gt;Aracınızın aküsü seçtiğiniz voltajın altına düştüğünde cihazı kapatın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu yalnızca park hâlindeyken gerçekleşir ve cihazın aküyü aracı çalıştıramayacak kadar boşaltmasını engeller.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Let the device run about 6 degrees Celsius hotter than normal before openpilot reacts to the heat.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Normally openpilot disengages and will not re-engage once the device gets hot, and drops back to the offroad screen if it keeps climbing. This makes both happen later. Running the device that hot can shorten its life or damage it, so only use this if you understand the risk.</source>
-        <translation>&lt;b&gt;openpilot ısıya tepki vermeden önce cihazın normalden yaklaşık 6 santigrat derece daha sıcak çalışmasına izin verin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Normalde cihaz ısındığında openpilot devreden çıkar ve yeniden devreye girmez; sıcaklık yükselmeye devam ederse sürüş dışı ekranına döner. Bu ayar her iki durumun da daha geç gerçekleşmesini sağlar. Cihazı bu kadar sıcak çalıştırmak ömrünü kısaltabilir veya cihaza zarar verebilir; yalnızca riski anlıyorsanız kullanın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Upload your drives to "stable.konik.ai" instead of "connect.comma.ai".&lt;/b&gt;&lt;br&gt;&lt;br&gt;The device needs to reboot for this to take effect.</source>
-        <translation>&lt;b&gt;Sürüşlerinizi "connect.comma.ai" yerine "stable.konik.ai" adresine yükleyin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Değişikliğin uygulanması için cihazın yeniden başlatılması gerekir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change how bright the screen is, how long it stays on, and whether you can record it.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Ekranın ne kadar parlak olacağını, ne kadar açık kalacağını ve kaydedilip kaydedilemeyeceğini değiştirin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How bright the screen is while you're not driving.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Auto" only follows the light around you while you are driving. While you are parked it is a fixed 50%, whatever the light is like.</source>
-        <translation>&lt;b&gt;Sürüş yapmadığınız sırada ekranın ne kadar parlak olacağını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Otomatik" yalnızca sürüş sırasında ortam ışığını izler. Park hâlindeyken ışık düzeyinden bağımsız olarak yüzde 50'de sabit kalır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How bright the screen is while you're driving.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Auto" matches the light around you, and "Screen Off" keeps the display dark until you tap it.</source>
-        <translation>&lt;b&gt;Sürüş sırasında ekranın ne kadar parlak olacağını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Otomatik" ortam ışığına uyum sağlar; "Ekran Kapalı" ise siz dokunana kadar ekranı karanlık tutar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Add a button to the driving screen that records what's on it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your recordings are saved on the device and can be renamed or deleted under "Screen Recordings" in the "DATA" panel.</source>
-        <translation>&lt;b&gt;Sürüş ekranına ekranda görünenleri kaydeden bir düğme ekleyin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Kayıtlarınız cihazda saklanır ve "VERİ" panelindeki "Ekran Kayıtları" altında yeniden adlandırılabilir veya silinebilir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How long the screen stays on after you tap it while not driving.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Sürüş yapmıyorken ekrana dokunduktan sonra ekranın ne kadar açık kalacağını belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How long the screen stays on after you tap it while driving.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Sürüş sırasında ekrana dokunduktan sonra ekranın ne kadar açık kalacağını belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Turn the screen off while driving, and wake it up automatically for alerts or when openpilot engages or disengages.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Tapping the screen wakes it up too.</source>
-        <translation>&lt;b&gt;Sürüş sırasında ekranı kapatın; uyarılarda veya openpilot devreye girip çıktığında otomatik uyandırın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Ekrana dokunmak da ekranı uyandırır.</translation>
-    </message>
-    <message>
-        <source>Couldn't start recording. Check that there's enough free space and that a recording isn't already running.</source>
-        <translation>Kayıt başlatılamadı. Yeterli boş alan olduğunu ve başka bir kaydın çalışmadığını kontrol edin.</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotDriveSummary</name>
-    <message>
-        <source>Random Events Summary</source>
-        <translation>Rastgele Olaylar Özeti</translation>
-    </message>
-    <message>
-        <source>Drive Summary</source>
-        <translation>Sürüş Özeti</translation>
-    </message>
-    <message>
-        <source>UwUs</source>
-        <translation>UwU'lar</translation>
-    </message>
-    <message>
-        <source>Loch Ness Encounters</source>
-        <translation>Loch Ness Karşılaşmaları</translation>
-    </message>
-    <message>
-        <source>Visits to 1955</source>
-        <translation>1955'e Ziyaretler</translation>
-    </message>
-    <message>
-        <source>Deja Vu Moments</source>
-        <translation>Dejavu Anları</translation>
-    </message>
-    <message>
-        <source>Internet Explorer Weeeeeeees</source>
-        <translation>Internet Explorer Vuuuuuu'ları</translation>
-    </message>
-    <message>
-        <source>HAL 9000 Denials</source>
-        <translation>HAL 9000 Retleri</translation>
-    </message>
-    <message>
-        <source>openpilot Crashes</source>
-        <translation>openpilot Çökmeleri</translation>
-    </message>
-    <message>
-        <source>This Is Fine Moments</source>
-        <translation>"This Is Fine" Anları</translation>
-    </message>
-    <message>
-        <source>To Be Continued Moments</source>
-        <translation>"Devam Edecek" Anları</translation>
-    </message>
-    <message>
-        <source>Noices</source>
-        <translation>Noice'lar</translation>
-    </message>
-    <message>
-        <source>Attempted Frog Murders</source>
-        <translation>Kurbağa Cinayeti Girişimleri</translation>
-    </message>
-    <message>
-        <source>Total Mail Received</source>
-        <translation>Alınan Toplam Posta</translation>
-    </message>
-    <message>
-        <source>% of Drive With openpilot Engaged</source>
-        <translation>openpilot'ın Devrede Olduğu Sürüş Yüzdesi</translation>
-    </message>
-    <message>
-        <source>Drive Distance</source>
-        <translation>Sürüş Mesafesi</translation>
-    </message>
-    <message>
-        <source>Drive Time</source>
-        <translation>Sürüş Süresi</translation>
-    </message>
-    <message>
-        <source>% of Drive In "Experimental Mode"</source>
-        <translation>"Deneysel Mod"daki Sürüş Yüzdesi</translation>
-    </message>
-    <message>
-        <source>No Random Events Played!</source>
-        <translation>Hiç Rastgele Olay Oynatılmadı!</translation>
-    </message>
-    <message>
-        <source> kilometer</source>
-        <translation> kilometre</translation>
-    </message>
-    <message>
-        <source> kilometers</source>
-        <translation> kilometre</translation>
-    </message>
-    <message>
-        <source> mile</source>
-        <translation> mil</translation>
-    </message>
-    <message>
-        <source> miles</source>
-        <translation> mil</translation>
-    </message>
-    <message>
-        <source> day </source>
-        <translation> gün </translation>
-    </message>
-    <message>
-        <source> days </source>
-        <translation> gün </translation>
-    </message>
-    <message>
-        <source> hour </source>
-        <translation> saat </translation>
-    </message>
-    <message>
-        <source> hours </source>
-        <translation> saat </translation>
-    </message>
-    <message>
-        <source> minute</source>
-        <translation> dakika</translation>
-    </message>
-    <message>
-        <source> minutes</source>
-        <translation> dakika</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotLateralPanel</name>
-    <message>
-        <source>Advanced Lateral Tuning</source>
-        <translation>Gelişmiş Yanal Kontrol Ayarı</translation>
-    </message>
-    <message>
-        <source>Actuator Delay (Default: %1)</source>
-        <translation>Aktüatör Gecikmesi (Varsayılan: %1)</translation>
-    </message>
-    <message>
-        <source>Actuator Delay</source>
-        <translation>Aktüatör Gecikmesi</translation>
-    </message>
-    <message>
-        <source>Friction (Default: %1)</source>
-        <translation>Sürtünme (Varsayılan: %1)</translation>
-    </message>
-    <message>
-        <source>Friction</source>
-        <translation>Sürtünme</translation>
-    </message>
-    <message>
-        <source>Kp Factor (Default: %1)</source>
-        <translation>Kp Katsayısı (Varsayılan: %1)</translation>
-    </message>
-    <message>
-        <source>Kp Factor</source>
-        <translation>Kp Katsayısı</translation>
-    </message>
-    <message>
-        <source>Lateral Acceleration (Default: %1)</source>
-        <translation>Yanal İvme (Varsayılan: %1)</translation>
-    </message>
-    <message>
-        <source>Lateral Acceleration</source>
-        <translation>Yanal İvme</translation>
-    </message>
-    <message>
-        <source>Steer Ratio (Default: %1)</source>
-        <translation>Direksiyon Oranı (Varsayılan: %1)</translation>
-    </message>
-    <message>
-        <source>Steer Ratio</source>
-        <translation>Direksiyon Oranı</translation>
-    </message>
-    <message>
-        <source>Force Auto-Tune On</source>
-        <translation>Otomatik Ayarı Zorla Aç</translation>
-    </message>
-    <message>
-        <source>Force Auto-Tune Off</source>
-        <translation>Otomatik Ayarı Zorla Kapat</translation>
-    </message>
-    <message>
-        <source>Force Torque Controller</source>
-        <translation>Tork Denetleyicisini Zorla</translation>
-    </message>
-    <message>
-        <source>Always On Lateral</source>
-        <translation>Her Zaman Açık Yanal Kontrol</translation>
-    </message>
-    <message>
-        <source>Enable With Cruise Control</source>
-        <translation>Hız Sabitleyiciyle Etkinleştir</translation>
-    </message>
-    <message>
-        <source>Enable With LKAS</source>
-        <translation>LKAS ile Etkinleştir</translation>
-    </message>
-    <message>
-        <source>Pause on Brake Press Below</source>
-        <translation>Şu Hızın Altında Frene Basınca Duraklat</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Pause "Always On Lateral" below the set speed while the brake pedal is pressed.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Fren pedalına basıldığında, ayarlanan hızın altında "Her Zaman Açık Yanal Kontrol"ü duraklatın.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Lane Changes</source>
-        <translation>Şerit Değiştirmeler</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Allow openpilot to change lanes.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın şerit değiştirmesine izin verin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Automatic Lane Changes</source>
-        <translation>Otomatik Şerit Değiştirmeler</translation>
-    </message>
-    <message>
-        <source>Lane Change Delay</source>
-        <translation>Şerit Değiştirme Gecikmesi</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Delay between turn signal activation and the start of an automatic lane change.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Sinyalin yakılması ile otomatik şerit değiştirmenin başlaması arasındaki gecikme.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Minimum Lane Change Speed</source>
-        <translation>Asgari Şerit Değiştirme Hızı</translation>
-    </message>
-    <message>
-        <source>Minimum Lane Width</source>
-        <translation>Asgari Şerit Genişliği</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Prevent automatic lane changes into lanes narrower than the set width.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Ayarlanan genişlikten daha dar şeritlere otomatik geçişi engelleyin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>One Lane Change Per Signal</source>
-        <translation>Her Sinyalde Bir Şerit Değiştirme</translation>
-    </message>
-    <message>
-        <source>Lateral Tuning</source>
-        <translation>Yanal Kontrol Ayarı</translation>
-    </message>
-    <message>
-        <source>Quality of Life</source>
-        <translation>Kullanım Kolaylığı</translation>
-    </message>
-    <message>
-        <source>Pause Steering Below</source>
-        <translation>Şu Hızın Altında Direksiyonu Duraklat</translation>
-    </message>
-    <message>
-        <source>Instant</source>
-        <translation>Anında</translation>
-    </message>
-    <message>
-        <source> second</source>
-        <translation> saniye</translation>
-    </message>
-    <message>
-        <source> seconds</source>
-        <translation> saniye</translation>
-    </message>
-    <message>
-        <source>Turn Signal Only</source>
-        <translation>Yalnızca Sinyal Verildiğinde</translation>
-    </message>
-    <message>
-        <source>Reset &lt;b&gt;Actuator Delay&lt;/b&gt; to its default value?</source>
-        <translation>&lt;b&gt;Aktüatör Gecikmesi&lt;/b&gt; varsayılan değerine sıfırlansın mı?</translation>
-    </message>
-    <message>
-        <source>Reset &lt;b&gt;Friction&lt;/b&gt; to its default value?</source>
-        <translation>&lt;b&gt;Sürtünme&lt;/b&gt; varsayılan değerine sıfırlansın mı?</translation>
-    </message>
-    <message>
-        <source>Reset &lt;b&gt;Kp Factor&lt;/b&gt; to its default value?</source>
-        <translation>&lt;b&gt;Kp Katsayısı&lt;/b&gt; varsayılan değerine sıfırlansın mı?</translation>
-    </message>
-    <message>
-        <source>Reset &lt;b&gt;Steer Ratio&lt;/b&gt; to its default value?</source>
-        <translation>&lt;b&gt;Direksiyon Oranı&lt;/b&gt; varsayılan değerine sıfırlansın mı?</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Kapalı</translation>
-    </message>
-    <message>
-        <source> foot</source>
-        <translation> fit</translation>
-    </message>
-    <message>
-        <source> feet</source>
-        <translation> fit</translation>
-    </message>
-    <message>
-        <source> mph</source>
-        <translation> mil/sa</translation>
-    </message>
-    <message>
-        <source> meter</source>
-        <translation> metre</translation>
-    </message>
-    <message>
-        <source> meters</source>
-        <translation> metre</translation>
-    </message>
-    <message>
-        <source> km/h</source>
-        <translation> km/sa</translation>
-    </message>
-    <message>
-        <source>Neural Network Feedforward (NNFF)</source>
-        <translation>Sinir Ağı İleri Besleme (NNFF)</translation>
-    </message>
-    <message>
-        <source>Neural Network Feedforward (NNFF) Lite</source>
-        <translation>Sinir Ağı İleri Besleme (NNFF) Lite</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Hand-set the steering numbers openpilot normally works out for itself, and switch that learning on or off.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Wrong values show up as a wheel that feels twitchy or lazy. Every number has a "Reset" button that puts your car's original value back.</source>
-        <translation>&lt;b&gt;openpilot'ın normalde kendi hesapladığı direksiyon değerlerini elle ayarlayın ve bu öğrenmeyi açıp kapatın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yanlış değerler direksiyonun ani veya ağır tepki vermesine neden olur. Her değerin yanında aracınızın özgün değerini geri yükleyen bir "Sıfırla" düğmesi bulunur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How long your car takes to respond after openpilot turns the wheel.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it if your car reacts late. Lower it if the steering feels jumpy. openpilot learns this on its own by default.</source>
-        <translation>&lt;b&gt;openpilot direksiyonu çevirdikten sonra aracınızın tepki vermesinin ne kadar sürdüğünü belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aracınız geç tepki veriyorsa artırın. Direksiyon ani tepki veriyorsa azaltın. openpilot bu değeri varsayılan olarak kendisi öğrenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How much extra effort openpilot uses to get the wheel moving off center.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it if the wheel sticks near center and openpilot is slow to start correcting. Lower it if the wheel jitters on a straight road.</source>
-        <translation>&lt;b&gt;Direksiyonu merkezden hareket ettirmek için openpilot'ın ne kadar ek kuvvet uyguladığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Direksiyon merkez yakınında takılıyor ve openpilot düzeltmeye geç başlıyorsa artırın. Düz yolda direksiyon titriyorsa azaltın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How hard openpilot pushes the wheel to pull your car back to the middle of the lane.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it if your car sits off to one side or is slow to come back. Lower it if the wheel feels twitchy or keeps overshooting. openpilot never changes this one on its own.</source>
-        <translation>&lt;b&gt;Aracınızı şeridin ortasına geri çekmek için openpilot'ın direksiyona ne kadar kuvvet uyguladığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aracınız bir tarafa yakın gidiyor veya merkeze yavaş dönüyorsa artırın. Direksiyon ani tepki veriyor ya da merkezi sürekli aşıyorsa azaltın. openpilot bu değeri hiçbir zaman kendiliğinden değiştirmez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How much steering effort openpilot uses to turn your car, where lower values make it steer harder and higher values make it steer more gently.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Lower it if your car drifts wide in curves. Raise it if the car turns in more sharply than you want.</source>
-        <translation>&lt;b&gt;openpilot'ın aracınızı döndürmek için kullandığı direksiyon kuvvetini belirler; düşük değerler daha sert, yüksek değerler daha yumuşak yönlendirme sağlar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aracınız virajlarda dışa açılıyorsa azaltın. Araç istediğinizden daha keskin dönüyorsa artırın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far your steering wheel turns to swing the front wheels a set amount, where raising it makes openpilot turn the wheel further for the same corner.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Lower it if openpilot feels twitchy or keeps overshooting the middle of the lane. Raise it if openpilot reacts too slowly and lets the car drift wide. openpilot learns this on its own by default.</source>
-        <translation>&lt;b&gt;Ön tekerlekleri belirli miktarda çevirmek için direksiyonun ne kadar döneceğini belirler; değeri artırmak aynı virajda openpilot'ın direksiyonu daha fazla çevirmesine neden olur.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot ani tepki veriyor veya şerit merkezini sürekli aşıyorsa azaltın. openpilot çok yavaş tepki veriyor ve aracın dışa açılmasına izin veriyorsa artırın. openpilot bu değeri varsayılan olarak kendisi öğrenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Let openpilot work out its own steering values on a car that doesn't do this automatically.&lt;/b&gt;&lt;br&gt;&lt;br&gt;What openpilot learns replaces the numbers you set, so those rows disappear while this is on.</source>
-        <translation>&lt;b&gt;Bunu otomatik olarak yapmayan bir araçta openpilot'ın kendi direksiyon değerlerini hesaplamasına izin verin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot'ın öğrendiği değerler sizin ayarladığınız değerlerin yerini alır; bu nedenle özellik açıkken ilgili satırlar kaybolur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Stop openpilot from working out its own steering values, and use the numbers you set instead.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only offered on cars that normally tune themselves.</source>
-        <translation>&lt;b&gt;openpilot'ın kendi direksiyon değerlerini hesaplamasını durdurup bunun yerine sizin ayarladığınız değerleri kullanın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca normalde kendini otomatik ayarlayan araçlarda sunulur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch openpilot to steering by effort instead of by wheel angle, which usually holds the lane more smoothly through curves.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only offered on cars that don't already steer this way. Changing this while driving asks you to reboot.</source>
-        <translation>&lt;b&gt;openpilot'ı direksiyon açısı yerine kuvvete göre yönlendirmeye geçirin; bu, virajlarda genellikle şeridi daha akıcı biçimde korur.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca hâlihazırda bu yöntemle yönlendirme yapmayan araçlarda sunulur. Sürüş sırasında değiştirilirse cihazı yeniden başlatmanız istenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot keeps steering for you even when it isn't controlling the gas and brake, so it holds your lane when you press a pedal, cancel, or haven't engaged openpilot at all.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It steers from the moment your car's cruise control is switched on until you switch that back off or shift out of drive, and it pauses while you hold the brake below the speed set in "Pause on Brake Press Below". On the newer Hyundai, Kia and Genesis cars where openpilot does not handle the gas and brake, the LKAS button takes the place of cruise control.</source>
-        <translation>&lt;b&gt;openpilot gaz ve freni kontrol etmediğinde bile sizin için yönlendirmeye devam eder; böylece bir pedala bastığınızda, iptal ettiğinizde veya openpilot'ı hiç devreye almadığınızda şeridinizi korur.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aracın hız sabitleyicisi açıldığı andan siz kapatana veya sürüş vitesinden çıkana kadar yönlendirir. "Şu Hızın Altında Frene Basınca Duraklat" ayarındaki hızın altında freni basılı tuttuğunuzda duraklar. openpilot'ın gaz ve freni yönetmediği yeni Hyundai, Kia ve Genesis araçlarında hız sabitleyicinin yerini LKAS düğmesi alır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Keep steering the whole time your car's cruise control is switched on, even before you set a speed and after you cancel.&lt;/b&gt;&lt;br&gt;&lt;br&gt;With this off, openpilot only keeps steering while your car's cruise control is actually engaged. Tapping the gas is fine, but pressing the brake switches your cruise control off, and the steering stops with it.</source>
-        <translation>&lt;b&gt;Bir hız ayarlamadan önce ve iptal ettikten sonra bile, aracınızın hız sabitleyicisi açık olduğu sürece yönlendirmeye devam edin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu kapalıyken openpilot yalnızca aracın hız sabitleyicisi gerçekten devrede olduğu sırada yönlendirir. Gaza kısa süre basmak sorun olmaz; ancak frene basmak hız sabitleyiciyi kapatır ve yönlendirme de durur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Use the LKAS button to arm steering, so openpilot keeps steering even when it is not engaged.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot does not read your car's LKAS status for this. It starts every drive disarmed and each press of the LKAS button flips it, so expect one press after starting the car. With this off, steering stops as soon as openpilot is no longer engaged, and the LKAS button is free to reassign under "LKAS Button".</source>
-        <translation>&lt;b&gt;Direksiyon kontrolünü hazırlamak için LKAS düğmesini kullanın; böylece openpilot devrede değilken bile yönlendirmeye devam eder.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot bunun için aracınızın LKAS durumunu okumaz. Her sürüşe hazırlanmamış olarak başlar ve LKAS düğmesine her basış durumu değiştirir; bu yüzden aracı çalıştırdıktan sonra bir kez basmanız gerekir. Bu kapalıyken openpilot devreden çıkar çıkmaz yönlendirme durur ve LKAS düğmesi "LKAS Düğmesi" altında başka bir işleve atanabilir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;With your turn signal on, openpilot starts the lane change on its own instead of waiting for a small push on the wheel from you.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It waits out "Lane Change Delay" before moving over, skips the move below the minimum lane change speed, and stays out of lanes narrower than any "Minimum Lane Width" you set. It only holds off for a car beside you if your car came with factory blind spot monitoring, so without that hardware there is no blind spot check at all. Check that the lane is clear yourself before you signal.</source>
-        <translation>&lt;b&gt;Sinyal verdiğinizde openpilot, direksiyona hafifçe kuvvet uygulamanızı beklemeden şerit değiştirmeyi kendisi başlatır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Geçişe başlamadan önce "Şerit Değiştirme Gecikmesi" kadar bekler, asgari şerit değiştirme hızının altında geçiş yapmaz ve belirlediğiniz "Asgari Şerit Genişliği"nden daha dar şeritlere girmez. Yanınızdaki araç için yalnızca aracınızda fabrikasyon kör nokta izleme donanımı varsa bekler; bu donanım yoksa hiçbir kör nokta denetimi yapılmaz. Sinyal vermeden önce şeridin boş olduğunu kendiniz kontrol edin.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;The slowest speed at which openpilot will change lanes for you.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Below this speed you steer into the lane change yourself. Set it to "Any speed" to let openpilot change lanes at any speed, but that also switches off "Steer Into Turns Below Lane Change Speed", which only ever runs below this number.</source>
-        <translation>&lt;b&gt;openpilot'ın sizin için şerit değiştireceği en düşük hız.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu hızın altında şerit değişimine kendiniz yön verirsiniz. openpilot'ın her hızda şerit değiştirmesine izin vermek için "Her hız" olarak ayarlayın; ancak bu, yalnızca bu değerin altında çalışan "Şerit Değiştirme Hızının Altında Dönüşe Yönlendir" özelliğini de kapatır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Only one lane change per turn signal.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Switch the signal off and back on to change lanes again. Lane changes you start yourself by pushing the wheel count toward this too.</source>
-        <translation>&lt;b&gt;Her sinyal kullanımında yalnızca bir şerit değişikliği yapın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yeniden şerit değiştirmek için sinyali kapatıp tekrar açın. Direksiyona kuvvet uygulayarak kendiniz başlattığınız şerit değişiklikleri de bu sınıra dâhildir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch openpilot's steering over to a neural network for a smoother wheel, and have it steer into turns when you signal below your minimum lane change speed.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Daha akıcı direksiyon hareketi için openpilot yönlendirmesini bir sinir ağına geçirin ve asgari şerit değiştirme hızınızın altında sinyal verdiğinizde dönüşe sizinle birlikte yönlendirmesini sağlayın.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Steer Into Turns Below Lane Change Speed</source>
-        <translation>Şerit Değiştirme Hızının Altında Dönüşe Yönlendir</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;With your turn signal on below your minimum lane change speed, openpilot steers with you into the turn instead of pulling back toward the lane you're leaving.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Use it for intersections and tight exit ramps, where openpilot normally works against your steering. You still choose where and when to turn.</source>
-        <translation>&lt;b&gt;Asgari şerit değiştirme hızınızın altında sinyal verdiğinizde openpilot, ayrıldığınız şeride geri çekmek yerine dönüşe sizinle birlikte yönlendirir.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot'ın normalde direksiyon hareketinize karşı koyduğu kavşaklar ve keskin çıkış rampalarında kullanın. Nereye ve ne zaman döneceğinize yine siz karar verirsiniz.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot steers using a model trained on real driving data from cars like yours, which usually holds the lane more steadily and tracks curves more closely.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It only appears when a trained model matches your car. While it's on it takes over the "Friction" and "Lateral Acceleration" tuning, so those two rows disappear. Built by Twilsonco.</source>
-        <translation>&lt;b&gt;openpilot, sizinkine benzer araçlardan alınan gerçek sürüş verileriyle eğitilmiş bir model kullanarak yönlendirir; bu genellikle şeridi daha kararlı korur ve virajları daha yakından izler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca eğitilmiş bir model aracınızla eşleştiğinde görünür. Açıkken "Sürtünme" ve "Yanal İvme" ayarlarını devraldığı için bu iki satır kaybolur. Twilsonco tarafından geliştirilmiştir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot looks ahead at how sharply the road is about to bend and starts adjusting its steering early, which smooths how it enters and leaves curves.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Use this when the full "Neural Network Feedforward (NNFF)" setting isn't offered for your car. It borrows the look-ahead without the trained model, so the improvement is smaller.</source>
-        <translation>&lt;b&gt;openpilot yolun ileride ne kadar keskin kıvrılacağını öngörür ve direksiyonu erkenden ayarlamaya başlar; bu da viraja giriş ve çıkışı yumuşatır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aracınız için tam "Sinir Ağı İleri Besleme (NNFF)" ayarı sunulmuyorsa bunu kullanın. Eğitilmiş model olmadan öngörü özelliğini kullandığından iyileştirme daha sınırlıdır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Hand the wheel back to yourself below a speed you set.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Ayarladığınız hızın altında direksiyon kontrolünü kendiniz devralın.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot stops steering below the speed you set and hands the wheel back to you, and "Turn Signal Only" narrows that to just the moments a turn signal is flashing.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The gas and brake carry on as normal and nothing warns you when the steering stops, so be ready to take the wheel at low speed. This pauses "Always On Lateral" too.</source>
-        <translation>&lt;b&gt;openpilot ayarladığınız hızın altında yönlendirmeyi durdurup direksiyonu size devreder; "Yalnızca Sinyal Verildiğinde" seçeneği bunu yalnızca sinyalin yanıp söndüğü anlarla sınırlar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Gaz ve fren normal şekilde çalışmaya devam eder ve yönlendirme durduğunda hiçbir uyarı verilmez; bu nedenle düşük hızda direksiyonu devralmaya hazır olun. Bu, "Her Zaman Açık Yanal Kontrol"ü de duraklatır.</translation>
-    </message>
-    <message>
-        <source>Reset &lt;b&gt;Lateral Acceleration&lt;/b&gt; to its default value?</source>
-        <translation>&lt;b&gt;Yanal İvme&lt;/b&gt; varsayılan değerine sıfırlansın mı?</translation>
-    </message>
-    <message>
-        <source>Any speed</source>
-        <translation>Her hız</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotLongitudinalPanel</name>
-    <message>
-        <source>Advanced Longitudinal Tuning</source>
-        <translation>Gelişmiş Boyuna Kontrol Ayarı</translation>
-    </message>
-    <message>
-        <source>Actuator Delay (Default: %1)</source>
-        <translation>Aktüatör Gecikmesi (Varsayılan: %1)</translation>
-    </message>
-    <message>
-        <source>Actuator Delay</source>
-        <translation>Aktüatör Gecikmesi</translation>
-    </message>
-    <message>
-        <source>Start Acceleration (Default: %1)</source>
-        <translation>Kalkış İvmesi (Varsayılan: %1)</translation>
-    </message>
-    <message>
-        <source>Start Acceleration</source>
-        <translation>Kalkış İvmesi</translation>
-    </message>
-    <message>
-        <source>Start Speed (Default: %1)</source>
-        <translation>Kalkış Hızı (Varsayılan: %1)</translation>
-    </message>
-    <message>
-        <source>Start Speed</source>
-        <translation>Kalkış Hızı</translation>
-    </message>
-    <message>
-        <source>Stop Acceleration (Default: %1)</source>
-        <translation>Duruş İvmesi (Varsayılan: %1)</translation>
-    </message>
-    <message>
-        <source>Stop Acceleration</source>
-        <translation>Duruş İvmesi</translation>
-    </message>
-    <message>
-        <source>Stopping Rate (Default: %1)</source>
-        <translation>Duruş Oranı (Varsayılan: %1)</translation>
-    </message>
-    <message>
-        <source>Stopping Rate</source>
-        <translation>Duruş Oranı</translation>
-    </message>
-    <message>
-        <source>Stop Speed (Default: %1)</source>
-        <translation>Duruş Hızı (Varsayılan: %1)</translation>
-    </message>
-    <message>
-        <source>Stop Speed</source>
-        <translation>Duruş Hızı</translation>
-    </message>
-    <message>
-        <source>Conditional Experimental Mode</source>
-        <translation>Koşullu Deneysel Mod</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Automatically switch to "Experimental Mode" when set conditions are met.&lt;/b&gt; Allows the model to handle challenging situations with smarter decision making.</source>
-        <translation>&lt;b&gt;Ayarlanan koşullar karşılandığında otomatik olarak "Deneysel Mod"a geçin.&lt;/b&gt; Modelin zorlu durumları daha akıllı kararlarla yönetmesini sağlar.</translation>
-    </message>
-    <message>
-        <source>Below</source>
-        <translation>Şu Hızın Altında</translation>
-    </message>
-    <message>
-        <source>Curve Detected Ahead</source>
-        <translation>İleride Viraj Algılandığında</translation>
-    </message>
-    <message>
-        <source>Lead Detected Ahead</source>
-        <translation>Önde Araç Algılandığında</translation>
-    </message>
-    <message>
-        <source>Navigation-Based</source>
-        <translation>Navigasyona Dayalı</translation>
-    </message>
-    <message>
-        <source>Predicted Stop In</source>
-        <translation>Öngörülen Duruşa Kalan</translation>
-    </message>
-    <message>
-        <source>Turn Signal Below</source>
-        <translation>Şu Hızın Altında Sinyal Verildiğinde</translation>
-    </message>
-    <message>
-        <source>Status Widget</source>
-        <translation>Durum Bileşeni</translation>
-    </message>
-    <message>
-        <source>Curve Speed Controller</source>
-        <translation>Viraj Hızı Denetleyicisi</translation>
-    </message>
-    <message>
-        <source>Calibrated Lateral Acceleration</source>
-        <translation>Kalibre Edilmiş Yanal İvme</translation>
-    </message>
-    <message>
-        <source>Calibration Progress</source>
-        <translation>Kalibrasyon İlerlemesi</translation>
-    </message>
-    <message>
-        <source>Reset Curve Data</source>
-        <translation>Viraj Verilerini Sıfırla</translation>
-    </message>
-    <message>
-        <source>Driving Personalities</source>
-        <translation>Sürüş Karakterleri</translation>
-    </message>
-    <message>
-        <source>Following Distance</source>
-        <translation>Takip Mesafesi</translation>
-    </message>
-    <message>
-        <source>Acceleration Smoothness</source>
-        <translation>Hızlanma Yumuşaklığı</translation>
-    </message>
-    <message>
-        <source>Braking Smoothness</source>
-        <translation>Frenleme Yumuşaklığı</translation>
-    </message>
-    <message>
-        <source>Safety Gap Bias</source>
-        <translation>Güvenlik Mesafesi Eğilimi</translation>
-    </message>
-    <message>
-        <source>Slowdown Response</source>
-        <translation>Yavaşlama Tepkisi</translation>
-    </message>
-    <message>
-        <source>Speed-Up Response</source>
-        <translation>Hızlanma Tepkisi</translation>
-    </message>
-    <message>
-        <source>Reset to Defaults</source>
-        <translation>Varsayılanlara Sıfırla</translation>
-    </message>
-    <message>
-        <source>Aggressive</source>
-        <translation>Atak</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Customize the "Aggressive" personality profile.&lt;/b&gt; Designed for assertive driving with tighter gaps.</source>
-        <translation>&lt;b&gt;"Atak" sürüş karakteri profilini özelleştirin.&lt;/b&gt; Daha dar aralıklarla kararlı sürüş için tasarlanmıştır.</translation>
-    </message>
-    <message>
-        <source>Standard</source>
-        <translation>Standart</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Customize the "Standard" personality profile.&lt;/b&gt; Designed for balanced driving with moderate gaps.</source>
-        <translation>&lt;b&gt;"Standart" sürüş karakteri profilini özelleştirin.&lt;/b&gt; Orta düzey aralıklarla dengeli sürüş için tasarlanmıştır.</translation>
-    </message>
-    <message>
-        <source>Relaxed</source>
-        <translation>Rahat</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Customize the "Relaxed" personality profile.&lt;/b&gt; Designed for smoother, more comfortable driving with larger gaps.</source>
-        <translation>&lt;b&gt;"Rahat" sürüş karakteri profilini özelleştirin.&lt;/b&gt; Daha geniş aralıklarla yumuşak ve konforlu sürüş için tasarlanmıştır.</translation>
-    </message>
-    <message>
-        <source>Longitudinal Tuning</source>
-        <translation>Boyuna Kontrol Ayarı</translation>
-    </message>
-    <message>
-        <source>Acceleration Profile</source>
-        <translation>Hızlanma Profili</translation>
-    </message>
-    <message>
-        <source>Deceleration Profile</source>
-        <translation>Yavaşlama Profili</translation>
-    </message>
-    <message>
-        <source>Human-Like Acceleration</source>
-        <translation>İnsan Benzeri Hızlanma</translation>
-    </message>
-    <message>
-        <source>Human-Like Following</source>
-        <translation>İnsan Benzeri Takip</translation>
-    </message>
-    <message>
-        <source>Lead Detection Sensitivity</source>
-        <translation>Öndeki Araç Algılama Hassasiyeti</translation>
-    </message>
-    <message>
-        <source>Maximum Acceleration</source>
-        <translation>Azami İvme</translation>
-    </message>
-    <message>
-        <source>"Taco Bell Run" Turn Speed Hack</source>
-        <translation>"Taco Bell Run" Dönüş Hızı Hilesi</translation>
-    </message>
-    <message>
-        <source>Quality of Life</source>
-        <translation>Kullanım Kolaylığı</translation>
-    </message>
-    <message>
-        <source>Cruise Interval</source>
-        <translation>Hız Sabitleyici Adımı</translation>
-    </message>
-    <message>
-        <source>Cruise Interval (Hold)</source>
-        <translation>Hız Sabitleyici Adımı (Basılı Tutma)</translation>
-    </message>
-    <message>
-        <source>Force Stop at "Detected" Stop Lights/Signs</source>
-        <translation>"Algılanan" Trafik Işıklarında/Dur Levhalarında Zorla Durdur</translation>
-    </message>
-    <message>
-        <source>Increase Stopped Distance by:</source>
-        <translation>Durma Mesafesini Şu Kadar Artır:</translation>
-    </message>
-    <message>
-        <source>Map Accel/Decel to Gears</source>
-        <translation>Hızlanma/Yavaşlamayı Vites Modlarına Eşle</translation>
-    </message>
-    <message>
-        <source>Offset Set Speed by:</source>
-        <translation>Ayarlanan Hızı Şu Kadar Kaydır:</translation>
-    </message>
-    <message>
-        <source>Reverse Cruise Increase</source>
-        <translation>Hız Artış Adımını Tersine Çevir</translation>
-    </message>
-    <message>
-        <source>Increase Following Distance by:</source>
-        <translation>Takip Mesafesini Şu Kadar Artır:</translation>
-    </message>
-    <message>
-        <source>Reduce Acceleration by:</source>
-        <translation>İvmeyi Şu Kadar Azalt:</translation>
-    </message>
-    <message>
-        <source>Reduce Speed in Curves by:</source>
-        <translation>Viraj Hızını Şu Kadar Azalt:</translation>
-    </message>
-    <message>
-        <source>Snow</source>
-        <translation>Kar</translation>
-    </message>
-    <message>
-        <source>Speed Limit Controller</source>
-        <translation>Hız Sınırı Denetleyicisi</translation>
-    </message>
-    <message>
-        <source>Fallback Speed</source>
-        <translation>Yedek Hız</translation>
-    </message>
-    <message>
-        <source>Override Speed</source>
-        <translation>Geçersiz Kılma Hızı</translation>
-    </message>
-    <message>
-        <source>Confirm New Speed Limits</source>
-        <translation>Yeni Hız Sınırlarını Onayla</translation>
-    </message>
-    <message>
-        <source>Force MPH from Dashboard</source>
-        <translation>Gösterge Panelinden MPH'yi Zorla</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Always read dashboard speed limit signs in mph.&lt;/b&gt; Turn this on if the cluster shows mph but the limit is interpreted as km/h.</source>
-        <translation>&lt;b&gt;Gösterge panelindeki hız sınırı işaretlerini her zaman mil/sa olarak okuyun.&lt;/b&gt; Gösterge mil/sa gösterdiği hâlde sınır km/sa olarak yorumlanıyorsa bunu açın.</translation>
-    </message>
-    <message>
-        <source>Higher Limit Lookahead Time</source>
-        <translation>Daha Yüksek Sınır İçin Öngörü Süresi</translation>
-    </message>
-    <message>
-        <source>Lower Limit Lookahead Time</source>
-        <translation>Daha Düşük Sınır İçin Öngörü Süresi</translation>
-    </message>
-    <message>
-        <source>Match Speed Limit on Engage</source>
-        <translation>Devreye Alırken Hız Sınırıyla Eşleştir</translation>
-    </message>
-    <message>
-        <source>Use Mapbox as Fallback</source>
-        <translation>Yedek Kaynak Olarak Mapbox'ı Kullan</translation>
-    </message>
-    <message>
-        <source>Speed Limit Source Priority</source>
-        <translation>Hız Sınırı Kaynağı Önceliği</translation>
-    </message>
-    <message>
-        <source>Speed Limit Offsets</source>
-        <translation>Hız Sınırı Sapmaları</translation>
-    </message>
-    <message>
-        <source>Speed Offset (0–24 mph)</source>
-        <translation>Hız Sapması (0–24 mil/sa)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (25–34 mph)</source>
-        <translation>Hız Sapması (25–34 mil/sa)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (35–44 mph)</source>
-        <translation>Hız Sapması (35–44 mil/sa)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (45–54 mph)</source>
-        <translation>Hız Sapması (45–54 mil/sa)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (55–64 mph)</source>
-        <translation>Hız Sapması (55–64 mil/sa)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (65–74 mph)</source>
-        <translation>Hız Sapması (65–74 mil/sa)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (75–99 mph)</source>
-        <translation>Hız Sapması (75–99 mil/sa)</translation>
-    </message>
-    <message>
-        <source>Visual Settings</source>
-        <translation>Görsel Ayarlar</translation>
-    </message>
-    <message>
-        <source>Show Speed Limit Offset</source>
-        <translation>Hız Sınırı Sapmasını Göster</translation>
-    </message>
-    <message>
-        <source>Show Speed Limit Sources</source>
-        <translation>Hız Sınırı Kaynaklarını Göster</translation>
-    </message>
-    <message>
-        <source> seconds</source>
-        <translation> saniye</translation>
-    </message>
-    <message>
-        <source> m/s²</source>
-        <translation> m/s²</translation>
-    </message>
-    <message>
-        <source> mph</source>
-        <translation> mil/sa</translation>
-    </message>
-    <message>
-        <source>With Lead</source>
-        <translation>Öndeki Araç Yakındayken</translation>
-    </message>
-    <message>
-        <source>Slower Lead</source>
-        <translation>Daha Yavaş Öndeki Araç</translation>
-    </message>
-    <message>
-        <source>Stopped Lead</source>
-        <translation>Duran Öndeki Araç</translation>
-    </message>
-    <message>
-        <source>Intersections</source>
-        <translation>Kavşaklar</translation>
-    </message>
-    <message>
-        <source>Turns</source>
-        <translation>Dönüşler</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Kapalı</translation>
-    </message>
-    <message>
-        <source> second</source>
-        <translation> saniye</translation>
-    </message>
-    <message>
-        <source>Not For Detected Lanes</source>
-        <translation>Algılanan Şeritlerde Kullanma</translation>
-    </message>
-    <message>
-        <source>RESET</source>
-        <translation>SIFIRLA</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to completely reset your curvature data?</source>
-        <translation>Viraj verilerinizi tamamen sıfırlamak istediğinizden emin misiniz?</translation>
-    </message>
-    <message>
-        <source>Eco</source>
-        <translation>Eko</translation>
-    </message>
-    <message>
-        <source>Sport</source>
-        <translation>Spor</translation>
-    </message>
-    <message>
-        <source>Sport+</source>
-        <translation>Spor+</translation>
-    </message>
-    <message>
-        <source> feet</source>
-        <translation> fit</translation>
-    </message>
-    <message>
-        <source>Acceleration</source>
-        <translation>Hızlanma</translation>
-    </message>
-    <message>
-        <source>Deceleration</source>
-        <translation>Yavaşlama</translation>
-    </message>
-    <message>
-        <source>MANAGE</source>
-        <translation>YÖNET</translation>
-    </message>
-    <message>
-        <source>Set Speed</source>
-        <translation>Ayarlanan Hız</translation>
-    </message>
-    <message>
-        <source>Experimental Mode</source>
-        <translation>Deneysel Mod</translation>
-    </message>
-    <message>
-        <source>Previous Limit</source>
-        <translation>Önceki Sınır</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>Yok</translation>
-    </message>
-    <message>
-        <source>Set With Gas Pedal</source>
-        <translation>Gaz Pedalıyla Ayarla</translation>
-    </message>
-    <message>
-        <source>Max Set Speed</source>
-        <translation>Azami Ayarlanan Hız</translation>
-    </message>
-    <message>
-        <source>SELECT</source>
-        <translation>SEÇ</translation>
-    </message>
-    <message>
-        <source>Dashboard</source>
-        <translation>Gösterge Paneli</translation>
-    </message>
-    <message>
-        <source>Map Data</source>
-        <translation>Harita Verileri</translation>
-    </message>
-    <message>
-        <source>Navigation</source>
-        <translation>Navigasyon</translation>
-    </message>
-    <message>
-        <source>Highest</source>
-        <translation>En Yüksek</translation>
-    </message>
-    <message>
-        <source>Lowest</source>
-        <translation>En Düşük</translation>
-    </message>
-    <message>
-        <source>Select your primary priority</source>
-        <translation>Birincil önceliğinizi seçin</translation>
-    </message>
-    <message>
-        <source>Select your secondary priority</source>
-        <translation>İkincil önceliğinizi seçin</translation>
-    </message>
-    <message>
-        <source>Select your tertiary priority</source>
-        <translation>Üçüncül önceliğinizi seçin</translation>
-    </message>
-    <message>
-        <source>Lower Limits</source>
-        <translation>Daha Düşük Sınırlar</translation>
-    </message>
-    <message>
-        <source>Higher Limits</source>
-        <translation>Daha Yüksek Sınırlar</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to completely reset your settings for the &lt;b&gt;Aggressive&lt;/b&gt; personality?</source>
-        <translation>&lt;b&gt;Atak&lt;/b&gt; sürüş karakteri ayarlarınızı tamamen sıfırlamak istediğinizden emin misiniz?</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to completely reset your settings for the &lt;b&gt;Standard&lt;/b&gt; personality?</source>
-        <translation>&lt;b&gt;Standart&lt;/b&gt; sürüş karakteri ayarlarınızı tamamen sıfırlamak istediğinizden emin misiniz?</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to completely reset your settings for the &lt;b&gt;Relaxed&lt;/b&gt; personality?</source>
-        <translation>&lt;b&gt;Rahat&lt;/b&gt; sürüş karakteri ayarlarınızı tamamen sıfırlamak istediğinizden emin misiniz?</translation>
-    </message>
-    <message>
-        <source> foot</source>
-        <translation> fit</translation>
-    </message>
-    <message>
-        <source> meter</source>
-        <translation> metre</translation>
-    </message>
-    <message>
-        <source> meters</source>
-        <translation> metre</translation>
-    </message>
-    <message>
-        <source> km/h</source>
-        <translation> km/sa</translation>
-    </message>
-    <message>
-        <source>Speed Offset (0–29 km/h)</source>
-        <translation>Hız Sapması (0–29 km/sa)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (30–49 km/h)</source>
-        <translation>Hız Sapması (30–49 km/sa)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (50–59 km/h)</source>
-        <translation>Hız Sapması (50–59 km/sa)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (60–79 km/h)</source>
-        <translation>Hız Sapması (60–79 km/sa)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (80–99 km/h)</source>
-        <translation>Hız Sapması (80–99 km/sa)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (100–119 km/h)</source>
-        <translation>Hız Sapması (100–119 km/sa)</translation>
-    </message>
-    <message>
-        <source>Speed Offset (120–140 km/h)</source>
-        <translation>Hız Sapması (120–140 km/sa)</translation>
-    </message>
-    <message>
-        <source>Weather Condition Offsets</source>
-        <translation>Hava Koşulu Ayarlamaları</translation>
-    </message>
-    <message>
-        <source>Low Visibility</source>
-        <translation>Düşük Görüş</translation>
-    </message>
-    <message>
-        <source>Rain</source>
-        <translation>Yağmur</translation>
-    </message>
-    <message>
-        <source>Rainstorms</source>
-        <translation>Şiddetli Yağmur</translation>
-    </message>
-    <message>
-        <source>Human-Like Lane Changes</source>
-        <translation>İnsan Benzeri Şerit Değiştirmeler</translation>
-    </message>
-    <message>
-        <source>"Detected" Stop Lights/Signs</source>
-        <translation>"Algılanan" Trafik Işıkları/Dur Levhaları</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" when openpilot predicts a stop within the set time.&lt;/b&gt; This is usually triggered when the model "sees" a red light or stop sign ahead.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Disclaimer&lt;/b&gt;: openpilot does not explicitly detect traffic lights or stop signs. In "Experimental Mode", openpilot makes end-to-end driving decisions from camera input, which means it may stop even when there's no clear reason!&lt;/i&gt;</source>
-        <translation>&lt;b&gt;openpilot ayarlanan süre içinde duracağını öngördüğünde "Deneysel Mod"a geçin.&lt;/b&gt; Bu genellikle model ileride kırmızı ışık veya dur levhası "gördüğünde" tetiklenir.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Sorumluluk reddi&lt;/b&gt;: openpilot trafik ışıklarını veya dur levhalarını açıkça algılamaz. "Deneysel Mod"da openpilot kamera görüntüsüne dayanarak uçtan uca sürüş kararları verir; bu nedenle açık bir neden yokken bile durabilir!&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <source>Set Your Own Key</source>
-        <translation>Kendi Anahtarınızı Ayarlayın</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set your own "OpenWeatherMap" key to increase the weather update rate.&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;i&gt;Personal keys grant 1,000 free calls per day, allowing for updates every minute. The default key is shared and only updates every 15 minutes.&lt;/i&gt;</source>
-        <translation>&lt;b&gt;Hava durumu güncelleme sıklığını artırmak için kendi "OpenWeatherMap" anahtarınızı ayarlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;i&gt;Kişisel anahtarlar günde 1.000 ücretsiz çağrı sunarak dakikada bir güncellemeye olanak tanır. Varsayılan anahtar ortaktır ve yalnızca 15 dakikada bir güncellenir.&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <source>ADD</source>
-        <translation>EKLE</translation>
-    </message>
-    <message>
-        <source>Enter your "OpenWeatherMap" key</source>
-        <translation>"OpenWeatherMap" anahtarınızı girin</translation>
-    </message>
-    <message>
-        <source>REMOVE</source>
-        <translation>KALDIR</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to remove your key?</source>
-        <translation>Anahtarınızı kaldırmak istediğinizden emin misiniz?</translation>
-    </message>
-    <message>
-        <source>TEST</source>
-        <translation>TEST ET</translation>
-    </message>
-    <message>
-        <source>Testing...</source>
-        <translation>Test ediliyor...</translation>
-    </message>
-    <message>
-        <source>Key is valid!</source>
-        <translation>Anahtar geçerli!</translation>
-    </message>
-    <message>
-        <source>An error occurred: %1</source>
-        <translation>Bir hata oluştu: %1</translation>
-    </message>
-    <message>
-        <source>Characters: 0/%1</source>
-        <translation>Karakter: 0/%1</translation>
-    </message>
-    <message>
-        <source>Your key is valid for version 2.5, but version 3.0 is highly recommended! Please subscribe to the "One Call API 3.0" plan!</source>
-        <translation>Anahtarınız 2.5 sürümü için geçerli, ancak 3.0 sürümü önemle önerilir! Lütfen "One Call API 3.0" planına abone olun!</translation>
-    </message>
-    <message>
-        <source>Invalid key! (Error: %1)</source>
-        <translation>Geçersiz anahtar! (Hata: %1)</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Hand-set the acceleration and braking numbers openpilot normally takes from your car.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın normalde aracınızdan aldığı hızlanma ve frenleme değerlerini elle ayarlayın.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How long your car takes to respond after openpilot presses the gas or brake.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it if your car feels slow to react. Lower it if it feels too eager or overshoots.</source>
-        <translation>&lt;b&gt;openpilot gaz veya frene komut verdikten sonra aracınızın tepki vermesinin ne kadar sürdüğünü belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aracınız yavaş tepki veriyorsa artırın. Fazla istekli tepki veriyor veya hedefi aşıyorsa azaltın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;The hardest openpilot is ever allowed to accelerate, no matter which profile you pick.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Lower it for a calmer car everywhere. This caps acceleration only, never braking.</source>
-        <translation>&lt;b&gt;Seçtiğiniz profilden bağımsız olarak openpilot'ın izin verilen en yüksek ivmesini belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Her durumda daha sakin bir sürüş için azaltın. Bu yalnızca hızlanmayı sınırlar; frenlemeyi hiçbir zaman sınırlamaz.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How hard openpilot pulls away in the first moment after a stop.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for quicker takeoffs. Lower it for gentler ones. Only some cars use a fixed launch push like this, so on most cars this row does nothing.</source>
-        <translation>&lt;b&gt;openpilot'ın duruştan sonraki ilk anda ne kadar güçlü kalktığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha hızlı kalkışlar için artırın, daha yumuşak kalkışlar için azaltın. Bu tür sabit bir kalkış itişini yalnızca bazı araçlar kullandığından çoğu araçta bu ayarın etkisi yoktur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;The speed that marks the end of pulling away from a stop, which sets how long openpilot holds its takeoff acceleration.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it to keep that takeoff push going up to a higher speed. Lower it to hand back to normal gas and brake control almost as soon as the wheels turn, which makes the start softer. Only some cars have a separate takeoff stage at all, so on most cars this row does nothing.</source>
-        <translation>&lt;b&gt;Duruştan kalkış aşamasının bittiği hızı ve dolayısıyla openpilot'ın kalkış ivmesini ne kadar süre koruyacağını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Kalkış itişini daha yüksek bir hıza kadar sürdürmek için artırın. Tekerlekler dönmeye başlar başlamaz normal gaz ve fren kontrolüne dönerek daha yumuşak kalkmak için azaltın. Yalnızca bazı araçlarda ayrı bir kalkış aşaması bulunduğundan çoğu araçta bu ayarın etkisi yoktur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How hard openpilot holds the brakes as your car finishes stopping and while it sits still.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The number is negative because it is braking, so -2.00 holds harder than -0.50. Go more negative if your car creeps or rolls back on a hill, and closer to zero if the last moment of the stop feels too abrupt.</source>
-        <translation>&lt;b&gt;Aracınız duruşunu tamamlarken ve duruyorken openpilot'ın freni ne kadar güçlü tuttuğunu belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Frenleme olduğu için değer negatiftir; dolayısıyla -2.00, -0.50'den daha güçlü tutar. Araç yavaşça ilerliyor veya yokuşta geri kayıyorsa daha negatif bir değer; duruşun son anı fazla sertse sıfıra daha yakın bir değer kullanın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How quickly openpilot builds up brake pressure as it comes to a stop.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for shorter, firmer stops. Lower it for longer, smoother ones.</source>
-        <translation>&lt;b&gt;openpilot'ın dururken fren basıncını ne kadar hızlı artırdığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha kısa ve sert duruşlar için artırın; daha uzun ve yumuşak duruşlar için azaltın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;The speed below which openpilot treats your car as stopped and switches to holding the brakes.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it to settle into the stop earlier and more smoothly. Lower it to keep normal braking going longer, at the risk of rolling past your mark.</source>
-        <translation>&lt;b&gt;openpilot'ın aracınızı durmuş sayıp frenleri tutmaya geçtiği hız eşiğini belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Duruşa daha erken ve yumuşak geçmek için artırın. Hedef noktanızı geçme riskiyle normal frenlemeyi daha uzun sürdürmek için azaltın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" below this speed when there is no car ahead of you.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It helps openpilot handle slow, fiddly situations more smoothly.</source>
-        <translation>&lt;b&gt;Önünüzde araç yokken bu hızın altında "Deneysel Mod"a geçin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot'ın düşük hızlı ve hassas manevra gerektiren durumları daha akıcı yönetmesine yardımcı olur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" when openpilot sees a curve coming up.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The model picks its own speed for the curve instead of holding your set speed.</source>
-        <translation>&lt;b&gt;openpilot ileride bir viraj gördüğünde "Deneysel Mod"a geçin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Model, ayarladığınız hızı korumak yerine viraj için kendi hızını seçer.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" whenever the driving model "detects" a red light or stop sign.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It only fires when there is no car close ahead of you, so it stays quiet when you roll up to a red light behind traffic, and "Traffic Mode" switches it off entirely.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Disclaimer&lt;/b&gt;: openpilot does not explicitly detect traffic lights or stop signs. In "Experimental Mode", openpilot makes end-to-end driving decisions from camera input, which means it may stop even when there's no clear reason!&lt;/i&gt;</source>
-        <translation>&lt;b&gt;Sürüş modeli bir kırmızı ışık veya dur levhası "algıladığında" "Deneysel Mod"a geçin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca yakınınızda önde araç yokken tetiklenir; bu nedenle trafikte başka bir aracın arkasından kırmızı ışığa yaklaşırken çalışmaz ve "Trafik Modu" özelliği tamamen kapatır.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Sorumluluk reddi&lt;/b&gt;: openpilot trafik ışıklarını veya dur levhalarını açıkça algılamaz. "Deneysel Mod"da openpilot kamera görüntüsüne dayanarak uçtan uca sürüş kararları verir; bu nedenle açık bir neden yokken bile durabilir!&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" when the car ahead is slower than you or has stopped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Slower Lead" and "Stopped Lead" both start off, so pick at least one with the buttons on this row or nothing happens.</source>
-        <translation>&lt;b&gt;Öndeki araç sizden daha yavaşsa veya durmuşsa "Deneysel Mod"a geçin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Daha Yavaş Öndeki Araç" ve "Duran Öndeki Araç" seçeneklerinin ikisi de başlangıçta kapalıdır; bu satırdaki düğmelerden en az birini seçmezseniz hiçbir şey olmaz.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" when you approach an intersection or a turn on your route, so the model can pick its own speed for it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Needs "Navigate on openpilot" running. The "Intersections" button starts off and "Turns" starts on, so out of the box this only fires for turns.</source>
-        <translation>&lt;b&gt;Rotanızdaki bir kavşağa veya dönüşe yaklaşırken "Deneysel Mod"a geçerek modelin uygun hızı seçmesini sağlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"openpilot ile Navigasyon"un çalışması gerekir. "Kavşaklar" düğmesi başlangıçta kapalı, "Dönüşler" düğmesi açıktır; dolayısıyla varsayılan olarak yalnızca dönüşlerde tetiklenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" when you signal below the speed you set, so openpilot picks its own speed through the turn instead of holding your set speed.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This runs off the "Not For Detected Lanes" button on this row, which has to stay on. With it on, openpilot only reads a signal as a turn when the space beside you is narrower than the "Minimum Lane Width" under "Lane Changes" in the "STEERING" panel. That width starts at zero, so nothing happens until you raise it, and turning the button off stops it firing at all.</source>
-        <translation>&lt;b&gt;Ayarladığınız hızın altında sinyal verdiğinizde "Deneysel Mod"a geçin; böylece openpilot ayarlanan hızı korumak yerine dönüş boyunca kendi hızını seçer.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu işlev, açık kalması gereken bu satırdaki "Algılanan Şeritlerde Kullanma" düğmesine bağlıdır. Açıkken openpilot, yalnızca yanınızdaki alan "DİREKSİYON" panelinde "Şerit Değiştirmeler" altındaki "Asgari Şerit Genişliği"nden daha darsa sinyali dönüş olarak yorumlar. Bu genişlik başlangıçta sıfırdır; artırana kadar hiçbir şey olmaz ve düğmeyi kapatmak özelliğin tetiklenmesini tamamen durdurur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show which condition switched "Experimental Mode" on, right on the driving screen.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;"Deneysel Mod"u hangi koşulun açtığını doğrudan sürüş ekranında gösterin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot slows down on its own for curves ahead, and you pick how fast it takes them with "Curve Speed Profile".&lt;/b&gt;&lt;br&gt;&lt;br&gt;It comes set to "Auto", which matches the way you take curves yourself.</source>
-        <translation>&lt;b&gt;openpilot ilerideki virajlar için kendiliğinden yavaşlar; virajları ne kadar hızlı alacağını "Viraj Hızı Profili" ile seçersiniz.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Varsayılan "Otomatik" ayarı, viraj alma biçiminizle eşleşir.</translation>
-    </message>
-    <message>
-        <source>Curve Speed Profile</source>
-        <translation>Viraj Hızı Profili</translation>
-    </message>
-    <message>
-        <source>Maximum Lateral Acceleration</source>
-        <translation>Azami Yanal İvme</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show the speed openpilot is aiming for through the curve, right on the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It also shows a "Training..." note while openpilot is learning from the way you take a curve yourself.</source>
-        <translation>&lt;b&gt;openpilot'ın viraj boyunca hedeflediği hızı doğrudan sürüş ekranında gösterin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot sizin viraj alma biçiminizden öğrenirken ayrıca "Eğitiliyor..." notunu gösterir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change what Aggressive, Standard and Relaxed actually do, so they match how you like to drive.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Atak, Standart ve Rahat profillerinin davranışını sürüş tercihinize uyacak şekilde değiştirin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How many seconds of space openpilot keeps behind the car ahead with the "Aggressive" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more room. Lower it for tighter gaps.&lt;br&gt;&lt;br&gt;Default: 1.25 seconds.</source>
-        <translation>&lt;b&gt;openpilot'ın "Atak" profilde öndeki aracın arkasında kaç saniyelik mesafe bıraktığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha fazla mesafe için artırın, daha dar aralıklar için azaltın.&lt;br&gt;&lt;br&gt;Varsayılan: 1,25 saniye.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How smoothly openpilot speeds up with the "Aggressive" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for gentler, more gradual acceleration. Lower it for quicker but more abrupt acceleration. It applies whenever your car is gaining speed, not only when leaving a stop, and "Traffic Mode" ignores it in favour of its own value.</source>
-        <translation>&lt;b&gt;openpilot'ın "Atak" profilde ne kadar yumuşak hızlandığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha yumuşak ve kademeli hızlanma için artırın; daha hızlı ancak daha ani hızlanma için azaltın. Yalnızca duruştan kalkarken değil, aracınız hız kazandığı her an uygulanır; "Trafik Modu" bunu yok sayıp kendi değerini kullanır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How smoothly openpilot slows down with the "Aggressive" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for gentler braking. Lower it for quicker but sharper braking. It applies whenever your car is losing speed, not only when coming to a stop, and "Traffic Mode" ignores it in favour of its own value.</source>
-        <translation>&lt;b&gt;openpilot'ın "Atak" profilde ne kadar yumuşak yavaşladığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha yumuşak frenleme için artırın; daha hızlı ancak daha sert frenleme için azaltın. Yalnızca duruşa yaklaşırken değil, aracınız hız kaybettiği her an uygulanır; "Trafik Modu" bunu yok sayıp kendi değerini kullanır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How hard openpilot works to protect your following distance with the "Aggressive" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it and openpilot reacts sooner and harder when the gap starts closing. Lower it and it tolerates the gap shrinking before doing anything.</source>
-        <translation>&lt;b&gt;openpilot'ın "Atak" profilde takip mesafenizi korumak için ne kadar güçlü tepki verdiğini belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Artırıldığında aralık kapanmaya başlarken daha erken ve güçlü tepki verir. Azaltıldığında harekete geçmeden önce aralığın daha fazla daralmasına izin verir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;A second smoothness setting for slowing down with the "Aggressive" profile, working alongside "Braking Smoothness".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more gradual slowdowns. Lower it for faster but sharper ones. Both are active whenever your car is losing speed, including the last of a stop, and "Traffic Mode" ignores both.</source>
-        <translation>&lt;b&gt;"Atak" profilde "Frenleme Yumuşaklığı" ile birlikte çalışan ikinci bir yavaşlama yumuşaklığı ayarıdır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha kademeli yavaşlama için artırın; daha hızlı ancak daha sert yavaşlama için azaltın. Her ikisi de duruşun son anı dâhil aracınız hız kaybettiği her an etkindir; "Trafik Modu" ikisini de yok sayar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;A second smoothness setting for speeding up with the "Aggressive" profile, working alongside "Acceleration Smoothness".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more gradual pickup. Lower it for quicker but more jolting pickup. Both are active whenever your car is gaining speed, at any speed, and "Traffic Mode" ignores both.</source>
-        <translation>&lt;b&gt;"Atak" profilde "Hızlanma Yumuşaklığı" ile birlikte çalışan ikinci bir hızlanma yumuşaklığı ayarıdır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha kademeli hızlanma için artırın; daha hızlı ancak daha sarsıntılı hızlanma için azaltın. Her ikisi de hızdan bağımsız olarak aracınız hız kazandığı her an etkindir; "Trafik Modu" ikisini de yok sayar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Put every "Aggressive" profile value back the way it shipped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only affects this profile. Your other profiles are left alone.</source>
-        <translation>&lt;b&gt;Tüm "Atak" profil değerlerini ilk hâline döndürün.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca bu profili etkiler; diğer profilleriniz değişmez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How many seconds of space openpilot keeps behind the car ahead with the "Standard" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more room. Lower it for tighter gaps.&lt;br&gt;&lt;br&gt;Default: 1.45 seconds.</source>
-        <translation>&lt;b&gt;openpilot'ın "Standart" profilde öndeki aracın arkasında kaç saniyelik mesafe bıraktığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha fazla mesafe için artırın, daha dar aralıklar için azaltın.&lt;br&gt;&lt;br&gt;Varsayılan: 1,45 saniye.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How smoothly openpilot speeds up with the "Standard" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for gentler, more gradual acceleration. Lower it for quicker but more abrupt acceleration. It applies whenever your car is gaining speed, not only when leaving a stop, and "Traffic Mode" ignores it in favour of its own value.</source>
-        <translation>&lt;b&gt;openpilot'ın "Standart" profilde ne kadar yumuşak hızlandığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha yumuşak ve kademeli hızlanma için artırın; daha hızlı ancak daha ani hızlanma için azaltın. Yalnızca duruştan kalkarken değil, aracınız hız kazandığı her an uygulanır; "Trafik Modu" bunu yok sayıp kendi değerini kullanır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How smoothly openpilot slows down with the "Standard" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for gentler braking. Lower it for quicker but sharper braking. It applies whenever your car is losing speed, not only when coming to a stop, and "Traffic Mode" ignores it in favour of its own value.</source>
-        <translation>&lt;b&gt;openpilot'ın "Standart" profilde ne kadar yumuşak yavaşladığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha yumuşak frenleme için artırın; daha hızlı ancak daha sert frenleme için azaltın. Yalnızca duruşa yaklaşırken değil, aracınız hız kaybettiği her an uygulanır; "Trafik Modu" bunu yok sayıp kendi değerini kullanır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How hard openpilot works to protect your following distance with the "Standard" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it and openpilot reacts sooner and harder when the gap starts closing. Lower it and it tolerates the gap shrinking before doing anything.</source>
-        <translation>&lt;b&gt;openpilot'ın "Standart" profilde takip mesafenizi korumak için ne kadar güçlü tepki verdiğini belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Artırıldığında aralık kapanmaya başlarken daha erken ve güçlü tepki verir. Azaltıldığında harekete geçmeden önce aralığın daha fazla daralmasına izin verir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;A second smoothness setting for slowing down with the "Standard" profile, working alongside "Braking Smoothness".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more gradual slowdowns. Lower it for faster but sharper ones. Both are active whenever your car is losing speed, including the last of a stop, and "Traffic Mode" ignores both.</source>
-        <translation>&lt;b&gt;"Standart" profilde "Frenleme Yumuşaklığı" ile birlikte çalışan ikinci bir yavaşlama yumuşaklığı ayarıdır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha kademeli yavaşlama için artırın; daha hızlı ancak daha sert yavaşlama için azaltın. Her ikisi de duruşun son anı dâhil aracınız hız kaybettiği her an etkindir; "Trafik Modu" ikisini de yok sayar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;A second smoothness setting for speeding up with the "Standard" profile, working alongside "Acceleration Smoothness".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more gradual pickup. Lower it for quicker but more jolting pickup. Both are active whenever your car is gaining speed, at any speed, and "Traffic Mode" ignores both.</source>
-        <translation>&lt;b&gt;"Standart" profilde "Hızlanma Yumuşaklığı" ile birlikte çalışan ikinci bir hızlanma yumuşaklığı ayarıdır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha kademeli hızlanma için artırın; daha hızlı ancak daha sarsıntılı hızlanma için azaltın. Her ikisi de hızdan bağımsız olarak aracınız hız kazandığı her an etkindir; "Trafik Modu" ikisini de yok sayar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Put every "Standard" profile value back the way it shipped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only affects this profile. Your other profiles are left alone.</source>
-        <translation>&lt;b&gt;Tüm "Standart" profil değerlerini ilk hâline döndürün.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca bu profili etkiler; diğer profilleriniz değişmez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How many seconds of space openpilot keeps behind the car ahead with the "Relaxed" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more room. Lower it for tighter gaps.&lt;br&gt;&lt;br&gt;Default: 1.75 seconds.</source>
-        <translation>&lt;b&gt;openpilot'ın "Rahat" profilde öndeki aracın arkasında kaç saniyelik mesafe bıraktığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha fazla mesafe için artırın, daha dar aralıklar için azaltın.&lt;br&gt;&lt;br&gt;Varsayılan: 1,75 saniye.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How smoothly openpilot speeds up with the "Relaxed" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for gentler, more gradual acceleration. Lower it for quicker but more abrupt acceleration. It applies whenever your car is gaining speed, not only when leaving a stop, and "Traffic Mode" ignores it in favour of its own value.</source>
-        <translation>&lt;b&gt;openpilot'ın "Rahat" profilde ne kadar yumuşak hızlandığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha yumuşak ve kademeli hızlanma için artırın; daha hızlı ancak daha ani hızlanma için azaltın. Yalnızca duruştan kalkarken değil, aracınız hız kazandığı her an uygulanır; "Trafik Modu" bunu yok sayıp kendi değerini kullanır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How smoothly openpilot slows down with the "Relaxed" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for gentler braking. Lower it for quicker but sharper braking. It applies whenever your car is losing speed, not only when coming to a stop, and "Traffic Mode" ignores it in favour of its own value.</source>
-        <translation>&lt;b&gt;openpilot'ın "Rahat" profilde ne kadar yumuşak yavaşladığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha yumuşak frenleme için artırın; daha hızlı ancak daha sert frenleme için azaltın. Yalnızca duruşa yaklaşırken değil, aracınız hız kaybettiği her an uygulanır; "Trafik Modu" bunu yok sayıp kendi değerini kullanır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How hard openpilot works to protect your following distance with the "Relaxed" profile.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it and openpilot reacts sooner and harder when the gap starts closing. Lower it and it tolerates the gap shrinking before doing anything.</source>
-        <translation>&lt;b&gt;openpilot'ın "Rahat" profilde takip mesafenizi korumak için ne kadar güçlü tepki verdiğini belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Artırıldığında aralık kapanmaya başlarken daha erken ve güçlü tepki verir. Azaltıldığında harekete geçmeden önce aralığın daha fazla daralmasına izin verir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;A second smoothness setting for slowing down with the "Relaxed" profile, working alongside "Braking Smoothness".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more gradual slowdowns. Lower it for faster but sharper ones. Both are active whenever your car is losing speed, including the last of a stop, and "Traffic Mode" ignores both.</source>
-        <translation>&lt;b&gt;"Rahat" profilde "Frenleme Yumuşaklığı" ile birlikte çalışan ikinci bir yavaşlama yumuşaklığı ayarıdır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha kademeli yavaşlama için artırın; daha hızlı ancak daha sert yavaşlama için azaltın. Her ikisi de duruşun son anı dâhil aracınız hız kaybettiği her an etkindir; "Trafik Modu" ikisini de yok sayar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;A second smoothness setting for speeding up with the "Relaxed" profile, working alongside "Acceleration Smoothness".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for more gradual pickup. Lower it for quicker but more jolting pickup. Both are active whenever your car is gaining speed, at any speed, and "Traffic Mode" ignores both.</source>
-        <translation>&lt;b&gt;"Rahat" profilde "Hızlanma Yumuşaklığı" ile birlikte çalışan ikinci bir hızlanma yumuşaklığı ayarıdır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Daha kademeli hızlanma için artırın; daha hızlı ancak daha sarsıntılı hızlanma için azaltın. Her ikisi de hızdan bağımsız olarak aracınız hız kazandığı her an etkindir; "Trafik Modu" ikisini de yok sayar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Put every "Relaxed" profile value back the way it shipped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only affects this profile. Your other profiles are left alone.</source>
-        <translation>&lt;b&gt;Tüm "Rahat" profil değerlerini ilk hâline döndürün.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca bu profili etkiler; diğer profilleriniz değişmez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change how openpilot speeds up and slows down.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın nasıl hızlanıp yavaşladığını değiştirin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How quickly openpilot speeds up.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Standard" is openpilot's normal acceleration, "Eco" is gentle and efficient, "Sport" is firmer and more responsive, and "Sport+" accelerates as hard as your car allows. None of these apply while "Experimental Mode" is running, including when "Conditional Experimental Mode" switches it on for you.</source>
-        <translation>&lt;b&gt;openpilot'ın ne kadar hızlı hızlandığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Standart" openpilot'ın normal hızlanmasıdır; "Eko" yumuşak ve verimli, "Spor" daha güçlü ve tepkili, "Spor+" ise aracınızın izin verdiği en yüksek ivmeyi kullanır. "Koşullu Deneysel Mod"un sizin için açtığı durumlar dâhil, "Deneysel Mod" çalışırken bunların hiçbiri uygulanmaz.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How gently openpilot slows down when the road ahead is clear.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Standard" brakes at full strength, "Eco" brakes about half as hard so you coast more, and "Eco+" brakes about a quarter as hard for the gentlest slowdowns. Whenever there is a car ahead, or while "Experimental Mode" is running, openpilot goes back to full-strength braking so it can still stop in time.</source>
-        <translation>&lt;b&gt;Önünüzdeki yol açıkken openpilot'ın ne kadar yumuşak yavaşladığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Standart" tam fren gücü kullanır; "Eko" yaklaşık yarı güçle frenleyerek daha fazla süzülme sağlar; "Eko+" ise en yumuşak yavaşlama için yaklaşık dörtte bir güçle frenler. Önde bir araç olduğunda veya "Deneysel Mod" çalışırken openpilot zamanında durabilmek için yeniden tam fren gücüne döner.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot builds speed more like a person, holding back while your set speed is low and easing off as you close in on it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;At a 25 mph set speed you get roughly half the acceleration you otherwise would. On cars with a fixed launch push, this replaces that push with the same smooth target openpilot uses everywhere else, and the "Start Acceleration" row disappears while this is on.</source>
-        <translation>&lt;b&gt;openpilot insan benzeri biçimde hızlanır; ayarlanan hız düşükken ivmeyi sınırlar ve hedef hıza yaklaştıkça azaltır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Ayarlanan hız 25 mil/sa olduğunda normalde kullanılacak ivmenin yaklaşık yarısı uygulanır. Sabit kalkış itişli araçlarda bu özellik, söz konusu itişi openpilot'ın diğer durumlarda kullandığı yumuşak hedefle değiştirir ve açıkken "Kalkış İvmesi" satırı kaybolur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot follows the car ahead more naturally, reading where that car is headed so it eases off and starts braking earlier and softer instead of reacting late.&lt;/b&gt;&lt;br&gt;&lt;br&gt;On the default driving model this only works while openpilot can clearly see the car ahead. Older driving models need radar for it, and on a radarless car with an older model nothing changes.</source>
-        <translation>&lt;b&gt;openpilot öndeki aracın gidiş yönünü okuyarak onu daha doğal takip eder; geç tepki vermek yerine gazı daha erken bırakır ve daha erken, yumuşak frenlemeye başlar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Varsayılan sürüş modelinde bu yalnızca openpilot öndeki aracı açıkça görebildiğinde çalışır. Eski sürüş modellerinde radar gerekir; radarsız bir araçta eski model kullanılıyorsa hiçbir şey değişmez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot watches the cars in the lane it is moving into and adjusts its speed for them during a lane change.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Without this it only reacts to the car directly ahead until the move is finished.</source>
-        <translation>&lt;b&gt;openpilot şerit değiştirirken geçmekte olduğu şeritteki araçları izler ve hızını onlara göre ayarlar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu özellik olmadan manevra tamamlanana kadar yalnızca doğrudan önündeki araca tepki verir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How sure openpilot has to be that something in front of you is really a car before it starts following it and braking for it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Lower numbers pick up cars sooner and farther away, with more chances of reacting to something that is not a moving car. Higher numbers wait for a clearer look, so there are fewer false alarms but openpilot notices the car ahead later.&lt;br&gt;&lt;br&gt;Default: 35%.</source>
-        <translation>&lt;b&gt;openpilot'ın önünüzdeki nesneyi takip edip onun için frenlemeye başlamadan önce bunun gerçekten bir araç olduğundan ne kadar emin olması gerektiğini belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Düşük değerler araçları daha erken ve uzaktan algılar ancak hareketli araç olmayan nesnelere tepki verme olasılığını artırır. Yüksek değerler daha net görüntü beklediğinden yanlış uyarılar azalır, ancak openpilot öndeki aracı daha geç fark eder.&lt;br&gt;&lt;br&gt;Varsayılan: yüzde 35.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot slows down more for left and right turns, using the trick comma built for their 2022 "Taco Bell Run" drive.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It never switches off, so it is still working on fast highway curves. What stops at about 45 mph is the ramp: openpilot allows more cornering force the faster you go, up to that speed, then holds it flat. That makes the slowdown most noticeable in slow, tight turns.</source>
-        <translation>&lt;b&gt;openpilot, comma'nın 2022 "Taco Bell Run" sürüşü için geliştirdiği yöntemi kullanarak sağa ve sola dönüşlerde daha fazla yavaşlar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Özellik hiçbir zaman kapanmadığından hızlı otoyol virajlarında da çalışır. Yaklaşık 45 mil/sa hızda sona eren şey artış eğrisidir: openpilot bu hıza kadar hız yükseldikçe daha fazla viraj kuvvetine izin verir, sonrasında değeri sabit tutar. Bu nedenle yavaşlama en çok düşük hızlı, dar dönüşlerde hissedilir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Smaller changes to how openpilot handles the gas and brake.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın gaz ve freni yönetme biçiminde küçük değişiklikler yapın.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How much your set speed moves with each tap of the + or - cruise button.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Set it to 1 to land on any speed exactly, or higher to get where you are going in fewer taps.</source>
-        <translation>&lt;b&gt;Hız sabitleyicinin + veya - düğmesine her kısa basışta ayarlanan hızın ne kadar değiştiğini belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Her hızı tam olarak seçebilmek için 1'e, daha az basışla hedefe ulaşmak için daha yüksek bir değere ayarlayın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How much your set speed moves while you hold the + or - cruise button down.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The default is 5, against 1 for a single tap.</source>
-        <translation>&lt;b&gt;Hız sabitleyicinin + veya - düğmesini basılı tuttuğunuzda ayarlanan hızın ne kadar değiştiğini belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Varsayılan değer 5'tir; tek kısa basış için bu değer 1'dir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot comes to a full stop whenever it thinks it sees a red light or stop sign, whether or not "Experimental Mode" is running.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It only kicks in when openpilot is not already tracking a car ahead, so behind a queue at a light your normal following does the stopping instead, and "Traffic Mode" turns it off entirely. Touching the gas cancels a forced stop for the next 10 seconds.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Heads up&lt;/b&gt;: openpilot never actually reads traffic lights or stop signs. It decides from what the camera sees, so it can stop when there is no reason to.&lt;/i&gt;</source>
-        <translation>&lt;b&gt;"Deneysel Mod" çalışsa da çalışmasa da openpilot kırmızı ışık veya dur levhası gördüğünü düşündüğünde tamamen durur.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca openpilot öndeki bir aracı hâlihazırda takip etmiyorsa devreye girer; bu nedenle ışıkta bir kuyruğun arkasındayken normal araç takibi sizi durdurur. "Trafik Modu" bu özelliği tamamen kapatır. Gaza dokunmak, zorunlu duruşu sonraki 10 saniye için iptal eder.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Dikkat&lt;/b&gt;: openpilot trafik ışıklarını veya dur levhalarını gerçekte hiçbir zaman doğrudan okumaz. Kamera görüntüsüne göre karar verir; bu nedenle bir sebep yokken durabilir.&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds a set amount of extra room between you and the car ahead, and keeps that room at every speed, not just when you are stopped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You notice it most at red lights, where a few feet stops openpilot creeping up close. While moving, that same room means openpilot starts slowing a little sooner. "Traffic Mode" ignores this setting.</source>
-        <translation>&lt;b&gt;Sizinle öndeki araç arasına belirli miktarda ek mesafe koyar ve bu mesafeyi yalnızca dururken değil, her hızda korur.&lt;/b&gt;&lt;br&gt;&lt;br&gt;En çok kırmızı ışıklarda fark edilir; birkaç fitlik ek mesafe openpilot'ın öndeki araca fazla yaklaşmasını engeller. Hareket hâlindeyken aynı mesafe openpilot'ın biraz daha erken yavaşlamasını sağlar. "Trafik Modu" bu ayarı yok sayar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Lets your car's "Eco" and "Sport" gear modes take over how openpilot speeds up, how it slows down, or both.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Pick "Acceleration", "Deceleration" or both with the buttons on this row, since neither starts on and nothing changes until you do.&lt;br&gt;&lt;br&gt;"Eco" gear makes openpilot accelerate gently and "Sport" gear makes it accelerate firmly. Braking goes the other way: "Eco" gear halves how hard openpilot can brake and "Sport" gear cuts it to a quarter, so "Sport" coasts the longest. The braking change only applies when there is no car ahead.</source>
-        <translation>&lt;b&gt;Aracınızın "Eko" ve "Spor" vites modlarının openpilot'ın hızlanmasını, yavaşlamasını veya her ikisini yönetmesine izin verir.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Hiçbiri başlangıçta açık olmadığından bu satırdaki düğmelerle "Hızlanma", "Yavaşlama" veya ikisini birden seçin; seçim yapana kadar hiçbir şey değişmez.&lt;br&gt;&lt;br&gt;"Eko" vites openpilot'ın yumuşak, "Spor" vites ise güçlü hızlanmasını sağlar. Frenlemede bunun tersi geçerlidir: "Eko" vites openpilot'ın azami fren gücünü yarıya, "Spor" vites dörtte bire indirir; bu nedenle "Spor" en uzun süzülmeyi sağlar. Frenleme değişikliği yalnızca önde araç yokken uygulanır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Changes the set speed by an extra amount every time you press and hold the + cruise button.&lt;/b&gt;&lt;br&gt;&lt;br&gt;With 5 chosen, holding + lands 5 above where the "Cruise Interval (Hold)" amount alone would have put you. The - button does not mirror it: holding - moves down by twice the "Cruise Interval (Hold)" amount minus your offset, so with the shipped 5 and 5 you just get a plain 5 down. A quick tap is never affected.</source>
-        <translation>&lt;b&gt;Hız sabitleyicinin + düğmesini her basılı tutuşunuzda ayarlanan hızı ek bir miktarda değiştirir.&lt;/b&gt;&lt;br&gt;&lt;br&gt;5 seçildiğinde + düğmesini basılı tutmak, yalnızca "Hız Sabitleyici Adımı (Basılı Tutma)" miktarının ulaştıracağı değerden 5 daha yükseğe çıkarır. - düğmesi bunu aynen tersine uygulamaz: - düğmesini basılı tutmak, "Hız Sabitleyici Adımı (Basılı Tutma)" miktarının iki katından sapma değerinizi çıkararak hızı düşürür; dolayısıyla varsayılan 5 ve 5 değerleriyle hız yalnızca 5 azalır. Kısa basışlar hiçbir zaman etkilenmez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Every tap of the + cruise button raises your set speed by 5 instead of 1, the same amount you already get from holding it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Leave it off when you want to land on an exact speed like 63.</source>
-        <translation>&lt;b&gt;Hız sabitleyicinin + düğmesine her kısa basış, ayarlanan hızı 1 yerine 5 artırır; bu, düğmeyi basılı tuttuğunuzda zaten elde ettiğiniz miktardır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;63 gibi tam bir hızı seçmek istediğinizde kapalı bırakın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;openpilot drives more cautiously on its own when the weather turns bad.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It checks the current weather where you are and applies whichever set of adjustments below matches. Every one of those adjustments starts at 0, so a weather icon shows up on the driving screen but nothing about how openpilot drives changes until you open the sets below and put in your own numbers.</source>
-        <translation>&lt;b&gt;Hava kötüleştiğinde openpilot kendiliğinden daha temkinli sürer.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bulunduğunuz yerdeki güncel hava durumunu denetler ve aşağıdaki uygun ayarlama grubunu uygular. Bu ayarların tümü 0'dan başlar; bu nedenle sürüş ekranında hava durumu simgesi görünse bile aşağıdaki grupları açıp kendi değerlerinizi girmeden openpilot'ın sürüşü değişmez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How openpilot drives when fog or haze cuts your visibility.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These add to your normal settings rather than replacing them.</source>
-        <translation>&lt;b&gt;Sis veya pus görüşünüzü azalttığında openpilot'ın nasıl süreceğini belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu değerler normal ayarlarınızın yerine geçmez, onlara eklenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra seconds of space between you and the car ahead in low visibility.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your total gap never goes past 3.00 seconds, so this only adds what is left below that.</source>
-        <translation>&lt;b&gt;Düşük görüşte sizinle öndeki araç arasına ek saniyelik mesafe koyar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Toplam aralık hiçbir zaman 3,00 saniyeyi aşmaz; bu nedenle yalnızca bu sınıra kalan miktar eklenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra room between you and the car ahead in low visibility, at every speed and not just when stopped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This stacks on top of the same setting under "Quality of Life".</source>
-        <translation>&lt;b&gt;Düşük görüşte sizinle öndeki araç arasına yalnızca dururken değil, her hızda ek mesafe koyar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu değer, "Kullanım Kolaylığı" altındaki aynı ayara eklenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Holds openpilot back from accelerating as hard in low visibility.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Düşük görüşte openpilot'ın güçlü hızlanmasını sınırlar.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Takes curves more slowly in low visibility.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only does anything while "Curve Speed Controller" is on. Raise it for gentler, safer cornering on a slippery road.</source>
-        <translation>&lt;b&gt;Düşük görüşte virajları daha yavaş alır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca "Viraj Hızı Denetleyicisi" açıkken etkilidir. Kaygan yolda daha yumuşak ve güvenli viraj almak için artırın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How openpilot drives in the rain.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These add to your normal settings rather than replacing them.</source>
-        <translation>&lt;b&gt;Yağmurda openpilot'ın nasıl süreceğini belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu değerler normal ayarlarınızın yerine geçmez, onlara eklenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra seconds of space between you and the car ahead in rain.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your total gap never goes past 3.00 seconds, so this only adds what is left below that.</source>
-        <translation>&lt;b&gt;Yağmurda sizinle öndeki araç arasına ek saniyelik mesafe koyar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Toplam aralık hiçbir zaman 3,00 saniyeyi aşmaz; bu nedenle yalnızca bu sınıra kalan miktar eklenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra room between you and the car ahead in rain, at every speed and not just when stopped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This stacks on top of the same setting under "Quality of Life".</source>
-        <translation>&lt;b&gt;Yağmurda sizinle öndeki araç arasına yalnızca dururken değil, her hızda ek mesafe koyar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu değer, "Kullanım Kolaylığı" altındaki aynı ayara eklenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Holds openpilot back from accelerating as hard in rain.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for softer, more controlled pickup on a slippery road.</source>
-        <translation>&lt;b&gt;Yağmurda openpilot'ın güçlü hızlanmasını sınırlar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Kaygan yolda daha yumuşak ve kontrollü hızlanma için artırın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Takes curves more slowly in rain.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only does anything while "Curve Speed Controller" is on. Raise it for gentler, safer cornering on a slippery road.</source>
-        <translation>&lt;b&gt;Yağmurda virajları daha yavaş alır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca "Viraj Hızı Denetleyicisi" açıkken etkilidir. Kaygan yolda daha yumuşak ve güvenli viraj almak için artırın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How openpilot drives in heavy rain.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These add to your normal settings rather than replacing them.</source>
-        <translation>&lt;b&gt;Şiddetli yağmurda openpilot'ın nasıl süreceğini belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu değerler normal ayarlarınızın yerine geçmez, onlara eklenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra seconds of space between you and the car ahead in a rainstorm.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your total gap never goes past 3.00 seconds, so this only adds what is left below that.</source>
-        <translation>&lt;b&gt;Şiddetli yağmurda sizinle öndeki araç arasına ek saniyelik mesafe koyar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Toplam aralık hiçbir zaman 3,00 saniyeyi aşmaz; bu nedenle yalnızca bu sınıra kalan miktar eklenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra room between you and the car ahead in a rainstorm, at every speed and not just when stopped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This stacks on top of the same setting under "Quality of Life".</source>
-        <translation>&lt;b&gt;Şiddetli yağmurda sizinle öndeki araç arasına yalnızca dururken değil, her hızda ek mesafe koyar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu değer, "Kullanım Kolaylığı" altındaki aynı ayara eklenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Holds openpilot back from accelerating as hard in a rainstorm.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for softer, more controlled pickup on a slippery road.</source>
-        <translation>&lt;b&gt;Şiddetli yağmurda openpilot'ın güçlü hızlanmasını sınırlar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Kaygan yolda daha yumuşak ve kontrollü hızlanma için artırın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Takes curves more slowly in a rainstorm.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only does anything while "Curve Speed Controller" is on. Raise it for gentler, safer cornering on a slippery road.</source>
-        <translation>&lt;b&gt;Şiddetli yağmurda virajları daha yavaş alır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca "Viraj Hızı Denetleyicisi" açıkken etkilidir. Kaygan yolda daha yumuşak ve güvenli viraj almak için artırın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How openpilot drives in snow.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These add to your normal settings rather than replacing them.</source>
-        <translation>&lt;b&gt;Karda openpilot'ın nasıl süreceğini belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu değerler normal ayarlarınızın yerine geçmez, onlara eklenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra seconds of space between you and the car ahead in snow.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your total gap never goes past 3.00 seconds, so this only adds what is left below that.</source>
-        <translation>&lt;b&gt;Karda sizinle öndeki araç arasına ek saniyelik mesafe koyar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Toplam aralık hiçbir zaman 3,00 saniyeyi aşmaz; bu nedenle yalnızca bu sınıra kalan miktar eklenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Adds extra room between you and the car ahead in snow, at every speed and not just when stopped.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This stacks on top of the same setting under "Quality of Life".</source>
-        <translation>&lt;b&gt;Karda sizinle öndeki araç arasına yalnızca dururken değil, her hızda ek mesafe koyar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu değer, "Kullanım Kolaylığı" altındaki aynı ayara eklenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Holds openpilot back from accelerating as hard in snow.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it for softer, more controlled pickup on a slippery road.</source>
-        <translation>&lt;b&gt;Karda openpilot'ın güçlü hızlanmasını sınırlar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Kaygan yolda daha yumuşak ve kontrollü hızlanma için artırın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Takes curves more slowly in snow.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only does anything while "Curve Speed Controller" is on. Raise it for gentler, safer cornering on a slippery road.</source>
-        <translation>&lt;b&gt;Karda virajları daha yavaş alır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca "Viraj Hızı Denetleyicisi" açıkken etkilidir. Kaygan yolda daha yumuşak ve güvenli viraj almak için artırın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Hold openpilot's max speed to the posted speed limit.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The limit comes from your downloaded maps, Mapbox, "Navigate on openpilot", or your dashboard on Ford, Genesis, Hyundai, Kia, Lexus and Toyota.</source>
-        <translation>&lt;b&gt;openpilot'ın azami hızını belirtilen hız sınırıyla kısıtlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sınır; indirdiğiniz haritalardan, Mapbox'tan, "openpilot ile Navigasyon"dan veya Ford, Genesis, Hyundai, Kia, Lexus ve Toyota araçlarda gösterge panelinizden alınır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;The speed used by "Speed Limit Controller" when no speed limit is found.&lt;/b&gt;&lt;br&gt;&lt;br&gt;- &lt;b&gt;Set Speed&lt;/b&gt;: Use the cruise set speed&lt;br&gt;- &lt;b&gt;Experimental Mode&lt;/b&gt;: Let openpilot pick the speed from what the camera sees, never going above your set speed&lt;br&gt;- &lt;b&gt;Previous Limit&lt;/b&gt;: Keep using the last confirmed limit</source>
-        <translation>&lt;b&gt;Hız sınırı bulunamadığında "Hız Sınırı Denetleyicisi"nin kullandığı hız.&lt;/b&gt;&lt;br&gt;&lt;br&gt;- &lt;b&gt;Ayarlanan Hız&lt;/b&gt;: Hız sabitleyicide ayarlanan hızı kullanır&lt;br&gt;- &lt;b&gt;Deneysel Mod&lt;/b&gt;: Ayarlanan hızınızı hiçbir zaman aşmadan, kamera görüntüsüne göre hızı openpilot'ın seçmesine izin verir&lt;br&gt;- &lt;b&gt;Önceki Sınır&lt;/b&gt;: Son onaylanan sınırı kullanmaya devam eder</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;The speed used by "Speed Limit Controller" after you manually drive faster than the posted limit.&lt;/b&gt;&lt;br&gt;&lt;br&gt;- &lt;b&gt;None&lt;/b&gt;: Go back to the posted limit as soon as you are off the gas&lt;br&gt;- &lt;b&gt;Set With Gas Pedal&lt;/b&gt;: Use the highest speed reached while pressing the gas&lt;br&gt;- &lt;b&gt;Max Set Speed&lt;/b&gt;: Use the cruise set speed&lt;br&gt;&lt;br&gt;Overrides clear when openpilot disengages.</source>
-        <translation>&lt;b&gt;Belirtilen sınırdan manuel olarak daha hızlı sürdükten sonra "Hız Sınırı Denetleyicisi"nin kullandığı hız.&lt;/b&gt;&lt;br&gt;&lt;br&gt;- &lt;b&gt;Yok&lt;/b&gt;: Ayağınızı gazdan çeker çekmez belirtilen sınıra döner&lt;br&gt;- &lt;b&gt;Gaz Pedalıyla Ayarla&lt;/b&gt;: Gaza basarken ulaşılan en yüksek hızı kullanır&lt;br&gt;- &lt;b&gt;Azami Ayarlanan Hız&lt;/b&gt;: Hız sabitleyicide ayarlanan hızı kullanır&lt;br&gt;&lt;br&gt;openpilot devreden çıktığında geçersiz kılmalar temizlenir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Smaller changes to how "Speed Limit Controller" behaves.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;"Hız Sınırı Denetleyicisi"nin davranışında küçük değişiklikler yapın.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Ask before changing to a new speed limit, with the "Lower Limits" and "Higher Limits" buttons choosing which changes need your approval.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Neither button starts on, so pick at least one or openpilot keeps accepting every new limit without asking. To accept, tap the flashing widget on the driving screen or press the Cruise Increase button. To deny, press Cruise Decrease or ignore it for 30 seconds.</source>
-        <translation>&lt;b&gt;Yeni bir hız sınırına geçmeden önce sorun; "Daha Düşük Sınırlar" ve "Daha Yüksek Sınırlar" düğmeleri hangi değişikliklerin onayınızı gerektireceğini seçer.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Hiçbir düğme başlangıçta açık değildir; en az birini seçmezseniz openpilot her yeni sınırı sormadan kabul etmeyi sürdürür. Kabul etmek için sürüş ekranındaki yanıp sönen bileşene dokunun veya Hız Sabitleyici Artırma düğmesine basın. Reddetmek için Hız Sabitleyici Azaltma düğmesine basın ya da 30 saniye boyunca yok sayın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far ahead openpilot looks for a higher speed limit coming up.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This reads from your downloaded map data.</source>
-        <translation>&lt;b&gt;openpilot'ın ilerideki daha yüksek bir hız sınırını ne kadar önceden aradığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu bilgi indirdiğiniz harita verilerinden okunur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far ahead openpilot looks for a lower speed limit coming up.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This reads from your downloaded map data.</source>
-        <translation>&lt;b&gt;openpilot'ın ilerideki daha düşük bir hız sınırını ne kadar önceden aradığını belirler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu bilgi indirdiğiniz harita verilerinden okunur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Engaging openpilot sets your max speed to the current speed limit with your "Speed Limit Offsets" added on top.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The offsets do not start at zero, so set them all to 0 if you want the max speed to land on the posted number. This only happens when openpilot has no set speed to go back to, since engaging with the Resume or + button brings back your last set speed instead.</source>
-        <translation>&lt;b&gt;openpilot'ı devreye almak, azami hızınızı "Hız Sınırı Sapmaları" eklenmiş güncel hız sınırına ayarlar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sapmalar başlangıçta sıfır değildir; azami hızın belirtilen değere eşit olmasını istiyorsanız tümünü 0 yapın. Bu yalnızca openpilot'ın dönebileceği ayarlanmış bir hız olmadığında gerçekleşir; Devam veya + düğmesiyle devreye almak bunun yerine son ayarlanan hızınızı geri getirir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose which sources openpilot checks for the speed limit and in what order, or have it always use the highest or lowest limit being reported.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Pick up to three sources and openpilot uses the first one that currently has a limit. "Highest" and "Lowest" ignore the order and take the fastest or slowest limit any source reports, so one wrong map entry can hold you well below the posted limit.</source>
-        <translation>&lt;b&gt;openpilot'ın hız sınırı için hangi kaynakları hangi sırayla denetleyeceğini seçin veya her zaman bildirilen en yüksek ya da en düşük sınırı kullanmasını sağlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;En fazla üç kaynak seçin; openpilot o anda sınır bildiren ilk kaynağı kullanır. "En Yüksek" ve "En Düşük" sırayı yok sayarak herhangi bir kaynağın bildirdiği en hızlı ya da en yavaş sınırı alır; bu nedenle tek bir hatalı harita kaydı sizi belirtilen sınırın çok altında tutabilir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Drive a set amount above or below the posted speed limit.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Each speed range below gets its own offset.</source>
-        <translation>&lt;b&gt;Belirtilen hız sınırının ayarlanan miktarda üzerinde veya altında sürün.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aşağıdaki her hız aralığının kendi sapması vardır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 0 and 24 mph.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın 0 ile 24 mil/sa arasında belirtilen sınırın ne kadar üzerinde veya altında süreceğini belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 25 and 34 mph.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın 25 ile 34 mil/sa arasında belirtilen sınırın ne kadar üzerinde veya altında süreceğini belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 35 and 44 mph.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın 35 ile 44 mil/sa arasında belirtilen sınırın ne kadar üzerinde veya altında süreceğini belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 45 and 54 mph.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın 45 ile 54 mil/sa arasında belirtilen sınırın ne kadar üzerinde veya altında süreceğini belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 55 and 64 mph.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın 55 ile 64 mil/sa arasında belirtilen sınırın ne kadar üzerinde veya altında süreceğini belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 65 and 74 mph.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın 65 ile 74 mil/sa arasında belirtilen sınırın ne kadar üzerinde veya altında süreceğini belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 75 and 99 mph.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın 75 ile 99 mil/sa arasında belirtilen sınırın ne kadar üzerinde veya altında süreceğini belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change how "Speed Limit Controller" appears on the driving screen.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;"Hız Sınırı Denetleyicisi"nin sürüş ekranında nasıl görüneceğini değiştirin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;The speed limit sign on the driving screen shows the posted limit with your offset printed underneath it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;With this off, the offset is added into the number on the sign instead, so a 65 mph road with a +10 offset shows 75 rather than 65.</source>
-        <translation>&lt;b&gt;Sürüş ekranındaki hız sınırı işareti belirtilen sınırı, altında da sapmanızı gösterir.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu kapalıyken sapma bunun yerine işaretteki sayıya eklenir; dolayısıyla +10 sapmalı 65 mil/sa yolda 65 yerine 75 gösterilir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show every speed limit source and what each one currently reports, on the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Useful for working out which source to trust before setting your priority order.</source>
-        <translation>&lt;b&gt;Tüm hız sınırı kaynaklarını ve her birinin o anda bildirdiği değeri sürüş ekranında gösterin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Öncelik sıranızı ayarlamadan önce hangi kaynağa güveneceğinizi belirlemek için kullanışlıdır.</translation>
-    </message>
-    <message>
-        <source> m/s</source>
-        <translation> m/s</translation>
-    </message>
-    <message>
-        <source> m/s²/s</source>
-        <translation> m/s²/s</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch to "Experimental Mode" below this speed when you are close behind the car ahead.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"With Lead" means right up behind it, not just any car ahead. Below about 10 mph that window is narrower than the gap openpilot itself keeps, so the car stops counting and the "Below" value is used instead.</source>
-        <translation>&lt;b&gt;Öndeki aracı yakından takip ederken bu hızın altında "Deneysel Mod"a geçin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Öndeki Araç Yakındayken", yalnızca önde herhangi bir araç bulunmasını değil, aracın hemen arkasında olmayı ifade eder. Yaklaşık 10 mil/sa altında bu aralık openpilot'ın kendi koruduğu mesafeden daha dardır; bu nedenle araç artık hesaba katılmaz ve bunun yerine "Şu Hızın Altında" değeri kullanılır.</translation>
-    </message>
-    <message>
-        <source>Gentle</source>
-        <translation>Yumuşak</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Otomatik</translation>
-    </message>
-    <message>
-        <source>Curve data can't be reset while the car is on. Turn the car off and try again.</source>
-        <translation>Araç açıkken viraj verileri sıfırlanamaz. Aracı kapatıp tekrar deneyin.</translation>
-    </message>
-    <message>
-        <source>Eco+</source>
-        <translation>Eko+</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 0 and 29 km/h.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın 0 ile 29 km/sa arasında belirtilen sınırın ne kadar üzerinde veya altında süreceğini belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 30 and 49 km/h.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın 30 ile 49 km/sa arasında belirtilen sınırın ne kadar üzerinde veya altında süreceğini belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 50 and 59 km/h.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın 50 ile 59 km/sa arasında belirtilen sınırın ne kadar üzerinde veya altında süreceğini belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 60 and 79 km/h.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın 60 ile 79 km/sa arasında belirtilen sınırın ne kadar üzerinde veya altında süreceğini belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 80 and 99 km/h.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın 80 ile 99 km/sa arasında belirtilen sınırın ne kadar üzerinde veya altında süreceğini belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 100 and 119 km/h.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın 100 ile 119 km/sa arasında belirtilen sınırın ne kadar üzerinde veya altında süreceğini belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How far above or below the posted limit openpilot drives between 120 and 140 km/h.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ın 120 ile 140 km/sa arasında belirtilen sınırın ne kadar üzerinde veya altında süreceğini belirler.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How hard you corner, learned from your own driving.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The "Auto" profile uses this to take curves the way you do, but never harder than your steering has proven it can hold. A higher number means carrying more speed through curves. Lower means taking them gentler.</source>
-        <translation>&lt;b&gt;Kendi sürüşünüzden öğrenilen viraja girme sertliğiniz.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Otomatik" profili, virajları sizin gibi almak için bu değeri kullanır ancak direksiyon sisteminin taşıyabildiği kanıtlanmış sınırı asla aşmaz. Daha yüksek bir değer virajlarda daha fazla hızın korunması, daha düşük bir değer ise virajların daha yumuşak alınması demektir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How much of your own cornering openpilot has learned from.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This only grows while you're the one controlling the speed, so it fills up as you drive curves yourself. At 100% openpilot has gathered enough of your cornering to match the way you take curves.</source>
-        <translation>&lt;b&gt;openpilot'ın sizin viraj alma biçiminizden ne kadarını öğrendiği.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu değer yalnızca hızı siz kontrol ederken artar, dolayısıyla virajları kendiniz aldıkça dolar. Yüzde 100 olduğunda openpilot, virajları sizin gibi alabilmek için yeterli veri toplamış demektir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How fast openpilot takes curves.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Gentle" and "Standard" hold to a fixed, relaxed pace, "Sport" uses your car's maximum configured or live-tuned cornering limit, and "Auto" matches the way you take curves yourself.</source>
-        <translation>&lt;b&gt;openpilot'ın virajları ne kadar hızlı aldığı.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Yumuşak" ve "Standart" sabit ve sakin bir tempoyu korur; "Spor", aracınız için yapılandırılmış veya gerçek zamanlı ayarlanmış azami viraj sınırını kullanır; "Otomatik" ise sizin viraj alma biçiminize uyum sağlar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How fast the "Sport" profile is allowed to take curves.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This is also the maximum for every other curve speed profile. openpilot learns the limit from your car when possible and otherwise uses the value configured for it.</source>
-        <translation>&lt;b&gt;"Spor" profilinin virajları almasına izin verilen hız.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu değer, diğer tüm viraj hızı profilleri için de üst sınırdır. openpilot mümkün olduğunda sınırı aracınızdan öğrenir, aksi takdirde araç için yapılandırılmış değeri kullanır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Throw away everything openpilot has learned about how you take curves and start over.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Auto" goes back to its starting value and relearns as you drive. Only available while the car is off.</source>
-        <translation>&lt;b&gt;openpilot'ın virajları nasıl aldığınız hakkında öğrendiği her şeyi silin ve baştan başlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Otomatik" başlangıç değerine döner ve siz sürdükçe yeniden öğrenir. Yalnızca araç kapalıyken kullanılabilir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Fall back to Mapbox for the speed limit when none of your chosen sources have one.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Needs your Public Mapbox Key and a working internet connection.</source>
-        <translation>&lt;b&gt;Seçtiğiniz kaynakların hiçbirinde hız sınırı yoksa yedek kaynak olarak Mapbox'ı kullanın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Genel Mapbox Anahtarınızın ve çalışan bir internet bağlantısının olması gerekir.</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotManageControl</name>
-    <message>
-        <source>MANAGE</source>
-        <translation>YÖNET</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotMapsPanel</name>
-    <message>
-        <source>Manually</source>
-        <translation>Elle</translation>
-    </message>
-    <message>
-        <source>Weekly</source>
-        <translation>Haftalık</translation>
-    </message>
-    <message>
-        <source>Monthly</source>
-        <translation>Aylık</translation>
-    </message>
-    <message>
-        <source>Automatically Update Maps</source>
-        <translation>Haritaları Otomatik Güncelle</translation>
-    </message>
-    <message>
-        <source>Download Maps</source>
-        <translation>Haritaları İndir</translation>
-    </message>
-    <message>
-        <source>DOWNLOAD</source>
-        <translation>İNDİR</translation>
-    </message>
-    <message>
-        <source>CANCEL</source>
-        <translation>İPTAL</translation>
-    </message>
-    <message>
-        <source>Cancel the download?</source>
-        <translation>İndirme iptal edilsin mi?</translation>
-    </message>
-    <message>
-        <source>Last Updated</source>
-        <translation>Son Güncelleme</translation>
-    </message>
-    <message>
-        <source>Map Sources</source>
-        <translation>Harita Kaynakları</translation>
-    </message>
-    <message>
-        <source>COUNTRIES</source>
-        <translation>ÜLKELER</translation>
-    </message>
-    <message>
-        <source>STATES</source>
-        <translation>EYALETLER</translation>
-    </message>
-    <message>
-        <source>Progress</source>
-        <translation>İlerleme</translation>
-    </message>
-    <message>
-        <source>Time Elapsed</source>
-        <translation>Geçen Süre</translation>
-    </message>
-    <message>
-        <source>Time Remaining</source>
-        <translation>Kalan Süre</translation>
-    </message>
-    <message>
-        <source>Remove Maps</source>
-        <translation>Haritaları Kaldır</translation>
-    </message>
-    <message>
-        <source>REMOVE</source>
-        <translation>KALDIR</translation>
-    </message>
-    <message>
-        <source>Reset Downloader</source>
-        <translation>İndiriciyi Sıfırla</translation>
-    </message>
-    <message>
-        <source>RESET</source>
-        <translation>SIFIRLA</translation>
-    </message>
-    <message>
-        <source>Reset</source>
-        <translation>Sıfırla</translation>
-    </message>
-    <message>
-        <source>Resetting...</source>
-        <translation>Sıfırlanıyor...</translation>
-    </message>
-    <message>
-        <source>Reset!</source>
-        <translation>Sıfırlandı!</translation>
-    </message>
-    <message>
-        <source>Rebooting...</source>
-        <translation>Yeniden başlatılıyor...</translation>
-    </message>
-    <message>
-        <source>Storage Used</source>
-        <translation>Kullanılan Depolama</translation>
-    </message>
-    <message>
-        <source>Africa</source>
-        <translation>Afrika</translation>
-    </message>
-    <message>
-        <source>Antarctica</source>
-        <translation>Antarktika</translation>
-    </message>
-    <message>
-        <source>Asia</source>
-        <translation>Asya</translation>
-    </message>
-    <message>
-        <source>Europe</source>
-        <translation>Avrupa</translation>
-    </message>
-    <message>
-        <source>North America</source>
-        <translation>Kuzey Amerika</translation>
-    </message>
-    <message>
-        <source>Oceania</source>
-        <translation>Okyanusya</translation>
-    </message>
-    <message>
-        <source>South America</source>
-        <translation>Güney Amerika</translation>
-    </message>
-    <message>
-        <source>United States - Midwest</source>
-        <translation>Amerika Birleşik Devletleri - Orta Batı</translation>
-    </message>
-    <message>
-        <source>United States - Northeast</source>
-        <translation>Amerika Birleşik Devletleri - Kuzeydoğu</translation>
-    </message>
-    <message>
-        <source>United States - South</source>
-        <translation>Amerika Birleşik Devletleri - Güney</translation>
-    </message>
-    <message>
-        <source>United States - West</source>
-        <translation>Amerika Birleşik Devletleri - Batı</translation>
-    </message>
-    <message>
-        <source>United States - Territories</source>
-        <translation>Amerika Birleşik Devletleri - Bölgeler</translation>
-    </message>
-    <message>
-        <source>Offline...</source>
-        <translation>Çevrimdışı...</translation>
-    </message>
-    <message>
-        <source>0 MB</source>
-        <translation>0 MB</translation>
-    </message>
-    <message>
-        <source>Calculating...</source>
-        <translation>Hesaplanıyor...</translation>
-    </message>
-    <message>
-        <source>Not parked</source>
-        <translation>Araç park hâlinde değil</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;How often openpilot re-downloads the speed limit map data for the places you picked under "Map Sources". "Weekly" runs every Sunday, "Monthly" runs on the 1st, and "Manually" waits until you press "DOWNLOAD" yourself.&lt;/b&gt;&lt;br&gt;&lt;br&gt;There is one exception. Whenever the map data is missing from the device, openpilot starts the download on its own, usually within the hour, and that one is not held back until you park.</source>
-        <translation>&lt;b&gt;openpilot'ın "Harita Kaynakları" altında seçtiğiniz yerlerin hız sınırı harita verilerini ne sıklıkta yeniden indireceğini belirler. "Haftalık" her pazar, "Aylık" her ayın 1'inde çalışır; "Elle" ise sizin "İNDİR" düğmesine basmanızı bekler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bir istisna vardır. Harita verileri cihazda bulunmadığında openpilot indirmeyi genellikle bir saat içinde kendiliğinden başlatır ve bu indirme aracın park edilmesini beklemez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Start downloading the speed limit map data for the places you picked under "Map Sources".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your car has to be parked and online. Large areas can take hours and use several gigabytes.</source>
-        <translation>&lt;b&gt;"Harita Kaynakları" altında seçtiğiniz yerlerin hız sınırı harita verilerini indirmeye başlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aracınız park hâlinde ve çevrimiçi olmalıdır. Büyük bölgeler saatler sürebilir ve birkaç gigabayt kullanabilir.</translation>
-    </message>
-    <message>
-        <source>Never</source>
-        <translation>Asla</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Pick the countries or U.S. states you drive in, so openpilot knows their speed limits.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Only what you pick here gets downloaded, so pick as little as covers your driving.</source>
-        <translation>&lt;b&gt;openpilot'ın hız sınırlarını bilmesi için araç kullandığınız ülkeleri veya ABD eyaletlerini seçin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca burada seçtikleriniz indirilir; bu nedenle sürüş alanınızı kapsayan en küçük seçimi yapın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Delete your downloaded map data and clear the places you picked under "Map Sources", to free up storage.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Nothing comes back on its own, so "Speed Limit Controller" has no map speed limits until you pick your places again and start a new download.</source>
-        <translation>&lt;b&gt;Depolama alanı açmak için indirdiğiniz harita verilerini silin ve "Harita Kaynakları" altında seçtiğiniz yerleri temizleyin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Hiçbir veri kendiliğinden geri gelmez; yerleri yeniden seçip yeni bir indirme başlatana kadar "Hız Sınırı Denetleyicisi" harita hız sınırlarına erişemez.</translation>
-    </message>
-    <message>
-        <source>Delete all downloaded maps and clear your selected map sources?</source>
-        <translation>İndirilen tüm haritalar silinsin ve seçili harita kaynakları temizlensin mi?</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Delete every map you have downloaded, reinstall the map downloader, and reboot your device.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Use this when downloads keep getting stuck or failing. Once your device is back online it downloads the places you picked under "Map Sources" all over again on its own, which can take hours.</source>
-        <translation>&lt;b&gt;İndirdiğiniz tüm haritaları silin, harita indiriciyi yeniden kurun ve cihazınızı yeniden başlatın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;İndirmeler sürekli takılıyor veya başarısız oluyorsa bunu kullanın. Cihazınız yeniden çevrimiçi olduğunda "Harita Kaynakları" altında seçtiğiniz yerleri kendiliğinden baştan indirir; bu işlem saatler sürebilir.</translation>
-    </message>
-    <message>
-        <source>Reset the map downloader? This deletes every map you have downloaded, and your device will reboot afterward.</source>
-        <translation>Harita indirici sıfırlansın mı? İndirdiğiniz tüm haritalar silinir ve ardından cihazınız yeniden başlatılır.</translation>
-    </message>
-    <message>
-        <source>Select your map sources</source>
-        <translation>Harita kaynaklarınızı seçin</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotModelPanel</name>
-    <message>
-        <source>Automatically Download New Models</source>
-        <translation>Yeni Modelleri Otomatik İndir</translation>
-    </message>
-    <message>
-        <source>Delete Driving Models</source>
-        <translation>Sürüş Modellerini Sil</translation>
-    </message>
-    <message>
-        <source>Download Driving Models</source>
-        <translation>Sürüş Modellerini İndir</translation>
-    </message>
-    <message>
-        <source>Model Randomizer</source>
-        <translation>Rastgele Model Seçici</translation>
-    </message>
-    <message>
-        <source>Manage Model Blacklist</source>
-        <translation>Model Kara Listesini Yönet</translation>
-    </message>
-    <message>
-        <source>Manage Model Ratings</source>
-        <translation>Model Puanlarını Yönet</translation>
-    </message>
-    <message>
-        <source>Select Driving Model</source>
-        <translation>Sürüş Modelini Seç</translation>
-    </message>
-    <message>
-        <source>DELETE</source>
-        <translation>SİL</translation>
-    </message>
-    <message>
-        <source>DELETE ALL</source>
-        <translation>TÜMÜNÜ SİL</translation>
-    </message>
-    <message>
-        <source>Select a driving model to delete</source>
-        <translation>Silinecek sürüş modelini seçin</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to delete the "%1" model?</source>
-        <translation>"%1" modelini silmek istediğinizden emin misiniz?</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>Sil</translation>
-    </message>
-    <message>
-        <source>DOWNLOAD</source>
-        <translation>İNDİR</translation>
-    </message>
-    <message>
-        <source>DOWNLOAD ALL</source>
-        <translation>TÜMÜNÜ İNDİR</translation>
-    </message>
-    <message>
-        <source>CANCEL</source>
-        <translation>İPTAL</translation>
-    </message>
-    <message>
-        <source>Select a driving model to download</source>
-        <translation>İndirilecek sürüş modelini seçin</translation>
-    </message>
-    <message>
-        <source>ADD</source>
-        <translation>EKLE</translation>
-    </message>
-    <message>
-        <source>REMOVE</source>
-        <translation>KALDIR</translation>
-    </message>
-    <message>
-        <source>REMOVE ALL</source>
-        <translation>TÜMÜNÜ KALDIR</translation>
-    </message>
-    <message>
-        <source>There are no more driving models to blacklist. The only available model is "%1"!</source>
-        <translation>Kara listeye alınabilecek başka sürüş modeli yok. Kullanılabilir tek model "%1"!</translation>
-    </message>
-    <message>
-        <source>Select a driving model to add to the blacklist</source>
-        <translation>Kara listeye eklenecek sürüş modelini seçin</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to add the "%1" model to the blacklist?</source>
-        <translation>"%1" modelini kara listeye eklemek istediğinizden emin misiniz?</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <translation>Ekle</translation>
-    </message>
-    <message>
-        <source>Select a driving model to remove from the blacklist</source>
-        <translation>Kara listeden kaldırılacak sürüş modelini seçin</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to remove the "%1" model from the blacklist?</source>
-        <translation>"%1" modelini kara listeden kaldırmak istediğinizden emin misiniz?</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <translation>Kaldır</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to remove all of your blacklisted driving models?</source>
-        <translation>Kara listedeki tüm sürüş modellerini kaldırmak istediğinizden emin misiniz?</translation>
-    </message>
-    <message>
-        <source>RESET</source>
-        <translation>SIFIRLA</translation>
-    </message>
-    <message>
-        <source>VIEW</source>
-        <translation>GÖRÜNTÜLE</translation>
-    </message>
-    <message>
-        <source>SELECT</source>
-        <translation>SEÇ</translation>
-    </message>
-    <message>
-        <source>Offline...</source>
-        <translation>Çevrimdışı...</translation>
-    </message>
-    <message>
-        <source>Downloading...</source>
-        <translation>İndiriliyor...</translation>
-    </message>
-    <message>
-        <source>Not parked</source>
-        <translation>Araç park hâlinde değil</translation>
-    </message>
-    <message>
-        <source>Downloaded!</source>
-        <translation>İndirildi!</translation>
-    </message>
-    <message>
-        <source>All models downloaded!</source>
-        <translation>Tüm modeller indirildi!</translation>
-    </message>
-    <message>
-        <source>Download cancelled...</source>
-        <translation>İndirme iptal edildi...</translation>
-    </message>
-    <message>
-        <source>Download failed...</source>
-        <translation>İndirme başarısız oldu...</translation>
-    </message>
-    <message>
-        <source>GitHub and GitLab are offline...</source>
-        <translation>GitHub ve GitLab çevrimdışı...</translation>
-    </message>
-    <message>
-        <source>Repository unavailable</source>
-        <translation>Depo kullanılamıyor</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Download new driving models on their own as they are released, so they are ready when you want to try one.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This runs whenever the device is online, including while you are driving. It also grabs every model that is not already on the device, not just newly released ones, so anything you removed with "Delete Driving Models" comes back.</source>
-        <translation>&lt;b&gt;Yeni sürüş modelleri yayımlandıkça otomatik indirerek denemek istediğinizde hazır olmalarını sağlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sürüş sırasında dâhil, cihaz çevrimiçi olduğu her an çalışır. Yalnızca yeni yayımlananları değil, cihazda bulunmayan tüm modelleri indirir; bu nedenle "Sürüş Modellerini Sil" ile kaldırdığınız modeller geri gelir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Remove driving models you have downloaded to free up storage.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"DELETE" picks one, "DELETE ALL" removes the rest. The model you are currently using and the one FrogPilot ships with are always kept. Turn "Automatically Download New Models" off first, or anything you delete is downloaded again within the hour.</source>
-        <translation>&lt;b&gt;Depolama alanı açmak için indirdiğiniz sürüş modellerini kaldırın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"SİL" bir model seçer, "TÜMÜNÜ SİL" kalanları kaldırır. Hâlihazırda kullandığınız model ve FrogPilot ile birlikte gelen model her zaman korunur. Önce "Yeni Modelleri Otomatik İndir" seçeneğini kapatın; aksi hâlde sildikleriniz bir saat içinde yeniden indirilir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Download driving models onto the device so you can switch to them.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"DOWNLOAD" picks one, "DOWNLOAD ALL" fetches everything. Your car has to be parked and online, and models are large, so this can take a while.</source>
-        <translation>&lt;b&gt;Geçiş yapabilmek için sürüş modellerini cihaza indirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"İNDİR" bir model seçer, "TÜMÜNÜ İNDİR" hepsini getirir. Aracınız park hâlinde ve çevrimiçi olmalıdır; modeller büyük olduğundan işlem zaman alabilir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Picks a different driving model for you at the start of every drive, then asks how it went when you park, so you can work out which one you like best.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It only chooses from models you have downloaded and have not blacklisted, and it only asks for a rating after drives longer than 15 minutes. Your ratings are saved under "Manage Model Ratings" for you to compare.</source>
-        <translation>&lt;b&gt;Her sürüşün başında sizin için farklı bir sürüş modeli seçer, park ettiğinizde sürüşün nasıl geçtiğini sorar; böylece en beğendiğiniz modeli belirleyebilirsiniz.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca indirdiğiniz ve kara listeye almadığınız modeller arasından seçim yapar; puanı yalnızca 15 dakikadan uzun sürüşlerden sonra sorar. Karşılaştırabilmeniz için puanlarınız "Model Puanlarını Yönet" altında kaydedilir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Stop the "Model Randomizer" from picking driving models you did not get on with.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Blocking a model here has no effect on choosing it yourself under "Select Driving Model".</source>
-        <translation>&lt;b&gt;"Rastgele Model Seçici"nin memnun kalmadığınız sürüş modellerini seçmesini engelleyin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Burada bir modeli engellemek, "Sürüş Modelini Seç" altında kendiniz seçmenizi etkilemez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;See how you rated each driving model and how many drives you gave it, or wipe those ratings and start fresh.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These are for your own comparison. The "Model Randomizer" picks at random and does not favour your higher-rated models.</source>
-        <translation>&lt;b&gt;Her sürüş modeline verdiğiniz puanı ve kaç sürüşte kullandığınızı görün veya puanları silip baştan başlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bunlar kendi karşılaştırmanız içindir. "Rastgele Model Seçici" rastgele seçim yapar ve yüksek puan verdiğiniz modelleri kayırmaz.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose which driving model does the driving.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The model is the part of openpilot that decides how to steer, speed up, and slow down, so switching it changes how the car feels. Only models you have downloaded are listed, and changing it while driving asks you to reboot.</source>
-        <translation>&lt;b&gt;Sürüşü hangi sürüş modelinin yapacağını seçin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Model, openpilot'ın nasıl yönlendireceğine, hızlanacağına ve yavaşlayacağına karar veren bölümdür; dolayısıyla modeli değiştirmek aracın hissini değiştirir. Yalnızca indirdiğiniz modeller listelenir ve sürüş sırasında değiştirmek cihazı yeniden başlatmanızı ister.</translation>
-    </message>
-    <message>
-        <source>Delete every downloaded driving model except the one you are using and the one FrogPilot ships with?</source>
-        <translation>Kullandığınız model ve FrogPilot ile birlikte gelen model dışındaki tüm indirilmiş sürüş modelleri silinsin mi?</translation>
-    </message>
-    <message>
-        <source>There are no driving models available to blacklist.</source>
-        <translation>Kara listeye alınabilecek sürüş modeli yok.</translation>
-    </message>
-    <message>
-        <source>You have not blocked any driving models.</source>
-        <translation>Hiçbir sürüş modelini engellemediniz.</translation>
-    </message>
-    <message>
-        <source>Reset how many drives and what rating each driving model has? Your drives themselves are not touched.</source>
-        <translation>Her sürüş modelinin sürüş sayısı ve puanı sıfırlansın mı? Sürüşlerinizin kendisi etkilenmez.</translation>
-    </message>
-    <message>
-        <source>Select a Model 🗺️ = Navigation | 📡 = Radar | 👀 = VOACC</source>
-        <translation>Bir Model Seçin 🗺️ = Navigasyon | 📡 = Radar | 👀 = VOACC</translation>
-    </message>
-    <message>
-        <source>The "Model Randomizer" only picks from models you have downloaded. Park your car and connect to the internet to download them.</source>
-        <translation>"Rastgele Model Seçici" yalnızca indirdiğiniz modeller arasından seçim yapar. Modelleri indirmek için aracınızı park edin ve internete bağlanın.</translation>
-    </message>
-    <message>
-        <source>The "Model Randomizer" only picks from models you have downloaded. Download every model now?</source>
-        <translation>"Rastgele Model Seçici" yalnızca indirdiğiniz modeller arasından seçim yapar. Tüm modeller şimdi indirilsin mi?</translation>
-    </message>
-    <message>
-        <source>%1 Drive</source>
-        <translation>%1 Sürüş</translation>
-    </message>
-    <message>
-        <source>%1 Drives</source>
-        <translation>%1 Sürüş</translation>
-    </message>
-    <message>
-        <source>N/A</source>
-        <translation>Yok</translation>
-    </message>
-    <message>
-        <source>Score: %1%</source>
-        <translation>Puan: %1%</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotModelReview</name>
-    <message>
-        <source>How would you rate that drive?</source>
-        <translation>Bu sürüşü nasıl değerlendirirsiniz?</translation>
-    </message>
-    <message>
-        <source>Model successfully blacklisted!</source>
-        <translation>Model başarıyla kara listeye alındı!</translation>
-    </message>
-    <message>
-        <source>Drive Rating Selection</source>
-        <translation>Sürüş Puanı Seçimi</translation>
-    </message>
-    <message>
-        <source>Blacklist this model to remove it from rotation</source>
-        <translation>Bu modeli rotasyondan çıkarmak için kara listeye alın</translation>
-    </message>
-    <message>
-        <source>Blacklist Model</source>
-        <translation>Modeli Kara Listeye Al</translation>
-    </message>
-    <message>
-        <source>Model used during that drive:</source>
-        <translation>Bu sürüşte kullanılan model:</translation>
-    </message>
-    <message>
-        <source>Model Rank</source>
-        <translation>Model Sıralaması</translation>
-    </message>
-    <message>
-        <source>Model Rating</source>
-        <translation>Model Puanı</translation>
-    </message>
-    <message>
-        <source>Model Drives</source>
-        <translation>Model Sürüşleri</translation>
-    </message>
-    <message>
-        <source>Total Drives</source>
-        <translation>Toplam Sürüş</translation>
-    </message>
-    <message>
-        <source>#%1</source>
-        <translation>#%1</translation>
-    </message>
-    <message>
-        <source>%1%</source>
-        <translation>%1%</translation>
-    </message>
-    <message>
-        <source>%1 %2</source>
-        <translation>%1 %2</translation>
-    </message>
-    <message>
-        <source>Drive</source>
-        <translation>Sürüş</translation>
-    </message>
-    <message>
-        <source>Drives</source>
-        <translation>Sürüş</translation>
-    </message>
-    <message>
-        <source>%1 Total %2</source>
-        <translation>Toplam %1 %2</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotNavigationPanel</name>
-    <message>
-        <source>Manage Your Settings At</source>
-        <translation>Ayarlarınızı Şuradan Yönetin</translation>
-    </message>
-    <message>
-        <source>Offline...</source>
-        <translation>Çevrimdışı...</translation>
-    </message>
-    <message>
-        <source>Mapbox</source>
-        <translation>Mapbox</translation>
-    </message>
-    <message>
-        <source>Amap</source>
-        <translation>Amap</translation>
-    </message>
-    <message>
-        <source>Destination Search Provider</source>
-        <translation>Hedef Arama Sağlayıcısı</translation>
-    </message>
-    <message>
-        <source>Amap Key #1</source>
-        <translation>Amap Anahtarı #1</translation>
-    </message>
-    <message>
-        <source>Amap Key #2</source>
-        <translation>Amap Anahtarı #2</translation>
-    </message>
-    <message>
-        <source>Public Mapbox Key</source>
-        <translation>Genel Mapbox Anahtarı</translation>
-    </message>
-    <message>
-        <source>Secret Mapbox Key</source>
-        <translation>Gizli Mapbox Anahtarı</translation>
-    </message>
-    <message>
-        <source>Mapbox Setup Instructions</source>
-        <translation>Mapbox Kurulum Talimatları</translation>
-    </message>
-    <message>
-        <source>VIEW</source>
-        <translation>GÖRÜNTÜLE</translation>
-    </message>
-    <message>
-        <source>Speed Limit Filler</source>
-        <translation>Hız Sınırı Tamamlayıcı</translation>
-    </message>
-    <message>
-        <source>ADD</source>
-        <translation>EKLE</translation>
-    </message>
-    <message>
-        <source>Enter your %1</source>
-        <translation>%1 bilginizi girin</translation>
-    </message>
-    <message>
-        <source>Remove your %1?</source>
-        <translation>%1 bilginiz kaldırılsın mı?</translation>
-    </message>
-    <message>
-        <source>REMOVE</source>
-        <translation>KALDIR</translation>
-    </message>
-    <message>
-        <source>TEST</source>
-        <translation>TEST ET</translation>
-    </message>
-    <message>
-        <source>Remove your Public Mapbox Key?</source>
-        <translation>Genel Mapbox Anahtarınız kaldırılsın mı?</translation>
-    </message>
-    <message>
-        <source>Enter your Public Mapbox Key</source>
-        <translation>Genel Mapbox Anahtarınızı girin</translation>
-    </message>
-    <message>
-        <source>Testing...</source>
-        <translation>Test ediliyor...</translation>
-    </message>
-    <message>
-        <source>Key is valid!</source>
-        <translation>Anahtar geçerli!</translation>
-    </message>
-    <message>
-        <source>Key is invalid!</source>
-        <translation>Anahtar geçersiz!</translation>
-    </message>
-    <message>
-        <source>An error occurred: %1</source>
-        <translation>Bir hata oluştu: %1</translation>
-    </message>
-    <message>
-        <source>Remove your Secret Mapbox Key?</source>
-        <translation>Gizli Mapbox Anahtarınız kaldırılsın mı?</translation>
-    </message>
-    <message>
-        <source>Enter your Secret Mapbox Key</source>
-        <translation>Gizli Mapbox Anahtarınızı girin</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Open this address in a browser on the same Wi-Fi to reach "The Pond", where you search for destinations and send them to your car.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Hedef arayıp aracınıza gönderebileceğiniz "The Pond"a erişmek için bu adresi aynı Wi-Fi ağındaki bir tarayıcıda açın.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switches this menu between your Mapbox keys and your Amap keys.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Picking "Amap" just swaps which rows this menu shows you. "The Pond" still needs both Mapbox keys before it will show its navigation page at all, so set those either way. Destination searching itself happens in "The Pond", not here.</source>
-        <translation>&lt;b&gt;Bu menüyü Mapbox anahtarlarınız ile Amap anahtarlarınız arasında değiştirir.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Amap"ı seçmek yalnızca bu menüde gösterilen satırları değiştirir. "The Pond"un navigasyon sayfasını gösterebilmesi için her durumda iki Mapbox anahtarı da gerekir; bu nedenle onları yine de ayarlayın. Hedef araması burada değil, "The Pond"da yapılır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Lets you search for a destination and preview the route without paying for comma's subscription.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You make this key yourself on Mapbox's website. Navigation stays locked until both this and the "Secret Mapbox Key" are set, so add both. "Mapbox Setup Instructions" walks you through it.</source>
-        <translation>&lt;b&gt;comma aboneliği için ödeme yapmadan hedef aramanıza ve rotayı önizlemenize olanak tanır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu anahtarı Mapbox'ın internet sitesinde kendiniz oluşturursunuz. Bu anahtar ile "Gizli Mapbox Anahtarı" birlikte ayarlanana kadar navigasyon kilitli kalır; bu nedenle ikisini de ekleyin. "Mapbox Kurulum Talimatları" size adım adım yardımcı olur.</translation>
-    </message>
-    <message>
-        <source>That's your Secret Mapbox Key. Enter your Public Mapbox Key.</source>
-        <translation>Bu, Gizli Mapbox Anahtarınız. Genel Mapbox Anahtarınızı girin.</translation>
-    </message>
-    <message>
-        <source>[key hidden]</source>
-        <translation>[anahtar gizli]</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Draws the map itself on your driving screen, alongside what the "Public Mapbox Key" does for searching.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Keep this one to yourself, since it can be used to run up charges on your Mapbox account. After you add it you are asked whether to reboot, and the map only appears once the device has actually rebooted.</source>
-        <translation>&lt;b&gt;"Genel Mapbox Anahtarı"nın arama işlevine ek olarak haritanın kendisini sürüş ekranında çizer.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Mapbox hesabınızda ücret oluşmasına yol açabileceği için bu anahtarı gizli tutun. Ekledikten sonra yeniden başlatmanız istenir ve harita yalnızca cihaz gerçekten yeniden başlatıldıktan sonra görünür.</translation>
-    </message>
-    <message>
-        <source>That's your Public Mapbox Key. Enter your Secret Mapbox Key.</source>
-        <translation>Bu, Genel Mapbox Anahtarınız. Gizli Mapbox Anahtarınızı girin.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Walks you through getting your own free Mapbox keys so navigation works without comma's subscription.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The guide only shows the steps for where you are in setup, so it changes as you add each key. Tap the instructions to come back here.</source>
-        <translation>&lt;b&gt;Navigasyonun comma aboneliği olmadan çalışması için kendi ücretsiz Mapbox anahtarlarınızı edinmenize adım adım yardımcı olur.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Kılavuz yalnızca kurulumda bulunduğunuz aşamaya ilişkin adımları gösterir; her anahtarı ekledikçe değişir. Buraya dönmek için talimatlara dokunun.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Your %1, stored for Amap destination searching in "The Pond".&lt;/b&gt;&lt;br&gt;&lt;br&gt;FrogPilot does not actually send searches to Amap yet, so "The Pond" only checks that the keys are filled in. Set both Mapbox keys if you want destination search to work.</source>
-        <translation>&lt;b&gt;"The Pond"daki Amap hedef aramaları için saklanan %1 bilginiz.&lt;/b&gt;&lt;br&gt;&lt;br&gt;FrogPilot henüz aramaları gerçekten Amap'a göndermez; bu nedenle "The Pond" yalnızca anahtarların doldurulup doldurulmadığını denetler. Hedef aramasının çalışmasını istiyorsanız iki Mapbox anahtarını da ayarlayın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Collect missing or incorrect speed limits automatically while you drive.&lt;/b&gt;&lt;br&gt;&lt;br&gt;FrogPilot compares speed limits from your dashboard, where supported, Mapbox, and "Navigate on openpilot". Downloaded maps are required because FrogPilot uses their OSM way IDs to identify each road.&lt;br&gt;&lt;br&gt;You can download the results from "The Pond" in the "Download Speed Limits" menu and load them into the Speed Limit Filler website. Review every proposed edit before submitting it to OSM.&lt;br&gt;&lt;br&gt;Need a step-by-step guide? Visit &lt;b&gt;#speed-limit-filler&lt;/b&gt; in the FrogPilot Discord!</source>
-        <translation>&lt;b&gt;Sürüş sırasında eksik veya hatalı hız sınırlarını otomatik olarak toplayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;FrogPilot; desteklenen araçlarda gösterge panelinizden, Mapbox'tan ve "Navigate on openpilot" özelliğinden alınan hız sınırlarını karşılaştırır. İndirilmiş haritalar gereklidir çünkü FrogPilot her yolu tanımlamak için bu haritalardaki OSM yol kimliklerini kullanır.&lt;br&gt;&lt;br&gt;Sonuçları "The Pond" içindeki "Download Speed Limits" menüsünden indirebilir ve Speed Limit Filler web sitesine yükleyebilirsiniz. Önerilen her düzenlemeyi OSM'ye göndermeden önce inceleyin.&lt;br&gt;&lt;br&gt;Adım adım bir kılavuza mı ihtiyacınız var? FrogPilot Discord sunucusundaki &lt;b&gt;#speed-limit-filler&lt;/b&gt; kanalını ziyaret edin!</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotOnroadWindow</name>
-    <message>
-        <source>FPS: %1 | Min: %2 | Max: %3 | Avg: %4</source>
-        <translation>FPS: %1 | Min: %2 | Maks: %3 | Ort: %4</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotSettingsWindow</name>
-    <message>
-        <source>MANAGE</source>
-        <translation>YÖNET</translation>
-    </message>
-    <message>
-        <source>DRIVING MODEL</source>
-        <translation>SÜRÜŞ MODELİ</translation>
-    </message>
-    <message>
-        <source>GAS / BRAKE</source>
-        <translation>GAZ / FREN</translation>
-    </message>
-    <message>
-        <source>STEERING</source>
-        <translation>DİREKSİYON</translation>
-    </message>
-    <message>
-        <source>MAP DATA</source>
-        <translation>HARİTA VERİLERİ</translation>
-    </message>
-    <message>
-        <source>NAVIGATION</source>
-        <translation>NAVİGASYON</translation>
-    </message>
-    <message>
-        <source>DATA</source>
-        <translation>VERİ</translation>
-    </message>
-    <message>
-        <source>DEVICE CONTROLS</source>
-        <translation>CİHAZ DENETİMLERİ</translation>
-    </message>
-    <message>
-        <source>UTILITIES</source>
-        <translation>ARAÇLAR</translation>
-    </message>
-    <message>
-        <source>APPEARANCE</source>
-        <translation>GÖRÜNÜM</translation>
-    </message>
-    <message>
-        <source>THEME</source>
-        <translation>TEMA</translation>
-    </message>
-    <message>
-        <source>VEHICLE SETTINGS</source>
-        <translation>ARAÇ AYARLARI</translation>
-    </message>
-    <message>
-        <source>Alerts and Sounds</source>
-        <translation>Uyarılar ve Sesler</translation>
-    </message>
-    <message>
-        <source>Driving Controls</source>
-        <translation>Sürüş Denetimleri</translation>
-    </message>
-    <message>
-        <source>System Settings</source>
-        <translation>Sistem Ayarları</translation>
-    </message>
-    <message>
-        <source>Theme and Appearance</source>
-        <translation>Tema ve Görünüm</translation>
-    </message>
-    <message>
-        <source>Vehicle Settings</source>
-        <translation>Araç Ayarları</translation>
+        <source>Cancel</source>
+        <translation>Vazgeç</translation>
     </message>
     <message>
         <source>Minimal</source>
@@ -3428,589 +423,28 @@
         <translation>Geliştirici</translation>
     </message>
     <message>
-        <source>Tuning Level</source>
-        <translation>Ayarlama Seviyesi</translation>
+        <source>&lt;b&gt;Change how openpilot works with your car.&lt;/b&gt; You only see settings that your car supports, and a higher &quot;Settings Level&quot; may show more of them.</source>
+        <translation>&lt;b&gt;openpilot&apos;un aracınızla çalışma şeklini değiştirin.&lt;/b&gt; Yalnızca aracınızın desteklediği ayarları görürsünüz; daha yüksek bir “Ayar Seviyesi” seçerseniz bu ayarların daha fazlası görünebilir.</translation>
     </message>
     <message>
-        <source>WHEEL BUTTONS</source>
-        <translation>DİREKSİYON DÜĞMELERİ</translation>
+        <source>Vehicle Settings</source>
+        <translation>Araç Ayarları</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Set the volume for each of openpilot's alerts, and add extra alerts stock openpilot doesn't have.&lt;/b&gt; Extra alerts include a chime when the light turns green or when the car ahead starts moving.</source>
-        <translation>&lt;b&gt;openpilot uyarılarının her biri için ses düzeyini ayarlayın ve standart openpilot'ta bulunmayan ek uyarılar ekleyin.&lt;/b&gt; Ek uyarılar arasında ışık yeşile döndüğünde veya öndeki araç hareket etmeye başladığında çalan bir ses bulunur.</translation>
+        <source>MANAGE</source>
+        <translation>YÖNET</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Adjust how openpilot accelerates, brakes, steers, and changes lanes, and switch between driving models.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"DRIVING MODEL" only appears once your "Tuning Level" is "Standard" or higher, and "GAS / BRAKE" only appears on cars where openpilot handles the gas and brake.</source>
-        <translation>&lt;b&gt;openpilot'ın hızlanma, frenleme, yönlendirme ve şerit değiştirme biçimini ayarlayın; sürüş modelleri arasında geçiş yapın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"SÜRÜŞ MODELİ" yalnızca "Ayarlama Seviyesi" "Standart" veya üzerindeyken, "GAZ / FREN" ise yalnızca openpilot'ın gaz ve freni yönettiği araçlarda görünür.</translation>
+        <source>&lt;b&gt;Manage your device and your FrogPilot data.&lt;/b&gt; A higher &quot;Settings Level&quot; may show more settings.</source>
+        <translation>&lt;b&gt;Cihazınızı ve FrogPilot verilerinizi yönetin.&lt;/b&gt; Daha yüksek bir “Ayar Seviyesi” seçerseniz daha fazla ayar görünebilir.</translation>
     </message>
     <message>
-        <source>Maps and Navigation</source>
-        <translation>Haritalar ve Navigasyon</translation>
+        <source>System Settings</source>
+        <translation>Sistem Ayarları</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Download the speed limit data openpilot uses, and set up turn-by-turn navigation.&lt;/b&gt; Speed limits come from offline map data for the states or countries you pick, so they work without cell signal.</source>
-        <translation>&lt;b&gt;openpilot'ın kullandığı hız sınırı verilerini indirin ve adım adım navigasyonu ayarlayın.&lt;/b&gt; Hız sınırları, seçtiğiniz eyalet veya ülkelerin çevrimdışı harita verilerinden gelir; dolayısıyla hücresel sinyal olmadan da çalışır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Manage your saved data, how the device and screen behave, and tools for fixing problems.&lt;/b&gt; This is also where your drive stats and backups of your settings live.</source>
-        <translation>&lt;b&gt;Kaydedilmiş verilerinizi, cihaz ve ekran davranışını ve sorun giderme araçlarını yönetin.&lt;/b&gt; Sürüş istatistikleriniz ve ayar yedekleriniz de burada bulunur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change what appears on the driving screen, and how openpilot looks and sounds.&lt;/b&gt; Anything from hiding on-screen icons to full theme packs with new colors, sounds, and turn signal animations.</source>
-        <translation>&lt;b&gt;Sürüş ekranında görünenleri ve openpilot'ın görünüm ve sesini değiştirin.&lt;/b&gt; Ekrandaki simgeleri gizlemekten yeni renk, ses ve sinyal animasyonları içeren tam tema paketlerine kadar çeşitli seçenekler sunulur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Tell openpilot what car you drive, turn on features made for your brand, and change what your steering wheel buttons do.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Brand features include things like smoother stop-and-go and automatic door locks. "WHEEL BUTTONS" only appears once your "Tuning Level" is "Advanced" or higher.</source>
-        <translation>&lt;b&gt;openpilot'a hangi aracı kullandığınızı bildirin, markanıza özel özellikleri açın ve direksiyon düğmelerinizin işlevlerini değiştirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Marka özellikleri daha yumuşak dur-kalk ve otomatik kapı kilitleri gibi işlevleri içerir. "DİREKSİYON DÜĞMELERİ" yalnızca "Ayarlama Seviyesi" "Gelişmiş" veya üzerindeyken görünür.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose how much control you want over FrogPilot's settings.&lt;/b&gt; Anything above your level is hidden and uses FrogPilot's recommended setting instead. Nothing you've set is lost, and it comes back when you move up.&lt;br&gt;&lt;br&gt;Minimal - FrogPilot decides nearly everything for you&lt;br&gt;Standard - Recommended for most drivers&lt;br&gt;Advanced - Extra fine-tuning once you know how your car drives&lt;br&gt;Developer - Everything, including settings that can drastically change how openpilot drives</source>
-        <translation>&lt;b&gt;FrogPilot ayarları üzerinde ne kadar denetim istediğinizi seçin.&lt;/b&gt; Seviyenizin üzerindeki seçenekler gizlenir ve yerine FrogPilot'ın önerdiği ayarlar kullanılır. Yaptığınız hiçbir ayar kaybolmaz; seviyeyi yükselttiğinizde geri gelir.&lt;br&gt;&lt;br&gt;Minimal - FrogPilot neredeyse her şeye sizin için karar verir&lt;br&gt;Standart - Çoğu sürücü için önerilir&lt;br&gt;Gelişmiş - Aracınızın davranışını öğrendikten sonra ek ince ayar&lt;br&gt;Geliştirici - openpilot'ın sürüşünü büyük ölçüde değiştirebilen ayarlar dâhil her şey</translation>
-    </message>
-    <message>
-        <source>"Developer" unlocks settings that can drastically change how openpilot drives, and any you changed before will start being used again.
-
-Only continue if you know what they do.</source>
-        <translation>"Geliştirici", openpilot'ın sürüşünü büyük ölçüde değiştirebilen ayarların kilidini açar ve daha önce değiştirdiğiniz ayarlar yeniden kullanılmaya başlar.
-
-Yalnızca bu ayarların ne yaptığını biliyorsanız devam edin.</translation>
-    </message>
-    <message>
-        <source>Continue</source>
-        <translation>Devam Et</translation>
-    </message>
-    <message>
-        <source>All descriptions are currently expanded. You can tap any setting's name to open or close its description at any time!</source>
-        <translation>Şu anda tüm açıklamalar genişletilmiş durumda. Herhangi bir ayarın adına dokunarak açıklamasını istediğiniz zaman açıp kapatabilirsiniz!</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotSoundsPanel</name>
-    <message>
-        <source>Disengage Volume</source>
-        <translation>Devreden Çıkma Ses Düzeyi</translation>
-    </message>
-    <message>
-        <source>Engage Volume</source>
-        <translation>Devreye Girme Ses Düzeyi</translation>
-    </message>
-    <message>
-        <source>Prompt Volume</source>
-        <translation>Bilgilendirme Sesi Düzeyi</translation>
-    </message>
-    <message>
-        <source>FrogPilot Alerts</source>
-        <translation>FrogPilot Uyarıları</translation>
-    </message>
-    <message>
-        <source>Goat Scream</source>
-        <translation>Keçi Çığlığı</translation>
-    </message>
-    <message>
-        <source>Green Light Alert</source>
-        <translation>Yeşil Işık Uyarısı</translation>
-    </message>
-    <message>
-        <source>Lead Departing Alert</source>
-        <translation>Öndeki Araç Hareket Uyarısı</translation>
-    </message>
-    <message>
-        <source>Speed Limit Changed Alert</source>
-        <translation>Hız Sınırı Değişti Uyarısı</translation>
-    </message>
-    <message>
-        <source>Muted</source>
-        <translation>Sessiz</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Otomatik</translation>
-    </message>
-    <message>
-        <source>Test</source>
-        <translation>Test Et</translation>
-    </message>
-    <message>
-        <source>Alert Volumes</source>
-        <translation>Uyarı Ses Düzeyleri</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set your own volume for each type of openpilot alert instead of letting openpilot pick.&lt;/b&gt; Every alert starts on "Auto", which raises the volume as your car gets noisier and lowers it when things are quiet. Turning this back off puts all of them back on "Auto".</source>
-        <translation>&lt;b&gt;Her openpilot uyarı türü için ses düzeyini openpilot'ın seçmesi yerine kendiniz ayarlayın.&lt;/b&gt; Her uyarı başlangıçta "Otomatik"tir; araç içi gürültü arttıkça ses yükselir, ortam sessizleştiğinde azalır. Bu özelliği yeniden kapatmak tümünü "Otomatik"e döndürür.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set the volume for the sound openpilot makes when it stops driving and hands the car back to you.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You hear this when you tap the brake, press "Cancel", or when your car's cruise control drops out. If a fault forces openpilot to give up instead, you get a warning chime, which comes from "Soft Warning Volume" or "Urgent Warning Volume".</source>
-        <translation>&lt;b&gt;openpilot sürüşü durdurup aracı size devrettiğinde çalan sesin düzeyini ayarlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Frene dokunduğunuzda, "İptal"e bastığınızda veya aracın hız sabitleyicisi devreden çıktığında bu sesi duyarsınız. Bunun yerine bir arıza openpilot'ı kontrolü bırakmaya zorlarsa "Ciddi Uyarı Ses Düzeyi" veya "Acil Uyarı Ses Düzeyi"nden gelen bir uyarı sesi çalar.</translation>
-    </message>
-    <message>
-        <source>Distracted Driver Volume</source>
-        <translation>Dikkati Dağılmış Sürücü Ses Düzeyi</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set the volume for the sound openpilot makes when the driver camera thinks you've stopped watching the road.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You hear this if you look down at your phone, or if the camera cannot see your face and you go too long without touching the wheel. Ignore it long enough and it escalates into the "DISENGAGE IMMEDIATELY" warning, which plays at "Urgent Warning Volume" instead. openpilot will not hand the car back on its own, so taking over is on you.</source>
-        <translation>&lt;b&gt;Sürücü kamerası artık yolu izlemediğinizi düşündüğünde openpilot'ın çıkardığı sesin düzeyini ayarlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Telefonunuza baktığınızda veya kamera yüzünüzü göremezken direksiyona uzun süre dokunmadığınızda bu sesi duyarsınız. Yeterince uzun süre yok sayarsanız "DERHAL KONTROLÜ DEVRALIN" uyarısına yükselir ve bunun yerine "Acil Uyarı Ses Düzeyi"nde çalar. openpilot aracı kendiliğinden size devretmez; kontrolü sizin devralmanız gerekir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set the volume for the sound openpilot makes when it starts driving.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You hear this right after you press "SET" or "RESUME" on your steering wheel.</source>
-        <translation>&lt;b&gt;openpilot sürüşe başladığında çıkardığı sesin düzeyini ayarlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Direksiyonunuzdaki "SET" veya "RESUME" düğmesine bastıktan hemen sonra bu sesi duyarsınız.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set the volume for the quick chimes openpilot uses when it needs you to notice something.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You hear these for things like a car sitting in your blind spot when you signal, or a turn too sharp for openpilot to steer through on its own. The "Goat Scream" alert plays at this volume as well.</source>
-        <translation>&lt;b&gt;openpilot bir şeye dikkatinizi çekmek istediğinde kullandığı kısa seslerin düzeyini ayarlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sinyal verdiğinizde kör noktanızda araç olması veya dönüşün openpilot'ın tek başına yönlendiremeyeceği kadar keskin olması gibi durumlarda bu sesleri duyarsınız. "Keçi Çığlığı" uyarısı da bu düzeyde çalar.</translation>
-    </message>
-    <message>
-        <source>Soft Warning Volume</source>
-        <translation>Ciddi Uyarı Ses Düzeyi</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set the volume for openpilot's serious warnings, such as "BRAKE! Risk of Collision" when it thinks you're about to hit something.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The "Louder Blind Spot Alert" plays at this volume too. This one stops at 25% so a warning can always reach you.</source>
-        <translation>&lt;b&gt;openpilot bir şeye çarpmak üzere olduğunuzu düşündüğünde verdiği "FREN! Çarpışma Riski" gibi ciddi uyarıların ses düzeyini ayarlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Daha Yüksek Kör Nokta Uyarısı" da bu düzeyde çalar. Uyarının her zaman duyulabilmesi için bu değer yüzde 25'in altına inmez.</translation>
-    </message>
-    <message>
-        <source>Urgent Warning Volume</source>
-        <translation>Acil Uyarı Ses Düzeyi</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set the volume for openpilot's most urgent warnings, the ones telling you to take the wheel right now.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"DISENGAGE IMMEDIATELY" plays at this volume, which is what you get once you've ignored the driver camera long enough that openpilot no longer trusts you're paying attention. This one stops at 25% so a warning can always reach you.</source>
-        <translation>&lt;b&gt;openpilot'ın direksiyonu hemen devralmanızı isteyen en acil uyarılarının ses düzeyini ayarlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sürücü kamerasını openpilot artık dikkatinizi verdiğinize güvenmeyecek kadar uzun süre yok saydığınızda çıkan "DERHAL KONTROLÜ DEVRALIN" uyarısı bu düzeyde çalar. Uyarının her zaman duyulabilmesi için bu değer yüzde 25'in altına inmez.</translation>
-    </message>
-    <message>
-        <source>Won't Engage Volume</source>
-        <translation>Devreye Girememe Ses Düzeyi</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set the volume for the sound openpilot makes when you try to turn it on and it refuses.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You hear this when something is in the way, like an open door, an unbuckled seatbelt, or the parking brake still being on.</source>
-        <translation>&lt;b&gt;openpilot'ı açmaya çalıştığınızda devreye girmeyi reddederse çalan sesin düzeyini ayarlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Açık kapı, takılmamış emniyet kemeri veya çekili el freni gibi bir engel olduğunda bu sesi duyarsınız.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Turn on extra alerts stock openpilot doesn't have, for things you would otherwise have to catch yourself.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These cover the light turning green, the car ahead pulling away, and the speed limit changing. The blind spot one in here is not a new alert: openpilot already chimes when there is a car beside you, and this only swaps that chime for a louder one.</source>
-        <translation>&lt;b&gt;Standart openpilot'ta bulunmayan ve aksi hâlde kendinizin fark etmesi gereken durumlar için ek uyarıları açın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bunlar ışığın yeşile dönmesini, öndeki aracın hareket etmesini ve hız sınırının değişmesini kapsar. Buradaki kör nokta seçeneği yeni bir uyarı değildir: openpilot yanınızda araç olduğunda zaten ses çıkarır; bu seçenek yalnızca o sesi daha yüksek bir sesle değiştirir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Swap the chime for "Turn Exceeds Steering Limit" out for a screaming goat.&lt;/b&gt;&lt;br&gt;&lt;br&gt;That alert means the turn is sharper than openpilot can steer through on its own, so it's asking you to help turn the wheel. It plays at whatever you set "Prompt Volume" to.</source>
-        <translation>&lt;b&gt;"Dönüş Direksiyon Sınırını Aşıyor" uyarı sesini çığlık atan keçi sesiyle değiştirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu uyarı dönüşün openpilot'ın tek başına yönlendiremeyeceği kadar keskin olduğunu ve direksiyonu çevirmenize yardım etmenizi istediğini belirtir. "Bilgilendirme Sesi Düzeyi" için ayarladığınız düzeyde çalar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Play a chime when you're stopped at a light and openpilot sees the road ahead open up.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This only fires when nobody is stopped in front of you. For a line of cars at a light you need "Lead Departing Alert" switched on as well, and that one starts off.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Disclaimer&lt;/b&gt;: openpilot does not actually read traffic lights. It is going off what the camera sees, so it can chime when the light has not changed.&lt;/i&gt;</source>
-        <translation>&lt;b&gt;Bir ışıkta durmuşken openpilot önünüzdeki yolun açıldığını gördüğünde ses çalın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu yalnızca önünüzde duran kimse yoksa tetiklenir. Işıkta bir araç kuyruğundaysanız "Öndeki Araç Hareket Uyarısı"nın da açık olması gerekir; bu seçenek başlangıçta kapalıdır.&lt;br&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Sorumluluk reddi&lt;/b&gt;: openpilot trafik ışıklarını gerçekte okumaz. Kamera görüntüsüne göre hareket eder; bu nedenle ışık değişmediği hâlde ses çıkarabilir.&lt;/i&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Play a chime when you're stopped in traffic and the car in front of you starts moving again.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It waits until that car has genuinely pulled away rather than just crept forward, so it won't chime the moment they roll an inch.</source>
-        <translation>&lt;b&gt;Trafikte durmuşken önünüzdeki araç yeniden hareket etmeye başladığında ses çalın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Araç yalnızca biraz ilerlediğinde değil, gerçekten uzaklaşmaya başladığında çalar; bu nedenle birkaç santimetre hareket ettiği anda ses vermez.</translation>
-    </message>
-    <message>
-        <source>Louder Blind Spot Alert</source>
-        <translation>Daha Yüksek Kör Nokta Uyarısı</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Upgrade "Car Detected in Blindspot" from openpilot's quiet prompt chime to its warning chime.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You get this alert when you signal for a lane change while openpilot is steering and there is a car beside you where you cannot see it. It needs at least 20 mph, so signalling slower than that gets you nothing. Because it becomes a warning, its volume comes from "Soft Warning Volume" instead of "Prompt Volume".</source>
-        <translation>&lt;b&gt;"Kör Noktada Araç Algılandı" sesini openpilot'ın düşük bilgilendirme sesinden uyarı sesine yükseltin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot yönlendirme yaparken şerit değiştirmek için sinyal verdiğinizde ve göremediğiniz yan bölgede bir araç olduğunda bu uyarıyı alırsınız. En az 20 mil/sa hız gerekir; daha düşük hızda sinyal verirseniz uyarı almazsınız. Uyarıya dönüştüğü için ses düzeyi "Bilgilendirme Sesi Düzeyi" yerine "Ciddi Uyarı Ses Düzeyi"nden alınır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Play a chime whenever the speed limit openpilot is reading changes.&lt;/b&gt;&lt;br&gt;&lt;br&gt;That limit comes from your car's dashboard, your downloaded map data, or your navigation route, depending on which of those you have set up. You hear it right as the limit changes, such as entering a school zone or coming off the highway.</source>
-        <translation>&lt;b&gt;openpilot'ın okuduğu hız sınırı her değiştiğinde ses çalın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu sınır, kurduğunuz kaynaklara bağlı olarak aracınızın gösterge panelinden, indirdiğiniz harita verilerinden veya navigasyon rotanızdan gelir. Okul bölgesine girerken veya otoyoldan çıkarken olduğu gibi sınır değiştiği anda sesi duyarsınız.</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotThemesPanel</name>
-    <message>
-        <source>Custom Themes</source>
-        <translation>Özel Temalar</translation>
-    </message>
-    <message>
-        <source>Color Scheme</source>
-        <translation>Renk Şeması</translation>
-    </message>
-    <message>
-        <source>Icon Pack</source>
-        <translation>Simge Paketi</translation>
-    </message>
-    <message>
-        <source>Sound Pack</source>
-        <translation>Ses Paketi</translation>
-    </message>
-    <message>
-        <source>Steering Wheel</source>
-        <translation>Direksiyon</translation>
-    </message>
-    <message>
-        <source>Turn Signal</source>
-        <translation>Sinyal</translation>
-    </message>
-    <message>
-        <source>Download Status</source>
-        <translation>İndirme Durumu</translation>
-    </message>
-    <message>
-        <source>Holiday Themes</source>
-        <translation>Tatil Temaları</translation>
-    </message>
-    <message>
-        <source>Rainbow Path</source>
-        <translation>Gökkuşağı Yolu</translation>
-    </message>
-    <message>
-        <source>Random Events</source>
-        <translation>Rastgele Olaylar</translation>
-    </message>
-    <message>
-        <source>Random Themes</source>
-        <translation>Rastgele Temalar</translation>
-    </message>
-    <message>
-        <source>Startup Alert</source>
-        <translation>Başlangıç Uyarısı</translation>
-    </message>
-    <message>
-        <source>DELETE</source>
-        <translation>SİL</translation>
-    </message>
-    <message>
-        <source>DOWNLOAD</source>
-        <translation>İNDİR</translation>
-    </message>
-    <message>
-        <source>SELECT</source>
-        <translation>SEÇ</translation>
-    </message>
-    <message>
-        <source>Select a color scheme to delete</source>
-        <translation>Silinecek renk şemasını seçin</translation>
-    </message>
-    <message>
-        <source>Delete the "%1" color scheme?</source>
-        <translation>"%1" renk şeması silinsin mi?</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>Sil</translation>
-    </message>
-    <message>
-        <source>Select a color scheme to download</source>
-        <translation>İndirilecek renk şemasını seçin</translation>
-    </message>
-    <message>
-        <source>Select a color scheme</source>
-        <translation>Bir renk şeması seçin</translation>
-    </message>
-    <message>
-        <source>Select an icon pack to delete</source>
-        <translation>Silinecek simge paketini seçin</translation>
-    </message>
-    <message>
-        <source>Delete the "%1" icon pack?</source>
-        <translation>"%1" simge paketi silinsin mi?</translation>
-    </message>
-    <message>
-        <source>Select an icon pack to download</source>
-        <translation>İndirilecek simge paketini seçin</translation>
-    </message>
-    <message>
-        <source>Select an icon pack</source>
-        <translation>Bir simge paketi seçin</translation>
-    </message>
-    <message>
-        <source>Select a signal animation to delete</source>
-        <translation>Silinecek sinyal animasyonunu seçin</translation>
-    </message>
-    <message>
-        <source>Delete the "%1" signal animation?</source>
-        <translation>"%1" sinyal animasyonu silinsin mi?</translation>
-    </message>
-    <message>
-        <source>Select a signal animation to download</source>
-        <translation>İndirilecek sinyal animasyonunu seçin</translation>
-    </message>
-    <message>
-        <source>Select a signal animation</source>
-        <translation>Bir sinyal animasyonu seçin</translation>
-    </message>
-    <message>
-        <source>Select a sound pack to delete</source>
-        <translation>Silinecek ses paketini seçin</translation>
-    </message>
-    <message>
-        <source>Delete the "%1" sound pack?</source>
-        <translation>"%1" ses paketi silinsin mi?</translation>
-    </message>
-    <message>
-        <source>Select a sound pack to download</source>
-        <translation>İndirilecek ses paketini seçin</translation>
-    </message>
-    <message>
-        <source>Select a sound pack</source>
-        <translation>Bir ses paketi seçin</translation>
-    </message>
-    <message>
-        <source>Select a steering wheel to delete</source>
-        <translation>Silinecek direksiyonu seçin</translation>
-    </message>
-    <message>
-        <source>Delete the "%1" steering wheel?</source>
-        <translation>"%1" direksiyonu silinsin mi?</translation>
-    </message>
-    <message>
-        <source>Select a steering wheel to download</source>
-        <translation>İndirilecek direksiyonu seçin</translation>
-    </message>
-    <message>
-        <source>Select a steering wheel</source>
-        <translation>Bir direksiyon seçin</translation>
-    </message>
-    <message>
-        <source>STOCK</source>
-        <translation>STANDART</translation>
-    </message>
-    <message>
-        <source>FROGPILOT</source>
-        <translation>FROGPILOT</translation>
-    </message>
-    <message>
-        <source>CUSTOM</source>
-        <translation>ÖZEL</translation>
-    </message>
-    <message>
-        <source>CLEAR</source>
-        <translation>TEMİZLE</translation>
-    </message>
-    <message>
-        <source>Enter the text for the top half</source>
-        <translation>Üst satırın metnini girin</translation>
-    </message>
-    <message>
-        <source>Characters: 0/%1</source>
-        <translation>Karakter: 0/%1</translation>
-    </message>
-    <message>
-        <source>Enter the text for the bottom half</source>
-        <translation>Alt satırın metnini girin</translation>
-    </message>
-    <message>
-        <source>CANCEL</source>
-        <translation>İPTAL</translation>
-    </message>
-    <message>
-        <source>Downloading...</source>
-        <translation>İndiriliyor...</translation>
-    </message>
-    <message>
-        <source>Idle</source>
-        <translation>Boşta</translation>
-    </message>
-    <message>
-        <source>Unpacking theme...</source>
-        <translation>Tema açılıyor...</translation>
-    </message>
-    <message>
-        <source>Downloaded!</source>
-        <translation>İndirildi!</translation>
-    </message>
-    <message>
-        <source>Download cancelled...</source>
-        <translation>İndirme iptal edildi...</translation>
-    </message>
-    <message>
-        <source>Download failed...</source>
-        <translation>İndirme başarısız oldu...</translation>
-    </message>
-    <message>
-        <source>GitHub and GitLab are offline...</source>
-        <translation>GitHub ve GitLab çevrimdışı...</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Swap openpilot's colors, icons, sounds, turn signal animations, steering wheel picture and personality button for a theme pack you download.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You mix and match freely, so one theme's colors can run alongside another's sounds. Packs are made by other drivers, and you can build your own with the "Theme Maker" in "The Pond".</source>
-        <translation>&lt;b&gt;openpilot'ın renklerini, simgelerini, seslerini, sinyal animasyonlarını, direksiyon resmini ve sürüş karakteri düğmesini indirdiğiniz bir tema paketiyle değiştirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Ögeleri dilediğiniz gibi karıştırıp eşleştirebilirsiniz; bir temanın renkleri başka bir temanın sesleriyle birlikte kullanılabilir. Paketler diğer sürücüler tarafından yapılır; "The Pond"daki "Tema Oluşturucu" ile kendiniz de yapabilirsiniz.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change the colors openpilot draws on the driving screen, mainly the path ahead of you and the lane lines.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Stock" is openpilot's normal green path with white lane lines. A scheme also recolors the marker on the car ahead and the sidebar boxes, but the road edges are always red and never change. Holiday options match the holiday they are named after, and a downloaded pack brings its own set of colors.</source>
-        <translation>&lt;b&gt;openpilot'ın sürüş ekranında çizdiği renkleri, özellikle önünüzdeki yolu ve şerit çizgilerini değiştirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Standart", openpilot'ın beyaz şerit çizgili normal yeşil yoludur. Bir şema öndeki araç işaretini ve kenar çubuğu kutularını da yeniden renklendirir; ancak yol kenarları her zaman kırmızıdır ve değişmez. Tatil seçenekleri adını aldıkları tatille eşleşir, indirilen paket ise kendi renk grubunu getirir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change the settings, home and flag buttons on openpilot's sidebar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Stock" puts the normal three back. A pack replaces all three at once and nothing else, so every other icon openpilot draws stays stock.</source>
-        <translation>&lt;b&gt;openpilot'ın kenar çubuğundaki ayarlar, ana ekran ve bayrak düğmelerini değiştirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Standart" normal üç düğmeyi geri getirir. Bir paket yalnızca bu üçünü birlikte değiştirir; openpilot'ın çizdiği diğer tüm simgeler standart kalır.</translation>
-    </message>
-    <message>
-        <source>Personality Button</source>
-        <translation>Sürüş Karakteri Düğmesi</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change the icons on the driving personality button, the one you tap on the driving screen to switch between Aggressive, Standard and Relaxed.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Each pack draws four icons: one each for Aggressive, Standard and Relaxed, plus one that takes over while Traffic Mode is on. This row only appears while that button is switched on under "Driving Personality Button".</source>
-        <translation>&lt;b&gt;Sürüş ekranında Atak, Standart ve Rahat arasında geçiş yapmak için dokunduğunuz sürüş karakteri düğmesindeki simgeleri değiştirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Her paket dört simge çizer: Atak, Standart ve Rahat için birer simge ile Trafik Modu açıkken kullanılan bir simge. Bu satır yalnızca "Sürüş Karakteri Düğmesi" altında söz konusu düğme açıkken görünür.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change the chimes openpilot plays for its alerts, like the sound when it starts driving or warns you about something.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Stock" uses openpilot's normal chimes. A pack only replaces the sound files it actually ships and anything it leaves out stays stock, so the holiday packs mostly bring just their own engage and disengage chimes. How loud each one plays is set separately under "Alert Volumes" in "Alerts and Sounds".</source>
-        <translation>&lt;b&gt;openpilot'ın sürüşe başlarken veya sizi bir konuda uyarırken çaldığı uyarı seslerini değiştirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Standart", openpilot'ın normal seslerini kullanır. Bir paket yalnızca içerdiği ses dosyalarını değiştirir; eksik bıraktıkları standart kalır. Bu nedenle tatil paketleri çoğunlukla yalnızca kendi devreye girme ve çıkma seslerini getirir. Her birinin ses düzeyi "Uyarılar ve Sesler" içindeki "Uyarı Ses Düzeyleri" altında ayrı ayarlanır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change the steering wheel picture in the top right corner of the driving screen, which spins as openpilot steers.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Stock" uses openpilot's normal wheel and "None" hides it completely. Some downloaded wheels are animated.</source>
-        <translation>&lt;b&gt;Sürüş ekranının sağ üst köşesinde bulunan ve openpilot yönlendirdikçe dönen direksiyon resmini değiştirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Standart" openpilot'ın normal direksiyonunu kullanır, "Yok" ise tamamen gizler. İndirilen bazı direksiyonlar animasyonludur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Play an animation across the driving screen for as long as your turn signal is on.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The animation runs toward whichever side you signalled. "None" turns it off, and each downloaded pack brings its own animation.</source>
-        <translation>&lt;b&gt;Sinyaliniz açık olduğu sürece sürüş ekranında bir animasyon oynatın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Animasyon sinyal verdiğiniz tarafa doğru ilerler. "Yok" özelliği kapatır; indirilen her paket kendi animasyonunu getirir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Dress openpilot up for thirteen holidays through the year, swapping the colors, icons, sounds, turn signals, steering wheel and personality button all at once.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Smaller ones like April Fools or Cinco de Mayo run on the day itself. Easter, Halloween, Thanksgiving and Christmas start on the Monday of that week and finish on the day, so they last anywhere from one day to a full week depending on where the date falls.&lt;br&gt;&lt;br&gt;While a holiday is running it replaces the themes you picked, and your own choices come back the next day.</source>
-        <translation>&lt;b&gt;Yıl içindeki on üç tatil için renkleri, simgeleri, sesleri, sinyalleri, direksiyonu ve sürüş karakteri düğmesini birlikte değiştirerek openpilot'ı süsleyin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Nisan Şakası veya Cinco de Mayo gibi küçük etkinlikler yalnızca o gün çalışır. Paskalya, Cadılar Bayramı, Şükran Günü ve Noel ilgili haftanın pazartesi günü başlayıp tatil gününde biter; tarihin haftadaki yerine göre bir gün ile tam bir hafta sürer.&lt;br&gt;&lt;br&gt;Tatil teması çalışırken seçtiğiniz temaların yerini alır; kendi seçimleriniz ertesi gün geri gelir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Paint the driving path in shifting rainbow colors that scroll faster the quicker you go, like the Rainbow Road track from Mario Kart.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The rainbow replaces whatever color the path normally uses, including one that came with a theme you downloaded. With "Acceleration Path" also on, the green and red speed colors take over whenever openpilot speeds up or slows down, so the rainbow only shows while you hold a steady speed.</source>
-        <translation>&lt;b&gt;Sürüş yolunu, Mario Kart'taki Rainbow Road pisti gibi hızlandıkça daha hızlı kayan değişken gökkuşağı renkleriyle boyayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Gökkuşağı, indirdiğiniz temayla gelen renk dâhil, yolun normalde kullandığı rengin yerini alır. "Hızlanma Yolu" da açıksa openpilot hızlanırken veya yavaşlarken yeşil ve kırmızı hız renkleri devralır; gökkuşağı yalnızca sabit hız korurken görünür.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Play a rare joke alert, with its own sound and sometimes its own steering wheel picture, when something unusual happens on a drive.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Taking off hard, a corner sharper than openpilot can steer through, or a collision warning can each set one off. Every alert can only happen once per drive, a swapped steering wheel goes back to normal after about five seconds, and none of them change how openpilot drives.</source>
-        <translation>&lt;b&gt;Sürüşte alışılmadık bir şey olduğunda kendi sesi ve bazen kendi direksiyon resmi olan nadir bir şaka uyarısı oynatın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sert kalkış, openpilot'ın yönlendirebileceğinden daha keskin bir viraj veya çarpışma uyarısı bunlardan birini tetikleyebilir. Her uyarı sürüş başına yalnızca bir kez gerçekleşir, değişen direksiyon yaklaşık beş saniye sonra normale döner ve hiçbiri openpilot'ın sürüşünü değiştirmez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Start every drive with a different theme, picked at random from the packs you have already downloaded.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Nothing happens until you download at least one pack. While this is on, the rows inside "Custom Themes" stop offering "SELECT", and turning it back off gives you your own picks again.</source>
-        <translation>&lt;b&gt;Her sürüşe önceden indirdiğiniz paketlerden rastgele seçilen farklı bir temayla başlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;En az bir paket indirene kadar hiçbir şey olmaz. Bu açıkken "Özel Temalar" içindeki satırlar "SEÇ" seçeneğini sunmaz; yeniden kapatınca kendi seçimleriniz geri gelir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change the two lines of text openpilot shows on screen at the start of every drive.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"STOCK" is openpilot's usual safety reminder and "FROGPILOT" is the frog version. "CUSTOM" lets you write your own, up to 35 characters on the top line and 45 on the bottom, and "CLEAR" leaves the screen blank.</source>
-        <translation>&lt;b&gt;openpilot'ın her sürüşün başında ekranda gösterdiği iki satırlık metni değiştirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"STANDART" openpilot'ın olağan güvenlik hatırlatıcısıdır, "FROGPILOT" ise kurbağa sürümüdür. "ÖZEL" üst satıra en fazla 35, alt satıra 45 karakter olmak üzere kendi metninizi yazmanızı sağlar; "TEMİZLE" ekranı boş bırakır.</translation>
-    </message>
-    <message>
-        <source>Select a personality button pack to delete</source>
-        <translation>Silinecek sürüş karakteri düğmesi paketini seçin</translation>
-    </message>
-    <message>
-        <source>Delete the "%1" personality button pack?</source>
-        <translation>"%1" sürüş karakteri düğmesi paketi silinsin mi?</translation>
-    </message>
-    <message>
-        <source>Select a personality button pack to download</source>
-        <translation>İndirilecek sürüş karakteri düğmesi paketini seçin</translation>
-    </message>
-    <message>
-        <source>Select a personality button pack</source>
-        <translation>Bir sürüş karakteri düğmesi paketi seçin</translation>
-    </message>
-    <message>
-        <source>Clear your startup message? Nothing will be shown at the start of a drive.</source>
-        <translation>Başlangıç mesajınız temizlensin mi? Sürüşün başında hiçbir şey gösterilmez.</translation>
-    </message>
-    <message>
-        <source>"Random Themes" only picks from themes you've already downloaded, so grab the ones you want it to use!</source>
-        <translation>"Rastgele Temalar" yalnızca önceden indirdiğiniz temalar arasından seçim yapar; kullanmasını istediklerinizi indirin!</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotUtilitiesPanel</name>
-    <message>
-        <source>Debug Mode</source>
-        <translation>Hata Ayıklama Modu</translation>
-    </message>
-    <message>
-        <source>FLASH</source>
-        <translation>YÜKLE</translation>
-    </message>
-    <message>
-        <source>Flash</source>
-        <translation>Yükle</translation>
-    </message>
-    <message>
-        <source>Flashing...</source>
-        <translation>Yükleniyor...</translation>
-    </message>
-    <message>
-        <source>Flashed!</source>
-        <translation>Yüklendi!</translation>
-    </message>
-    <message>
-        <source>Rebooting...</source>
-        <translation>Yeniden başlatılıyor...</translation>
-    </message>
-    <message>
-        <source>Force Drive State</source>
-        <translation>Sürüş Durumunu Zorla</translation>
-    </message>
-    <message>
-        <source>OFFROAD</source>
-        <translation>SÜRÜŞ DIŞI</translation>
-    </message>
-    <message>
-        <source>ONROAD</source>
-        <translation>SÜRÜŞTE</translation>
-    </message>
-    <message>
-        <source>OFF</source>
-        <translation>KAPALI</translation>
-    </message>
-    <message>
-        <source>Report a Bug or an Issue</source>
-        <translation>Hata veya Sorun Bildir</translation>
-    </message>
-    <message>
-        <source>REPORT</source>
-        <translation>BİLDİR</translation>
-    </message>
-    <message>
-        <source>I saw an alert that said "openpilot crashed"</source>
-        <translation>"openpilot çöktü" uyarısı gördüm</translation>
-    </message>
-    <message>
-        <source>Acceleration feels harsh or jerky</source>
-        <translation>Hızlanma sert veya sarsıntılı geliyor</translation>
-    </message>
-    <message>
-        <source>An alert was unclear and I didn't know what it meant</source>
-        <translation>Bir uyarı anlaşılır değildi ve ne anlama geldiğini bilmiyordum</translation>
-    </message>
-    <message>
-        <source>Braking is too sudden or uncomfortable</source>
-        <translation>Frenleme çok ani veya rahatsız edici</translation>
-    </message>
-    <message>
-        <source>I'm not sure if this is normal or a bug:</source>
-        <translation>Bunun normal mi yoksa hata mı olduğundan emin değilim:</translation>
-    </message>
-    <message>
-        <source>My screen froze or is stuck loading something</source>
-        <translation>Ekranım dondu veya bir şeyi yüklerken takılı kaldı</translation>
-    </message>
-    <message>
-        <source>My steering wheel buttons aren't working</source>
-        <translation>Direksiyon düğmelerim çalışmıyor</translation>
-    </message>
-    <message>
-        <source>openpilot disengages when I don't expect it</source>
-        <translation>openpilot beklemediğim anda devreden çıkıyor</translation>
-    </message>
-    <message>
-        <source>openpilot doesn't react to stopped vehicles ahead</source>
-        <translation>openpilot öndeki durmuş araçlara tepki vermiyor</translation>
-    </message>
-    <message>
-        <source>openpilot doesn't resume from a stop</source>
-        <translation>openpilot durduktan sonra yeniden hareket etmiyor</translation>
-    </message>
-    <message>
-        <source>openpilot feels sluggish or slow to respond</source>
-        <translation>openpilot ağır veya yavaş tepki veriyor</translation>
-    </message>
-    <message>
-        <source>Steering feels twitchy or unnatural</source>
-        <translation>Direksiyon ani veya doğal olmayan tepki veriyor</translation>
-    </message>
-    <message>
-        <source>The car doesn't follow curves well</source>
-        <translation>Araç virajları iyi izlemiyor</translation>
-    </message>
-    <message>
-        <source>The car isn't staying centered in its lane</source>
-        <translation>Araç şeridinin ortasında kalmıyor</translation>
-    </message>
-    <message>
-        <source>Something else (please describe)</source>
-        <translation>Başka bir sorun (lütfen açıklayın)</translation>
-    </message>
-    <message>
-        <source>Please describe what's happening</source>
-        <translation>Lütfen ne olduğunu açıklayın</translation>
-    </message>
-    <message>
-        <source>What's your Discord username?</source>
-        <translation>Discord kullanıcı adınız nedir?</translation>
+        <source>FrogPilot Stats</source>
+        <translation>FrogPilot İstatistikleri</translation>
     </message>
     <message>
         <source>RESET</source>
@@ -4021,187 +455,240 @@ Yalnızca bu ayarların ne yaptığını biliyorsanız devam edin.</translation>
         <translation>Sıfırla</translation>
     </message>
     <message>
-        <source>Resetting...</source>
-        <translation>Sıfırlanıyor...</translation>
+        <source>Reset all FrogPilot stats on this device to zero? This cannot be undone.</source>
+        <translation>Bu cihazdaki tüm FrogPilot istatistikleri sıfırlansın mı? Bu işlem geri alınamaz.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Show FrogPilot's developer readouts on the driving screen for your next drive, so a bug report can say what openpilot was actually doing.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It switches itself back off once you finish the drive. While it is on, the temperature reads in Celsius and the developer numbers read in scientific units, whatever you picked elsewhere. Your speedometer is not affected.</source>
-        <translation>&lt;b&gt;Hata raporunda openpilot'ın gerçekte ne yaptığının görülebilmesi için sonraki sürüşünüzde FrogPilot'ın geliştirici değerlerini sürüş ekranında gösterin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sürüşü bitirdiğinizde kendiliğinden kapanır. Açıkken başka yerdeki seçiminizden bağımsız olarak sıcaklık santigrat, geliştirici değerleri bilimsel birimlerle gösterilir. Hız göstergeniz etkilenmez.</translation>
+        <source>VIEW</source>
+        <translation>BAK</translation>
     </message>
     <message>
-        <source>Reflash the Panda</source>
-        <translation>Panda Yazılımını Yeniden Yükle</translation>
+        <source>&lt;b&gt;A quick tap of the + or - cruise button moves your max speed to the next multiple of 5, instead of changing it by 1.&lt;/b&gt; From 63, + goes to 65 and - goes to 60. Where it is available, holding the button is swapped too. It first moves to the next multiple of 5, then changes your max speed by 1 at a time instead of by 5. If holding still changes it by 5, turn this setting off to pick a speed such as 63. Some cars ignore this setting, and their buttons work as before.</source>
+        <translation>&lt;b&gt;Hız sabitleyicinin + veya - düğmesine kısa basmak, azami hızı 1&apos;lik adımla değiştirmek yerine 5&apos;in bir sonraki katına getirir.&lt;/b&gt; Azami hız 63 iken + ile 65&apos;e, - ile 60&apos;a geçilir. Mümkün olduğu durumlarda düğmeyi basılı tutmak da kısa basmakla yer değiştirir: Azami hız önce 5&apos;in bir sonraki katına gelir, ardından 5&apos;lik yerine 1&apos;lik adımlarla değişir. Basılı tuttuğunuzda hâlâ 5&apos;lik adımlarla değişiyorsa 63 gibi bir hız seçmek için bu ayarı kapatın. Bazı araçlar bu ayarı dikkate almaz ve bu araçlarda düğmeler eskisi gibi çalışır.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Reinstall the software on the Panda, the small box that lets your device talk to your car.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Try this if openpilot keeps losing contact with the car or the Panda shows up as faulty. Your device reboots once it finishes, and the car has to be off to start.</source>
-        <translation>&lt;b&gt;Cihazınızın aracınızla iletişim kurmasını sağlayan küçük kutu Panda'daki yazılımı yeniden yükleyin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot araçla bağlantıyı sürekli kaybediyorsa veya Panda arızalı görünüyorsa bunu deneyin. İşlem tamamlandığında cihazınız yeniden başlatılır ve başlatmak için aracın kapalı olması gerekir.</translation>
+        <source>Reverse Cruise Increase</source>
+        <translation>Hız Sabitleyici Adımlarını Tersine Çevir</translation>
     </message>
     <message>
-        <source>The Panda can't be reflashed while the car is on. Turn the car off and try again.</source>
-        <translation>Araç açıkken Panda yazılımı yeniden yüklenemez. Aracı kapatıp tekrar deneyin.</translation>
+        <source>&lt;b&gt;Let your car pull away from a stop by itself when the car ahead does.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your car&apos;s cruise control already stops behind other cars. After a few seconds, you have to press the resume button or the gas pedal to go again. With a hand-lever parking brake, cruise control turns off instead. This setting keeps it on and ready to go while openpilot is engaged and there is a car ahead.&lt;br&gt;&lt;br&gt;Your car can start moving at a red light if the car ahead goes, and it may not wait for someone crossing. openpilot does not warn you first, so be ready to brake.</source>
+        <translation>&lt;b&gt;Öndeki araç hareket ettiğinde aracınızın da durduğu yerden otomatik olarak kalkmasını sağlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Aracınızın hız sabitleyicisi, aracı zaten diğer araçların arkasında durdurur. Birkaç saniye geçince yeniden hareket etmek için Devam düğmesine veya gaz pedalına basmanız gerekir. El freni kolu olan araçlarda ise bunun yerine hız sabitleyici kapanır. Bu ayar, openpilot devredeyken ve önünüzde bir araç varken hız sabitleyiciyi açık ve kalkışa hazır tutar.&lt;br&gt;&lt;br&gt;Öndeki araç hareket ederse aracınız kırmızı ışıkta harekete geçebilir ve karşıdan karşıya geçen birine yol vermeyebilir. openpilot sizi önceden uyarmaz, bu nedenle fren yapmaya hazır olun.</translation>
     </message>
     <message>
-        <source>Something else is already running. Wait for it to finish and try again.</source>
-        <translation>Başka bir işlem zaten çalışıyor. Tamamlanmasını bekleyip tekrar deneyin.</translation>
+        <source>Stop and Go</source>
+        <translation>Dur ve Kalk</translation>
     </message>
     <message>
-        <source>Reflash the Panda? Your device reboots once it finishes.</source>
-        <translation>Panda yazılımı yeniden yüklensin mi? İşlem tamamlandığında cihazınız yeniden başlatılır.</translation>
+        <source>Drives</source>
+        <translation>Sürüşler</translation>
     </message>
     <message>
-        <source>Flash failed...</source>
-        <translation>Yükleme başarısız oldu...</translation>
+        <source>Distance Driven</source>
+        <translation>Katedilen Mesafe</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Make openpilot behave as though the car is running, or as though it is parked, without the car actually being either.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This is a testing tool. Forcing the running state pins the screen to full brightness and stops openpilot warning you that its controls are unresponsive, so leave it on "OFF" unless you know why you need it. It clears itself the next time the device restarts.</source>
-        <translation>&lt;b&gt;Araç gerçekte bu durumlarda değilken openpilot'ın araç çalışıyormuş veya park edilmiş gibi davranmasını sağlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu bir test aracıdır. Çalışma durumunu zorlamak ekranı tam parlaklıkta tutar ve openpilot'ın kontrollerin yanıt vermediği uyarısını vermesini engeller; bu nedenle neden ihtiyaç duyduğunuzu bilmiyorsanız "KAPALI" bırakın. Cihaz bir sonraki kez yeniden başlatıldığında kendiliğinden temizlenir.</translation>
+        <source>Time Driven</source>
+        <translation>Sürüş Süresi</translation>
     </message>
     <message>
-        <source>openpilot hasn't learned your car yet, so it can't be forced onroad. Complete a drive first.</source>
-        <translation>openpilot aracınızı henüz öğrenmediğinden sürüş durumu zorlanamaz. Önce bir sürüş tamamlayın.</translation>
+        <source>Collision Alerts</source>
+        <translation>Çarpışma Uyarısı Sayısı</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Tell the FrogPilot team what went wrong, straight from the car.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You pick what happened from a list, add a description where it helps, and give your Discord name so they can reach you. Your settings and the most recent error log go along with it so the problem can be traced.</source>
-        <translation>&lt;b&gt;Neyin yanlış gittiğini doğrudan araçtan FrogPilot ekibine bildirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Listeden ne olduğunu seçer, yararlıysa açıklama eklersiniz ve size ulaşabilmeleri için Discord adınızı verirsiniz. Sorunun izlenebilmesi için ayarlarınız ve en son hata günlüğü de rapora eklenir.</translation>
+        <source>Disengagements</source>
+        <translation>openpilot&apos;un Devreden Çıkma Sayısı</translation>
     </message>
     <message>
-        <source>Connect to Wi-Fi or a hotspot first, then send your report.</source>
-        <translation>Önce Wi-Fi'ye veya bir erişim noktasına bağlanın, ardından raporunuzu gönderin.</translation>
+        <source>Distance Driven This Month</source>
+        <translation>Bu Ay Katedilen Mesafe</translation>
     </message>
     <message>
-        <source>What went wrong?</source>
-        <translation>Ne yanlış gitti?</translation>
+        <source>Engagements</source>
+        <translation>openpilot&apos;un Devreye Girme Sayısı</translation>
     </message>
     <message>
-        <source>The more detail the better</source>
-        <translation>Ne kadar ayrıntı verirseniz o kadar iyi</translation>
+        <source>Favorite Set Speed</source>
+        <translation>Hız Sabitleyicide En Çok Kullanılan Hız</translation>
     </message>
     <message>
-        <source>So we can reach you about the fix</source>
-        <translation>Düzeltme hakkında size ulaşabilmemiz için</translation>
+        <source>Highest openpilot Acceleration</source>
+        <translation>openpilot&apos;un Ulaştığı En Yüksek İvme</translation>
     </message>
     <message>
-        <source>Report sent, thanks for letting us know!</source>
-        <translation>Rapor gönderildi, bildirdiğiniz için teşekkürler!</translation>
+        <source>Longest Distance Without an Override</source>
+        <translation>Müdahalesiz Katedilen En Uzun Mesafe</translation>
     </message>
     <message>
-        <source>Reset Settings to Default</source>
-        <translation>Ayarları Varsayılana Sıfırla</translation>
+        <source>Overrides</source>
+        <translation>Sürücü Müdahalesi Sayısı</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Put every FrogPilot setting back to the value it shipped with.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This also clears your accepted terms, your completed training and your language, so you go through first-time setup again in English. The reset happens while the device reboots, and your drives, backups and downloaded themes are left alone.</source>
-        <translation>&lt;b&gt;Tüm FrogPilot ayarlarını ilk sunulduğu değerlere geri döndürün.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu işlem kabul ettiğiniz koşulları, tamamladığınız eğitimi ve dilinizi de temizler; ilk kurulumu yeniden İngilizce olarak tamamlarsınız. Sıfırlama cihaz yeniden başlatılırken gerçekleşir; sürüşleriniz, yedekleriniz ve indirilen temalarınız korunur.</translation>
+        <source>Time Driving Manually</source>
+        <translation>Aracı Kendiniz Sürdüğünüz Süre</translation>
     </message>
     <message>
-        <source>Settings can't be reset while the car is on. Turn the car off and try again.</source>
-        <translation>Araç açıkken ayarlar sıfırlanamaz. Aracı kapatıp tekrar deneyin.</translation>
+        <source>Time in &quot;Experimental Mode&quot;</source>
+        <translation>“Deneysel Mod”da Geçen Süre</translation>
     </message>
     <message>
-        <source>Reset every FrogPilot setting to its default? You will have to accept the terms, redo the training and set your language again, and the device reboots.</source>
-        <translation>Tüm FrogPilot ayarları varsayılana sıfırlansın mı? Koşulları yeniden kabul etmeniz, eğitimi tekrarlamanız ve dilinizi yeniden ayarlamanız gerekir; cihaz yeniden başlatılır.</translation>
+        <source>Time openpilot Controlled the Speed</source>
+        <translation>openpilot&apos;un Hızı Kontrol Ettiği Süre</translation>
     </message>
     <message>
-        <source>Rebooting to reset...</source>
-        <translation>Sıfırlamak için yeniden başlatılıyor...</translation>
+        <source>Time openpilot Was Steering</source>
+        <translation>openpilot&apos;un Direksiyonu Kontrol Ettiği Süre</translation>
     </message>
     <message>
-        <source>Reset Settings to Stock openpilot</source>
-        <translation>Ayarları Standart openpilot'a Sıfırla</translation>
+        <source>Time Stopped</source>
+        <translation>Durma Süresi</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Put every setting back to what plain openpilot uses, turning FrogPilot's own features off rather than back to FrogPilot's defaults.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This also clears your accepted terms, your completed training and your language, so you go through first-time setup again in English. The reset happens while the device reboots, and your drives, backups and downloaded themes are left alone.</source>
-        <translation>&lt;b&gt;Tüm ayarları standart openpilot'ın kullandığı değerlere döndürün; FrogPilot'ın kendi özelliklerini FrogPilot varsayılanlarına döndürmek yerine kapatın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu işlem kabul ettiğiniz koşulları, tamamladığınız eğitimi ve dilinizi de temizler; ilk kurulumu yeniden İngilizce olarak tamamlarsınız. Sıfırlama cihaz yeniden başlatılırken gerçekleşir; sürüşleriniz, yedekleriniz ve indirilen temalarınız korunur.</translation>
+        <source>Time With &quot;Aggressive&quot; Personality</source>
+        <translation>“Agresif” Sürüş Kişiliğiyle Geçen Süre</translation>
     </message>
     <message>
-        <source>Reset every setting to match stock openpilot? You will have to accept the terms, redo the training and set your language again, and the device reboots.</source>
-        <translation>Tüm ayarlar standart openpilot ile eşleşecek şekilde sıfırlansın mı? Koşulları yeniden kabul etmeniz, eğitimi tekrarlamanız ve dilinizi yeniden ayarlamanız gerekir; cihaz yeniden başlatılır.</translation>
-    </message>
-</context>
-<context>
-    <name>FrogPilotVehiclesPanel</name>
-    <message>
-        <source>Car Make</source>
-        <translation>Araç Markası</translation>
+        <source>Time With &quot;Relaxed&quot; Personality</source>
+        <translation>“Rahat” Sürüş Kişiliğiyle Geçen Süre</translation>
     </message>
     <message>
-        <source>SELECT</source>
-        <translation>SEÇ</translation>
+        <source>Time With &quot;Standard&quot; Personality</source>
+        <translation>“Standart” Sürüş Kişiliğiyle Geçen Süre</translation>
     </message>
     <message>
-        <source>Choose your car make</source>
-        <translation>Araç markanızı seçin</translation>
+        <source>Distance and Time</source>
+        <translation>Mesafe ve Süre</translation>
     </message>
     <message>
-        <source>Car Model</source>
-        <translation>Araç Modeli</translation>
+        <source>How far your car has gone backward in all. It can come out low, because counting starts a little after you start the car.</source>
+        <translation>Aracınızın geri viteste toplam ne kadar yol aldığını gösterir. Ölçüm, aracı çalıştırmanızdan kısa bir süre sonra başladığı için bu değer gerçek mesafeden düşük çıkabilir.</translation>
     </message>
     <message>
-        <source>Choose your car model</source>
-        <translation>Araç modelinizi seçin</translation>
+        <source>Distance Driven in Reverse</source>
+        <translation>Geri Viteste Katedilen Mesafe</translation>
     </message>
     <message>
-        <source>Disable Automatic Fingerprint Detection</source>
-        <translation>Otomatik Araç Tanımayı Devre Dışı Bırak</translation>
+        <source>Time spent stopped is included, such as at red lights, so this comes out lower than the speed you usually drive.</source>
+        <translation>Kırmızı ışıkta beklediğiniz anlar gibi, aracınızın durduğu süreler de hesaba katılır. Bu nedenle bu değer, normalde gittiğiniz hızdan daha düşük çıkar.</translation>
     </message>
     <message>
-        <source>Disable openpilot Longitudinal Control</source>
-        <translation>openpilot Boyuna Kontrolünü Devre Dışı Bırak</translation>
+        <source>Average Speed</source>
+        <translation>Ortalama Hız</translation>
     </message>
     <message>
-        <source>Are you sure you want to completely disable openpilot longitudinal control?</source>
-        <translation>openpilot boyuna kontrolünü tamamen devre dışı bırakmak istediğinizden emin misiniz?</translation>
+        <source>On the Road</source>
+        <translation>Sürüş Sırasında</translation>
     </message>
     <message>
-        <source>General Motors Settings</source>
-        <translation>General Motors Ayarları</translation>
+        <source>How many times your car came to a complete stop. Creeping forward less than about 16 feet (5 m) and stopping again does not add another.</source>
+        <translation>Aracınızın kaç kez tamamen durduğunu gösterir. Aracınız yavaşça ilerleyip yaklaşık 16 fit (5 m) gitmeden yeniden durursa bu sayı artmaz.</translation>
     </message>
     <message>
-        <source>FrogsGoMoo's Experimental Tune</source>
-        <translation>FrogsGoMoo'nun Deneysel Ayarı</translation>
+        <source>Full Stops</source>
+        <translation>Aracın Tamamen Durma Sayısı</translation>
     </message>
     <message>
-        <source>Smooth Pedal Response on Hills</source>
-        <translation>Yokuşlarda Yumuşak Pedal Tepkisi</translation>
+        <source>Time your car was moving while openpilot saw a vehicle ahead, near or far. openpilot does not have to be driving, and time spent stopped does not count.</source>
+        <translation>Aracınız hareket hâlindeyken openpilot&apos;un önünüzde yakın veya uzak bir araç gördüğü süreyi gösterir. Bunun için aracınızı openpilot&apos;un sürüyor olması gerekmez. Aracınızın durduğu süreler hesaba katılmaz.</translation>
     </message>
     <message>
-        <source>Stop-and-Go Hack</source>
-        <translation>Dur-Kalk Hilesi</translation>
+        <source>Time With a Car Ahead</source>
+        <translation>Önünüzde Araç Varken Geçen Süre</translation>
     </message>
     <message>
-        <source>Hyundai/Kia/Genesis Settings</source>
-        <translation>Hyundai/Kia/Genesis Ayarları</translation>
+        <source>Hazard lights do not count.</source>
+        <translation>Dörtlü flaşörün açık olduğu süre hesaba katılmaz.</translation>
     </message>
     <message>
-        <source>comma's New Longitudinal API</source>
-        <translation>comma'nın Yeni Boyuna Kontrol API'si</translation>
+        <source>Time With a Turn Signal On</source>
+        <translation>Sinyal Lambası Açıkken Geçen Süre</translation>
     </message>
     <message>
-        <source>"Taco Bell Run" Torque Hack</source>
-        <translation>"Taco Bell Run" Tork Hilesi</translation>
+        <source>All the turning of your steering wheel, left and right, added up into full circles. Turning by openpilot counts too.</source>
+        <translation>Direksiyonun sola ve sağa yaptığı tüm dönüşlerin toplamını tam tur sayısı olarak gösterir. openpilot&apos;un direksiyonu çevirmesi de hesaba katılır.</translation>
+    </message>
+    <message>
+        <source>Full Turns of the Steering Wheel</source>
+        <translation>Direksiyonun Yaptığı Tam Tur Sayısı</translation>
+    </message>
+    <message>
+        <source>With openpilot</source>
+        <translation>openpilot ile Sürüş</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Share your driving data to help make FrogPilot better on your car.&lt;/b&gt; Drives shared by other owners helped tune FrogPilot. Sharing yours helps make your car, and others like it, drive more smoothly in future updates. It also helps find and fix problems, even ones nobody reports. And it helps get more features turned on for your model of car after real drives show they work.&lt;br&gt;&lt;br&gt;When this is on, your device sends FrogPilot&apos;s developer a detailed log of every drive. Each log has your speed, steering, pedals, buttons, and each warning to pay attention. It also has the messages your car&apos;s computers send each other, and what openpilot, the driving system FrogPilot is built on, saw and decided, with any errors it had. What it saw is sent as lanes and cars, never as pictures.&lt;br&gt;&lt;br&gt;Your device also sends your car&apos;s make and model, your FrogPilot settings, and your nearest large city, state, and country. It sends your driving stats since you installed FrogPilot too, such as distance, set speeds, and collision alerts.&lt;br&gt;&lt;br&gt;To protect your privacy, FrogPilot removes data it does not need and all the personal details it can. Before a log is sent, your device removes video, sound, GPS location, your email, and the part of your VIN that only your car has. The part of your VIN that says what kind of car it is stays in. On cars where the removal could not be checked, such as MG and Nissan, GPS location or the full VIN could still get through. Speed and steering stay in, so someone who knows what city a drive was in could work out the route.&lt;br&gt;&lt;br&gt;FrogPilot does not sell your data. The services used to build and run FrogPilot can handle parts of it. They are listed at FrogPilot.com/privacy. Logs are stored under your device&apos;s ID and deleted within 9 days of being sent. A copy the developer is still working with can stay longer. If you linked your device to a FrogPilot.com account, its logs are tied to that account, and your public profile shows a badge while they come in.&lt;br&gt;&lt;br&gt;Everything is sent while your car is off. Logs also wait for Wi-Fi or Ethernet, because each hour of driving takes about 400 MB. A phone&apos;s hotspot counts as Wi-Fi and uses your phone&apos;s data unless it is marked as metered, which makes your device wait for other Wi-Fi. Android phones usually mark their own hotspot as metered. You can mark any hotspot as metered or unmetered yourself in your device&apos;s network settings. Everything except the logs takes almost no data and is sent over any connection, including a SIM card.&lt;br&gt;&lt;br&gt;If you turn this off, FrogPilot works the same, but your drives stop helping future updates improve how your car drives. Sharing stops right away, and logs of drives made while this is off are never sent. FrogPilot&apos;s copies of your settings, stats, and city are deleted the next time your device connects to its server. Logs already sent are still deleted on the schedule above. Logs still waiting to be sent stay on your device until it needs the space, and are only sent if you turn this back on.&lt;br&gt;&lt;br&gt;This switch does not change how your device signs in to FrogPilot&apos;s server, FrogPilot&apos;s software crash reports, or what your device sends to comma, the company that makes it. Learn more at FrogPilot.com/privacy.</source>
+        <translation>&lt;b&gt;FrogPilot&apos;un aracınızda daha iyi hâle gelmesine yardımcı olmak için sürüş verilerinizi paylaşın.&lt;/b&gt; Diğer FrogPilot kullanıcılarının paylaştığı sürüşler, FrogPilot&apos;a ince ayar yapılmasına yardımcı oldu. Siz de sürüşlerinizi paylaşarak gelecek güncellemelerle aracınızda ve benzer araçlarda daha yumuşak bir sürüş sağlanmasına yardımcı olursunuz. Paylaştığınız sürüşler, kimsenin bildirmediği sorunların bile bulunup giderilmesine yardımcı olur. Daha fazla özelliğin, gerçek sürüşlerde düzgün çalıştığı görüldükten sonra aracınızın modelinde kullanıma açılmasına da yardımcı olur.&lt;br&gt;&lt;br&gt;Bu ayar açıkken cihazınız her sürüşün ayrıntılı veri günlüğünü FrogPilot&apos;un geliştiricisine gönderir. Her günlükte hızınız, direksiyon, pedal ve düğme kullanımınız ile yola dikkat etmeniz için verilen her uyarı yer alır. Günlükte ayrıca aracınızdaki bilgisayarların birbirine gönderdiği mesajlar ile FrogPilot&apos;un temelini oluşturan sürüş sistemi openpilot&apos;un gördükleri, verdiği kararlar ve varsa hata mesajları yer alır. openpilot&apos;un gördükleri şerit ve araç bilgisi olarak gönderilir, asla görüntü olarak gönderilmez.&lt;br&gt;&lt;br&gt;Cihazınız ayrıca aracınızın marka ve modelini, FrogPilot ayarlarınızı ve size en yakın büyük şehri (il veya eyalet ve ülke bilgisiyle birlikte) gönderir. Katedilen mesafe, hız sabitleyicide ayarlanan hızlar ve çarpışma uyarıları gibi, FrogPilot&apos;u yüklediğinizden bu yana tutulan sürüş istatistiklerinizi de gönderir.&lt;br&gt;&lt;br&gt;Gizliliğinizi korumak için FrogPilot, ihtiyaç duymadığı verileri ve kaldırabildiği tüm kişisel bilgileri kaldırır. Cihazınız, bir günlüğü göndermeden önce videoyu, sesi, GPS konumunu, e-posta adresinizi ve araç şasi numaranızın (VIN) yalnızca aracınıza özgü kısmını günlükten kaldırır. Şasi numarasının, aracınızın ne tür bir araç olduğunu gösteren kısmı kaldırılmaz. Bu kaldırma işleminin doğrulanamadığı MG ve Nissan gibi araçlarda GPS konumu veya şasi numarasının (VIN) tamamı yine de gönderilebilir. Hız ve direksiyon verileri kaldırılmaz; bu nedenle bir sürüşün hangi şehirde yapıldığını bilen biri, izlenen rotayı ortaya çıkarabilir.&lt;br&gt;&lt;br&gt;FrogPilot, verilerinizi satmaz. FrogPilot&apos;un geliştirilmesi ve çalıştırılması için kullanılan üçüncü taraf hizmetleri, bu verilerin bazı bölümlerini işleyebilir. Bu hizmetlerin listesini FrogPilot.com/privacy adresinde bulabilirsiniz. Günlükler cihazınızın kimliğiyle ilişkilendirilerek saklanır ve gönderildikten sonra 9 gün içinde silinir. Geliştiricinin hâlâ üzerinde çalıştığı bir kopya, daha uzun süre saklanabilir. Cihazınızı bir FrogPilot.com hesabına bağladıysanız cihazın günlükleri o hesapla ilişkilendirilir ve günlükler geldiği sürece herkese açık profilinizde bir rozet görünür.&lt;br&gt;&lt;br&gt;Her şey aracınız kapalıyken gönderilir. Günlükler ayrıca Wi‑Fi veya Ethernet bağlantısını bekler, çünkü bir saatlik sürüş yaklaşık 400 MB tutar. Telefonun erişim noktası, ölçülü olarak işaretlenmediği sürece Wi‑Fi sayılır ve telefonunuzun mobil verisini kullanır. Ölçülü olarak işaretlenmişse cihazınız başka bir Wi‑Fi bağlantısını bekler. Android telefonlar kendi erişim noktalarını genellikle ölçülü olarak işaretler. İstediğiniz erişim noktasını cihazınızın ağ ayarlarında kendiniz de “ölçülü” veya “ölçülü değil” olarak işaretleyebilirsiniz. Günlükler dışındaki her şey neredeyse hiç veri harcamaz ve SIM kart dahil her türlü bağlantı üzerinden gönderilir.&lt;br&gt;&lt;br&gt;Bu ayarı kapatırsanız FrogPilot aynı şekilde çalışır, ancak sürüşleriniz artık gelecek güncellemelerin aracınızın sürüşünü iyileştirmesine yardımcı olmaz. Paylaşım hemen durur ve bu ayar kapalıyken yapılan sürüşlerin günlükleri asla gönderilmez. Ayarlarınızın, istatistiklerinizin ve şehir bilginizin FrogPilot sunucusundaki kopyaları, cihazınız bu sunucuya bir sonraki sefer bağlandığında silinir. Daha önce gönderilmiş günlükler yine yukarıda belirtilen süreye göre silinir. Gönderilmeyi bekleyen günlükler, cihazınızın depolama alanına ihtiyacı olana kadar cihazınızda kalır ve yalnızca bu ayarı yeniden açarsanız gönderilir.&lt;br&gt;&lt;br&gt;Bu ayar, cihazınızın FrogPilot sunucusunda oturum açma şeklini, FrogPilot&apos;un yazılım çökme raporlarını veya cihazınızın, üreticisi olan comma&apos;ya gönderdiği verileri etkilemez. Daha fazla bilgi için FrogPilot.com/privacy adresini ziyaret edin.</translation>
+    </message>
+    <message>
+        <source>Help Improve FrogPilot</source>
+        <translation>FrogPilot&apos;un Gelişimine Yardım Et</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;WARNING: This can lock your keys, a child, or a pet in the car, so take them with you, even for a quick stop.&lt;/b&gt; openpilot only notices a driver whose face the cabin camera can see, and nobody else.&lt;br&gt;&lt;br&gt;When you turn the car off, the device&apos;s screen goes dark after about 30 seconds. openpilot then waits for the time you choose here and locks all the doors, once for each time you turn the car off. The wait only runs while the side doors are closed and the camera sees nobody in the driver&apos;s seat. If that changes, it starts over. openpilot does not notice an open trunk or hatch.&lt;br&gt;&lt;br&gt;The device&apos;s cameras stay on until the doors are locked or 15 minutes have passed, and then openpilot stops trying. It does not save or send what they see for this. Keeping them on uses a little of your car&apos;s battery.&lt;br&gt;&lt;br&gt;Still lock the car yourself when you leave it. This may not work on your car, and the device can shut down before the time is up.&lt;br&gt;&lt;br&gt;This works even when &quot;Enable openpilot&quot; is off.&lt;br&gt;&lt;br&gt;Default: Never.</source>
+        <translation>&lt;b&gt;UYARI: Bu ayar; anahtarlarınız, bir çocuk veya bir evcil hayvan araçtayken kapıları kilitleyebilir. Bu nedenle kısa bir duruşta bile hepsini yanınıza alın.&lt;/b&gt; openpilot yalnızca sürücüyü algılar, o da kabin kamerası sürücünün yüzünü görebiliyorsa. Başka kimseyi algılamaz.&lt;br&gt;&lt;br&gt;Aracı kapattıktan yaklaşık 30 saniye sonra cihazın ekranı kapanır. Ardından openpilot burada seçtiğiniz süre kadar bekler ve tüm kapıları kilitler. Bunu, aracı her kapattığınızda bir kez yapar. Bekleme süresi yalnızca yan kapılar kapalıyken ve kamera sürücü koltuğunda kimseyi görmezken işler. Bu durum değişirse süre baştan başlar. openpilot, bagajın veya bagaj kapağının açık olduğunu algılamaz.&lt;br&gt;&lt;br&gt;Cihazın kameraları, kapılar kilitlenene veya 15 dakika geçene kadar açık kalır, ardından openpilot kapıları kilitlemeye çalışmayı bırakır. Bunun için kullandığı görüntüleri kaydetmez ve göndermez. Kameraların açık kalması aracınızın aküsünü biraz tüketir.&lt;br&gt;&lt;br&gt;Bu ayarı kullansanız da araçtan ayrılırken aracı kendiniz kilitleyin. Bu ayar, aracınızda çalışmayabilir ve süre dolmadan cihaz kapanabilir.&lt;br&gt;&lt;br&gt;Bu ayar, “openpilot&apos;u aktifleştir” kapalıyken de çalışır.&lt;br&gt;&lt;br&gt;Varsayılan: Asla.</translation>
+    </message>
+    <message>
+        <source>Lock Doors After Turning the Car Off</source>
+        <translation>Aracı Kapattıktan Sonra Kilitle</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> sn</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Asla</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Change how openpilot drives.&lt;/b&gt; You only see settings that your car supports, and a higher &quot;Settings Level&quot; may show more of them.</source>
+        <translation>&lt;b&gt;openpilot&apos;un sürüş şeklini değiştirin.&lt;/b&gt; Yalnızca aracınızın desteklediği ayarları görürsünüz; daha yüksek bir “Ayar Seviyesi” seçerseniz bu ayarların daha fazlası görünebilir.</translation>
+    </message>
+    <message>
+        <source>Driving Controls</source>
+        <translation>Sürüş Denetimleri</translation>
+    </message>
+    <message>
+        <source>GAS / BRAKE</source>
+        <translation>GAZ / FREN</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Small extras for how openpilot controls your speed, such as how far one tap of a cruise button moves your max speed.&lt;/b&gt; Pick the ones you want in &quot;MANAGE&quot;.&lt;br&gt;&lt;br&gt;This switch turns all of them off at once, and keeps your choices for when you turn it back on.</source>
+        <translation>&lt;b&gt;openpilot&apos;un hız kontrolüne küçük kolaylıklar ekler. Örneğin hız sabitleyici düğmelerine her kısa basışınızda azami hızın ne kadar değişeceğini ayarlayabilirsiniz.&lt;/b&gt; İstediklerinizi “YÖNET” düğmesine dokunarak seçin.&lt;br&gt;&lt;br&gt;Bu ayarı kapatırsanız hepsi birden kapanır. Seçimleriniz kayıtlı kalır ve ayarı yeniden açtığınızda tekrar geçerli olur.</translation>
+    </message>
+    <message>
+        <source>Quality of Life</source>
+        <translation>Kullanım Kolaylığı</translation>
+    </message>
+    <message>
+        <source>DATA</source>
+        <translation>VERİLER</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;See how much you&apos;ve driven with FrogPilot installed, or start counting again from zero.&lt;/b&gt; Stats can only be reset while the car is off. They stay on your device unless &quot;Help Improve FrogPilot&quot; is on or you use FrogPilot.com to move them to another device. &quot;ALL TIME&quot; and &quot;PAST WEEK&quot; on your home screen are kept by comma, and &quot;RESET&quot; does not change them.</source>
+        <translation>&lt;b&gt;FrogPilot yüklüyken ne kadar araç kullandığınızı görün veya istatistikleri sıfırdan yeniden başlatın.&lt;/b&gt; İstatistikler yalnızca araç kapalıyken sıfırlanabilir. İstatistikler, “FrogPilot&apos;un Gelişimine Yardım Et” ayarı kapalı olduğu ve siz bunları FrogPilot.com üzerinden başka bir cihaza taşımadığınız sürece cihazınızda kalır. Ana ekrandaki “TOPLAM” ve “SON 7 GÜN” istatistikleri comma tarafından tutulur ve “SIFIRLA” düğmesi bunları değiştirmez.</translation>
+    </message>
+    <message>
+        <source>VEHICLE SETTINGS</source>
+        <translation>ARAÇ AYARLARI</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Extra settings just for your make of car.&lt;/b&gt; You only see the ones that your car supports, and a higher &quot;Settings Level&quot; may show more of them.</source>
+        <translation>&lt;b&gt;Aracınızın markasına özel ek ayarlar.&lt;/b&gt; Yalnızca aracınızın desteklediği ayarları görürsünüz; daha yüksek bir “Ayar Seviyesi” seçerseniz bu ayarların daha fazlası görünebilir.</translation>
+    </message>
+    <message>
+        <source>Subaru Settings</source>
+        <translation>Subaru Ayarları</translation>
     </message>
     <message>
         <source>Toyota/Lexus Settings</source>
         <translation>Toyota/Lexus Ayarları</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Your car locks all its doors each time you shift out of Park, and unlocks them each time you shift into Park.&lt;/b&gt; Tap &quot;Lock&quot; or &quot;Unlock&quot; to turn either one off or on, or turn both off at once with the switch. The buttons do not lock or unlock the doors right away.&lt;br&gt;&lt;br&gt;Some cars may ignore this without telling you, so check your doors before you rely on it. You still have to lock the car when you leave it.&lt;br&gt;&lt;br&gt;After the doors unlock, anyone outside can open one while you wait in the car. If you do not want that, turn &quot;Unlock&quot; off.&lt;br&gt;&lt;br&gt;If you drive off right after turning the car on, the doors lock a few seconds later. If someone unlocks a door during the drive, openpilot does not lock it again until the next time you shift out of Park.&lt;br&gt;&lt;br&gt;This also works when openpilot is not driving, as long as &quot;Enable openpilot&quot; is on. It does not change your car&apos;s own automatic door locks.</source>
+        <translation>&lt;b&gt;Vitesi P (Park) konumundan her çıkardığınızda aracınız tüm kapıları kilitler, P konumuna her getirdiğinizde ise tüm kapıların kilidini açar.&lt;/b&gt; Bu iki özellikten birini kapatmak veya açmak için “Kilitle” ya da “Kilidi Aç” düğmesine dokunun, ikisini birden kapatmak için ise açma/kapatma düğmesini kullanın. Düğmeler yalnızca bu özellikleri açıp kapatır; kapıları kilitlemez, kapıların kilidini de açmaz.&lt;br&gt;&lt;br&gt;Bazı araçlar bu ayarı dikkate almayabilir ve bunu size bildirmez. Bu nedenle bu ayara güvenmeden önce kapıları kontrol edin. Araçtan ayrılırken aracı yine de kendiniz kilitlemeniz gerekir.&lt;br&gt;&lt;br&gt;Kapıların kilidi açıldıktan sonra, siz araçta beklerken dışarıdaki herkes kapıları açabilir. Bunu istemiyorsanız “Kilidi Aç” seçeneğini kapatın.&lt;br&gt;&lt;br&gt;Aracı çalıştırdıktan hemen sonra yola çıkarsanız kapılar birkaç saniye gecikmeyle kilitlenir. Sürüş sırasında biri bir kapının kilidini açarsa openpilot, siz vitesi yeniden P konumundan çıkarana kadar o kapıyı tekrar kilitlemez.&lt;br&gt;&lt;br&gt;Bu ayar, “openpilot&apos;u aktifleştir” açık olduğu sürece, aracı openpilot sürmüyorken de çalışır. Aracınızın kendi otomatik kapı kilidi sistemini etkilemez.</translation>
+    </message>
+    <message>
         <source>Automatically Lock/Unlock Doors</source>
         <translation>Kapıları Otomatik Kilitle/Aç</translation>
-    </message>
-    <message>
-        <source>Dashboard Speed Offset</source>
-        <translation>Gösterge Paneli Hız Sapması</translation>
-    </message>
-    <message>
-        <source>FrogsGoMoo's Personal Tweaks</source>
-        <translation>FrogsGoMoo'nun Kişisel Ayarları</translation>
-    </message>
-    <message>
-        <source>Lock Doors On Ignition Off After</source>
-        <translation>Kontak Kapandıktan Sonra Kapıları Kilitle</translation>
-    </message>
-    <message>
-        <source>MANAGE</source>
-        <translation>YÖNET</translation>
     </message>
     <message>
         <source>Lock</source>
@@ -4212,977 +699,313 @@ Yalnızca bu ayarların ne yaptığını biliyorsanız devam edin.</translation>
         <translation>Kilidi Aç</translation>
     </message>
     <message>
-        <source>Never</source>
-        <translation>Asla</translation>
+        <source>WARNING: openpilot cannot tell if a child, a pet, or your keys are still in the car. Always take them with you, and keep a spare key outside the car.</source>
+        <translation>UYARI: openpilot; anahtarlarınızın, bir çocuğun veya bir evcil hayvanın hâlâ araçta olup olmadığını anlayamaz. Her zaman hepsini yanınıza alın ve araç dışında bir yerde yedek anahtar bulundurun.</translation>
     </message>
     <message>
-        <source> seconds</source>
-        <translation> saniye</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>Yok</translation>
-    </message>
-    <message>
-        <source>Vehicle Info</source>
-        <translation>Araç Bilgileri</translation>
-    </message>
-    <message>
-        <source>openpilot Longitudinal Support</source>
-        <translation>openpilot Boyuna Kontrol Desteği</translation>
-    </message>
-    <message>
-        <source>Radar Support</source>
-        <translation>Radar Desteği</translation>
-    </message>
-    <message>
-        <source>SDSU Support</source>
-        <translation>SDSU Desteği</translation>
-    </message>
-    <message>
-        <source>Stop-and-Go Support</source>
-        <translation>Dur-Kalk Desteği</translation>
-    </message>
-    <message>
-        <source>VIEW</source>
-        <translation>GÖRÜNTÜLE</translation>
-    </message>
-    <message>
-        <source>Yes</source>
-        <translation>Evet</translation>
-    </message>
-    <message>
-        <source>No</source>
-        <translation>Hayır</translation>
-    </message>
-    <message>
-        <source>3rd Party Hardware Detected</source>
-        <translation>3. Taraf Donanım Algılandı</translation>
-    </message>
-    <message>
-        <source>Blind Spot Support</source>
-        <translation>Kör Nokta Desteği</translation>
-    </message>
-    <message>
-        <source>comma Pedal Support</source>
-        <translation>comma pedal Desteği</translation>
-    </message>
-    <message>
-        <source>Subaru Settings</source>
-        <translation>Subaru Ayarları</translation>
-    </message>
-    <message>
-        <source>Stop and Go</source>
-        <translation>Dur ve Kalk</translation>
-    </message>
-    <message>
-        <source>Acura/Honda Settings</source>
-        <translation>Acura/Honda Ayarları</translation>
-    </message>
-    <message>
-        <source>Gentle Following</source>
-        <translation>Yumuşak Takip</translation>
-    </message>
-    <message>
-        <source>Increased Braking Force</source>
-        <translation>Artırılmış Frenleme Kuvveti</translation>
-    </message>
-    <message>
-        <source>Responsive Pedal at Low Speeds</source>
-        <translation>Düşük Hızlarda Tepkili Pedal</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Lock openpilot to the car you picked and stop it changing on its own.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;openpilot'ı seçtiğiniz araca sabitleyin ve kendiliğinden değiştirmesini engelleyin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Let your car's own cruise control handle the gas and brake instead of openpilot.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Gaz ve freni openpilot yerine aracınızın kendi hız sabitleyicisinin yönetmesine izin verin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Settings that only work on Acura and Honda cars, covering how smoothly openpilot follows, how hard it can brake, and how it pulls away from a stop.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These only show up on Hondas using the older Nidec system, and "Responsive Pedal at Low Speeds" needs a comma pedal fitted on top of that.</source>
-        <translation>&lt;b&gt;Yalnızca Acura ve Honda araçlarda çalışan; openpilot'ın takip yumuşaklığını, frenleme kuvvetini ve duruştan kalkışını belirleyen ayarlar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bunlar yalnızca eski Nidec sistemini kullanan Honda'larda görünür; ayrıca "Düşük Hızlarda Tepkili Pedal" için comma pedal takılı olmalıdır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Smooth out how openpilot speeds up and slows down while following the car ahead.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Best in stop-and-go traffic, where the standard tuning can feel like it surges and grabs. The trade is that openpilot reacts a little more slowly when the car ahead changes speed.</source>
-        <translation>&lt;b&gt;Öndeki aracı takip ederken openpilot'ın hızlanıp yavaşlamasını yumuşatın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Standart ayarın ani hızlanma ve frenleme hissi verebildiği dur-kalk trafikte en yararlıdır. Karşılığında openpilot öndeki araç hız değiştirdiğinde biraz daha yavaş tepki verir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Let openpilot brake noticeably harder than Honda normally allows, so it can stop in a shorter distance.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Daha kısa mesafede durabilmesi için openpilot'ın Honda'nın normalde izin verdiğinden belirgin ölçüde daha güçlü frenlemesine izin verin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Give openpilot a stronger push on the gas when pulling away from a stop, so takeoff feels less sluggish around town.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The softening it removes is openpilot's own, not Honda's: openpilot normally cuts its pedal command to 40% at a standstill and ramps it back to full by about 22 mph. It needs a comma pedal fitted to do anything.</source>
-        <translation>&lt;b&gt;Duruştan kalkarken openpilot'a daha güçlü gaz komutu vererek şehir içi kalkışların daha az ağır hissettirmesini sağlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Kaldırılan yumuşatma Honda'nın değil, openpilot'ın kendi uygulamasıdır: openpilot normalde dururken pedal komutunu yüzde 40'a düşürür ve yaklaşık 22 mil/sa hızda yeniden tam değere çıkarır. İşlev için comma pedal takılı olmalıdır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Settings that only work on Buick, Cadillac, Chevrolet, GMC and Holden cars, covering how openpilot stops, starts and handles hills.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Which of these you see depends on your exact model.</source>
-        <translation>&lt;b&gt;Yalnızca Buick, Cadillac, Chevrolet, GMC ve Holden araçlarda çalışan; openpilot'ın duruşunu, kalkışını ve yokuşları yönetmesini belirleyen ayarlar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Hangilerini göreceğiniz tam araç modelinize bağlıdır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Swap in FrogsGoMoo's own GM tuning for coming to a stop and pulling away again.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It is still being worked on, so expect it to feel different rather than strictly better. It takes over your stopping and starting values from "Driving Controls" and hides those rows while it is on.</source>
-        <translation>&lt;b&gt;Duruşa yaklaşma ve yeniden kalkış için FrogsGoMoo'nun kendi GM ayarını kullanın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Hâlen geliştirilmektedir; kesin olarak daha iyi değil, farklı hissettirmesini bekleyin. "Sürüş Denetimleri"ndeki duruş ve kalkış değerlerini devralır ve açıkken bu satırları gizler.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Even out the gas and brake when the road tilts, so openpilot does not surge downhill or fall behind going up.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This is already on.</source>
-        <translation>&lt;b&gt;Yol eğiminde gaz ve freni dengeleyerek openpilot'ın yokuş aşağı hızlanmasını veya yokuş yukarı geride kalmasını engelleyin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu özellik zaten açıktır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Make the car pull away by itself after a full stop on a Chevrolet Volt, which does not do this from the factory.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Without it you have to press the gas or the resume button every time traffic moves off. Keep your foot near the brake the first few times so you can see how it behaves.</source>
-        <translation>&lt;b&gt;Fabrika çıkışında bunu yapmayan Chevrolet Volt'un tam duruştan sonra kendiliğinden kalkmasını sağlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu özellik olmadan trafik her hareket ettiğinde gaza veya devam düğmesine basmanız gerekir. Davranışını gözlemleyebilmek için ilk birkaç kullanımda ayağınızı frenin yakınında tutun.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Settings that only work on Genesis, Hyundai and Kia cars, covering openpilot's newer gas and brake control and a steering torque hack.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Which of these you see depends on which system your car uses, and the steering hack only appears on cars using CAN-FD.</source>
-        <translation>&lt;b&gt;Yalnızca Genesis, Hyundai ve Kia araçlarda çalışan; openpilot'ın yeni gaz ve fren kontrolünü ve bir direksiyon torku hilesini kapsayan ayarlar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Hangilerini göreceğiniz aracınızın kullandığı sisteme bağlıdır; direksiyon hilesi yalnızca CAN-FD kullanan araçlarda görünür.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Use comma's newer way of sending gas and brake commands to the car, which usually makes speeding up and slowing down smoother.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This is already on. It is not a good fit for every Genesis, Hyundai or Kia, so if your car brakes or accelerates oddly, switch it off and reboot.</source>
-        <translation>&lt;b&gt;comma'nın araca gaz ve fren komutları göndermek için kullandığı, genellikle hızlanma ve yavaşlamayı daha yumuşak yapan yeni yöntemi kullanın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu özellik zaten açıktır. Her Genesis, Hyundai veya Kia için uygun olmayabilir; aracınız garip şekilde frenliyor veya hızlanıyorsa kapatıp yeniden başlatın.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Let openpilot pull the wheel harder through turns, using the trick comma demonstrated on their 2022 "Taco Bell Run" drive.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It raises the steering limit everywhere, not just at low speed, and it relaxes one of the safety checks that normally caps steering effort. You will also have to grip the wheel more firmly to take over.</source>
-        <translation>&lt;b&gt;comma'nın 2022 "Taco Bell Run" sürüşünde gösterdiği yöntemi kullanarak openpilot'ın dönüşlerde direksiyonu daha güçlü çevirmesine izin verin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca düşük hızda değil, her yerde direksiyon sınırını yükseltir ve normalde direksiyon kuvvetini sınırlayan güvenlik denetimlerinden birini gevşetir. Kontrolü devralmak için direksiyonu daha sıkı tutmanız da gerekir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Settings that only work on Subaru cars.&lt;/b&gt;&lt;br&gt;&lt;br&gt;There is one, and it decides whether your car pulls away by itself after a stop.</source>
-        <translation>&lt;b&gt;Yalnızca Subaru araçlarda çalışan ayarlar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Tek ayar vardır ve aracınızın durduktan sonra kendiliğinden kalkıp kalkmayacağını belirler.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Get your car moving again by itself once the car ahead pulls away from a full stop.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Subaru's own cruise holds the brakes and waits for you to press resume after a few seconds stopped. FrogPilot watches the car ahead and sends that resume for you. Keep your foot ready near the brake the first few times so you can see how it behaves.</source>
-        <translation>&lt;b&gt;Tam duruştan sonra öndeki araç hareket ettiğinde aracınızın kendiliğinden yeniden ilerlemesini sağlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Subaru'nun kendi hız sabitleyicisi freni tutar ve birkaç saniye durduktan sonra devam düğmesine basmanızı bekler. FrogPilot öndeki aracı izler ve bu devam komutunu sizin için gönderir. Davranışını gözlemleyebilmek için ilk birkaç kullanımda ayağınızı frenin yakınında hazır tutun.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Settings that only work on Lexus and Toyota cars, covering door locking, dashboard speed, stop-and-go and openpilot's own tuning.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Which of these you see depends on your exact model and on what hardware is fitted.</source>
-        <translation>&lt;b&gt;Yalnızca Lexus ve Toyota araçlarda çalışan; kapı kilitleme, gösterge hızı, dur-kalk ve openpilot'ın kendi ayarlarını kapsayan seçenekler.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Hangilerini göreceğiniz tam araç modelinize ve takılı donanıma bağlıdır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Lock the doors when you shift out of park and unlock them again when you shift back into it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This runs whenever the car is on, whether or not openpilot is engaged.</source>
-        <translation>&lt;b&gt;Park konumundan çıktığınızda kapıları kilitleyin, yeniden park konumuna geçtiğinizde kilitleri açın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot devrede olsun veya olmasın, araç açık olduğu her an çalışır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Line up the speed openpilot shows on screen with the number on your dashboard, which most cars deliberately read a little high.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Raise it until openpilot's number matches your dashboard. This does not change how fast openpilot actually drives, with one exception: while it is following posted speed limits, a higher number here makes it drive slightly slower.</source>
-        <translation>&lt;b&gt;openpilot'ın ekranda gösterdiği hızı, çoğu araçta kasıtlı olarak biraz yüksek gösteren gösterge panelinizdeki değerle eşleştirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot değeri gösterge panelinizle eşleşene kadar artırın. Bir istisna dışında openpilot'ın gerçek sürüş hızını değiştirmez: belirtilen hız sınırlarını izlerken buradaki daha yüksek bir değer biraz daha yavaş sürmesine neden olur.</translation>
+        <source>&lt;b&gt;WARNING: Without a DSU re-route harness in your car, turning this on stops openpilot from working and can disable your car&apos;s Automatic Emergency Braking (AEB).&lt;/b&gt;&lt;br&gt;&lt;br&gt;The DSU is the computer that runs your car&apos;s own cruise control and AEB. The harness is a wiring adapter that you build and install yourself. It sends the DSU&apos;s messages through your openpilot device.&lt;br&gt;&lt;br&gt;After you install the harness, turn this on. openpilot then controls your car&apos;s gas and brakes at any speed, in place of the DSU. The DSU&apos;s other messages, AEB included, still reach your car. This has not been tested on a real drive yet.&lt;br&gt;&lt;br&gt;If you take the harness out, turn this off. With the harness out and this on, you cannot engage openpilot and your screen shows &quot;CAN Error: Check Connections&quot;. With the harness in and this off, you cannot engage it either, and your screen shows &quot;CAN Error: Check Connections&quot;.</source>
+        <translation>&lt;b&gt;UYARI: Aracınızda DSU yeniden yönlendirme kablo demeti yoksa bu ayarı açmak openpilot&apos;un çalışmasını engeller ve aracınızın Otomatik Acil Frenleme (AEB) sistemini devre dışı bırakabilir.&lt;/b&gt;&lt;br&gt;&lt;br&gt;DSU, aracınızın kendi hız sabitleyicisini ve AEB sistemini çalıştıran bilgisayardır. Kablo demeti, kendiniz yapıp taktığınız bir kablo adaptörüdür. DSU&apos;nun mesajlarını openpilot cihazınız üzerinden iletir.&lt;br&gt;&lt;br&gt;Kablo demetini taktıktan sonra bu ayarı açın. Bundan sonra aracınızın gazını ve frenlerini her hızda DSU&apos;nun yerine openpilot kontrol eder. AEB mesajları dahil DSU&apos;nun diğer mesajları aracınıza ulaşmaya devam eder. Bu özellik henüz gerçek bir sürüşte test edilmedi.&lt;br&gt;&lt;br&gt;Kablo demetini çıkarırsanız bu ayarı kapatın. Kablo demeti takılı değilken bu ayar açıksa openpilot&apos;u devreye alamazsınız ve ekranda “CAN Error: Check Connections” yazısı görünür. Kablo demeti takılıyken bu ayar kapalıysa openpilot&apos;u yine devreye alamazsınız ve ekranda “CAN Error: Check Connections” yazısı görünür.</translation>
     </message>
     <message>
         <source>DSU Re-Route Harness</source>
         <translation>DSU Yeniden Yönlendirme Kablo Demeti</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Let openpilot control the gas and brake on an older Toyota by rerouting the cruise control computer's messages through a wiring harness you fit yourself.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The DSU is the box that normally runs your car's radar cruise. Only turn this on after the harness is physically installed, because openpilot cannot check for it.</source>
-        <translation>&lt;b&gt;Kendiniz taktığınız bir kablo demeti üzerinden hız sabitleyici bilgisayarının mesajlarını yeniden yönlendirerek openpilot'ın eski bir Toyota'da gaz ve freni kontrol etmesine izin verin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;DSU, normalde aracınızın radarlı hız sabitleyicisini çalıştıran kutudur. openpilot kablo demetinin takılı olduğunu denetleyemediğinden bunu yalnızca demet fiziksel olarak kurulduktan sonra açın.</translation>
+        <source>&lt;b&gt;WARNING: Selecting the wrong car can make openpilot steer, speed up, or brake too much or too little, so only select your exact make, model, and year.&lt;/b&gt; Until you select your car here, openpilot only records your drives, because it does not recognize your car. With some cars in the list, openpilot only records your drives even after you select them, and the list does not mark those.&lt;br&gt;&lt;br&gt;If your exact car is not in the list, select &quot;Detect automatically&quot;. openpilot then only records your drives. Do not select a similar car from the same maker instead, even if openpilot can drive with it.&lt;br&gt;&lt;br&gt;If your screen says &quot;CAN Error: Check Connections&quot;, you probably selected the wrong car, and openpilot will not drive. A wrong car from the same maker, or from its sister brand, may not show this message, so read your selection again before you drive.&lt;br&gt;&lt;br&gt;openpilot stops using your selection when it recognizes your car by itself, such as after an update adds your car. This setting is then hidden, but your selection stays saved.&lt;br&gt;&lt;br&gt;Default: Detect automatically.</source>
+        <translation>&lt;b&gt;UYARI: Yanlış aracı seçerseniz openpilot&apos;un direksiyonu çevirmesi, hızlanması veya fren yapması gereğinden fazla ya da az olabilir. Bu nedenle yalnızca aracınızla birebir aynı marka, model ve yılı seçin.&lt;/b&gt; Aracınızı buradan seçene kadar openpilot, aracınızı tanımadığı için yalnızca sürüşlerinizi kaydeder. Listedeki bazı araçlarda, siz aracı seçtikten sonra bile openpilot yalnızca sürüşlerinizi kaydeder ve bunların hangi araçlar olduğu listede belirtilmez.&lt;br&gt;&lt;br&gt;Listede aracınızın birebir aynısı yoksa “Otomatik algıla” seçeneğini seçin. Bu durumda openpilot yalnızca sürüşlerinizi kaydeder. Bunun yerine aynı üreticinin benzer bir aracını, openpilot&apos;un aracınızı sürmesini sağlasa bile seçmeyin.&lt;br&gt;&lt;br&gt;Ekranınızda “CAN Error: Check Connections” yazıyorsa muhtemelen yanlış aracı seçmişsinizdir ve openpilot aracı sürmez. Yanlış seçtiğiniz araç, kendi aracınızla aynı üreticinin veya onun kardeş markasının bir modeliyse bu mesaj görünmeyebilir. Bu nedenle yola çıkmadan önce seçiminizi tekrar kontrol edin.&lt;br&gt;&lt;br&gt;openpilot aracınızı kendiliğinden tanıdığında, örneğin aracınızın eklendiği bir güncellemeden sonra, seçiminizi artık kullanmaz. Bu ayar o zaman gizlenir ancak seçiminiz kayıtlı kalır.&lt;br&gt;&lt;br&gt;Varsayılan: Otomatik algıla.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Swap in FrogsGoMoo's own settings for how openpilot comes to a stop.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These are personal preferences rather than a fix for anything, and they are already on. They take over your stopping and starting values from "Driving Controls" and hide those rows while this is on, though on a Toyota the starting value has no effect.</source>
-        <translation>&lt;b&gt;openpilot'ın duruş biçimi için FrogsGoMoo'nun kendi ayarlarını kullanın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bunlar bir sorunun düzeltmesi değil, kişisel tercihlerdir ve zaten açıktır. "Sürüş Denetimleri"ndeki duruş ve kalkış değerlerini devralıp açıkken bu satırları gizler; ancak Toyota'da kalkış değerinin etkisi yoktur.</translation>
+        <source>Select your car&apos;s make</source>
+        <translation>Aracınızın markasını seçin</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Lock the doors on their own once you have switched the car off and left it, after the number of seconds you pick.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The countdown only starts once the screen has gone dark, and it starts over if the driver camera still sees a face in the driver's seat or if any door is open. Somebody sitting in the front passenger seat will not hold it off. Set it to "Never" to switch it off.</source>
-        <translation>&lt;b&gt;Aracı kapatıp ayrıldıktan sonra seçtiğiniz saniye kadar bekleyerek kapıları otomatik kilitleyin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Geri sayım yalnızca ekran karardıktan sonra başlar; sürücü kamerası sürücü koltuğunda hâlâ bir yüz görürse veya herhangi bir kapı açıksa baştan başlar. Ön yolcu koltuğunda oturan biri kilitlemeyi ertelemez. Kapatmak için "Asla" olarak ayarlayın.</translation>
+        <source>Detect automatically</source>
+        <translation>Otomatik algıla</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Make the car pull away by itself after a full stop on a Lexus or Toyota that does not do this from the factory.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Without it you have to press the gas or the resume button every time traffic moves off. It works by telling the car openpilot is never fully stopped, so keep your foot near the brake the first few times.</source>
-        <translation>&lt;b&gt;Fabrika çıkışında bunu yapmayan bir Lexus veya Toyota'nın tam duruştan sonra kendiliğinden kalkmasını sağlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu özellik olmadan trafik her hareket ettiğinde gaza veya devam düğmesine basmanız gerekir. Araca openpilot'ın hiçbir zaman tamamen durmadığını bildirerek çalışır; bu nedenle ilk birkaç kullanımda ayağınızı frenin yakınında tutun.</translation>
+        <source>Select your car&apos;s exact model and year</source>
+        <translation>Aracınızın tam modelini ve yılını seçin</translation>
     </message>
     <message>
-        <source>&lt;b&gt;What openpilot has worked out about your car and what it can do with it.&lt;/b&gt;&lt;br&gt;&lt;br&gt;These rows are read-only. They stay on "Unknown until first drive" until openpilot has recognised your car.</source>
-        <translation>&lt;b&gt;openpilot'ın aracınız hakkında belirlediği bilgileri ve araçla neler yapabildiğini gösterir.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu satırlar salt okunurdur. openpilot aracınızı tanıyana kadar "İlk sürüşe kadar bilinmiyor" olarak kalır.</translation>
+        <source>Car Model</source>
+        <translation>Araç Modeli</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Extra hardware openpilot has found fitted to your car, such as a comma pedal, an SDSU or a ZSS.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot works these out from your car's wiring on its own. "None" is not proof nothing is fitted: on a Toyota a comma pedal is only reported while openpilot is handling the gas and brake, and on a Bosch Honda it is never reported at all.</source>
-        <translation>&lt;b&gt;openpilot'ın aracınızda takılı olduğunu belirlediği comma pedal, SDSU veya ZSS gibi ek donanımlar.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot bunları aracınızın kablo bağlantılarından kendisi belirler. "Yok" hiçbir donanım takılı olmadığının kanıtı değildir: Toyota'da comma pedal yalnızca openpilot gaz ve freni yönetirken bildirilir; Bosch sistemli Honda'da ise hiçbir zaman bildirilmez.</translation>
+        <source>Hyundai/Kia/Genesis Settings</source>
+        <translation>Hyundai/Kia/Genesis Ayarları</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Whether openpilot can read your car's blind spot sensors, which it uses to hold off a lane change when someone is beside you.&lt;/b&gt;&lt;br&gt;&lt;br&gt;If this says No, check your mirrors yourself before every lane change, because openpilot has nothing to warn it.</source>
-        <translation>&lt;b&gt;openpilot'ın aracınızın kör nokta sensörlerini okuyup okuyamadığını gösterir; yanınızda biri varken şerit değişikliğini ertelemek için bu sensörleri kullanır.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Burada Hayır yazıyorsa her şerit değişiminden önce aynalarınızı kendiniz kontrol edin; çünkü openpilot'ı uyaracak hiçbir veri yoktur.</translation>
+        <source>&lt;b&gt;WARNING: This lets openpilot turn the steering wheel with more force (torque), past the safety limit set by comma, the company that makes openpilot.&lt;/b&gt; comma could also ban you for this from its online services, such as comma connect, where you see your past drives.&lt;br&gt;&lt;br&gt;Without this setting, openpilot can run out of force in a tight turn, and your car moves toward the outside of the turn. The extra force helps your car turn tighter. It is up to 42% more below 25 mph (40 km/h). It drops to 22% more the moment you reach that speed, so speeding up in a tight turn can make your car move outward. Steering in gentle curves gets stronger too, most of all at low speed.&lt;br&gt;&lt;br&gt;If openpilot steers the wrong way, the extra force makes that stronger too. Below 25 mph (40 km/h), the force also builds up as much as five times faster. The steering wheel can move suddenly, and you have less time to react. At any speed, you have to push the steering wheel about 40% harder before openpilot gives way. The same goes for starting a lane change, and for answering a &quot;Touch Steering Wheel&quot; alert. The brake pedal still turns openpilot off, the same as before.&lt;br&gt;&lt;br&gt;Your car can still move toward the outside of a tight turn, and then you have to steer. Below 22 mph (35 km/h), openpilot does not warn you when that happens. This setting does not slow your car down for turns, and it does not turn at intersections for you.&lt;br&gt;&lt;br&gt;The name comes from a drive in 2022, where comma&apos;s own engineers gave a Kia EV6 this much force.</source>
+        <translation>&lt;b&gt;UYARI: Bu ayar, openpilot&apos;un direksiyonu daha fazla kuvvetle (torkla) çevirmesine ve openpilot&apos;u geliştiren şirket olan comma&apos;nın belirlediği güvenlik sınırını aşmasına izin verir.&lt;/b&gt; Bu nedenle comma, geçmiş sürüşlerinizi gördüğünüz comma connect gibi çevrimiçi hizmetlerini kullanmanızı da yasaklayabilir.&lt;br&gt;&lt;br&gt;Bu ayar olmadan openpilot&apos;un kuvveti keskin bir virajda yetersiz kalabilir; bu durumda aracınız virajın dışına doğru gider. Ek kuvvet, aracınızın daha keskin dönmesine yardımcı olur. 25 mph (40 km/h) hızın altında kuvvet yüzde 42&apos;ye varan oranda artar. Bu hıza ulaştığınız anda artış yüzde 22&apos;ye düşer. Bu nedenle keskin bir virajda hızlanmak, aracınızın dışa doğru gitmesine yol açabilir. openpilot hafif virajlarda da direksiyonu daha güçlü çevirir, en çok da düşük hızda.&lt;br&gt;&lt;br&gt;openpilot direksiyonu yanlış yöne çevirirse ek kuvvet bunu da güçlendirir. 25 mph (40 km/h) hızın altında kuvvet ayrıca beş kata kadar daha hızlı artar. Direksiyon aniden hareket edebilir ve tepki vermek için daha az zamanınız olur. Hızınız ne olursa olsun, openpilot&apos;un direnmeyi bırakması için direksiyona yaklaşık yüzde 40 daha fazla kuvvet uygulamanız gerekir. Aynı durum, şerit değişikliği başlatırken ve “Touch Steering Wheel” uyarısına yanıt verirken de geçerlidir. Fren pedalına bastığınızda openpilot yine eskisi gibi kapanır.&lt;br&gt;&lt;br&gt;Aracınız keskin bir virajda yine de dışa doğru gidebilir. Bu durumda direksiyonu siz çevirmelisiniz. 22 mph (35 km/h) hızın altında openpilot böyle bir durumda sizi uyarmaz. Bu ayar aracınızı virajlarda yavaşlatmaz ve kavşaklarda sizin yerinize dönüş yapmaz.&lt;br&gt;&lt;br&gt;Bu ayar adını, comma&apos;nın kendi mühendislerinin 2022&apos;de bir Kia EV6&apos;ya bu kadar kuvvet verdiği bir sürüşten alır.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Whether a comma pedal would work on your car, which is an add-on that lets openpilot pull away from a stop on cars that cannot do it themselves.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This tells you whether one is worth fitting, not whether you already have one. "3rd Party Hardware Detected" above answers that.</source>
-        <translation>&lt;b&gt;Kendi başına kalkamayan araçlarda openpilot'ın duruştan kalkmasını sağlayan eklenti comma pedalın aracınızda çalışıp çalışmayacağını gösterir.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu, takmaya değip değmeyeceğini belirtir; hâlihazırda takılı olup olmadığını değil. Bunu yukarıdaki "3. Taraf Donanım Algılandı" yanıtlar.</translation>
+        <source>&quot;Taco Bell Run&quot; Steering Torque Hack</source>
+        <translation>“Taco Bell Run” Direksiyon Torku Hilesi</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Whether openpilot handles the gas and brake itself, rather than leaving that to your car's own cruise control.&lt;/b&gt;&lt;br&gt;&lt;br&gt;If this says No, openpilot only steers and your car decides the speed, so the settings under "Driving Controls" that shape acceleration and braking will not do anything.</source>
-        <translation>&lt;b&gt;openpilot'ın gaz ve freni aracınızın hız sabitleyicisine bırakmak yerine kendisinin yönetip yönetmediğini gösterir.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Burada Hayır yazıyorsa openpilot yalnızca yönlendirir ve hıza aracınız karar verir; dolayısıyla "Sürüş Denetimleri" altındaki hızlanma ve frenleme ayarlarının etkisi olmaz.</translation>
+        <source>DEVICE CONTROLS</source>
+        <translation>CİHAZ DENETİMLERİ</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Whether openpilot can use your car's radar alongside its camera, which helps it track the car ahead in rain, fog and darkness.&lt;/b&gt;&lt;br&gt;&lt;br&gt;If this says No, openpilot is working from the camera alone and may pick up the car ahead later in poor visibility.</source>
-        <translation>&lt;b&gt;openpilot'ın aracınızın radarını kamerayla birlikte kullanıp kullanamadığını gösterir; bu, yağmurda, siste ve karanlıkta öndeki aracı takip etmeye yardımcı olur.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Burada Hayır yazıyorsa openpilot yalnızca kamerayla çalışır ve kötü görüşte öndeki aracı daha geç algılayabilir.</translation>
+        <source>&lt;b&gt;Change what your device does with your drives.&lt;/b&gt; Pick what you want in &quot;MANAGE&quot;.&lt;br&gt;&lt;br&gt;Turning this switch off only locks &quot;MANAGE&quot;. &quot;Pause Drive Recording&quot; and &quot;Pause Uploads&quot; keep working the way you set them.</source>
+        <translation>&lt;b&gt;Cihazınızın sürüşlerinizle ne yapacağını belirleyin.&lt;/b&gt; İstediklerinizi “YÖNET” düğmesine dokunarak seçin.&lt;br&gt;&lt;br&gt;Bu ayarı kapatırsanız yalnızca “YÖNET” düğmesi kilitlenir. “Sürüş Kaydını Duraklat” ve “Yüklemeleri Duraklat”, ayarladığınız şekilde çalışmaya devam eder.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Whether an SDSU would work on your car, which is a small board that lets openpilot control the gas and brake on older Toyotas.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This tells you whether one is worth fitting, not whether you already have one.</source>
-        <translation>&lt;b&gt;openpilot'ın eski Toyota'larda gaz ve freni kontrol etmesini sağlayan küçük bir kart olan SDSU'nun aracınızda çalışıp çalışmayacağını gösterir.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu, takmaya değip değmeyeceğini belirtir; hâlihazırda takılı olup olmadığını değil.</translation>
+        <source>Device Settings</source>
+        <translation>Cihaz Ayarları</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Whether openpilot pulls away by itself after a full stop, instead of waiting for you to press the gas or the resume button.&lt;/b&gt;&lt;br&gt;&lt;br&gt;If this says No, your car's brand group above may still offer a "Stop-and-Go Hack" that adds it.</source>
-        <translation>&lt;b&gt;openpilot'ın tam duruştan sonra sizin gaza veya devam düğmesine basmanızı beklemek yerine kendiliğinden kalkıp kalkmadığını gösterir.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Burada Hayır yazıyorsa yukarıdaki araç markası grubunuz bu özelliği ekleyen bir "Dur-Kalk Hilesi" sunabilir.</translation>
+        <source>&lt;b&gt;Stop your device from recording your drives for as long as this is on.&lt;/b&gt; It stays on after a restart, until you turn it off. No video, driving logs, or software logs are saved, even if you turned on recording for the cabin camera. openpilot drives the same.&lt;br&gt;&lt;br&gt;A drive that was not recorded cannot be brought back. After an accident, there is no video of it on your device or in comma connect. It is also much harder for comma and FrogPilot to help you with a problem, because there is no record of your drive.&lt;br&gt;&lt;br&gt;Drives you already recorded stay on your device until it needs the space, and they are still sent as usual. If you do not want them sent, also turn on &quot;Pause Uploads&quot;, without &quot;Only While Driving&quot;. Software logs that were already saved are sent either way.&lt;br&gt;&lt;br&gt;A change takes effect right away, even during a drive. What was recorded before you turned this on is kept. After you turn it off, your device records your drives again.&lt;br&gt;&lt;br&gt;Some things are still saved while this is on. Your device keeps your stats, software crash reports, and a short log each time it starts. It can also keep your car&apos;s last known location, which that log includes. The log is sent to comma connect the same way as a drive, so &quot;Pause Uploads&quot; holds it back too. comma connect also still gets measurements of your device, such as its temperature and free storage. FrogPilot still gets the crash reports, and also your stats, settings, and nearest large city if &quot;Help Improve FrogPilot&quot; is on.</source>
+        <translation>&lt;b&gt;Bu ayar açık olduğu sürece cihazınız sürüşlerinizi kaydetmez.&lt;/b&gt; Ayar, cihaz yeniden başlasa bile siz kapatana kadar açık kalır. Kabin kamerası kaydını açmış olsanız bile video, sürüş günlüğü veya yazılım günlüğü kaydedilmez. openpilot&apos;un sürüşü değişmez.&lt;br&gt;&lt;br&gt;Kaydedilmeyen bir sürüş geri getirilemez. Bir kazadan sonra, cihazınızda da comma connect&apos;te de kazanın videosu olmaz. Ayrıca sürüşünüzün kaydı olmadığı için comma&apos;nın ve FrogPilot&apos;un bir sorunda size yardım etmesi çok daha zor olur.&lt;br&gt;&lt;br&gt;Daha önce kaydettiğiniz sürüşler, cihazınızın depolama alanına ihtiyacı olana kadar cihazınızda kalır ve her zamanki gibi gönderilmeye devam eder. Bunların gönderilmesini istemiyorsanız “Yüklemeleri Duraklat” ayarını da açın ve “Yalnızca Sürüşte” seçeneğini kapalı tutun. Daha önce kaydedilmiş yazılım günlükleri her durumda gönderilir.&lt;br&gt;&lt;br&gt;Değişiklikler, sürüş sırasında bile hemen geçerli olur. Bu ayarı açmadan önce kaydedilenler saklanır. Ayarı kapattıktan sonra cihazınız sürüşlerinizi yeniden kaydetmeye başlar.&lt;br&gt;&lt;br&gt;Bu ayar açıkken bazı veriler yine de kaydedilir. Cihazınız istatistiklerinizi ve yazılım çökme raporlarını saklar, her başlatıldığında da kısa bir günlük kaydeder. Aracınızın bilinen son konumunu da saklayabilir; bu konum, o günlükte de yer alır. Bu günlük comma connect&apos;e sürüşlerle aynı şekilde gönderilir, bu nedenle “Yüklemeleri Duraklat” onu da bekletir. Cihazınızın sıcaklık ve boş depolama alanı gibi ölçümleri de comma connect&apos;e gönderilmeye devam eder. Çökme raporları yine de FrogPilot&apos;a gönderilir. “FrogPilot&apos;un Gelişimine Yardım Et” açıksa istatistikleriniz, ayarlarınız ve size en yakın büyük şehir de gönderilir.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Warning:&lt;/b&gt; openpilot can't tell whether your keys are still in the car, so keep a spare somewhere safe before you rely on this!</source>
-        <translation>&lt;b&gt;Uyarı:&lt;/b&gt; openpilot anahtarlarınızın hâlâ araçta olup olmadığını belirleyemez; bu nedenle bu özelliğe güvenmeden önce yedek anahtarı güvenli bir yerde tutun!</translation>
+        <source>Pause Drive Recording</source>
+        <translation>Sürüş Kaydını Duraklat</translation>
     </message>
     <message>
-        <source>Unknown until first drive</source>
-        <translation>İlk sürüşe kadar bilinmiyor</translation>
+        <source>&lt;b&gt;Stop your device from sending your drives to comma connect or FrogPilot by itself for as long as this is on.&lt;/b&gt; It stays on after a restart, until you turn it off. This covers the video and driving logs of every drive.&lt;br&gt;&lt;br&gt;Your drives are still saved on your device, and the oldest ones are deleted when it needs the space. You cannot watch them in comma connect, so after an accident, your only video of it is on your device. It is also harder for comma and FrogPilot to help you with a problem, because they cannot see your drive.&lt;br&gt;&lt;br&gt;After you turn this off, the drives that are still on your device are sent to comma connect. FrogPilot never gets the driving logs of drives you started and finished while this was on.&lt;br&gt;&lt;br&gt;With &quot;Only While Driving&quot;, uploads only wait until you turn the car off. Your device then sends everything as usual, and also driving logs for FrogPilot if &quot;Help Improve FrogPilot&quot; is on. It needs Wi-Fi or Ethernet for that, at home or anywhere else, and a phone&apos;s hotspot counts as Wi-Fi unless it is marked as metered.&lt;br&gt;&lt;br&gt;Some things are still sent while this is on. comma connect gets your device&apos;s software logs, which are notes on how the software runs. Logs saved while this is on leave out your car&apos;s location, but earlier ones, and ones saved with &quot;Only While Driving&quot;, can include it. &quot;Pause Drive Recording&quot; stops new drives and software logs from being saved. comma connect also gets measurements of your device, such as its temperature and free storage. It gets any file it asks your device for too, such as video you request there of an earlier drive. It can also get your car&apos;s location the same way. FrogPilot gets software crash reports, and also your stats, settings, and nearest large city if &quot;Help Improve FrogPilot&quot; is on.</source>
+        <translation>&lt;b&gt;Bu ayar açık olduğu sürece cihazınız, sürüşlerinizi comma connect&apos;e veya FrogPilot&apos;a kendiliğinden göndermez.&lt;/b&gt; Ayar, cihaz yeniden başlasa bile siz kapatana kadar açık kalır. Bu ayar, her sürüşün videosunu ve sürüş günlüklerini kapsar.&lt;br&gt;&lt;br&gt;Sürüşleriniz yine de cihazınıza kaydedilir ve cihazınızın depolama alanına ihtiyacı olduğunda en eskileri silinir. Sürüşlerinizi comma connect&apos;te izleyemezsiniz, bu nedenle bir kazadan sonra kazanın videosu yalnızca cihazınızda olur. Ayrıca sürüşünüzü göremedikleri için comma&apos;nın ve FrogPilot&apos;un bir sorunda size yardım etmesi daha zor olur.&lt;br&gt;&lt;br&gt;Bu ayarı kapattıktan sonra, hâlâ cihazınızda bulunan sürüşler comma connect&apos;e gönderilir. Bu ayar açıkken başlayıp biten sürüşlere ait sürüş günlükleri ise FrogPilot&apos;a asla gönderilmez.&lt;br&gt;&lt;br&gt;“Yalnızca Sürüşte” seçeneği açıkken yüklemeler yalnızca siz aracı kapatana kadar bekler. Ardından cihazınız her şeyi her zamanki gibi gönderir; “FrogPilot&apos;un Gelişimine Yardım Et” açıksa FrogPilot&apos;a sürüş günlüklerini de gönderir. Bunun için evde veya başka bir yerde Wi‑Fi ya da Ethernet bağlantısı gerekir; ölçülü olarak işaretlenmediği sürece telefonun erişim noktası da Wi‑Fi sayılır.&lt;br&gt;&lt;br&gt;Bu ayar açıkken bazı veriler yine de gönderilir. comma connect&apos;e cihazınızın yazılım günlükleri gönderilir; bu günlükler, yazılımın nasıl çalıştığını gösteren kayıtlardır. Bu ayar açıkken kaydedilen yazılım günlüklerinde aracınızın konumu yer almaz, ancak daha önce kaydedilenlerde ve “Yalnızca Sürüşte” seçeneği açıkken kaydedilenlerde yer alabilir. “Sürüş Kaydını Duraklat” açıkken yeni sürüşler ve yazılım günlükleri kaydedilmez. comma connect&apos;e cihazınızın sıcaklık ve boş depolama alanı gibi ölçümleri de gönderilir. Ayrıca comma connect&apos;in cihazınızdan istediği her dosya gönderilir; örneğin önceki bir sürüşün comma connect&apos;te talep ettiğiniz videosu. comma connect, aracınızın konumunu da aynı yolla alabilir. FrogPilot&apos;a yazılım çökme raporları gönderilir. “FrogPilot&apos;un Gelişimine Yardım Et” açıksa istatistikleriniz, ayarlarınız ve size en yakın büyük şehir de gönderilir.</translation>
+    </message>
+    <message>
+        <source>Pause Uploads</source>
+        <translation>Yüklemeleri Duraklat</translation>
+    </message>
+    <message>
+        <source>Only While Driving</source>
+        <translation>Yalnızca Sürüşte</translation>
+    </message>
+    <message>
+        <source>There are no errors to show.</source>
+        <translation>Gösterilecek hata yok.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;See the last errors openpilot ran into.&lt;/b&gt; The newest is at the top. When you ask for help with a problem, a photo of the log shows what went wrong. Private details such as your location and VIN are removed, but an error can name your car&apos;s model.</source>
+        <translation>&lt;b&gt;openpilot&apos;ta oluşan son hataları görün.&lt;/b&gt; En yeni hata en üsttedir. Bir sorun için yardım istediğinizde bu günlüğün fotoğrafı neyin ters gittiğini gösterir. Konumunuz ve şasi numaranız gibi kişisel bilgiler günlükten kaldırılır, ancak bir hatada aracınızın modeli yer alabilir.</translation>
+    </message>
+    <message>
+        <source>Error Log</source>
+        <translation>Hata Günlüğü</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Choose how many of FrogPilot&apos;s settings you see, with FrogPilot&apos;s recommended values used for the hidden ones.&lt;/b&gt; Your choices stop being used while they&apos;re hidden, so switching levels can change how openpilot drives or turn something you turned off back on. They come back when you choose a level that shows them.&lt;br&gt;&lt;br&gt;Minimal - Only the basic settings, for when you&apos;re new to openpilot&lt;br&gt;Standard - Adds more settings, for when you&apos;ve driven with openpilot for a while&lt;br&gt;Advanced - Adds finer control of driving, sounds, and the screen, for when you know how openpilot drives your car&lt;br&gt;Developer - Adds the rest, including gas, brake, and steering values that can make openpilot drive unsafely if they&apos;re set wrong&lt;br&gt;&lt;br&gt;Default: Minimal, Standard, or Advanced, based on the driving hours and settings saved on this device.</source>
+        <translation>&lt;b&gt;FrogPilot ayarlarının ne kadarını göreceğinizi seçin. Gizlenen ayarlarda FrogPilot&apos;un önerdiği değerler kullanılır.&lt;/b&gt; Bir ayar gizliyken o ayar için yaptığınız seçim geçerli olmaz. Bu yüzden seviye değiştirmek openpilot&apos;un sürüşünü değiştirebilir veya kapattığınız bir şeyi yeniden açabilir. Gizlenen ayarı gösteren bir seviyeye geçtiğinizde seçiminiz yeniden geçerli olur.&lt;br&gt;&lt;br&gt;Minimal – Yalnızca temel ayarlar; openpilot&apos;u kullanmaya yeni başladıysanız size göredir&lt;br&gt;Standart – Daha fazla ayar ekler; bir süredir openpilot ile araç kullanıyorsanız size göredir&lt;br&gt;Gelişmiş – Sürüş, ses ve ekran için daha ayrıntılı ayarlar ekler; openpilot&apos;un aracınızı nasıl sürdüğünü biliyorsanız size göredir&lt;br&gt;Geliştirici – Gaz, fren ve direksiyon değerleri dahil, geri kalan her şeyi ekler; bu değerler yanlış ayarlanırsa openpilot&apos;un güvenli olmayan bir şekilde sürmesine yol açabilir&lt;br&gt;&lt;br&gt;Varsayılan: Bu cihazda kayıtlı sürüş süresine ve ayarlara göre Minimal, Standart veya Gelişmiş.</translation>
+    </message>
+    <message>
+        <source>FrogPilot set your &quot;Settings Level&quot; to &quot;%1&quot;, based on the driving hours and settings saved on this device. Change it at any time at the top of FrogPilot&apos;s settings.</source>
+        <translation>FrogPilot, bu cihazda kayıtlı sürüş süresine ve ayarlara göre “Ayar Seviyesi” için “%1” seçeneğini seçti. Bunu istediğiniz zaman FrogPilot ayarlarının en üstünden değiştirebilirsiniz.</translation>
+    </message>
+    <message>
+        <source>Each setting shows the start of its description the first time you see it. Tap its name at any time to read the whole description, and tap again to close it.</source>
+        <translation>Bir ayarı ilk kez gördüğünüzde açıklamasının ilk kısmı görünür. Açıklamanın tamamını okumak için istediğiniz zaman ayarın adına dokunun, açıklamayı kapatmak için yeniden dokunun.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Download and install new versions of FrogPilot automatically while your car is off.&lt;/b&gt; Your device downloads them over Wi-Fi. A phone&apos;s hotspot counts as Wi-Fi and uses your phone&apos;s data unless it is marked as metered, which makes your device wait for other Wi-Fi. Android phones usually mark their own hotspot as metered. You can mark any hotspot as metered or unmetered yourself in your device&apos;s network settings. After three days without Wi-Fi, your device uses any connection it has, even a SIM card or a metered hotspot. It restarts to install them after its screen turns off. When this is off, updates wait until you download them on this page.</source>
+        <translation>&lt;b&gt;Aracınız kapalıyken FrogPilot&apos;un yeni sürümlerini otomatik olarak indirip yükleyin.&lt;/b&gt; Cihazınız yeni sürümleri Wi‑Fi üzerinden indirir. Telefonun erişim noktası, ölçülü olarak işaretlenmediği sürece Wi‑Fi sayılır ve telefonunuzun mobil verisini kullanır. Ölçülü olarak işaretlenmişse cihazınız başka bir Wi‑Fi bağlantısını bekler. Android telefonlar kendi erişim noktalarını genellikle ölçülü olarak işaretler. İstediğiniz erişim noktasını cihazınızın ağ ayarlarında kendiniz de “ölçülü” veya “ölçülü değil” olarak işaretleyebilirsiniz. Wi‑Fi bağlantısı olmadan üç gün geçerse cihazınız, SIM kart veya ölçülü bir erişim noktası dahil, mevcut her türlü bağlantıyı kullanır. Ekranı kapandıktan sonra, yeni sürümleri yüklemek için yeniden başlar. Bu ayar kapalıyken güncellemeler, siz bu sayfadan indirene kadar bekler.</translation>
+    </message>
+    <message>
+        <source>Automatically Update FrogPilot</source>
+        <translation>FrogPilot&apos;u Otomatik Güncelle</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;The ID FrogPilot stores your device&apos;s data under.&lt;/b&gt; Give it when you ask for a copy of your data or ask for it to be deleted. It is not the &quot;Dongle ID&quot; on the Device page, which is comma&apos;s.</source>
+        <translation>&lt;b&gt;FrogPilot, cihazınızın verilerini bu kimlikle ilişkilendirerek saklar.&lt;/b&gt; Verilerinizin bir kopyasını veya silinmesini istediğinizde bu kimliği belirtin. Bu kimlik, Cihaz sayfasındaki “Adaptör ID” değildir; o kimlik comma&apos;ya aittir.</translation>
+    </message>
+    <message>
+        <source>FrogPilot Device ID</source>
+        <translation>FrogPilot Kimliği</translation>
+    </message>
+    <message>
+        <source>Keep your FrogPilot settings and stats for the next time you install FrogPilot? Choose &quot;Erase&quot; if someone else will use this device.</source>
+        <translation>FrogPilot ayarlarınız ve istatistikleriniz, FrogPilot&apos;u yeniden yüklediğinizde kullanılmak üzere saklansın mı? Bu cihazı başka biri kullanacaksa “Sil” seçeneğini seçin.</translation>
+    </message>
+    <message>
+        <source>Keep</source>
+        <translation>Sakla</translation>
+    </message>
+    <message>
+        <source>Erase</source>
+        <translation>Sil</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Change how openpilot looks and sounds.&lt;/b&gt; A higher &quot;Settings Level&quot; may show more settings.</source>
+        <translation>&lt;b&gt;openpilot&apos;un görünümünü ve seslerini değiştirin.&lt;/b&gt; Daha yüksek bir “Ayar Seviyesi” seçerseniz daha fazla ayar görünebilir.</translation>
+    </message>
+    <message>
+        <source>Theme and Appearance</source>
+        <translation>Tema ve Görünüm</translation>
+    </message>
+    <message>
+        <source>THEME</source>
+        <translation>TEMA</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Give openpilot a theme with its own look and sounds, and an animation that crosses the screen while your turn signal is on.&lt;/b&gt;&lt;br&gt;&lt;br&gt;On the driving screen, the lane lines, the path, and the marker on the car ahead change color. In the sidebar on the left, the top and bottom buttons get new pictures and the white stripes on the status boxes change color. openpilot also makes different sounds when it takes control and when it gives it back.&lt;br&gt;&lt;br&gt;The buttons still do the same things. With &quot;Experimental Mode&quot; on, the path still turns toward green when openpilot speeds up and toward red when it brakes. Alerts look the same and are never covered, and every other sound stays the same.&lt;br&gt;&lt;br&gt;The animation crosses again and again toward the side you are signaling. While your turn signal is on, the face icon for driver monitoring is hidden, but driver monitoring keeps working.&lt;br&gt;&lt;br&gt;If openpilot can read your car&apos;s blind spot monitoring, a picture replaces the animation when it reports a vehicle on the side you are signaling. It stays in the bottom corner where the animation starts, on the opposite side from the vehicle. For a vehicle on your left, that is the bottom right. Even without this picture, the lane may not be clear.</source>
+        <translation>&lt;b&gt;openpilot&apos;a hem kendine özgü görünümü ve sesleri olan bir tema hem de sinyaliniz açıkken ekranın bir yanından diğerine geçen bir animasyon ekleyin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sürüş ekranında şerit çizgilerinin, izlenecek yolun ve öndeki aracın üzerindeki işaretin rengi değişir. Soldaki kenar çubuğunda üstteki ve alttaki düğmelerin simgeleri, durum kutularındaki beyaz şeritlerin ise rengi değişir. openpilot, kontrolü devraldığında ve size geri verdiğinde de farklı sesler çıkarır.&lt;br&gt;&lt;br&gt;Düğmeler eskisi gibi çalışır. İzlenecek yolun rengi, “Deneysel Mod” açıkken her zamanki gibi değişir: openpilot hızlanırken yeşile, fren yaparken kırmızıya doğru kayar. Uyarılar aynı görünür ve hiçbir zaman örtülmez; diğer tüm sesler de aynı kalır.&lt;br&gt;&lt;br&gt;Animasyon, sinyal verdiğiniz tarafa doğru tekrar tekrar geçer. Sinyaliniz açıkken yüz şeklindeki sürücü izleme simgesi gizlenir, ancak sürücü izleme çalışmaya devam eder.&lt;br&gt;&lt;br&gt;openpilot, aracınızın kör nokta uyarı sisteminin verilerini okuyabiliyorsa bu sistem, sinyal verdiğiniz tarafta bir araç bildirdiğinde animasyonun yerini bir resim alır. Resim, animasyonun başladığı alt köşede, yani bildirilen aracın bulunduğu tarafın tersinde durur. Araç solunuzdaysa resim sağ alt köşede görünür. Bu resim görünmese bile sinyal verdiğiniz taraftaki şerit boş olmayabilir.</translation>
+    </message>
+    <message>
+        <source>Custom Themes</source>
+        <translation>Özel Temalar</translation>
     </message>
 </context>
 <context>
-    <name>FrogPilotVisualsPanel</name>
+    <name>FrogPilotShareDataPage</name>
     <message>
-        <source>Advanced UI Controls</source>
-        <translation>Gelişmiş Arayüz Denetimleri</translation>
+        <source>Help Improve FrogPilot?</source>
+        <translation>FrogPilot&apos;un gelişimine yardım eder misiniz?</translation>
     </message>
     <message>
-        <source>Hide Current Speed</source>
-        <translation>Mevcut Hızı Gizle</translation>
+        <source>Drives shared by other owners helped tune FrogPilot. Sharing yours helps:&lt;br&gt;&lt;br&gt;• Make your car, and others like it, drive more smoothly in future updates&lt;br&gt;• Find and fix problems, even ones nobody reports&lt;br&gt;• Get more features turned on for your model of car after real drives show they work&lt;br&gt;&lt;br&gt;To protect your privacy, FrogPilot removes data it does not need and all the personal details it can.&lt;br&gt;&lt;br&gt;If you say no, none of this is shared and FrogPilot works the same, but your drives will not help future updates improve how your car drives. You can change your answer anytime in Settings.</source>
+        <translation>Diğer FrogPilot kullanıcılarının paylaştığı sürüşler, FrogPilot&apos;a ince ayar yapılmasına yardımcı oldu. Siz de sürüşlerinizi paylaşarak şunlara yardımcı olursunuz:&lt;br&gt;&lt;br&gt;• Gelecek güncellemelerle aracınızda ve benzer araçlarda daha yumuşak bir sürüş sağlanması&lt;br&gt;• Kimsenin bildirmediği sorunların bile bulunup giderilmesi&lt;br&gt;• Daha fazla özelliğin, gerçek sürüşlerde düzgün çalıştığı görüldükten sonra aracınızın modelinde kullanıma açılması&lt;br&gt;&lt;br&gt;Gizliliğinizi korumak için FrogPilot, ihtiyaç duymadığı verileri ve kaldırabildiği tüm kişisel bilgileri kaldırır.&lt;br&gt;&lt;br&gt;Hayır derseniz bu sayfada anlatılan hiçbir veri paylaşılmaz ve FrogPilot aynı şekilde çalışır, ancak sürüşleriniz gelecek güncellemelerin aracınızın sürüşünü iyileştirmesine yardımcı olmaz. Yanıtınızı istediğiniz zaman Ayarlar&apos;dan değiştirebilirsiniz.</translation>
     </message>
     <message>
-        <source>Hide Lead Marker</source>
-        <translation>Öndeki Araç İşaretini Gizle</translation>
+        <source>If you say yes, your device sends FrogPilot&apos;s developer a log of every drive from now on, with your speed, steering, pedals, other car data, any openpilot errors, and each warning to pay attention. Your settings, lifetime driving stats, and nearest large city are sent too.&lt;br&gt;&lt;br&gt;Your device first removes video, sound, GPS location, your email, and the part of your VIN that only your car has. On cars where this could not be checked, such as MG and Nissan, location or the full VIN could still get through. Speed and steering stay in, so someone who knows what city a drive was in could work out the route. Learn more at FrogPilot.com/privacy.&lt;br&gt;&lt;br&gt;FrogPilot does not sell your data. The services used to build and run FrogPilot can handle parts of it. Logs are stored under your device&apos;s ID and deleted within 9 days of being sent, or later if the developer still needs them. Logs are only sent while your car is off, about 400 MB per hour of driving, over Ethernet or Wi-Fi, including phone hotspots not marked as metered.</source>
+        <translation>Evet derseniz cihazınız bundan sonraki her sürüşün veri günlüğünü FrogPilot&apos;un geliştiricisine gönderir. Bu günlükte hızınız, direksiyon ve pedal kullanımınız, aracınızın diğer verileri, varsa openpilot&apos;un hata mesajları ve yola dikkat etmeniz için verilen her uyarı yer alır. Ayarlarınız, bugüne kadarki tüm sürüş istatistikleriniz ve size en yakın büyük şehir de gönderilir.&lt;br&gt;&lt;br&gt;Cihazınız, göndermeden önce videoyu, sesi, GPS konumunu, e-posta adresinizi ve araç şasi numaranızın (VIN) yalnızca aracınıza özgü kısmını günlükten kaldırır. Bu kaldırma işleminin doğrulanamadığı MG ve Nissan gibi araçlarda GPS konumu veya şasi numarasının (VIN) tamamı yine de gönderilebilir. Hız ve direksiyon verileri kaldırılmaz; bu nedenle bir sürüşün hangi şehirde yapıldığını bilen biri, izlenen rotayı ortaya çıkarabilir. Daha fazla bilgi için FrogPilot.com/privacy adresini ziyaret edin.&lt;br&gt;&lt;br&gt;FrogPilot, verilerinizi satmaz. FrogPilot&apos;un geliştirilmesi ve çalıştırılması için kullanılan üçüncü taraf hizmetleri, bu verilerin bazı bölümlerini işleyebilir. Günlükler cihazınızın kimliğiyle ilişkilendirilerek saklanır ve gönderildikten sonra 9 gün içinde veya geliştiricinin bunlara hâlâ ihtiyacı varsa daha sonra silinir. Günlükler yalnızca aracınız kapalıyken ve Ethernet ya da Wi‑Fi üzerinden gönderilir; ölçülü olarak işaretlenmemiş telefon erişim noktaları da buna dahildir. Bir saatlik sürüş yaklaşık 400 MB tutar.</translation>
     </message>
     <message>
-        <source>Hide Map Settings Button</source>
-        <translation>Harita Ayarları Düğmesini Gizle</translation>
+        <source>Help Improve FrogPilot</source>
+        <translation>FrogPilot&apos;un Gelişimine Yardım Et</translation>
     </message>
     <message>
-        <source>Hide Max Speed</source>
-        <translation>Azami Hızı Gizle</translation>
-    </message>
-    <message>
-        <source>Hide Non-Critical Alerts</source>
-        <translation>Kritik Olmayan Uyarıları Gizle</translation>
-    </message>
-    <message>
-        <source>Hide Speed Limits</source>
-        <translation>Hız Sınırlarını Gizle</translation>
-    </message>
-    <message>
-        <source>Use Wheel Speed</source>
-        <translation>Tekerlek Hızını Kullan</translation>
-    </message>
-    <message>
-        <source>Developer UI</source>
-        <translation>Geliştirici Arayüzü</translation>
-    </message>
-    <message>
-        <source>Adjacent Path Metrics</source>
-        <translation>Bitişik Yol Ölçümleri</translation>
-    </message>
-    <message>
-        <source>Developer Metrics</source>
-        <translation>Geliştirici Ölçümleri</translation>
-    </message>
-    <message>
-        <source>Border Metrics</source>
-        <translation>Kenar Ölçümleri</translation>
-    </message>
-    <message>
-        <source>Lead Info</source>
-        <translation>Öndeki Araç Bilgisi</translation>
-    </message>
-    <message>
-        <source>FPS Display</source>
-        <translation>FPS Göstergesi</translation>
-    </message>
-    <message>
-        <source>Numerical Temperature Gauge</source>
-        <translation>Sayısal Sıcaklık Göstergesi</translation>
-    </message>
-    <message>
-        <source>Sidebar Metrics</source>
-        <translation>Kenar Çubuğu Ölçümleri</translation>
-    </message>
-    <message>
-        <source>Use International System of Units</source>
-        <translation>Uluslararası Birim Sistemini Kullan</translation>
-    </message>
-    <message>
-        <source>Developer Sidebar</source>
-        <translation>Geliştirici Kenar Çubuğu</translation>
-    </message>
-    <message>
-        <source>Metric #1</source>
-        <translation>Ölçüm #1</translation>
-    </message>
-    <message>
-        <source>Metric #2</source>
-        <translation>Ölçüm #2</translation>
-    </message>
-    <message>
-        <source>Metric #3</source>
-        <translation>Ölçüm #3</translation>
-    </message>
-    <message>
-        <source>Metric #4</source>
-        <translation>Ölçüm #4</translation>
-    </message>
-    <message>
-        <source>Metric #5</source>
-        <translation>Ölçüm #5</translation>
-    </message>
-    <message>
-        <source>Metric #6</source>
-        <translation>Ölçüm #6</translation>
-    </message>
-    <message>
-        <source>Metric #7</source>
-        <translation>Ölçüm #7</translation>
-    </message>
-    <message>
-        <source>Developer Widgets</source>
-        <translation>Geliştirici Bileşenleri</translation>
-    </message>
-    <message>
-        <source>Adjacent Leads Tracking</source>
-        <translation>Bitişik Şerit Araçlarını İzleme</translation>
-    </message>
-    <message>
-        <source>Model Stopping Point</source>
-        <translation>Model Duruş Noktası</translation>
-    </message>
-    <message>
-        <source>Radar Tracks</source>
-        <translation>Radar İzleri</translation>
-    </message>
-    <message>
-        <source>Driving Screen Widgets</source>
-        <translation>Sürüş Ekranı Bileşenleri</translation>
-    </message>
-    <message>
-        <source>Acceleration Path</source>
-        <translation>Hızlanma Yolu</translation>
-    </message>
-    <message>
-        <source>Adjacent Lanes</source>
-        <translation>Bitişik Şeritler</translation>
-    </message>
-    <message>
-        <source>Blind Spot Path</source>
-        <translation>Kör Nokta Yolu</translation>
-    </message>
-    <message>
-        <source>Compass</source>
-        <translation>Pusula</translation>
-    </message>
-    <message>
-        <source>Driving Personality Button</source>
-        <translation>Sürüş Karakteri Düğmesi</translation>
-    </message>
-    <message>
-        <source>Gas / Brake Pedal Indicators</source>
-        <translation>Gaz / Fren Pedalı Göstergeleri</translation>
-    </message>
-    <message>
-        <source>Rotating Steering Wheel</source>
-        <translation>Dönen Direksiyon</translation>
-    </message>
-    <message>
-        <source>Model UI</source>
-        <translation>Model Arayüzü</translation>
-    </message>
-    <message>
-        <source>Dynamic Path Width</source>
-        <translation>Dinamik Yol Genişliği</translation>
-    </message>
-    <message>
-        <source>Lane Lines Width</source>
-        <translation>Şerit Çizgisi Genişliği</translation>
-    </message>
-    <message>
-        <source>Path Edges Width</source>
-        <translation>Yol Şeridi Kenarı Genişliği</translation>
-    </message>
-    <message>
-        <source>Path Width</source>
-        <translation>Yol Şeridi Genişliği</translation>
-    </message>
-    <message>
-        <source>Road Edges Width</source>
-        <translation>Yol Kenarı Genişliği</translation>
-    </message>
-    <message>
-        <source>"Unlimited" Road UI</source>
-        <translation>"Sınırsız" Yol Arayüzü</translation>
-    </message>
-    <message>
-        <source>Navigation Widgets</source>
-        <translation>Navigasyon Bileşenleri</translation>
-    </message>
-    <message>
-        <source>Larger Map Display</source>
-        <translation>Daha Büyük Harita Görünümü</translation>
-    </message>
-    <message>
-        <source>Map Style</source>
-        <translation>Harita Stili</translation>
-    </message>
-    <message>
-        <source>Road Name</source>
-        <translation>Yol Adı</translation>
-    </message>
-    <message>
-        <source>Show Speed Limits</source>
-        <translation>Hız Sınırlarını Göster</translation>
-    </message>
-    <message>
-        <source>Show Speed Limits from Mapbox</source>
-        <translation>Mapbox Hız Sınırlarını Göster</translation>
-    </message>
-    <message>
-        <source>Use Vienna-Style Speed Signs</source>
-        <translation>Viyana Tarzı Hız İşaretlerini Kullan</translation>
-    </message>
-    <message>
-        <source>Quality of Life</source>
-        <translation>Kullanım Kolaylığı</translation>
-    </message>
-    <message>
-        <source>Camera View</source>
-        <translation>Kamera Görünümü</translation>
-    </message>
-    <message>
-        <source>Show Driver Camera When In Reverse</source>
-        <translation>Geri Viteste Sürücü Kamerasını Göster</translation>
-    </message>
-    <message>
-        <source>Stopped Timer</source>
-        <translation>Duruş Zamanlayıcısı</translation>
-    </message>
-    <message>
-        <source>Hide Map</source>
-        <translation>Haritayı Gizle</translation>
-    </message>
-    <message>
-        <source>Blind Spot</source>
-        <translation>Kör Nokta</translation>
-    </message>
-    <message>
-        <source>Steering Torque</source>
-        <translation>Direksiyon Torku</translation>
-    </message>
-    <message>
-        <source>Turn Signal</source>
-        <translation>Sinyal</translation>
-    </message>
-    <message>
-        <source>Fahrenheit</source>
-        <translation>Fahrenhayt</translation>
-    </message>
-    <message>
-        <source>CPU</source>
-        <translation>CPU</translation>
-    </message>
-    <message>
-        <source>GPU</source>
-        <translation>GPU</translation>
-    </message>
-    <message>
-        <source>IP</source>
-        <translation>IP</translation>
-    </message>
-    <message>
-        <source>RAM</source>
-        <translation>RAM</translation>
-    </message>
-    <message>
-        <source>SSD Left</source>
-        <translation>Kalan SSD</translation>
-    </message>
-    <message>
-        <source>SSD Used</source>
-        <translation>Kullanılan SSD</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>Yok</translation>
-    </message>
-    <message>
-        <source>Acceleration: Current</source>
-        <translation>İvme: Mevcut</translation>
-    </message>
-    <message>
-        <source>Acceleration: Max</source>
-        <translation>İvme: Azami</translation>
-    </message>
-    <message>
-        <source>Auto Tune: Actuator Delay</source>
-        <translation>Otomatik Ayar: Aktüatör Gecikmesi</translation>
-    </message>
-    <message>
-        <source>Auto Tune: Friction</source>
-        <translation>Otomatik Ayar: Sürtünme</translation>
-    </message>
-    <message>
-        <source>Auto Tune: Lateral Acceleration</source>
-        <translation>Otomatik Ayar: Yanal İvme</translation>
-    </message>
-    <message>
-        <source>Auto Tune: Steer Ratio</source>
-        <translation>Otomatik Ayar: Direksiyon Oranı</translation>
-    </message>
-    <message>
-        <source>Auto Tune: Stiffness Factor</source>
-        <translation>Otomatik Ayar: Sertlik Katsayısı</translation>
-    </message>
-    <message>
-        <source>Engagement %: Lateral</source>
-        <translation>Devrede Olma %: Yanal</translation>
-    </message>
-    <message>
-        <source>Engagement %: Longitudinal</source>
-        <translation>Devrede Olma %: Boyuna</translation>
-    </message>
-    <message>
-        <source>Lateral Control: Steering Angle</source>
-        <translation>Yanal Kontrol: Direksiyon Açısı</translation>
-    </message>
-    <message>
-        <source>Lateral Control: Torque % Used</source>
-        <translation>Yanal Kontrol: Kullanılan Tork %</translation>
-    </message>
-    <message>
-        <source>Longitudinal Control: Actuator Acceleration Output</source>
-        <translation>Boyuna Kontrol: Aktüatör İvme Çıkışı</translation>
-    </message>
-    <message>
-        <source>Longitudinal MPC Jerk: Acceleration</source>
-        <translation>Boyuna MPC Sarsımı: Hızlanma</translation>
-    </message>
-    <message>
-        <source>Longitudinal MPC Jerk: Danger Zone</source>
-        <translation>Boyuna MPC Sarsımı: Tehlike Bölgesi</translation>
-    </message>
-    <message>
-        <source>Longitudinal MPC Jerk: Speed Control</source>
-        <translation>Boyuna MPC Sarsımı: Hız Kontrolü</translation>
-    </message>
-    <message>
-        <source>SELECT</source>
-        <translation>SEÇ</translation>
-    </message>
-    <message>
-        <source>Select a metric to display</source>
-        <translation>Gösterilecek bir ölçüm seçin</translation>
-    </message>
-    <message>
-        <source>Show Distance</source>
-        <translation>Mesafeyi Göster</translation>
-    </message>
-    <message>
-        <source>Dynamic</source>
-        <translation>Dinamik</translation>
-    </message>
-    <message>
-        <source>Static</source>
-        <translation>Sabit</translation>
-    </message>
-    <message>
-        <source> inches</source>
-        <translation> inç</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Kapalı</translation>
-    </message>
-    <message>
-        <source> feet</source>
-        <translation> fit</translation>
-    </message>
-    <message>
-        <source>Full Map</source>
-        <translation>Tam Harita</translation>
-    </message>
-    <message>
-        <source>Stock openpilot</source>
-        <translation>Standart openpilot</translation>
-    </message>
-    <message>
-        <source>FrogPilot</source>
-        <translation>FrogPilot</translation>
-    </message>
-    <message>
-        <source>Mapbox Streets</source>
-        <translation>Mapbox Sokaklar</translation>
-    </message>
-    <message>
-        <source>Mapbox Outdoors</source>
-        <translation>Mapbox Açık Hava</translation>
-    </message>
-    <message>
-        <source>Mapbox Light</source>
-        <translation>Mapbox Açık</translation>
-    </message>
-    <message>
-        <source>Mapbox Dark</source>
-        <translation>Mapbox Koyu</translation>
-    </message>
-    <message>
-        <source>Mapbox Navigation Day</source>
-        <translation>Mapbox Navigasyon Gündüz</translation>
-    </message>
-    <message>
-        <source>Mapbox Navigation Night</source>
-        <translation>Mapbox Navigasyon Gece</translation>
-    </message>
-    <message>
-        <source>Mapbox Satellite</source>
-        <translation>Mapbox Uydu</translation>
-    </message>
-    <message>
-        <source>Mapbox Satellite Streets</source>
-        <translation>Mapbox Uydu Sokaklar</translation>
-    </message>
-    <message>
-        <source>Mapbox Traffic Night</source>
-        <translation>Mapbox Trafik Gece</translation>
-    </message>
-    <message>
-        <source>Mike's Personalized Style</source>
-        <translation>Mike'ın Kişiselleştirilmiş Stili</translation>
-    </message>
-    <message>
-        <source>Select a map style</source>
-        <translation>Bir harita stili seçin</translation>
-    </message>
-    <message>
-        <source>Auto</source>
-        <translation>Otomatik</translation>
-    </message>
-    <message>
-        <source>Driver</source>
-        <translation>Sürücü</translation>
-    </message>
-    <message>
-        <source>Standard</source>
-        <translation>Standart</translation>
-    </message>
-    <message>
-        <source>Wide</source>
-        <translation>Geniş</translation>
-    </message>
-    <message>
-        <source> foot</source>
-        <translation> fit</translation>
-    </message>
-    <message>
-        <source> inch</source>
-        <translation> inç</translation>
-    </message>
-    <message>
-        <source> meter</source>
-        <translation> metre</translation>
-    </message>
-    <message>
-        <source> meters</source>
-        <translation> metre</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Fine-tune how the driving screen looks, beyond what the everyday settings cover.&lt;/b&gt;&lt;br&gt;&lt;br&gt;None of these change how the car drives.</source>
-        <translation>&lt;b&gt;Günlük ayarların ötesinde sürüş ekranının görünümüne ince ayar yapın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bunların hiçbiri aracın sürüşünü değiştirmez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Take your current speed off the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your dashboard still shows it.</source>
-        <translation>&lt;b&gt;Mevcut hızınızı sürüş ekranından kaldırın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Gösterge panelinizde görünmeye devam eder.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Take the marker off the car in front of you on the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot still tracks that car and still follows it.&lt;br&gt;&lt;br&gt;"Lead Info" and "Adjacent Leads Tracking" have nothing left to attach to, so they disappear too.</source>
-        <translation>&lt;b&gt;Sürüş ekranında öndeki aracın üzerindeki işareti kaldırın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot bu aracı izlemeye ve takip etmeye devam eder.&lt;br&gt;&lt;br&gt;"Öndeki Araç Bilgisi" ve "Bitişik Şerit Araçlarını İzleme"nin bağlanacağı işaret kalmadığından onlar da kaybolur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Take the map button off the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Tapping the driving screen still opens the map. Switching on "Hide Map" as well stops that too, but that also takes away your turn-by-turn directions.</source>
-        <translation>&lt;b&gt;Harita düğmesini sürüş ekranından kaldırın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sürüş ekranına dokunmak haritayı yine açar. "Haritayı Gizle"yi de açmak bunu engeller; ancak adım adım yol tariflerinizi de kaldırır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Take the speed you have set off the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot still holds that speed.</source>
-        <translation>&lt;b&gt;Ayarladığınız hızı sürüş ekranından kaldırın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot bu hızı korumaya devam eder.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Take the everyday informational messages off the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Anything that actually needs you, like a warning or a takeover request, still comes through.</source>
-        <translation>&lt;b&gt;Günlük bilgilendirme mesajlarını sürüş ekranından kaldırın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Uyarı veya kontrolü devralma isteği gibi gerçekten müdahalenizi gerektiren her şey gösterilmeye devam eder.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Take the posted speed limit sign off the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;If you use "Speed Limit Controller" it keeps working on the limit it reads, so your speed can still change for a sign you can no longer see. The sign does come back when it asks you to confirm a new limit.</source>
-        <translation>&lt;b&gt;Belirtilen hız sınırı işaretini sürüş ekranından kaldırın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Hız Sınırı Denetleyicisi"ni kullanıyorsanız okuduğu sınıra göre çalışmayı sürdürür; dolayısıyla artık göremediğiniz bir işaret nedeniyle hızınız yine değişebilir. Yeni bir sınırı onaylamanız istendiğinde işaret yeniden görünür.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show the speed your wheels are actually turning at instead of the slightly optimistic number your dashboard shows.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Most cars read a little high on purpose, so this usually reads one or two lower. It only changes the number on screen, never how openpilot drives.</source>
-        <translation>&lt;b&gt;Gösterge panelinizin biraz iyimser değerinin yerine tekerleklerinizin gerçek dönüş hızını gösterin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Çoğu araç kasıtlı olarak biraz yüksek gösterdiğinden bu değer genellikle bir veya iki daha düşüktür. Yalnızca ekrandaki sayıyı değiştirir; openpilot'ın sürüşünü hiçbir zaman değiştirmez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Put openpilot's internal numbers on screen, so you can see what it is thinking while it drives.&lt;/b&gt;&lt;br&gt;&lt;br&gt;None of it changes how the car behaves. It is for working out why openpilot did something, and it is worth turning back off once you are done.</source>
-        <translation>&lt;b&gt;openpilot'ın sürüş sırasında ne düşündüğünü görebilmek için dahili değerlerini ekranda gösterin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Hiçbiri aracın davranışını değiştirmez. openpilot'ın bir eylemi neden yaptığını anlamak içindir; işiniz bittiğinde yeniden kapatmanız önerilir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show readouts of what openpilot's sensors and hardware are doing while you drive.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Sürüş sırasında openpilot sensörlerinin ve donanımının ne yaptığını gösteren değerleri görüntüleyin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Print how wide the lanes either side of you are, right on their paths.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It draws the adjacent lane paths itself, so there is something to print onto, even with "Adjacent Lanes" switched off.</source>
-        <translation>&lt;b&gt;İki yanınızdaki şeritlerin genişliğini doğrudan yollarının üzerinde gösterin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Bitişik Şeritler" kapalı olsa bile değerlerin gösterilebilmesi için bitişik şerit yollarını kendisi çizer.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Colour the edge of the driving screen to show what openpilot is reacting to.&lt;/b&gt;&lt;br&gt;&lt;br&gt;You can switch on the blind spot, steering effort and turn signal borders separately. The blind spot one needs a car with factory blind spot monitoring, and stays dark without it.</source>
-        <translation>&lt;b&gt;openpilot'ın neye tepki verdiğini göstermek için sürüş ekranının kenarını renklendirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Kör nokta, direksiyon kuvveti ve sinyal kenarlarını ayrı ayrı açabilirsiniz. Kör nokta için fabrikasyon kör nokta izleme sistemi olan bir araç gerekir; bu sistem yoksa kenar karanlık kalır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show how many frames a second the driving screen is drawing, along the bottom.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It also tracks the lowest and highest it has seen.</source>
-        <translation>&lt;b&gt;Sürüş ekranının saniyede kaç kare çizdiğini alt kısımda gösterin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Görülen en düşük ve en yüksek değerleri de izler.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Print how far away the car ahead is and how fast it is going, underneath its marker.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It also shows the gap openpilot is aiming for, so you can see it closing in on the distance you asked for.</source>
-        <translation>&lt;b&gt;Öndeki aracın ne kadar uzakta olduğunu ve hızını işaretinin altında gösterin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot'ın hedeflediği aralığı da gösterir; böylece istediğiniz mesafeye yaklaşmasını izleyebilirsiniz.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show the device temperature as a number in the sidebar instead of a word like "GOOD".&lt;/b&gt;&lt;br&gt;&lt;br&gt;Useful for spotting the device getting hot before it slows itself down.</source>
-        <translation>&lt;b&gt;Cihaz sıcaklığını kenar çubuğunda "İYİ" gibi bir sözcük yerine sayı olarak gösterin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Cihaz kendini yavaşlatmadan önce ısındığını fark etmek için kullanışlıdır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Fill the sidebar with how hard the device is working, how much storage is left and its IP address.&lt;/b&gt;&lt;br&gt;&lt;br&gt;They take the place of the vehicle, connection and signal indicators normally shown there.&lt;br&gt;&lt;br&gt;CPU and GPU cannot both be on, and RAM, SSD Left and SSD Used are one at a time, so picking one clears the other.</source>
-        <translation>&lt;b&gt;Kenar çubuğunu cihazın ne kadar yoğun çalıştığı, kalan depolama alanı ve IP adresiyle doldurun.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bunlar normalde burada gösterilen araç, bağlantı ve sinyal göstergelerinin yerini alır.&lt;br&gt;&lt;br&gt;CPU ve GPU aynı anda açık olamaz; RAM, Kalan SSD ve Kullanılan SSD de yalnızca birer birer seçilebilir. Birini seçmek diğerini temizler.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show the developer readouts in plain scientific units instead of the friendlier ones.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This only affects the developer numbers, not the speed or distances you drive by.</source>
-        <translation>&lt;b&gt;Geliştirici değerlerini daha kolay anlaşılan birimler yerine doğrudan bilimsel birimlerle gösterin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu yalnızca geliştirici değerlerini etkiler; sürüşte kullandığınız hız veya mesafeleri etkilemez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Add a second sidebar down the right-hand side, holding up to seven readouts you pick yourself.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It sits over part of the camera view, so it is worth turning off when you are not using it. Setting all seven to "None" leaves the bar there but empty.</source>
-        <translation>&lt;b&gt;Sağ tarafa, kendiniz seçtiğiniz en fazla yedi değeri gösteren ikinci bir kenar çubuğu ekleyin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Kamera görüntüsünün bir bölümünü kaplar; kullanmadığınızda kapatmanız önerilir. Yedi seçeneğin tümünü "Yok" yapmak çubuğu yerinde ancak boş bırakır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose what the first slot in the developer sidebar shows.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The list covers steering, acceleration, engagement and auto-tune readouts. Every slot starts already filled in, and picking "None" closes the gap rather than leaving a hole.</source>
-        <translation>&lt;b&gt;Geliştirici kenar çubuğundaki ilk yuvanın ne göstereceğini seçin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Liste direksiyon, ivme, devrede olma ve otomatik ayar değerlerini kapsar. Her yuva başlangıçta doludur; "Yok" seçmek boşluk bırakmak yerine aralığı kapatır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose what the second slot in the developer sidebar shows.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Geliştirici kenar çubuğundaki ikinci yuvanın ne göstereceğini seçin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose what the third slot in the developer sidebar shows.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Geliştirici kenar çubuğundaki üçüncü yuvanın ne göstereceğini seçin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose what the fourth slot in the developer sidebar shows.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Geliştirici kenar çubuğundaki dördüncü yuvanın ne göstereceğini seçin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose what the fifth slot in the developer sidebar shows.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Geliştirici kenar çubuğundaki beşinci yuvanın ne göstereceğini seçin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose what the sixth slot in the developer sidebar shows.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Geliştirici kenar çubuğundaki altıncı yuvanın ne göstereceğini seçin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose what the seventh slot in the developer sidebar shows.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Geliştirici kenar çubuğundaki yedinci yuvanın ne göstereceğini seçin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Draw what openpilot's model and radar are seeing straight onto the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your car needs radar for two of these, and openpilot handling the gas and brake for the third, so this menu can come up almost empty.</source>
-        <translation>&lt;b&gt;openpilot'ın modeli ve radarının gördüklerini doğrudan sürüş ekranında çizin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bunlardan ikisi için aracınızda radar, üçüncüsü için openpilot'ın gaz ve freni yönetmesi gerekir; bu nedenle bu menü neredeyse boş görünebilir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Mark the cars your radar sees in the lanes either side of you.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Your car needs radar for these to appear, and they hang off the same marker "Hide Lead Marker" removes.</source>
-        <translation>&lt;b&gt;Radarınızın iki yanınızdaki şeritlerde gördüğü araçları işaretleyin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Görünmeleri için aracınızda radar gerekir ve "Öndeki Araç İşaretini Gizle"nin kaldırdığı aynı işarete bağlıdırlar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Drop a stop sign on the road where openpilot is planning to come to a stop.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It only marks stops openpilot works out for itself, so it stays away when openpilot is slowing for a car ahead, and "Traffic Mode" switches it off entirely.</source>
-        <translation>&lt;b&gt;openpilot'ın durmayı planladığı yol noktasına bir dur levhası yerleştirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca openpilot'ın kendisinin belirlediği duruşları işaretler; openpilot öndeki araç için yavaşlarken görünmez ve "Trafik Modu" tamamen kapatır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show every object your car's radar is returning, not just the car you are following.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Expect a lot of dots, including signs, barriers and parked cars.</source>
-        <translation>&lt;b&gt;Yalnızca takip ettiğiniz aracı değil, aracınızın radarının bildirdiği her nesneyi gösterin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;İşaretler, bariyerler ve park edilmiş araçlar dâhil çok sayıda nokta görmeyi bekleyin.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Add extra things to the driving screen that stock openpilot does not show.&lt;/b&gt;&lt;br&gt;&lt;br&gt;One of these does change how the car drives: the "Driving Personality Button" switches your following distance.</source>
-        <translation>&lt;b&gt;Sürüş ekranına standart openpilot'ın göstermediği ek ögeler ekleyin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bunlardan biri aracın sürüşünü değiştirir: "Sürüş Karakteri Düğmesi" takip mesafenizi değiştirir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Colour the driving path green when openpilot is speeding up and red when it is slowing down.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Handy for seeing a slowdown coming before you feel it.</source>
-        <translation>&lt;b&gt;openpilot hızlanırken sürüş yolunu yeşil, yavaşlarken kırmızı renklendirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yavaşlamayı hissetmeden önce görebilmek için kullanışlıdır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Draw the paths of the lanes either side of you, so you can see where openpilot thinks they run.&lt;/b&gt;&lt;br&gt;&lt;br&gt;They only appear above about 20 mph, and only where the lane beside you measures wide enough to be a real lane.</source>
-        <translation>&lt;b&gt;openpilot'ın iki yanınızdaki şeritlerin nereden geçtiğini düşündüğünü görebilmek için yollarını çizin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca yaklaşık 20 mil/sa üzerinde ve yanınızdaki alan gerçek bir şerit olacak kadar geniş ölçüldüğünde görünürler.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Turn the lane beside you red whenever your car's sensors see something in that blind spot.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It only shows up above about 20 mph, so it stays away in slow traffic and car parks. Keep checking your mirrors regardless.</source>
-        <translation>&lt;b&gt;Aracınızın sensörleri kör noktada bir şey gördüğünde yanınızdaki şeridi kırmızıya çevirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Yalnızca yaklaşık 20 mil/sa üzerinde görünür; düşük hızlı trafikte ve otoparklarda görünmez. Her durumda aynalarınızı kontrol etmeye devam edin.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Add a compass to the driving screen showing which way you are heading.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Without a GPS fix it freezes pointing north rather than disappearing, so treat a compass that never moves as no reading at all.</source>
-        <translation>&lt;b&gt;Gittiğiniz yönü gösteren bir pusulayı sürüş ekranına ekleyin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;GPS konumu alınamazsa kaybolmak yerine kuzeyi göstererek donar; bu nedenle hiç hareket etmeyen pusulayı geçersiz okuma olarak değerlendirin.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Add a button to the driving screen that switches your following distance between Aggressive, Standard and Relaxed without going into the menus.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This changes how the car actually drives, not just what you see. It also shows which one is active.</source>
-        <translation>&lt;b&gt;Menülere girmeden takip mesafenizi Atak, Standart ve Rahat arasında değiştiren bir düğmeyi sürüş ekranına ekleyin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu yalnızca görünümü değil, aracın gerçek sürüşünü değiştirir. Ayrıca hangisinin etkin olduğunu gösterir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show gas and brake indicators on the driving screen so you can see what openpilot is doing with the pedals.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Dynamic" fades them in and out with how hard it is pressing. "Static" shows them fully lit when active and dim when not.</source>
-        <translation>&lt;b&gt;openpilot'ın pedallarla ne yaptığını görebilmek için sürüş ekranında gaz ve fren göstergelerini gösterin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Dinamik", uygulanan kuvvete göre göstergeleri yumuşakça belirginleştirip soldurur. "Sabit", etkin olduklarında tam parlak, değilken soluk gösterir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Turn the steering wheel picture on screen in time with your real steering wheel.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Ekrandaki direksiyon resmini gerçek direksiyonunuzla eş zamanlı döndürün.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change how openpilot draws the road ahead, including the driving path, the lane lines and the road edges.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Turning this off falls back to stock openpilot's sizes, though the coloured path edges go away with it.</source>
-        <translation>&lt;b&gt;openpilot'ın sürüş yolu, şerit çizgileri ve yol kenarları dâhil önünüzdeki yolu çizme biçimini değiştirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bunu kapatmak standart openpilot boyutlarına döner; renkli sürüş yolu kenarları da kaybolur.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Make the driving path narrower when openpilot is doing less of the driving, so you can tell at a glance how much control it has.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Full width while openpilot is driving, three quarters while it is only steering for you, and half the rest of the time.</source>
-        <translation>&lt;b&gt;openpilot sürüşün daha azını yaparken sürüş yolunu daraltarak ne kadar kontrole sahip olduğunu bir bakışta görün.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot sürüşü yönetirken tam genişlik, yalnızca sizin için yönlendirirken dörtte üç, diğer zamanlarda yarım genişlik kullanılır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set how thick the lane lines are drawn on the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The default matches the 4 inch lines actually painted on US roads. This only changes the picture, never where openpilot steers.</source>
-        <translation>&lt;b&gt;Şerit çizgilerinin sürüş ekranında ne kadar kalın çizileceğini ayarlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Varsayılan değer ABD yollarına gerçekten çizilen 4 inçlik çizgilerle eşleşir. Yalnızca görüntüyü değiştirir; openpilot'ın yönlendirdiği yeri hiçbir zaman değiştirmez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set how thick the coloured stripe down each side of the driving path is, which is what tells you which mode openpilot is in.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The default is a fifth of the path width. Set it to zero to hide the stripe entirely.&lt;br&gt;&lt;br&gt;Blue means navigation is steering, light blue means openpilot is only steering for you, green is normal driving, orange is Experimental Mode, red is Traffic Mode, and yellow means you have overridden Conditional Experimental Mode.</source>
-        <translation>&lt;b&gt;openpilot'ın hangi modda olduğunu gösteren, sürüş yolunun iki yanındaki renkli şeritlerin kalınlığını ayarlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Varsayılan değer sürüş yolu genişliğinin beşte biridir. Şeridi tamamen gizlemek için sıfıra ayarlayın.&lt;br&gt;&lt;br&gt;Mavi navigasyonun yönlendirdiğini, açık mavi openpilot'ın yalnızca sizin için yönlendirdiğini, yeşil normal sürüşü, turuncu Deneysel Modu, kırmızı Trafik Modunu, sarı ise Koşullu Deneysel Modu geçersiz kıldığınızı belirtir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set how wide the driving path is drawn ahead of your car.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The default of 6.1 feet is roughly the width of a real car.</source>
-        <translation>&lt;b&gt;Aracınızın önünde sürüş yolunun ne kadar geniş çizileceğini ayarlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Varsayılan 6,1 fit yaklaşık olarak gerçek bir aracın genişliğidir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set how thick the road edges are drawn on the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The default is half a lane line.</source>
-        <translation>&lt;b&gt;Yol kenarlarının sürüş ekranında ne kadar kalın çizileceğini ayarlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Varsayılan değer bir şerit çizgisinin yarısıdır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Draw the path, lane lines and road edges as far ahead as the model can see, instead of stopping short.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The far end is the model's best guess, so it wanders more the further out it goes.</source>
-        <translation>&lt;b&gt;Sürüş yolunu, şerit çizgilerini ve yol kenarlarını kısa kesmek yerine modelin görebildiği kadar ileri çizin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Uzak uç modelin en iyi tahminidir; dolayısıyla mesafe arttıkça çizgiler daha fazla sapar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Change what navigation shows on the driving screen, from the map itself to speed limit signs.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Some of these need map data downloaded under "Maps and Navigation" before they show anything.</source>
-        <translation>&lt;b&gt;Haritanın kendisinden hız sınırı işaretlerine kadar navigasyonun sürüş ekranında neleri göstereceğini değiştirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bazılarının görünmesi için önce "Haritalar ve Navigasyon" altında harita verisi indirilmelidir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Make the map on the driving screen bigger so it is easier to read at a glance.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Bir bakışta daha kolay okunması için sürüş ekranındaki haritayı büyütün.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose how the navigation map looks, from plain streets to satellite imagery.&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Stock openpilot&lt;/b&gt;: Default comma.ai style&lt;br&gt;&lt;b&gt;FrogPilot&lt;/b&gt;: Official FrogPilot map style&lt;br&gt;&lt;b&gt;Mapbox Streets&lt;/b&gt;: Standard street-focused view&lt;br&gt;&lt;b&gt;Mapbox Outdoors&lt;/b&gt;: Emphasizes outdoor and terrain features&lt;br&gt;&lt;b&gt;Mapbox Light&lt;/b&gt;: Minimalist, bright theme&lt;br&gt;&lt;b&gt;Mapbox Dark&lt;/b&gt;: Minimalist, dark theme&lt;br&gt;&lt;b&gt;Mapbox Navigation Day&lt;/b&gt;: Optimized for daytime navigation&lt;br&gt;&lt;b&gt;Mapbox Navigation Night&lt;/b&gt;: Optimized for nighttime navigation&lt;br&gt;&lt;b&gt;Mapbox Satellite&lt;/b&gt;: Satellite imagery only&lt;br&gt;&lt;b&gt;Mapbox Satellite Streets&lt;/b&gt;: Hybrid satellite imagery with street labels&lt;br&gt;&lt;b&gt;Mapbox Traffic Night&lt;/b&gt;: Dark theme emphasizing traffic conditions&lt;br&gt;&lt;b&gt;Mike's Personalized Style&lt;/b&gt;: Customized hybrid satellite view</source>
-        <translation>&lt;b&gt;Navigasyon haritasının sade sokaklardan uydu görüntülerine kadar nasıl görüneceğini seçin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Standart openpilot&lt;/b&gt;: Varsayılan comma.ai stili&lt;br&gt;&lt;b&gt;FrogPilot&lt;/b&gt;: Resmî FrogPilot harita stili&lt;br&gt;&lt;b&gt;Mapbox Sokaklar&lt;/b&gt;: Sokak odaklı standart görünüm&lt;br&gt;&lt;b&gt;Mapbox Açık Hava&lt;/b&gt;: Açık hava ve arazi özelliklerini vurgular&lt;br&gt;&lt;b&gt;Mapbox Açık&lt;/b&gt;: Minimalist, aydınlık tema&lt;br&gt;&lt;b&gt;Mapbox Koyu&lt;/b&gt;: Minimalist, koyu tema&lt;br&gt;&lt;b&gt;Mapbox Navigasyon Gündüz&lt;/b&gt;: Gündüz navigasyonu için optimize edilmiştir&lt;br&gt;&lt;b&gt;Mapbox Navigasyon Gece&lt;/b&gt;: Gece navigasyonu için optimize edilmiştir&lt;br&gt;&lt;b&gt;Mapbox Uydu&lt;/b&gt;: Yalnızca uydu görüntüsü&lt;br&gt;&lt;b&gt;Mapbox Uydu Sokaklar&lt;/b&gt;: Sokak etiketli karma uydu görüntüsü&lt;br&gt;&lt;b&gt;Mapbox Trafik Gece&lt;/b&gt;: Trafik koşullarını vurgulayan koyu tema&lt;br&gt;&lt;b&gt;Mike'ın Kişiselleştirilmiş Stili&lt;/b&gt;: Özelleştirilmiş karma uydu görünümü</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show the name of the road you are on along the bottom of the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;It comes from downloaded map data, so it stays blank on roads you have not downloaded.</source>
-        <translation>&lt;b&gt;Bulunduğunuz yolun adını sürüş ekranının alt kısmında gösterin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;İndirilen harita verilerinden alındığı için indirmediğiniz yollarda boş kalır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Show the posted speed limit as a sign in the top-left corner of the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The limit comes from your car's dashboard where it can read one, and from your downloaded map data otherwise.</source>
-        <translation>&lt;b&gt;Belirtilen hız sınırını sürüş ekranının sol üst köşesinde bir işaret olarak gösterin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Sınır, okunabildiği araçlarda gösterge panelinden; aksi hâlde indirdiğiniz harita verilerinden alınır.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Draw speed limit signs in the round European style instead of the rectangular American one.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Needs "Show Speed Limits" or "Speed Limit Controller" switched on, or the sign disappears instead of changing shape. It never changes the limit openpilot reads.</source>
-        <translation>&lt;b&gt;Hız sınırı işaretlerini dikdörtgen Amerikan tarzı yerine yuvarlak Avrupa tarzında çizin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;"Hız Sınırlarını Göster" veya "Hız Sınırı Denetleyicisi" açık olmalıdır; aksi hâlde işaret şekil değiştirmek yerine kaybolur. openpilot'ın okuduğu sınırı hiçbir zaman değiştirmez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Pick which camera you watch, and a couple of smaller driving screen touches that did not fit anywhere else.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;İzleyeceğiniz kamerayı ve başka bir bölüme uymayan birkaç küçük sürüş ekranı ayrıntısını seçin.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Choose which camera the driving screen shows, from the wide one to the driver-facing one.&lt;/b&gt;&lt;br&gt;&lt;br&gt;openpilot keeps using every camera to drive no matter which one you put on screen.</source>
-        <translation>&lt;b&gt;Sürüş ekranının geniş kameradan sürücüye bakan kameraya kadar hangisini göstereceğini seçin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Ekranda hangisini gösterirseniz gösterin openpilot sürüş için tüm kameraları kullanmaya devam eder.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Switch the driving screen to the driver camera whenever you put the car in reverse.&lt;/b&gt;&lt;br&gt;&lt;br&gt;This is not a backup camera. It faces you, not the road behind.</source>
-        <translation>&lt;b&gt;Aracı geri vitese aldığınızda sürüş ekranını sürücü kamerasına geçirin.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu bir geri görüş kamerası değildir. Arkanızdaki yola değil, size bakar.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Replace your speed with a running timer once you come to a complete stop, so you can see how long you have been waiting.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Tamamen durduğunuzda hızınızın yerine çalışan bir zamanlayıcı göstererek ne kadar beklediğinizi görün.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source> cm</source>
-        <translation> cm</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set how thick the lane lines are drawn on the driving screen.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The default matches the 10 cm lines actually painted on roads. This only changes the picture, never where openpilot steers.</source>
-        <translation>&lt;b&gt;Şerit çizgilerinin sürüş ekranında ne kadar kalın çizileceğini ayarlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Varsayılan değer yollara gerçekten çizilen 10 cm'lik çizgilerle eşleşir. Yalnızca görüntüyü değiştirir; openpilot'ın yönlendirdiği yeri hiçbir zaman değiştirmez.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Set how wide the driving path is drawn ahead of your car.&lt;/b&gt;&lt;br&gt;&lt;br&gt;The default of 1.9 meters is roughly the width of a real car.</source>
-        <translation>&lt;b&gt;Aracınızın önünde sürüş yolunun ne kadar geniş çizileceğini ayarlayın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Varsayılan 1,9 metre yaklaşık olarak gerçek bir aracın genişliğidir.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Fall back to Mapbox for the speed limit when neither your dashboard nor your downloaded maps know one.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Needs your Public Mapbox Key set up under "Maps and Navigation" and a working internet connection.</source>
-        <translation>&lt;b&gt;Ne gösterge panelinizde ne de indirdiğiniz haritalarda hız sınırı varsa yedek kaynak olarak Mapbox'ı kullanın.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Genel Mapbox Anahtarınızın "Haritalar ve Navigasyon" altında ayarlanmış ve internet bağlantınızın çalışıyor olması gerekir.</translation>
+        <source>No Thanks</source>
+        <translation>Hayır, Teşekkürler</translation>
     </message>
 </context>
 <context>
-    <name>FrogPilotWheelPanel</name>
+    <name>FrogPilotStats</name>
     <message>
-        <source>Distance Button</source>
-        <translation>Mesafe Düğmesi</translation>
+        <source>%1 km</source>
+        <translation>%1 km</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n mile(s)</source>
+        <translation>
+            <numerusform>%n mil</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n hour(s)</source>
+        <translation>
+            <numerusform>%n saat</numerusform>
+        </translation>
     </message>
     <message>
-        <source>&lt;b&gt;Action performed when the "Distance" button is pressed.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;"Mesafe" düğmesine basıldığında gerçekleştirilecek işlem.&lt;/b&gt;</translation>
+        <source>,</source>
+        <translation>.</translation>
     </message>
     <message>
-        <source>Distance Button (Long Press)</source>
-        <translation>Mesafe Düğmesi (Uzun Basış)</translation>
+        <source>%1%</source>
+        <translation>%%1</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n minute(s)</source>
+        <translation>
+            <numerusform>%n dakika</numerusform>
+        </translation>
     </message>
     <message>
-        <source>Distance Button (Very Long Press)</source>
-        <translation>Mesafe Düğmesi (Çok Uzun Basış)</translation>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Action performed when the "Distance" button is pressed for more than 2.5 seconds.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;"Mesafe" düğmesine 2,5 saniyeden uzun basıldığında gerçekleştirilecek işlem.&lt;/b&gt;</translation>
+        <source>.</source>
+        <translation>,</translation>
     </message>
     <message>
-        <source>LKAS Button</source>
-        <translation>LKAS Düğmesi</translation>
+        <source>%1 m/s²</source>
+        <translation>%1 m/s²</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Action performed when the "LKAS" button is pressed.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;"LKAS" düğmesine basıldığında gerçekleştirilecek işlem.&lt;/b&gt;</translation>
+        <source>That is %1 of the way around the Earth.</source>
+        <translation>Bu mesafe, Dünya&apos;nın çevresinde bir tam turun %1 kadarına denk gelir.</translation>
     </message>
     <message>
-        <source>No Action</source>
-        <translation>İşlem Yok</translation>
+        <source>That is %1 times around the Earth.</source>
+        <translation>Bu mesafe, Dünya&apos;nın çevresinde %1 tur atmaya denk gelir.</translation>
     </message>
     <message>
-        <source>Pause Steering</source>
-        <translation>Direksiyonu Duraklat</translation>
+        <source>%1 km/h</source>
+        <translation>%1 km/h</translation>
     </message>
     <message>
-        <source>Change "Personality Profile"</source>
-        <translation>"Sürüş Karakteri Profilini" Değiştir</translation>
+        <source>%1 mph</source>
+        <translation>%1 mph</translation>
     </message>
     <message>
-        <source>Force openpilot to Coast</source>
-        <translation>openpilot'ı Süzülmeye Zorla</translation>
+        <source>This stat was added later, so it only covers your last %1 of driving.</source>
+        <translation>Bu istatistik sonradan eklendiği için yalnızca toplam %1 süren son sürüşlerinizi kapsar.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n meter(s)</source>
+        <translation>
+            <numerusform>%n metre</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n foot(s)</source>
+        <translation>
+            <numerusform>%n fit</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>FrogPilotStatsWidget</name>
+    <message>
+        <source>KM</source>
+        <translation>km</translation>
     </message>
     <message>
-        <source>Pause Acceleration/Braking</source>
-        <translation>Hızlanmayı/Frenlemeyi Duraklat</translation>
+        <source>Miles</source>
+        <translation>Mil</translation>
     </message>
     <message>
-        <source>Toggle "Experimental Mode" On/Off</source>
-        <translation>"Deneysel Mod"u Aç/Kapat</translation>
+        <source>Drives</source>
+        <translation>Sürüşler</translation>
     </message>
     <message>
-        <source>Toggle "Traffic Mode" On/Off</source>
-        <translation>"Trafik Modu"nu Aç/Kapat</translation>
+        <source>Hours</source>
+        <translation>Saat</translation>
     </message>
     <message>
-        <source>SELECT</source>
-        <translation>SEÇ</translation>
+        <source>--</source>
+        <translation>--</translation>
     </message>
     <message>
-        <source>Select a function to assign to this button</source>
-        <translation>Bu düğmeye atanacak bir işlev seçin</translation>
+        <source>ALL TIME</source>
+        <translation>TOPLAM</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Action performed when the "Distance" button is pressed for more than 0.5 seconds.&lt;/b&gt;&lt;br&gt;&lt;br&gt;On GM cars the hold is 0.75 seconds instead.</source>
-        <translation>&lt;b&gt;"Mesafe" düğmesine 0,5 saniyeden uzun basıldığında gerçekleştirilecek işlem.&lt;/b&gt;&lt;br&gt;&lt;br&gt;GM araçlarda basılı tutma süresi bunun yerine 0,75 saniyedir.</translation>
+        <source>PAST WEEK</source>
+        <translation>SON 7 GÜN</translation>
+    </message>
+    <message>
+        <source>FROGPILOT</source>
+        <translation>FROGPILOT</translation>
+    </message>
+</context>
+<context>
+    <name>InitialCruiseSpeedControl</name>
+    <message>
+        <source>-</source>
+        <translation>-</translation>
+    </message>
+    <message>
+        <source>+</source>
+        <translation>+</translation>
+    </message>
+    <message>
+        <source>km/h</source>
+        <translation>km/h</translation>
+    </message>
+    <message>
+        <source>mph</source>
+        <translation>mph</translation>
     </message>
 </context>
 <context>
     <name>InputDialog</name>
     <message>
         <source>Cancel</source>
-        <translation>İptal</translation>
+        <translation>Kapat</translation>
     </message>
     <message numerus="yes">
         <source>Need at least %n character(s)!</source>
@@ -5190,16 +1013,12 @@ Yalnızca bu ayarların ne yaptığını biliyorsanız devam edin.</translation>
             <numerusform>En az %n karakter gerekli!</numerusform>
         </translation>
     </message>
-    <message>
-        <source>Characters: %1/%2</source>
-        <translation>Karakter: %1/%2</translation>
-    </message>
 </context>
 <context>
     <name>Installer</name>
     <message>
         <source>Installing...</source>
-        <translation>Kuruluyor...</translation>
+        <translation>Yükleniyor...</translation>
     </message>
 </context>
 <context>
@@ -5224,8 +1043,8 @@ Yalnızca bu ayarların ne yaptığını biliyorsanız devam edin.</translation>
         <translation>NAVİGASYON</translation>
     </message>
     <message>
-        <source>Manage at %1</source>
-        <translation>%1 adresinden yönetin</translation>
+        <source>Manage at connect.comma.ai</source>
+        <translation>connect.comma.ai üzerinden yönetin</translation>
     </message>
 </context>
 <context>
@@ -5265,45 +1084,45 @@ Yalnızca bu ayarların ne yaptığını biliyorsanız devam edin.</translation>
         <translation>Parolayı girin</translation>
     </message>
     <message>
-        <source>for "%1"</source>
-        <translation>"%1" için</translation>
+        <source>for &quot;%1&quot;</source>
+        <translation>için &quot;%1&quot;</translation>
     </message>
     <message>
         <source>Wrong password</source>
-        <translation>Yanlış parola</translation>
+        <translation>Yalnış parola</translation>
     </message>
 </context>
 <context>
     <name>OffroadAlert</name>
     <message>
         <source>Device temperature too high. System cooling down before starting. Current internal component temperature: %1</source>
-        <translation>Cihaz sıcaklığı çok yüksek. Sistem başlamadan önce soğuyor. Dahili bileşenin mevcut sıcaklığı: %1</translation>
+        <translation>Cihaz sıcaklığı çok yüksek. Sistem başlamadan önce soğuyor. Mevcut dahili bileşen sıcaklığı: %1</translation>
     </message>
     <message>
-        <source>Immediately connect to the internet to check for updates. If you do not connect to the internet, openpilot won't engage in %1</source>
-        <translation>Güncellemeleri denetlemek için hemen internete bağlanın. İnternete bağlanmazsanız openpilot %1 içinde devreye girmeyecek.</translation>
+        <source>Immediately connect to the internet to check for updates. If you do not connect to the internet, openpilot won&apos;t engage in %1</source>
+        <translation>Güncellemeleri kontrol etmek için hemen internete bağlanın. İnternete bağlanmazsanız openpilot şu süre dolduktan sonra devreye girmeyecek: %1</translation>
     </message>
     <message>
-        <source>Connect to internet to check for updates. openpilot won't automatically start until it connects to internet to check for updates.</source>
-        <translation>Güncellemeleri denetlemek için internete bağlanın. Güncellemeler denetlenmek üzere internete bağlanılana kadar openpilot otomatik olarak başlamayacak.</translation>
+        <source>Connect to internet to check for updates. openpilot won&apos;t automatically start until it connects to internet to check for updates.</source>
+        <translation>Güncellemeleri kontrol etmek için internete bağlanın. openpilot, güncellemeleri kontrol etmek için internete bağlanana kadar otomatik olarak başlamayacak.</translation>
     </message>
     <message>
         <source>Unable to download updates
 %1</source>
-        <translation>Güncellemeler indirilemedi
+        <translation>Güncellemeler indirilemiyor
 %1</translation>
     </message>
     <message>
-        <source>Taking camera snapshots. System won't start until finished.</source>
-        <translation>Kamera görüntüleri alınıyor. İşlem tamamlanana kadar sistem başlamayacak.</translation>
+        <source>Taking camera snapshots. System won&apos;t start until finished.</source>
+        <translation>Kamera anlık görüntüleri alınıyor. İşlem tamamlanana kadar sistem başlamayacak.</translation>
     </message>
     <message>
-        <source>An update to your device's operating system is downloading in the background. You will be prompted to update when it's ready to install.</source>
-        <translation>Cihazınızın işletim sistemi güncellemesi arka planda indiriliyor. Kuruluma hazır olduğunda güncellemeyi yüklemeniz istenecek.</translation>
+        <source>An update to your device&apos;s operating system is downloading in the background. You will be prompted to update when it&apos;s ready to install.</source>
+        <translation>Cihazınızın işletim sistemi için arka planda bir güncelleme indiriliyor. Yüklemeye hazır olduğunda güncelleme yapmanız istenecek.</translation>
     </message>
     <message>
         <source>Device failed to register. It will not connect to or upload to comma.ai servers, and receives no support from comma.ai. If this is an official device, visit https://comma.ai/support.</source>
-        <translation>Cihaz kaydedilemedi. comma.ai sunucularına bağlanmayacak veya veri yüklemeyecek ve comma.ai desteği alamayacak. Bu resmî bir cihazsa https://comma.ai/support adresini ziyaret edin.</translation>
+        <translation>Cihaz kaydı başarısız oldu. Cihaz comma.ai sunucularına bağlanmayacak ve veri yüklemeyecek, comma.ai&apos;den de destek almayacak. Bu resmi bir cihazsa https://comma.ai/support adresini ziyaret edin.</translation>
     </message>
     <message>
         <source>NVMe drive not mounted.</source>
@@ -5311,19 +1130,43 @@ Yalnızca bu ayarların ne yaptığını biliyorsanız devam edin.</translation>
     </message>
     <message>
         <source>Unsupported NVMe drive detected. Device may draw significantly more power and overheat due to the unsupported NVMe.</source>
-        <translation>Desteklenmeyen bir NVMe sürücüsü algılandı. Desteklenmeyen NVMe nedeniyle cihaz çok daha fazla güç çekebilir ve aşırı ısınabilir.</translation>
+        <translation>Desteklenmeyen NVMe sürücüsü algılandı. Bu nedenle cihaz önemli ölçüde daha fazla güç çekebilir ve aşırı ısınabilir.</translation>
     </message>
     <message>
         <source>openpilot was unable to identify your car. Your car is either unsupported or its ECUs are not recognized. Please submit a pull request to add the firmware versions to the proper vehicle. Need help? Join discord.comma.ai.</source>
-        <translation>openpilot aracınızı tanımlayamadı. Aracınız desteklenmiyor veya ECU'ları tanınmıyor. Donanım yazılımı sürümlerini doğru araca eklemek için lütfen bir pull request gönderin. Yardım mı gerekiyor? discord.comma.ai adresine katılın.</translation>
+        <translation>openpilot aracınızı tanımlayamadı. Aracınız ya desteklenmiyor ya da ECU&apos;ları tanınmıyor. Donanım yazılımı sürümlerini doğru araca eklemek için lütfen bir pull request gönderin. Yardıma mı ihtiyacınız var? discord.comma.ai&apos;ye katılın.</translation>
     </message>
     <message>
         <source>openpilot was unable to identify your car. Check integrity of cables and ensure all connections are secure, particularly that the comma power is fully inserted in the OBD-II port of the vehicle. Need help? Join discord.comma.ai.</source>
-        <translation>openpilot aracınızı tanımlayamadı. Kabloların sağlamlığını ve tüm bağlantıların güvenli olduğunu kontrol edin; özellikle comma power'ın aracın OBD-II bağlantı noktasına tamamen takıldığından emin olun. Yardım mı gerekiyor? discord.comma.ai adresine katılın.</translation>
+        <translation>openpilot aracınızı tanımlayamadı. Kabloların sağlam olduğunu kontrol edin ve tüm bağlantıların sıkıca yapıldığından, özellikle comma power&apos;ın aracın OBD-II portuna tamamen takılı olduğundan emin olun. Yardıma mı ihtiyacınız var? discord.comma.ai&apos;ye katılın.</translation>
     </message>
     <message>
-        <source>openpilot detected a change in the device's mounting position. Ensure the device is fully seated in the mount and the mount is firmly secured to the windshield.</source>
-        <translation>openpilot cihazın montaj konumunda bir değişiklik algıladı. Cihazın yuvaya tam oturduğundan ve yuvanın ön cama sıkıca sabitlendiğinden emin olun.</translation>
+        <source>openpilot detected a change in the device&apos;s mounting position. Ensure the device is fully seated in the mount and the mount is firmly secured to the windshield.</source>
+        <translation>openpilot, cihazın montaj konumunda bir değişiklik algıladı. Cihazın tutucuya tam oturduğundan ve tutucunun ön cama sıkıca sabitlendiğinden emin olun.</translation>
+    </message>
+    <message>
+        <source>openpilot slows this car without using the brakes. This is normal for this car. openpilot lets off the accelerator instead, which slows this car less than hard braking. It may slow less when the battery is nearly full or cold. It can fail to see the car ahead, and it often slows too late when that car brakes firmly to a stop. You must brake for curves, red lights, and stop signs. openpilot only slows for them when &quot;Experimental Mode&quot; is on, and it can miss them or be late. Brake early, and do not wait for a warning. Pressing the brake pedal or using the regen paddle turns openpilot off, steering included.</source>
+        <translation>openpilot bu aracı frenleri kullanmadan yavaşlatır. Bu durum bu araç için normaldir. openpilot fren yapmak yerine gazı bırakır. Bu, aracı sert frenlemeye göre daha az yavaşlatır. Batarya soğukken veya neredeyse doluyken yavaşlama daha az olabilir. openpilot öndeki aracı gözden kaçırabilir. O araç kuvvetli fren yaparak durduğunda openpilot çoğu zaman çok geç yavaşlar. Virajlarda, kırmızı ışıklarda ve dur levhalarında frene siz basmalısınız. openpilot buralarda yalnızca “Deneysel Mod” açıkken yavaşlar. Bunları gözden kaçırabilir veya çok geç yavaşlayabilir. Frene erken basın ve uyarı beklemeyin. Fren pedalına bastığınızda veya rejeneratif frenleme kulakçığını kullandığınızda openpilot, direksiyon kontrolü dahil tamamen kapanır.</translation>
+    </message>
+    <message>
+        <source>No signal from your comma Pedal. openpilot uses this add-on to press the gas, so openpilot stayed off. Check the pedal&apos;s plugs, then start the car again. If the pedal is removed or broken, openpilot can run without it. On some cars, openpilot then only steers, so you must brake. On others, openpilot may turn off at low speeds. Tap to use openpilot without the pedal, from the next start until the pedal works again.</source>
+        <translation>comma Pedal&apos;dan sinyal yok. openpilot gaz vermek için bu ek parçayı kullanır, bu nedenle openpilot kapalı kaldı. comma Pedal&apos;ın fişlerini kontrol edin, ardından aracı yeniden çalıştırın. comma Pedal söküldüyse veya bozulduysa openpilot onsuz çalışabilir. Bu durumda openpilot bazı araçlarda yalnızca direksiyonu kontrol eder, bu nedenle frene siz basmalısınız. Diğer araçlarda ise openpilot düşük hızlarda kapanabilir. Aracı bir sonraki çalıştırışınızdan itibaren, comma Pedal yeniden çalışana kadar openpilot&apos;u bu parça olmadan kullanmak için dokunun.</translation>
+    </message>
+    <message>
+        <source>Uploads ignored due to a potential detected safety policy violation. Contact comma.ai/support if you believe this was made in error.</source>
+        <translation>Olası bir güvenlik politikası ihlali algılandığı için veri yüklemeleri yok sayılıyor. Bunun bir hata olduğunu düşünüyorsanız comma.ai/support adresinden iletişime geçin.</translation>
+    </message>
+    <message>
+        <source>Your SmartDSU&apos;s old software stops openpilot on long drives. The SmartDSU is the add-on part in your car that lets openpilot control the gas and brakes. About 71 minutes after you start the car, openpilot stops steering, accelerating, and braking, with no early warning. Your screen shows &quot;TAKE CONTROL IMMEDIATELY&quot; and &quot;Harness Relay Malfunction&quot;, and you must take over at once. Your brake pedal still works, but your car&apos;s own Automatic Emergency Braking (AEB) can stop working, even if you were not using openpilot. To avoid this, park and turn the car off and on before the 71 minutes are up. If it happens, do the same as soon as you can park safely. Newer software for the SmartDSU should fix this, but updating openpilot does not. Some SmartDSUs may not be able to use it, so ask whoever made or sold yours. After the SmartDSU is updated, this notice goes away when you start your next drive.</source>
+        <translation>SmartDSU&apos;nuzdaki eski yazılım, uzun sürüşlerde openpilot&apos;u kapatır. SmartDSU, aracınızda bulunan ve openpilot&apos;un gazı ve frenleri kontrol etmesini sağlayan ek parçadır. Aracı çalıştırdıktan yaklaşık 71 dakika sonra openpilot direksiyonu kontrol etmeyi, hızlanmayı ve fren yapmayı önceden uyarı vermeden bırakır. Ekranda “TAKE CONTROL IMMEDIATELY” ve “Harness Relay Malfunction” yazıları görünür ve kontrolü hemen devralmanız gerekir. Fren pedalı çalışmaya devam eder, ancak openpilot&apos;u kullanmıyor olsanız bile aracınızın kendi Otomatik Acil Frenleme (AEB) sistemi çalışmaz hâle gelebilir. Bunu önlemek için aracı çalıştırdıktan sonra 71 dakika dolmadan park edip aracı kapatın ve yeniden çalıştırın. Bu durum yaşanırsa güvenli bir şekilde park edebildiğiniz anda aynısını yapın. Daha yeni bir SmartDSU yazılımının bu sorunu gidermesi beklenir, ancak openpilot&apos;u güncellemek sorunu gidermez. Bazı SmartDSU&apos;lar bu yazılımı kullanamayabilir, bu nedenle SmartDSU&apos;nuzu üreten veya satan kişiye danışın. SmartDSU güncellendikten sonraki ilk sürüşünüze başladığınızda bu bildirim kaybolur.</translation>
+    </message>
+    <message>
+        <source>openpilot does not recognize your car, so it only records your drives. If your exact car is in FrogPilot&apos;s list, you can select it yourself. In settings, open &quot;FrogPilot&quot;, then &quot;VEHICLE SETTINGS&quot; beside &quot;Vehicle Settings&quot;, then &quot;Car Model&quot;.</source>
+        <translation>openpilot aracınızı tanımadığı için yalnızca sürüşlerinizi kaydeder. Aracınızın birebir aynısı FrogPilot&apos;un listesinde varsa onu kendiniz seçebilirsiniz. Ayarlarda sırasıyla “FrogPilot”, “Araç Ayarları” yazısının yanındaki “ARAÇ AYARLARI” ve “Araç Modeli” seçeneklerini açın.</translation>
+    </message>
+    <message>
+        <source>The newest version of the &quot;%1&quot; branch was not installed, because it does not run on your device. Your device stays on the version it has now. To switch, select another branch in the Software settings.</source>
+        <translation>“%1” dalının en yeni sürümü cihazınızda çalışmadığı için yüklenmedi. Cihazınız mevcut sürümünde kalır. Geçiş yapmak için Yazılım ayarlarında başka bir dal seçin.</translation>
     </message>
 </context>
 <context>
@@ -5340,70 +1183,66 @@ Yalnızca bu ayarların ne yaptığını biliyorsanız devam edin.</translation>
         <source> ALERT</source>
         <translation> UYARI</translation>
     </message>
+    <message>
+        <source>dddd, MMMM d</source>
+        <translation>d MMMM dddd</translation>
+    </message>
 </context>
 <context>
     <name>OnroadAlerts</name>
     <message>
         <source>openpilot Unavailable</source>
-        <translation>openpilot Kullanılamıyor</translation>
+        <translation>openpilot kullanılamıyor</translation>
     </message>
     <message>
         <source>Waiting for controls to start</source>
-        <translation>Kontrollerin başlaması bekleniyor</translation>
+        <translation>Kontrol sisteminin başlaması bekleniyor</translation>
     </message>
     <message>
         <source>TAKE CONTROL IMMEDIATELY</source>
-        <translation>DERHAL KONTROLÜ DEVRALIN</translation>
+        <translation>HEMEN KONTROLÜ DEVRALIN</translation>
     </message>
     <message>
         <source>Controls Unresponsive</source>
-        <translation>Kontroller Yanıt Vermiyor</translation>
+        <translation>Kontrol sistemi yanıt vermiyor</translation>
     </message>
     <message>
         <source>Reboot Device</source>
-        <translation>Cihazı Yeniden Başlatın</translation>
-    </message>
-    <message>
-        <source>openpilot crashed</source>
-        <translation>openpilot çöktü</translation>
-    </message>
-    <message>
-        <source>Please post the "Error Log" in the FrogPilot Discord!</source>
-        <translation>Lütfen "Hata Günlüğü"nü FrogPilot Discord'da paylaşın!</translation>
-    </message>
-    <message>
-        <source>openpilot crashed 💩</source>
-        <translation>openpilot çöktü 💩</translation>
+        <translation>Cihazı yeniden başlat</translation>
     </message>
 </context>
 <context>
     <name>PairingPopup</name>
     <message>
-        <source>Click "add new device" and scan the QR code on the right</source>
-        <translation>"Yeni cihaz ekle"ye tıklayın ve sağdaki QR kodunu tarayın</translation>
+        <source>Pair your device to your comma account</source>
+        <translation>comma.ai hesabınız ile cihazı eşleştirin</translation>
     </message>
     <message>
-        <source>Pair your device to your %1 account</source>
-        <translation>Cihazınızı %1 hesabınızla eşleştirin</translation>
+        <source>Go to https://connect.comma.ai on your phone</source>
+        <translation>Telefonuzdan https://connect.comma.ai sitesine gidin</translation>
     </message>
     <message>
-        <source>Go to https://%1 on your phone</source>
-        <translation>Telefonunuzdan https://%1 adresine gidin</translation>
+        <source>Click &quot;add new device&quot; and scan the QR code on the right</source>
+        <translation>&quot;add new device&quot; düğmesine tıklayın ve sağdaki QR kodunu tarayın</translation>
     </message>
     <message>
-        <source>Bookmark %1 to your home screen to use it like an app</source>
-        <translation>Uygulama gibi kullanmak için %1 adresini ana ekranınıza ekleyin</translation>
+        <source>Bookmark connect.comma.ai to your home screen to use it like an app</source>
+        <translation>Uygulama gibi kullanmak için connect.comma.ai sitesini yer işaretlerine ekleyin.</translation>
+    </message>
+    <message>
+        <source>Please connect to Wi-Fi to complete initial pairing</source>
+        <translation>İlk eşleştirmeyi tamamlamak için lütfen Wi-Fi&apos;a bağlanın</translation>
     </message>
 </context>
 <context>
     <name>ParamControl</name>
     <message>
         <source>Enable</source>
-        <translation>Etkinleştir</translation>
+        <translation>Aktifleştir</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>İptal</translation>
+        <translation>Vazgeç</translation>
     </message>
 </context>
 <context>
@@ -5430,7 +1269,7 @@ Yalnızca bu ayarların ne yaptığını biliyorsanız devam edin.</translation>
     </message>
     <message>
         <source>1 year of drive storage</source>
-        <translation>1 yıllık sürüş depolama alanı</translation>
+        <translation>1 yıl sürüş depolaması</translation>
     </message>
     <message>
         <source>Turn-by-turn navigation</source>
@@ -5450,6 +1289,10 @@ Yalnızca bu ayarların ne yaptığını biliyorsanız devam edin.</translation>
 </context>
 <context>
     <name>QObject</name>
+    <message>
+        <source>Reboot</source>
+        <translation>Yeniden başlat</translation>
+    </message>
     <message>
         <source>Exit</source>
         <translation>Çık</translation>
@@ -5493,55 +1336,15 @@ Yalnızca bu ayarların ne yaptığını biliyorsanız devam edin.</translation>
         <translation>şimdi</translation>
     </message>
     <message>
-        <source>Restore</source>
-        <translation>Geri Yükle</translation>
-    </message>
-    <message>
         <source>FrogPilot</source>
         <translation>FrogPilot</translation>
-    </message>
-    <message>
-        <source>0 MB</source>
-        <translation>0 MB</translation>
-    </message>
-    <message>
-        <source> GB</source>
-        <translation> GB</translation>
-    </message>
-    <message>
-        <source> MB</source>
-        <translation> MB</translation>
-    </message>
-    <message>
-        <source> hour </source>
-        <translation> saat </translation>
-    </message>
-    <message>
-        <source> hours </source>
-        <translation> saat </translation>
-    </message>
-    <message>
-        <source> minute </source>
-        <translation> dakika </translation>
-    </message>
-    <message>
-        <source> minutes </source>
-        <translation> dakika </translation>
-    </message>
-    <message>
-        <source> second</source>
-        <translation> saniye</translation>
-    </message>
-    <message>
-        <source> seconds</source>
-        <translation> saniye</translation>
     </message>
 </context>
 <context>
     <name>Reset</name>
     <message>
         <source>Reset failed. Reboot to try again.</source>
-        <translation>Sıfırlama başarısız oldu. Cihazı yeniden başlatın ve tekrar deneyin.</translation>
+        <translation>Sıfırlama başarız oldu. Cihazı yeniden başlatın ve tekrar deneyin.</translation>
     </message>
     <message>
         <source>Are you sure you want to reset your device?</source>
@@ -5571,22 +1374,11 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Unable to mount data partition. Partition may be corrupted. Press confirm to erase and reset your device.</source>
-        <translation>Veri bölümü bağlanamadı. Bölüm bozuk olabilir. Cihazınızı silip sıfırlamak için onay düğmesine basın.</translation>
+        <translation>Veri bölümü bağlanamıyor. Bölüm bozulmuş olabilir. Cihazınızı silip sıfırlamak için Onayla&apos;ya basın.</translation>
     </message>
     <message>
         <source>System reset triggered. Press confirm to erase all content and settings. Press cancel to resume boot.</source>
-        <translation>Sistem sıfırlama işlemi tetiklendi. Tüm içerik ve ayarları silmek için onay düğmesine basın. Önyüklemeye devam etmek için iptal düğmesine basın.</translation>
-    </message>
-</context>
-<context>
-    <name>ScreenRecorder</name>
-    <message>
-        <source>RECORDING</source>
-        <translation>KAYDEDİLİYOR</translation>
-    </message>
-    <message>
-        <source>RECORD</source>
-        <translation>KAYDET</translation>
+        <translation>Sistem sıfırlaması tetiklendi. Tüm içeriği ve ayarları silmek için Onayla&apos;ya basın. Önyüklemeye devam etmek için İptal&apos;e basın.</translation>
     </message>
 </context>
 <context>
@@ -5601,7 +1393,7 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Toggles</source>
-        <translation>Seçenekler</translation>
+        <translation>Değiştirme</translation>
     </message>
     <message>
         <source>Software</source>
@@ -5615,30 +1407,6 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
         <source>FrogPilot</source>
         <translation>FrogPilot</translation>
     </message>
-    <message>
-        <source>Welcome to FrogPilot! Since you're new to openpilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>FrogPilot'a hoş geldiniz! openpilot'ı yeni kullanmaya başladığınız için "Minimal" ayar önayarı uygulandı. Bunu istediğiniz zaman "Ayarlama Seviyesi" düğmesinden değiştirebilirsiniz!</translation>
-    </message>
-    <message>
-        <source>Welcome to FrogPilot! Since you're new to FrogPilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>FrogPilot'a hoş geldiniz! FrogPilot'ı yeni kullanmaya başladığınız için "Minimal" ayar önayarı uygulandı. Bunu istediğiniz zaman "Ayarlama Seviyesi" düğmesinden değiştirebilirsiniz!</translation>
-    </message>
-    <message>
-        <source>Since you're fairly new to FrogPilot, the "Minimal" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>FrogPilot konusunda henüz yeni sayıldığınız için "Minimal" ayar önayarı uygulandı. Bunu istediğiniz zaman "Ayarlama Seviyesi" düğmesinden değiştirebilirsiniz!</translation>
-    </message>
-    <message>
-        <source>Since you're experienced with openpilot, the "Standard" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>openpilot konusunda deneyimli olduğunuz için "Standart" ayar önayarı uygulandı. Bunu istediğiniz zaman "Ayarlama Seviyesi" düğmesinden değiştirebilirsiniz!</translation>
-    </message>
-    <message>
-        <source>Since you're experienced with FrogPilot, the "Standard" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>FrogPilot konusunda deneyimli olduğunuz için "Standart" ayar önayarı uygulandı. Bunu istediğiniz zaman "Ayarlama Seviyesi" düğmesinden değiştirebilirsiniz!</translation>
-    </message>
-    <message>
-        <source>Since you're very experienced with FrogPilot, the "Advanced" toggle preset has been applied, but you can change this at any time via the "Tuning Level" button!</source>
-        <translation>FrogPilot konusunda çok deneyimli olduğunuz için "Gelişmiş" ayar önayarı uygulandı. Bunu istediğiniz zaman "Ayarlama Seviyesi" düğmesinden değiştirebilirsiniz!</translation>
-    </message>
 </context>
 <context>
     <name>Setup</name>
@@ -5648,11 +1416,11 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Power your device in a car with a harness or proceed at your own risk.</source>
-        <translation>Cihazınıza araçta bir bağlantı kablo setiyle güç verin veya riski kabul ederek devam edin.</translation>
+        <translation>Cihazınızı emniyet kemeri olan bir arabada çalıştırın veya riski kabul ederek devam edin.</translation>
     </message>
     <message>
         <source>Power off</source>
-        <translation>Cihazı kapat</translation>
+        <translation>Sistemi kapat</translation>
     </message>
     <message>
         <source>Continue</source>
@@ -5664,11 +1432,11 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Before we get on the road, let’s finish installation and cover some details.</source>
-        <translation>Yola çıkmadan önce kurulumu tamamlayıp bazı ayrıntıları gözden geçirelim.</translation>
+        <translation>Yola çıkmadan önce kurulumu bitirin ve bazı detayları gözden geçirin..</translation>
     </message>
     <message>
         <source>Connect to Wi-Fi</source>
-        <translation>Wi-Fi'ye bağlan</translation>
+        <translation>Wi-Fi ile bağlan</translation>
     </message>
     <message>
         <source>Back</source>
@@ -5680,11 +1448,11 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Waiting for internet</source>
-        <translation>İnternet bağlantısı bekleniyor</translation>
+        <translation>İnternet bağlantısı bekleniyor.</translation>
     </message>
     <message>
         <source>Enter URL</source>
-        <translation>URL'yi girin</translation>
+        <translation>URL girin</translation>
     </message>
     <message>
         <source>for Custom Software</source>
@@ -5696,11 +1464,11 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Download Failed</source>
-        <translation>İndirme Başarısız</translation>
+        <translation>İndirme başarısız.</translation>
     </message>
     <message>
         <source>Ensure the entered URL is valid, and the device’s internet connection is good.</source>
-        <translation>Girilen URL'nin geçerli ve cihazın internet bağlantısının sağlam olduğundan emin olun.</translation>
+        <translation>Girilen URL nin geçerli olduğundan ve cihazın internet bağlantısının olduğunu kontrol edin</translation>
     </message>
     <message>
         <source>Reboot device</source>
@@ -5708,15 +1476,15 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Start over</source>
-        <translation>Baştan başla</translation>
+        <translation>Zacznij od początku</translation>
     </message>
     <message>
         <source>Something went wrong. Reboot the device.</source>
-        <translation>Bir sorun oluştu. Cihazı yeniden başlatın.</translation>
+        <translation>Bir şeyler ters gitti. Cihazı yeniden başlatın.</translation>
     </message>
     <message>
         <source>No custom software found at this URL.</source>
-        <translation>Bu URL'de özel yazılım bulunamadı.</translation>
+        <translation>Bu URL&apos;de özel yazılım bulunamadı.</translation>
     </message>
     <message>
         <source>Select a language</source>
@@ -5724,7 +1492,7 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Choose Software to Install</source>
-        <translation>Yüklenecek Yazılımı Seçin</translation>
+        <translation>Yüklenecek yazılımı seçin</translation>
     </message>
     <message>
         <source>openpilot</source>
@@ -5739,19 +1507,15 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     <name>SetupWidget</name>
     <message>
         <source>Finish Setup</source>
-        <translation>Kurulumu Tamamla</translation>
+        <translation>Kurulumu bitir</translation>
     </message>
     <message>
         <source>Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer.</source>
-        <translation>Cihazınızı comma connect (connect.comma.ai) ile eşleştirin ve comma prime teklifinizden yararlanın.</translation>
+        <translation>Cihazınızı comma connect (connect.comma.ai) ile eşleştirin ve comma prime aboneliğine göz atın.</translation>
     </message>
     <message>
         <source>Pair device</source>
-        <translation>Cihazı Eşleştir</translation>
-    </message>
-    <message>
-        <source>Pair your device with Konik connect (stable.konik.ai).</source>
-        <translation>Cihazınızı Konik connect (stable.konik.ai) ile eşleştirin.</translation>
+        <translation>Cihazı eşleştirme</translation>
     </message>
 </context>
 <context>
@@ -5814,7 +1578,7 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Wi-Fi</source>
-        <translation>Wi-Fi</translation>
+        <translation>Wi-FI</translation>
     </message>
     <message>
         <source>ETH</source>
@@ -5836,36 +1600,12 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
         <source>5G</source>
         <translation>5G</translation>
     </message>
-    <message>
-        <source>GPU</source>
-        <translation>GPU</translation>
-    </message>
-    <message>
-        <source>CPU</source>
-        <translation>CPU</translation>
-    </message>
-    <message>
-        <source> GB</source>
-        <translation> GB</translation>
-    </message>
-    <message>
-        <source>MEMORY</source>
-        <translation>BELLEK</translation>
-    </message>
-    <message>
-        <source>LEFT</source>
-        <translation>KALAN</translation>
-    </message>
-    <message>
-        <source>USED</source>
-        <translation>KULLANILAN</translation>
-    </message>
 </context>
 <context>
     <name>SoftwarePanel</name>
     <message>
         <source>Uninstall %1</source>
-        <translation>%1 Yazılımını Kaldır</translation>
+        <translation>Kaldır %1</translation>
     </message>
     <message>
         <source>UNINSTALL</source>
@@ -5880,8 +1620,12 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
         <translation>KONTROL ET</translation>
     </message>
     <message>
+        <source>Updates are only downloaded while the car is off.</source>
+        <translation>Güncellemeler yalnızca araç kapalıyken indirilir.</translation>
+    </message>
+    <message>
         <source>Current Version</source>
-        <translation>Mevcut Sürüm</translation>
+        <translation>Geçerli Sürüm</translation>
     </message>
     <message>
         <source>Download</source>
@@ -5889,7 +1633,7 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Install Update</source>
-        <translation>Güncellemeyi Yükle</translation>
+        <translation>Güncellemeyi yükle</translation>
     </message>
     <message>
         <source>INSTALL</source>
@@ -5912,8 +1656,12 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
         <translation>Kaldır</translation>
     </message>
     <message>
+        <source>Disengage to Uninstall</source>
+        <translation>Kaldırmak için openpilot&apos;u devreden çıkarın</translation>
+    </message>
+    <message>
         <source>failed to check for update</source>
-        <translation>güncellemeler denetlenemedi</translation>
+        <translation>güncelleme kontrolü başarısız</translation>
     </message>
     <message>
         <source>DOWNLOAD</source>
@@ -5925,71 +1673,15 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>never</source>
-        <translation>hiçbir zaman</translation>
+        <translation>asla</translation>
     </message>
     <message>
         <source>up to date, last checked %1</source>
-        <translation>güncel, son denetleme: %1</translation>
+        <translation>güncel, son kontrol %1</translation>
     </message>
     <message>
-        <source>Updates are only downloaded while the car is off or in park.</source>
-        <translation>Güncellemeler yalnızca araç kapalıyken veya park hâlindeyken indirilir.</translation>
-    </message>
-    <message>
-        <source>Automatically Update FrogPilot</source>
-        <translation>FrogPilot'ı Otomatik Güncelle</translation>
-    </message>
-    <message>
-        <source>FrogPilot will automatically update itself and it's assets when you're offroad and have an active internet connection.</source>
-        <translation>Araç kullanılmıyorken etkin bir internet bağlantınız varsa FrogPilot kendisini ve varlıklarını otomatik olarak günceller.</translation>
-    </message>
-    <message>
-        <source>This branch must be downloaded before switching. Would you like to download it now?</source>
-        <translation>Bu dala geçmeden önce dalın indirilmesi gerekir. Şimdi indirmek ister misiniz?</translation>
-    </message>
-    <message>
-        <source>Error Log</source>
-        <translation>Hata Günlüğü</translation>
-    </message>
-    <message>
-        <source>VIEW</source>
-        <translation>GÖRÜNTÜLE</translation>
-    </message>
-    <message>
-        <source>View the error log for openpilot crashes.</source>
-        <translation>openpilot çökmelerine ilişkin hata günlüğünü görüntüleyin.</translation>
-    </message>
-    <message>
-        <source>Do you want to perform a full factory reset? All saved assets and settings will be permanently deleted!</source>
-        <translation>Tam fabrika sıfırlaması yapmak istiyor musunuz? Kaydedilmiş tüm varlıklar ve ayarlar kalıcı olarak silinecek!</translation>
-    </message>
-    <message>
-        <source>This is a complete factory reset and cannot be undone. Are you absolutely sure you want to continue?</source>
-        <translation>Bu işlem tam fabrika sıfırlamasıdır ve geri alınamaz. Devam etmek istediğinizden kesinlikle emin misiniz?</translation>
-    </message>
-    <message>
-        <source>downloading…</source>
-        <translation>indiriliyor…</translation>
-    </message>
-    <message>
-        <source>checking…</source>
-        <translation>denetleniyor…</translation>
-    </message>
-    <message>
-        <source>waiting for vehicle to go offroad...</source>
-        <translation>aracın sürüş dışı duruma geçmesi bekleniyor...</translation>
-    </message>
-    <message>
-        <source>finalizing update...</source>
-        <translation>güncelleme tamamlanıyor...</translation>
-    </message>
-    <message>
-        <source>Share FrogPilot Data</source>
-        <translation>FrogPilot Verilerini Paylaş</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Help improve FrogPilot by sharing basic usage stats and filtered driving logs.&lt;/b&gt;&lt;br&gt;&lt;br&gt;We do our best to remove personal information before anything is uploaded. For usage stats, we never send your exact location. We send only a general city, state, and country. Smaller towns are replaced with a nearby major city when possible, or a broader regional location otherwise. Stats are linked to your FrogPilot device ID and include details about your device, software version, car, FrogPilot settings, and driving totals.&lt;br&gt;&lt;br&gt;Driving logs are filtered on your device before upload. They do not include camera footage or images, your FrogPilot device ID, account details, SSH keys, or the exact GPS, VIN, and date/time fields we can identify. Each drive also gets a separate random ID.&lt;br&gt;&lt;br&gt;The one exception is raw CAN data from your car. We keep it because it helps improve vehicle support and discover new signals, but some cars may include details such as GPS, VIN, date/time, or driver and passenger status in that data.&lt;br&gt;&lt;br&gt;Turn this off at any time to stop both uploads.</source>
-        <translation>&lt;b&gt;Temel kullanım istatistiklerini ve filtrelenmiş sürüş günlüklerini paylaşarak FrogPilot'ın geliştirilmesine yardımcı olun.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Herhangi bir şey yüklenmeden önce kişisel bilgileri kaldırmak için elimizden geleni yapıyoruz. Kullanım istatistiklerinde kesin konumunuzu asla göndermiyoruz. Yalnızca genel şehir, il ve ülke bilgilerini gönderiyoruz. Küçük yerleşimler mümkün olduğunda yakındaki büyük bir şehirle, aksi takdirde daha geniş bir bölgesel konumla değiştirilir. İstatistikler FrogPilot cihaz kimliğinizle ilişkilendirilir ve cihazınız, yazılım sürümü, araç, FrogPilot ayarları ve toplam sürüş değerleriyle ilgili ayrıntılar içerir.&lt;br&gt;&lt;br&gt;Sürüş günlükleri yüklenmeden önce cihazınızda filtrelenir. Kamera görüntülerini veya resimleri, FrogPilot cihaz kimliğinizi, hesap bilgilerini, SSH anahtarlarını ya da belirleyebildiğimiz kesin GPS, VIN ve tarih/saat alanlarını içermez. Ayrıca her sürüşe ayrı bir rastgele kimlik verilir.&lt;br&gt;&lt;br&gt;Tek istisna aracınızdan alınan ham CAN verileridir. Araç desteğini geliştirmeye ve yeni sinyaller keşfetmeye yardımcı oldukları için bu verileri saklarız; ancak bazı araçlar bu verilerde GPS, VIN, tarih/saat ya da sürücü ve yolcu durumu gibi ayrıntılar içerebilir.&lt;br&gt;&lt;br&gt;Her iki yüklemeyi de durdurmak için bunu istediğiniz zaman kapatabilirsiniz.</translation>
+        <source>Failed to get available branches. Ensure you&apos;re connected to the internet and try again.</source>
+        <translation>Kullanılabilir dallar alınamadı. İnternete bağlı olduğunuzdan emin olup tekrar deneyin.</translation>
     </message>
 </context>
 <context>
@@ -6000,7 +1692,7 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Warning: This grants SSH access to all public keys in your GitHub settings. Never enter a GitHub username other than your own. A comma employee will NEVER ask you to add their GitHub username.</source>
-        <translation>Uyarı: Bu işlem, GitHub ayarlarınızdaki tüm genel anahtarlara SSH erişimi verir. Asla kendi GitHub kullanıcı adınız dışında bir ad girmeyin. Bir comma çalışanı sizden ASLA kendi GitHub kullanıcı adını eklemenizi istemez.</translation>
+        <translation>UYARI: Bu, GitHub ayarlarınızdaki tüm ortak anahtarlara SSH erişimi sağlar. Asla kendi kullanıcı adınız dışında bir sonraki başlatılışında çekilir. GitHub kullanıcı adı girmeyin.</translation>
     </message>
     <message>
         <source>ADD</source>
@@ -6008,7 +1700,7 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Enter your GitHub username</source>
-        <translation>GitHub kullanıcı adınızı girin</translation>
+        <translation>Github kullanıcı adınızı giriniz</translation>
     </message>
     <message>
         <source>LOADING</source>
@@ -6019,23 +1711,23 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
         <translation>KALDIR</translation>
     </message>
     <message>
-        <source>Username '%1' has no keys on GitHub</source>
-        <translation>'%1' kullanıcısının GitHub'da SSH anahtarı yok</translation>
+        <source>Username &apos;%1&apos; has no keys on GitHub</source>
+        <translation>Kullanısının &apos;%1&apos; Github erişim anahtarı yok</translation>
     </message>
     <message>
         <source>Request timed out</source>
         <translation>İstek zaman aşımına uğradı</translation>
     </message>
     <message>
-        <source>Username '%1' doesn't exist on GitHub</source>
-        <translation>GitHub'da '%1' adında bir kullanıcı yok</translation>
+        <source>Username &apos;%1&apos; doesn&apos;t exist on GitHub</source>
+        <translation>Github kullanıcısı %1 bulunamadı</translation>
     </message>
 </context>
 <context>
     <name>SshToggle</name>
     <message>
         <source>Enable SSH</source>
-        <translation>SSH'yi Etkinleştir</translation>
+        <translation>SSH aç</translation>
     </message>
 </context>
 <context>
@@ -6061,23 +1753,19 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     <name>TogglesPanel</name>
     <message>
         <source>Enable openpilot</source>
-        <translation>openpilot'ı Etkinleştir</translation>
-    </message>
-    <message>
-        <source>Use the openpilot system for adaptive cruise control and lane keep driver assistance. Your attention is required at all times to use this feature. Changing this setting takes effect when the car is powered off.</source>
-        <translation>Uyarlanabilir hız sabitleme ve şeritte tutma sürücü desteği için openpilot sistemini kullanın. Bu özelliği kullanırken dikkatinizi her zaman yola vermeniz gerekir. Bu ayardaki değişiklik araç kapatıldığında etkili olur.</translation>
+        <translation>openpilot&apos;u aktifleştir</translation>
     </message>
     <message>
         <source>Enable Lane Departure Warnings</source>
-        <translation>Şeritten Ayrılma Uyarılarını Etkinleştir</translation>
+        <translation>Şerit ihlali uyarı alın</translation>
     </message>
     <message>
         <source>Receive alerts to steer back into the lane when your vehicle drifts over a detected lane line without a turn signal activated while driving over 31 mph (50 km/h).</source>
-        <translation>Aracınız 31 mil/sa (50 km/sa) üzerinde seyrederken sinyal vermeden algılanan bir şerit çizgisinin dışına çıkarsa şeride geri yönelmeniz için uyarı alın.</translation>
+        <translation>50 km/s (31 mph) hızın üzerinde sürüş sırasında aracınız dönüş sinyali vermeden algılanan bir sonraki başlatılışında çekilir. şerit çizgisi ihlalinde şeride geri dönmek için uyarılar alın.</translation>
     </message>
     <message>
         <source>Use Metric System</source>
-        <translation>Metrik Sistemi Kullan</translation>
+        <translation>Metrik sistemi kullan</translation>
     </message>
     <message>
         <source>Display speed in km/h instead of mph.</source>
@@ -6085,23 +1773,23 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Record and Upload Driver Camera</source>
-        <translation>Sürücü Kamerasını Kaydet ve Yükle</translation>
+        <translation>Sürücü kamerasını kayıt et.</translation>
     </message>
     <message>
         <source>Upload data from the driver facing camera and help improve the driver monitoring algorithm.</source>
-        <translation>Sürücüye bakan kameranın verilerini yükleyerek sürücü izleme algoritmasının geliştirilmesine yardımcı olun.</translation>
+        <translation>Sürücüye bakan kamera verisini yükleyin ve Cihazın algoritmasını geliştirmemize yardımcı olun.</translation>
     </message>
     <message>
         <source>When enabled, pressing the accelerator pedal will disengage openpilot.</source>
-        <translation>Etkinleştirildiğinde gaz pedalına basmak openpilot'ı devreden çıkarır.</translation>
+        <translation>Aktifleştirilirse eğer gaz pedalına basınca openpilot devre dışı kalır.</translation>
     </message>
     <message>
         <source>Show ETA in 24h Format</source>
-        <translation>Tahmini Varış Saatini 24 Saat Biçiminde Göster</translation>
+        <translation>Tahmini varış süresini 24 saat formatı şeklinde göster</translation>
     </message>
     <message>
         <source>Use 24h format instead of am/pm</source>
-        <translation>ÖÖ/ÖS yerine 24 saat biçimini kullanın</translation>
+        <translation>24 saat formatını kullan</translation>
     </message>
     <message>
         <source>Show Map on Left Side of UI</source>
@@ -6113,11 +1801,11 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>openpilot Longitudinal Control (Alpha)</source>
-        <translation>openpilot Boyuna Kontrolü (Alfa)</translation>
+        <translation>openpilot Boylamsal Kontrol (Alfa)</translation>
     </message>
     <message>
         <source>WARNING: openpilot longitudinal control is in alpha for this car and will disable Automatic Emergency Braking (AEB).</source>
-        <translation>UYARI: openpilot boyuna kontrolü bu araç için alfa aşamasındadır ve Otomatik Acil Frenlemeyi (AEB) devre dışı bırakır.</translation>
+        <translation>UYARI: openpilot boylamsal kontrolü bu araç için alfa aşamasındadır ve Otomatik Acil Frenlemeyi (AEB) devre dışı bırakır.</translation>
     </message>
     <message>
         <source>Experimental Mode</source>
@@ -6125,11 +1813,11 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Disengage on Accelerator Pedal</source>
-        <translation>Gaz Pedalına Basıldığında Devreden Çık</translation>
+        <translation>Gaz pedalında devreden çık</translation>
     </message>
     <message>
         <source>Aggressive</source>
-        <translation>Atak</translation>
+        <translation>Agresif</translation>
     </message>
     <message>
         <source>Standard</source>
@@ -6141,62 +1829,90 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Driving Personality</source>
-        <translation>Sürüş Karakteri</translation>
+        <translation>Sürüş Kişiliği</translation>
     </message>
     <message>
-        <source>On this car, openpilot defaults to the car's built-in ACC instead of openpilot's longitudinal control. Enable this to switch to openpilot longitudinal control. Enabling Experimental mode is recommended when enabling openpilot longitudinal control alpha.</source>
-        <translation>Bu araçta openpilot, varsayılan olarak kendi boyuna kontrolü yerine aracın yerleşik ACC sistemini kullanır. openpilot boyuna kontrolüne geçmek için bunu etkinleştirin. openpilot boyuna kontrolü alfa sürümünü etkinleştirirken Deneysel Modun da etkinleştirilmesi önerilir.</translation>
+        <source>On this car, openpilot defaults to the car&apos;s built-in ACC instead of openpilot&apos;s longitudinal control. Enable this to switch to openpilot longitudinal control. Enabling Experimental mode is recommended when enabling openpilot longitudinal control alpha.</source>
+        <translation>Bu araçta openpilot, varsayılan olarak openpilot&apos;un boylamsal kontrolü yerine aracın yerleşik ACC&apos;sini kullanır. openpilot boylamsal kontrolüne geçmek için bu seçeneği aktifleştirin. openpilot boylamsal kontrolünü (alfa) aktifleştirirken Deneysel modu da aktifleştirmeniz önerilir.</translation>
     </message>
     <message>
-        <source>openpilot defaults to driving in &lt;b&gt;chill mode&lt;/b&gt;. Experimental mode enables &lt;b&gt;alpha-level features&lt;/b&gt; that aren't ready for chill mode. Experimental features are listed below:</source>
-        <translation>openpilot varsayılan olarak &lt;b&gt;sakin modda&lt;/b&gt; sürüş yapar. Deneysel Mod, sakin mod için henüz hazır olmayan &lt;b&gt;alfa düzeyindeki özellikleri&lt;/b&gt; etkinleştirir. Deneysel özellikler aşağıda listelenmiştir:</translation>
+        <source>openpilot defaults to driving in &lt;b&gt;chill mode&lt;/b&gt;. Experimental mode enables &lt;b&gt;alpha-level features&lt;/b&gt; that aren&apos;t ready for chill mode. Experimental features are listed below:</source>
+        <translation>openpilot varsayılan olarak &lt;b&gt;chill modunda&lt;/b&gt; sürer. Deneysel mod, chill modu için hazır olmayan &lt;b&gt;alfa aşamasındaki özellikleri&lt;/b&gt; aktifleştirir. Deneysel özellikler aşağıda listelenmiştir:</translation>
     </message>
     <message>
         <source>End-to-End Longitudinal Control</source>
-        <translation>Uçtan Uca Boyuna Kontrol</translation>
+        <translation>Uçtan Uca Boylamsal Kontrol</translation>
     </message>
     <message>
         <source>Let the driving model control the gas and brakes. openpilot will drive as it thinks a human would, including stopping for red lights and stop signs. Since the driving model decides the speed to drive, the set speed will only act as an upper bound. This is an alpha quality feature; mistakes should be expected.</source>
-        <translation>Gaz ve frenleri sürüş modelinin kontrol etmesine izin verin. openpilot, kırmızı ışıklarda ve dur levhalarında durmak dâhil, bir insanın süreceğini düşündüğü şekilde sürer. Sürüş hızına model karar verdiği için ayarlanan hız yalnızca üst sınır görevi görür. Bu özellik alfa kalitesindedir; hata yapması beklenmelidir.</translation>
+        <translation>Gaz ve fren kontrolünü sürüş modeline bırakın. openpilot, bir insanın nasıl süreceğini tahmin eder ve ona göre sürer; kırmızı ışıklarda ve dur levhalarında durmak da buna dahildir. Sürüş hızına sürüş modeli karar verdiğinden ayarlanan hız yalnızca bir üst sınır işlevi görür. Bu özellik alfa aşamasındadır; hatalar beklenmelidir.</translation>
     </message>
     <message>
         <source>New Driving Visualization</source>
         <translation>Yeni Sürüş Görselleştirmesi</translation>
     </message>
     <message>
-        <source>Experimental mode is currently unavailable on this car since the car's stock ACC is used for longitudinal control.</source>
-        <translation>Boyuna kontrol için aracın standart ACC sistemi kullanıldığından Deneysel Mod şu anda bu araçta kullanılamıyor.</translation>
+        <source>Experimental mode is currently unavailable on this car since the car&apos;s stock ACC is used for longitudinal control.</source>
+        <translation>Bu araçta boylamsal kontrol için stok ACC kullanıldığından şu anda Deneysel mod kullanılamıyor.</translation>
     </message>
     <message>
         <source>openpilot longitudinal control may come in a future update.</source>
-        <translation>openpilot boyuna kontrolü gelecekteki bir güncellemeyle sunulabilir.</translation>
+        <translation>openpilot boylamsal kontrolü gelecekteki bir güncellemede gelebilir.</translation>
+    </message>
+    <message>
+        <source>An alpha version of openpilot longitudinal control can be tested, along with Experimental mode, on non-release branches.</source>
+        <translation>openpilot boylamsal kontrolünün alfa sürümü, Deneysel mod ile birlikte, yayın dışı dallarda test edilebilir.</translation>
     </message>
     <message>
         <source>Enable the openpilot longitudinal control (alpha) toggle to allow Experimental mode.</source>
-        <translation>Deneysel Moda izin vermek için openpilot boyuna kontrolü (alfa) seçeneğini etkinleştirin.</translation>
+        <translation>Deneysel modu aktifleştirmek için openpilot boylamsal kontrolünü (alfa) açın.</translation>
     </message>
     <message>
         <source>Standard is recommended. In aggressive mode, openpilot will follow lead cars closer and be more aggressive with the gas and brake. In relaxed mode openpilot will stay further away from lead cars. On supported cars, you can cycle through these personalities with your steering wheel distance button.</source>
-        <translation>Standart önerilir. Atak modda openpilot öndeki araçları daha yakından takip eder ve gaz ile freni daha sert kullanır. Rahat modda openpilot öndeki araçlarla daha fazla mesafe bırakır. Desteklenen araçlarda direksiyondaki takip mesafesi düğmesiyle bu sürüş karakterleri arasında geçiş yapabilirsiniz.</translation>
+        <translation>Standart önerilir. Agresif modda openpilot öndeki araçları daha yakından takip eder ve gaz ile frende daha agresif davranır. Rahat modda openpilot öndeki araçlardan daha uzak durur. Desteklenen araçlarda bu kişilikler arasında direksiyondaki mesafe düğmesiyle geçiş yapabilirsiniz.</translation>
     </message>
     <message>
         <source>The driving visualization will transition to the road-facing wide-angle camera at low speeds to better show some turns. The Experimental mode logo will also be shown in the top right corner.</source>
-        <translation>Bazı dönüşleri daha iyi göstermek için düşük hızlarda sürüş görselleştirmesi yola bakan geniş açılı kameraya geçer. Deneysel Mod logosu da sağ üst köşede gösterilir.</translation>
+        <translation>Sürüş görselleştirmesi, bazı dönüşleri daha iyi göstermek için düşük hızlarda yola bakan geniş açılı kameraya geçer. Deneysel mod logosu da sağ üst köşede gösterilir.</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;WARNING: openpilot cannot stop this car or slow it quickly, so you must brake for sharp curves, red lights, stop signs, and stopped, braking, or much slower traffic.&lt;/b&gt;&lt;br&gt;&lt;br&gt;When this is on, openpilot steers and also controls your speed, by raising and lowering your cruise control&apos;s speed. It slows gradually for slower traffic ahead, without using the brakes. You could hit stopped traffic while openpilot is still on, so brake as soon as you see it. When the traffic ahead is gone, openpilot speeds back up to the speed you set.&lt;br&gt;&lt;br&gt;When &quot;Experimental Mode&quot; is also on, openpilot tries to slow for curves, red lights, and stop signs too. It can miss them, and it slows just as gradually, so you must still brake for them.&lt;br&gt;&lt;br&gt;openpilot turns off, steering included, when you brake, when you use the regen paddle, or below about 25 mph (40 km/h). A chime usually plays, and you must then steer and control your speed. To turn openpilot back on, press SET above about 25 mph (40 km/h), with cruise control switched on.&lt;br&gt;&lt;br&gt;When this is off, openpilot only steers. Your cruise control holds the speed you set and does not slow for traffic.&lt;br&gt;&lt;br&gt;If this car has automatic emergency braking (AEB), this setting does not change it. Turn this setting off before you move the device to another car. If it stays on, openpilot may control that car&apos;s gas and brakes and turn off its AEB.&lt;br&gt;&lt;br&gt;Alpha means this is an early version that is not fully tested.&lt;br&gt;&lt;br&gt;A change to this setting takes effect the next time you start the car.</source>
+        <translation>&lt;b&gt;UYARI: openpilot bu aracı durduramaz ve hızlı bir şekilde yavaşlatamaz. Bu nedenle keskin virajlarda, kırmızı ışıklarda, dur levhalarında ve duran, fren yapan ya da çok daha yavaş giden trafikte frene siz basmalısınız.&lt;/b&gt;&lt;br&gt;&lt;br&gt;Bu ayar açıkken openpilot direksiyonu kontrol eder, ayrıca hız sabitleyicinin hızını artırıp azaltarak hızınızı da kontrol eder. Öndeki trafik daha yavaşsa openpilot, frenleri kullanmadan kademeli olarak yavaşlar. openpilot hâlâ açıkken duran trafiğe çarpabilirsiniz, bu nedenle duran trafiği görür görmez frene basın. Önünüzde trafik kalmadığında openpilot, ayarladığınız hıza yeniden çıkar.&lt;br&gt;&lt;br&gt;“Deneysel Mod” da açıkken openpilot virajlarda, kırmızı ışıklarda ve dur levhalarında da yavaşlamaya çalışır. Bunları gözden kaçırabilir ve yine aynı şekilde kademeli olarak yavaşlar, bu nedenle buralarda frene yine siz basmalısınız.&lt;br&gt;&lt;br&gt;Frene bastığınızda, rejeneratif frenleme kulakçığını kullandığınızda veya araç yaklaşık 40 km/h (25 mph) hızın altına indiğinde openpilot, direksiyon kontrolü dahil tamamen kapanır. Bundan sonra direksiyonu ve hızı siz kontrol etmelisiniz. Genellikle bir uyarı sesi duyulur. openpilot&apos;u yeniden açmak için hız sabitleyici açıkken ve araç yaklaşık 40 km/h (25 mph) hızın üzerindeyken SET düğmesine basın.&lt;br&gt;&lt;br&gt;Bu ayar kapalıyken openpilot yalnızca direksiyonu kontrol eder. Hız sabitleyici, ayarladığınız hızı korur ve trafiğe göre yavaşlamaz.&lt;br&gt;&lt;br&gt;Bu araçta Otomatik Acil Frenleme (AEB) varsa bu ayar onun çalışmasını etkilemez. Cihazı başka bir araca taşımadan önce bu ayarı kapatın. Ayar açık kalırsa openpilot o aracın gazını ve frenlerini kontrol edebilir ve AEB sistemini kapatabilir.&lt;br&gt;&lt;br&gt;Alfa, bunun henüz tam olarak test edilmemiş erken bir sürüm olduğu anlamına gelir.&lt;br&gt;&lt;br&gt;Bu ayarda yapılan değişiklik, aracı bir sonraki çalıştırışınızda geçerli olur.</translation>
+    </message>
+    <message>
+        <source>Use the openpilot system for adaptive cruise control and lane keep driver assistance. Your attention is required at all times to use this feature.</source>
+        <translation>Uyarlanabilir hız sabitleyici ve şeritte kalma yardımı için openpilot sistemini kullanın. Bu özelliği kullanırken her zaman dikkatli olmanız gerekiyor.</translation>
+    </message>
+    <message>
+        <source>Initial Max Speed</source>
+        <translation>Başlangıç Azami Hızı</translation>
+    </message>
+    <message>
+        <source>Max speed when engaging openpilot. If you are already driving faster, your current speed is used. Resume restores the previous max speed. Changes apply the next time you engage.</source>
+        <translation>openpilot devreye alındığında uygulanacak azami hız. Zaten daha hızlı gidiyorsanız mevcut hızınız kullanılır. Devam düğmesi önceki azami hızı geri getirir. Değişiklikler, openpilot bir sonraki sefer devreye alındığında geçerli olur.</translation>
+    </message>
+    <message>
+        <source> Changing this setting will restart openpilot if the car is powered on.</source>
+        <translation> Bu ayarı değiştirmek, araç çalışıyorsa openpilot&apos;u yeniden başlatacaktır.</translation>
+    </message>
+    <message>
+        <source>Experimental Mode is not available because openpilot cannot control this car&apos;s speed. The car&apos;s own cruise control holds the speed you set, and it does not slow for traffic.</source>
+        <translation>openpilot bu aracın hızını kontrol edemediği için Deneysel Mod kullanılamıyor. Aracın kendi hız sabitleyicisi, ayarladığınız hızı korur ve trafiğe göre yavaşlamaz.</translation>
     </message>
 </context>
 <context>
     <name>Updater</name>
     <message>
         <source>Update Required</source>
-        <translation>Güncelleme Gerekli</translation>
+        <translation>Güncelleme yapılması gerekli</translation>
     </message>
     <message>
         <source>An operating system update is required. Connect your device to Wi-Fi for the fastest update experience. The download size is approximately 1GB.</source>
-        <translation>İşletim sistemi güncellemesi gerekiyor. En hızlı güncelleme deneyimi için cihazınızı Wi-Fi'ye bağlayın. İndirme boyutu yaklaşık 1 GB'dir.</translation>
+        <translation>İşletim sistemi güncellemesi gerekmektedir. Lütfen Cihazı daha hızlı günceleyebilmesi için bir sonraki başlatılışında çekilir. Wi-Fi ağına bağlayın. Dosyanın boyutu yaklaşık 1GB dır. </translation>
     </message>
     <message>
         <source>Connect to Wi-Fi</source>
-        <translation>Wi-Fi'ye Bağlan</translation>
+        <translation>Wi-Fi ağına bağlan</translation>
     </message>
     <message>
         <source>Install</source>
@@ -6216,22 +1932,22 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Update failed</source>
-        <translation>Güncelleme başarısız oldu</translation>
+        <translation>Güncelleme başarız oldu</translation>
     </message>
 </context>
 <context>
     <name>WiFiPromptWidget</name>
     <message>
         <source>Setup Wi-Fi</source>
-        <translation>Wi-Fi'yi Ayarla</translation>
+        <translation>Wi-Fi&apos;ı ayarla</translation>
     </message>
     <message>
         <source>Connect to Wi-Fi to upload driving data and help improve openpilot</source>
-        <translation>Sürüş verilerini yüklemek ve openpilot'ın geliştirilmesine yardımcı olmak için Wi-Fi'ye bağlanın</translation>
+        <translation>Sürüş verilerini yüklemek ve openpilot&apos;u geliştirmeye yardımcı olmak için Wi-Fi&apos;a bağlanın</translation>
     </message>
     <message>
         <source>Open Settings</source>
-        <translation>Ayarları Aç</translation>
+        <translation>Ayarları aç</translation>
     </message>
     <message>
         <source>Ready to upload</source>
@@ -6239,34 +1955,26 @@ Bu işlem bir dakikaya kadar sürebilir.</translation>
     </message>
     <message>
         <source>Training data will be pulled periodically while your device is on Wi-Fi</source>
-        <translation>Cihazınız Wi-Fi'ye bağlıyken eğitim verileri düzenli aralıklarla alınır</translation>
-    </message>
-    <message>
-        <source>Uploading disabled</source>
-        <translation>Yükleme devre dışı</translation>
-    </message>
-    <message>
-        <source>Toggle off the "Turn Off Data Uploads" toggle to re-enable uploads.</source>
-        <translation>Yüklemeleri yeniden etkinleştirmek için "Veri Yüklemelerini Kapat" seçeneğini kapatın.</translation>
+        <translation>Cihazınız Wi-Fi&apos;a bağlıyken eğitim verileri periyodik olarak çekilecek</translation>
     </message>
 </context>
 <context>
     <name>WifiUI</name>
     <message>
         <source>Scanning for networks...</source>
-        <translation>Ağlar taranıyor...</translation>
+        <translation>Ağ aranıyor...</translation>
     </message>
     <message>
         <source>CONNECTING...</source>
-        <translation>BAĞLANIYOR...</translation>
+        <translation>BAĞLANILIYOR...</translation>
     </message>
     <message>
         <source>FORGET</source>
         <translation>UNUT</translation>
     </message>
     <message>
-        <source>Forget Wi-Fi Network "%1"?</source>
-        <translation>"%1" Wi-Fi ağı unutulsun mu?</translation>
+        <source>Forget Wi-Fi Network &quot;%1&quot;?</source>
+        <translation>Wi-Fi ağını unut &quot;%1&quot;?</translation>
     </message>
     <message>
         <source>Forget</source>

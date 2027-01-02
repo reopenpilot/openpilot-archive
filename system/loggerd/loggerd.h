@@ -14,7 +14,7 @@
 #include "system/loggerd/logger.h"
 
 constexpr int MAIN_FPS = 20;
-const int MAIN_BITRATE = std::filesystem::exists("/cache/use_HD") ? 2e7 : 1e7;
+const int MAIN_BITRATE = 1e7;
 const int LIVESTREAM_BITRATE = 1e6;
 const int QCAM_BITRATE = 256000;
 
@@ -30,6 +30,11 @@ const int SEGMENT_LENGTH = LOGGERD_TEST ? atoi(getenv("LOGGERD_SEGMENT_LENGTH"))
 
 constexpr char PRESERVE_ATTR_NAME[] = "user.preserve";
 constexpr char PRESERVE_ATTR_VALUE = '1';
+
+// FrogPilot variables
+constexpr char SHARE_ATTR_NAME[] = "user.frogpilot.share_log";
+constexpr char SHARE_ATTR_VALUE = '1';
+
 class EncoderInfo {
 public:
   const char *publish_name;

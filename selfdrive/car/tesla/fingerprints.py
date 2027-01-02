@@ -4,29 +4,74 @@ from openpilot.selfdrive.car.tesla.values import CAR
 Ecu = car.CarParams.Ecu
 
 FW_VERSIONS = {
-  CAR.TESLA_AP2_MODELS: {
-    (Ecu.adas, 0x649, None): [
-      b'\x01\x00\x8b\x07\x01\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x11',
-    ],
-    (Ecu.electricBrakeBooster, 0x64d, None): [
-      b'1037123-00-A',
-    ],
-    (Ecu.fwdRadar, 0x671, None): [
-      b'\x01\x00W\x00\x00\x00\x07\x00\x00\x00\x00\x08\x01\x00\x00\x00\x07\xff\xfe',
-    ],
+  CAR.TESLA_MODEL_3: {
     (Ecu.eps, 0x730, None): [
-      b'\x10#\x01',
+      b'TeM3_E014p10_0.0.0 (16),E014.17.00',
+      b'TeM3_E014p10_0.0.0 (16),EL014.17.00',
+      b'TeM3_ES014p11_0.0.0 (25),ES014.19.0',
+      b'TeM3_E014p10_0.0.0 (24),E014.20.2',
+      b'TeM3_E014p10_0.0.0 (24),EL014.20.2',
+      b'TeM3_E014p10_0.0.0 (35),E014.21.2',
+      b'TeM3_E014p10_0.0.0 (35),EL014.21.2',
+      b'TeMYG4_DCS_Update_0.0.0 (13),E4014.28.1',
+      b'TeMYG4_DCS_Update_0.0.0 (9),E4014.26.0',
+      b'TeMYG4_Legacy3Y_0.0.0 (2),E4015.02.0',
+      b'TeMYG4_Legacy3Y_0.0.0 (5),E4015.03.2',
+      b'TeMYG4_Legacy3Y_0.0.0 (5),E4L015.03.2',
+      b'TeMYG4_Main_0.0.0 (59),E4H014.29.0',
+      b'TeMYG4_Main_0.0.0 (65),E4H015.01.0',
+      b'TeMYG4_Main_0.0.0 (67),E4H015.02.1',
+      b'TeMYG4_Main_0.0.0 (77),E4H015.04.5',
+      b'TeMYG4_Main_0.0.0 (77),E4HP015.04.5',
+      b'TeMYG4_Main_0.0.0 (78),E4HP015.05.0',
+      b'TeMYG4_Main_0.0.0 (92),E4015.10.2',
+      b'TeMYG4_Main_0.0.0 (92),E4HP015.09.2',
+      b'TeMYG4_Main_0.0.0 (95),E4H015.10.1',
+      b'TeMYG4_SingleECU_0.0.0 (33),E4S014.27',
+      b'TeMYG4_Main_0.0.0 (78),E4H015.05.0',
+      b'TeMYG4_Main_0.0.0 (78),E4015.06.0',
+      b'TeMYG4_Main_0.0.0 (87),E4L015.09.3',
+      b'TeMYG4_Main_0.0.0 (87),E4H015.08.3',
+      b'TeMYG4_Main_0.0.0 (92),E4H015.09.2',
+      b'TeMYG4_Main_0.0.0 (92),E4L015.10.2',
+      b'TeMYG4_SingleECU_0.0.0 (35),E4S014.28.0',
     ],
   },
-  CAR.TESLA_MODELS_RAVEN: {
-    (Ecu.electricBrakeBooster, 0x64d, None): [
-      b'1037123-00-A',
-    ],
-    (Ecu.fwdRadar, 0x671, None): [
-      b'\x01\x00\x99\x02\x01\x00\x10\x00\x00AP8.3.03\x00\x10',
-    ],
+  CAR.TESLA_MODEL_Y: {
     (Ecu.eps, 0x730, None): [
-      b'SX_0.0.0 (99),SR013.7',
+      b'TeM3_E014p10_0.0.0 (16),Y002.18.00',
+      b'TeM3_E014p10_0.0.0 (16),YP002.18.00',
+      b'TeM3_E014p10_0.0.0 (24),Y002.21.2',
+      b'TeM3_E014p10_0.0.0 (24),YP002.21.2',
+      b'TeM3_E014p10_0.0.0 (35),Y002.22.2',
+      b'TeM3_E014p10_0.0.0 (35),YP002.22.2',
+      b'TeM3_ES014p11_0.0.0 (16),YS002.17',
+      b'TeM3_ES014p11_0.0.0 (25),YS002.19.0',
+      b'TeM3_ES014p11_0.0.0 (34),YS002.22.0',
+      b'TeMYG4_DCS_Update_0.0.0 (13),Y4002.27.1',
+      b'TeMYG4_DCS_Update_0.0.0 (13),Y4P002.27.1',
+      b'TeMYG4_DCS_Update_0.0.0 (9),Y4P002.25.0',
+      b'TeMYG4_Legacy3Y_0.0.0 (2),Y4003.02.0',
+      b'TeMYG4_Legacy3Y_0.0.0 (2),Y4P003.02.0',
+      b'TeMYG4_Legacy3Y_0.0.0 (5),Y4003.03.2',
+      b'TeMYG4_Legacy3Y_0.0.0 (5),Y4P003.03.2',
+      b'TeMYG4_Legacy3Y_0.0.0 (6),Y4003.04.0',
+      b'TeMYG4_Main_0.0.0 (77),Y4003.05.4',
+      b'TeMYG4_Main_0.0.0 (78),Y4003.06.0',
+      b'TeMYG4_Main_0.0.0 (78),Y4OC003.08.1',
+      b'TeMYG4_Main_0.0.0 (92),Y4OC003.11.2',
+      b'TeMYG4_Main_0.0.0 (92),Y4P003.10.2',
+      b'TeMYG4_Main_0.0.0 (95),Y4003.11.1',
+      b'TeMYG4_SingleECU_0.0.0 (28),Y4S002.23.0',
+      b'TeMYG4_SingleECU_0.0.0 (33),Y4S002.26',
+      b'TeMYG4_Main_0.0.0 (87),Y4003.09.3',
+      b'TeMYG4_Main_0.0.0 (92),Y4003.10.2',
+      b'TeMYG4_SingleECU_0.0.0 (35),Y4S002.27.0',
+    ],
+  },
+  CAR.TESLA_MODEL_S_HW1: {
+    (Ecu.eps, 0x730, None): [
+      b'1016704-00-HAA\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00',
     ],
   },
 }

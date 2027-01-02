@@ -107,6 +107,11 @@ cdef class CANParser:
   def bus_timeout(self):
     return self.can.bus_timeout
 
+  # FrogPilot variables
+  @property
+  def invalid_messages(self):
+    return {name.decode("utf8") for name in self.can.invalid_messages}
+
 
 cdef class CANDefine():
   cdef:

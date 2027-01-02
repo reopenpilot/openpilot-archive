@@ -1,6 +1,10 @@
+import time
+
 import numpy as np
+import pytest
 
 from cereal import car, log
+from openpilot.common.params import Params, ParamKeyType
 from openpilot.common.realtime import DT_DMON
 from openpilot.selfdrive.monitoring.helpers import DriverMonitoring, DRIVER_MONITOR_SETTINGS
 
@@ -83,6 +87,49 @@ class TestMonitoring:
     assert events[int((d_status.settings._DISTRACTED_TIME + \
                     ((TEST_TIMESPAN-10-d_status.settings._DISTRACTED_TIME)/2))/DT_DMON)].names[0] == EventName.driverDistracted
     assert isinstance(d_status.awareness, float)
+
+  # locked out, then monitoring starts over while the car stays on
+  def test_lockout_until_ignition_cycle(self):
+    self._run_seq(always_distracted, always_false, always_true, always_false)
+
+    # the lockout is saved in the background
+    for _ in range(100):
+      if Params().get_bool("DriverTooDistracted"):
+        break
+      time.sleep(0.01)
+
+    events, _ = self._run_seq(always_attentive, always_false, always_true, always_false)
+    assert EventName.tooDistracted in events[0].names
+
+    Params().clear_all(ParamKeyType.CLEAR_ON_IGNITION_ON)
+
+    events, _ = self._run_seq(always_attentive, always_false, always_true, always_false)
+    self._assert_no_events(events)
+
+  # engaged, monitoring starts over after each stretch of red alert
+  @pytest.mark.parametrize("stretches, red_seconds", [
+    (dm_settings._MAX_TERMINAL_ALERTS, 1),
+    (2, dm_settings._MAX_TERMINAL_DURATION * DT_DMON / 2 + 1),
+  ])
+  def test_red_alerts_after_restart(self, stretches, red_seconds):
+    distracted = always_distracted[:int((DISTRACTED_SECONDS_TO_RED + red_seconds) / DT_DMON)]
+    for _ in range(stretches):
+      # only the events are kept, since letting go of the monitoring waits for what it saves in the background
+      events = self._run_seq(distracted, always_false, always_true, always_false)[0]
+      assert EventName.tooDistracted not in events[0].names
+
+    events, _ = self._run_seq(always_attentive, always_false, always_true, always_false)
+    assert EventName.tooDistracted in events[0].names
+
+  # not engaged, driver is distracted with always-on monitoring
+  def test_always_on_lockout_is_temporary(self):
+    DM = DriverMonitoring(always_on=True)
+    for _ in range(int(DISTRACTED_SECONDS_TO_ORANGE / DT_DMON)):
+      DM._update_states(msg_DISTRACTED, [0, 0, 0], 20, False)
+      DM._update_events(False, False, False, False, 20)
+
+    assert EventName.tooDistracted in DM.current_events.names
+    assert not DM.too_distracted
 
   # engaged, no face detected the whole time, no action
   def test_fully_invisible_driver(self):

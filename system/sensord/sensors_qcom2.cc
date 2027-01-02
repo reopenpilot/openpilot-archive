@@ -14,6 +14,7 @@
 #include "common/swaglog.h"
 #include "common/timing.h"
 #include "common/util.h"
+#include "common/watchdog.h"
 #include "system/sensord/sensors/bmx055_accel.h"
 #include "system/sensord/sensors/bmx055_gyro.h"
 #include "system/sensord/sensors/bmx055_magn.h"
@@ -25,8 +26,12 @@
 #include "system/sensord/sensors/mmc5603nj_magn.h"
 
 #define I2C_BUS_IMU 1
+#define MIN_RESTART_INTERVAL 30e9 // ns
 
 ExitHandler do_exit;
+
+// the manager restarts this once its last kick is 2 s old, so a kick in the future keeps restarts MIN_RESTART_INTERVAL apart
+const uint64_t first_restart = nanos_since_boot() + MIN_RESTART_INTERVAL;
 
 void interrupt_loop(std::vector<std::tuple<Sensor *, std::string>> sensors) {
   PubMaster pm({"gyroscope", "accelerometer"});
@@ -39,6 +44,7 @@ void interrupt_loop(std::vector<std::tuple<Sensor *, std::string>> sensors) {
     }
   }
 
+  uint64_t offset = nanos_since_epoch() - nanos_since_boot();
   struct pollfd fd_list[1] = {0};
   fd_list[0].fd = fd;
   fd_list[0].events = POLLIN | POLLPRI;
@@ -68,9 +74,21 @@ void interrupt_loop(std::vector<std::tuple<Sensor *, std::string>> sensors) {
       continue;
     }
 
+    watchdog_kick(std::max(nanos_since_boot(), first_restart));
+
+    uint64_t cur_offset = nanos_since_epoch() - nanos_since_boot();
+    uint64_t diff = cur_offset > offset ? cur_offset - offset : offset - cur_offset;
+    if (diff > 10*1e6) { // 10ms
+      LOGW("time jumped: %lu %lu", cur_offset, offset);
+      offset = cur_offset;
+
+      // we don't have a valid timestamp since the
+      // time jumped, so throw out this measurement.
+      continue;
+    }
+
     int num_events = err / sizeof(*evdata);
-    uint64_t offset = nanos_since_epoch() - nanos_since_boot();
-    uint64_t ts = evdata[num_events - 1].timestamp - offset;
+    uint64_t ts = evdata[num_events - 1].timestamp - cur_offset;
 
     for (auto &[sensor, msg_name] : sensors) {
       if (!sensor->has_interrupt_enabled()) {
@@ -131,16 +149,13 @@ int sensor_loop(I2CBus *i2c_bus_imu) {
     }
   }
 
-  // increase interrupt quality by pinning interrupt and process to core 1
-  setpriority(PRIO_PROCESS, 0, -18);
-  util::set_core_affinity({1});
+  // increase interrupt quality by pinning interrupt and process to core 2, off the cores AGNOS keeps for everything but openpilot
+  // above the realtime processes that float over cores 0-3, they land on core 2 when AGNOS keeps 0 and 1 busy
+  util::set_realtime_priority(10);
+  util::set_core_affinity({2});
 
-  // TODO: get the IRQ number from gpiochip
-  std::string irq_path = "/proc/irq/336/smp_affinity_list";
-  if (!util::file_exists(irq_path)) {
-    irq_path = "/proc/irq/335/smp_affinity_list";
-  }
-  std::system(util::string_format("sudo su -c 'echo 1 > %s'", irq_path.c_str()).c_str());
+  // init_gpio names the interrupt, whose number differs between kernels
+  std::system("for irq in $(grep -lw sensord /sys/kernel/irq/*/actions | cut -d/ -f5); do sudo su -c \"echo 2 > /proc/irq/$irq/smp_affinity_list\"; done");
 
   // thread for reading events via interrupts
   threads.emplace_back(&interrupt_loop, std::ref(sensors_init));
@@ -158,6 +173,8 @@ int sensor_loop(I2CBus *i2c_bus_imu) {
 }
 
 int main(int argc, char *argv[]) {
+  watchdog_kick(first_restart);
+
   try {
     auto i2c_bus_imu = std::make_unique<I2CBus>(I2C_BUS_IMU);
     return sensor_loop(i2c_bus_imu.get());

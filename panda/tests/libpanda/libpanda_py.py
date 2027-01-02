@@ -25,6 +25,7 @@ typedef struct {
 """, packed=True)
 
 ffi.cdef("""
+void ignition_can_hook(CANPacket_t *to_push);
 bool safety_rx_hook(CANPacket_t *to_send);
 bool safety_tx_hook(CANPacket_t *to_push);
 int safety_fwd_hook(int bus_num, int addr);
@@ -44,6 +45,29 @@ extern can_ring *tx1_q;
 extern can_ring *tx2_q;
 extern can_ring *tx3_q;
 
+typedef struct {
+  void *harness_config;
+  bool has_obd;
+  bool has_spi;
+  bool has_canfd;
+} board;
+
+extern board *current_board;
+
+typedef struct {
+  uint8_t bus_lookup;
+  uint8_t can_num_lookup;
+  int8_t forwarding_bus;
+  uint32_t can_speed;
+  uint32_t can_data_speed;
+  bool canfd_enabled;
+  bool brs_enabled;
+  bool canfd_non_iso;
+} bus_config_t;
+
+extern bus_config_t bus_config[];
+
+void can_init_all(void);
 bool can_pop(can_ring *q, CANPacket_t *elem);
 bool can_push(can_ring *q, CANPacket_t *elem);
 void can_set_checksum(CANPacket_t *packet);
@@ -70,7 +94,11 @@ class Panda(PandaSafety, Protocol):
   tx1_q: Any
   tx2_q: Any
   tx3_q: Any
+  bus_config: Any
+  current_board: Any
+  def can_init_all(self) -> None: ...
   def can_set_checksum(self, p: CANPacket) -> None: ...
+  def ignition_can_hook(self, to_push: CANPacket) -> None: ...
 
   # safety
   def safety_rx_hook(self, to_send: CANPacket) -> int: ...

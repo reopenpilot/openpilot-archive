@@ -44,10 +44,6 @@ static void nissan_rx_hook(const CANPacket_t *to_push) {
   int bus = GET_BUS(to_push);
   int addr = GET_ADDR(to_push);
 
-  if (addr == 0x1b6) {
-    acc_main_on = GET_BIT(to_push, 36U);
-  }
-
   if (bus == (nissan_alt_eps ? 1 : 0)) {
     if (addr == 0x2) {
       // Current steering angle
@@ -73,7 +69,6 @@ static void nissan_rx_hook(const CANPacket_t *to_push) {
       if (addr == 0x15c){
         gas_pressed = ((GET_BYTE(to_push, 5) << 2) | ((GET_BYTE(to_push, 6) >> 6) & 0x3U)) > 3U;
       } else {
-        acc_main_on = GET_BIT(to_push, 17U);
         gas_pressed = GET_BYTE(to_push, 0) > 3U;
       }
     }
@@ -112,6 +107,13 @@ static bool nissan_tx_hook(const CANPacket_t *to_send) {
     desired_angle = -desired_angle + (1310.0f * NISSAN_STEERING_LIMITS.angle_deg_to_can);
 
     if (steer_angle_cmd_checks(desired_angle, lka_active, NISSAN_STEERING_LIMITS)) {
+      violation = true;
+    }
+
+    // Signal: LKAS.MAX_TORQUE
+    // the EPS torque limit, at most the 1 Nm openpilot sends, which the driver can easily overpower
+    const uint8_t NISSAN_MAX_LKAS_TORQUE = 100U;  // 0.01 Nm/LSB
+    if (GET_BYTE(to_send, 4) > NISSAN_MAX_LKAS_TORQUE) {
       violation = true;
     }
   }

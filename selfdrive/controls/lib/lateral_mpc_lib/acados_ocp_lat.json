@@ -224,8 +224,8 @@
         "zu_e": []
     },
     "cython_include_dirs": [
-        "/usr/local/pyenv/versions/3.11.4/lib/python3.11/site-packages/numpy/core/include",
-        "/usr/local/pyenv/versions/3.11.4/include/python3.11"
+        "/usr/local/python3.11/lib/python3.11/site-packages/numpy/core/include",
+        "/usr/local/python3.11/include/python3.11"
     ],
     "dims": {
         "N": 32,

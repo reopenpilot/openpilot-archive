@@ -2458,7 +2458,7 @@ static const char __pyx_k__2[] = ": ";
 static const char __pyx_k__5[] = "*";
 static const char __pyx_k_gc[] = "gc";
 static const char __pyx_k_sz[] = "sz";
-static const char __pyx_k__53[] = "?";
+static const char __pyx_k__54[] = "?";
 static const char __pyx_k_doc[] = "__doc__";
 static const char __pyx_k_msg[] = "msg";
 static const char __pyx_k_ptr[] = "ptr";
@@ -2540,6 +2540,7 @@ static const char __pyx_k_initializing[] = "_initializing";
 static const char __pyx_k_is_coroutine[] = "_is_coroutine";
 static const char __pyx_k_msgq_ipc_pyx[] = "msgq.ipc_pyx";
 static const char __pyx_k_non_blocking[] = "non_blocking";
+static const char __pyx_k_segment_size[] = "segment_size";
 static const char __pyx_k_stringsource[] = "<stringsource>";
 static const char __pyx_k_init_subclass[] = "__init_subclass__";
 static const char __pyx_k_reduce_cython[] = "__reduce_cython__";
@@ -2616,14 +2617,14 @@ static PyObject *__pyx_pf_4msgq_7ipc_pyx_6Poller_8__reduce_cython__(CYTHON_UNUSE
 static PyObject *__pyx_pf_4msgq_7ipc_pyx_6Poller_10__setstate_cython__(CYTHON_UNUSED struct __pyx_obj_4msgq_7ipc_pyx_Poller *__pyx_v_self, CYTHON_UNUSED PyObject *__pyx_v___pyx_state); /* proto */
 static int __pyx_pf_4msgq_7ipc_pyx_9SubSocket___cinit__(struct __pyx_obj_4msgq_7ipc_pyx_SubSocket *__pyx_v_self); /* proto */
 static void __pyx_pf_4msgq_7ipc_pyx_9SubSocket_2__dealloc__(struct __pyx_obj_4msgq_7ipc_pyx_SubSocket *__pyx_v_self); /* proto */
-static PyObject *__pyx_pf_4msgq_7ipc_pyx_9SubSocket_4connect(struct __pyx_obj_4msgq_7ipc_pyx_SubSocket *__pyx_v_self, struct __pyx_obj_4msgq_7ipc_pyx_Context *__pyx_v_context, std::string __pyx_v_endpoint, std::string __pyx_v_address, bool __pyx_v_conflate); /* proto */
+static PyObject *__pyx_pf_4msgq_7ipc_pyx_9SubSocket_4connect(struct __pyx_obj_4msgq_7ipc_pyx_SubSocket *__pyx_v_self, struct __pyx_obj_4msgq_7ipc_pyx_Context *__pyx_v_context, std::string __pyx_v_endpoint, std::string __pyx_v_address, bool __pyx_v_conflate, size_t __pyx_v_segment_size); /* proto */
 static PyObject *__pyx_pf_4msgq_7ipc_pyx_9SubSocket_6setTimeout(struct __pyx_obj_4msgq_7ipc_pyx_SubSocket *__pyx_v_self, int __pyx_v_timeout); /* proto */
 static PyObject *__pyx_pf_4msgq_7ipc_pyx_9SubSocket_8receive(struct __pyx_obj_4msgq_7ipc_pyx_SubSocket *__pyx_v_self, bool __pyx_v_non_blocking); /* proto */
 static PyObject *__pyx_pf_4msgq_7ipc_pyx_9SubSocket_10__reduce_cython__(CYTHON_UNUSED struct __pyx_obj_4msgq_7ipc_pyx_SubSocket *__pyx_v_self); /* proto */
 static PyObject *__pyx_pf_4msgq_7ipc_pyx_9SubSocket_12__setstate_cython__(CYTHON_UNUSED struct __pyx_obj_4msgq_7ipc_pyx_SubSocket *__pyx_v_self, CYTHON_UNUSED PyObject *__pyx_v___pyx_state); /* proto */
 static int __pyx_pf_4msgq_7ipc_pyx_9PubSocket___cinit__(struct __pyx_obj_4msgq_7ipc_pyx_PubSocket *__pyx_v_self); /* proto */
 static void __pyx_pf_4msgq_7ipc_pyx_9PubSocket_2__dealloc__(struct __pyx_obj_4msgq_7ipc_pyx_PubSocket *__pyx_v_self); /* proto */
-static PyObject *__pyx_pf_4msgq_7ipc_pyx_9PubSocket_4connect(struct __pyx_obj_4msgq_7ipc_pyx_PubSocket *__pyx_v_self, struct __pyx_obj_4msgq_7ipc_pyx_Context *__pyx_v_context, std::string __pyx_v_endpoint); /* proto */
+static PyObject *__pyx_pf_4msgq_7ipc_pyx_9PubSocket_4connect(struct __pyx_obj_4msgq_7ipc_pyx_PubSocket *__pyx_v_self, struct __pyx_obj_4msgq_7ipc_pyx_Context *__pyx_v_context, std::string __pyx_v_endpoint, size_t __pyx_v_segment_size); /* proto */
 static PyObject *__pyx_pf_4msgq_7ipc_pyx_9PubSocket_6send(struct __pyx_obj_4msgq_7ipc_pyx_PubSocket *__pyx_v_self, PyObject *__pyx_v_data); /* proto */
 static PyObject *__pyx_pf_4msgq_7ipc_pyx_9PubSocket_8all_readers_updated(struct __pyx_obj_4msgq_7ipc_pyx_PubSocket *__pyx_v_self); /* proto */
 static PyObject *__pyx_pf_4msgq_7ipc_pyx_9PubSocket_10__reduce_cython__(CYTHON_UNUSED struct __pyx_obj_4msgq_7ipc_pyx_PubSocket *__pyx_v_self); /* proto */
@@ -2732,7 +2733,7 @@ typedef struct {
   PyObject *__pyx_n_s_TypeError;
   PyObject *__pyx_kp_u__2;
   PyObject *__pyx_n_s__5;
-  PyObject *__pyx_n_s__53;
+  PyObject *__pyx_n_s__54;
   PyObject *__pyx_n_s_address;
   PyObject *__pyx_n_s_all_readers_updated;
   PyObject *__pyx_n_s_asyncio_coroutines;
@@ -2795,6 +2796,7 @@ typedef struct {
   PyObject *__pyx_n_s_registerSocket;
   PyObject *__pyx_n_s_result;
   PyObject *__pyx_n_s_s;
+  PyObject *__pyx_n_s_segment_size;
   PyObject *__pyx_n_s_self;
   PyObject *__pyx_n_s_send;
   PyObject *__pyx_n_s_set;
@@ -2820,6 +2822,7 @@ typedef struct {
   PyObject *__pyx_n_s_wait;
   PyObject *__pyx_n_s_wait_for_one_event;
   PyObject *__pyx_kp_u_with;
+  PyObject *__pyx_int_0;
   PyObject *__pyx_int_1;
   PyObject *__pyx_int_neg_1;
   std::string __pyx_k__3;
@@ -2840,6 +2843,7 @@ typedef struct {
   PyObject *__pyx_tuple__43;
   PyObject *__pyx_tuple__46;
   PyObject *__pyx_tuple__48;
+  PyObject *__pyx_tuple__49;
   PyObject *__pyx_codeobj__7;
   PyObject *__pyx_codeobj__10;
   PyObject *__pyx_codeobj__12;
@@ -2867,10 +2871,10 @@ typedef struct {
   PyObject *__pyx_codeobj__44;
   PyObject *__pyx_codeobj__45;
   PyObject *__pyx_codeobj__47;
-  PyObject *__pyx_codeobj__49;
   PyObject *__pyx_codeobj__50;
   PyObject *__pyx_codeobj__51;
   PyObject *__pyx_codeobj__52;
+  PyObject *__pyx_codeobj__53;
 } __pyx_mstate;
 
 #if CYTHON_USE_MODULE_STATE
@@ -2968,7 +2972,7 @@ static int __pyx_m_clear(PyObject *m) {
   Py_CLEAR(clear_module_state->__pyx_n_s_TypeError);
   Py_CLEAR(clear_module_state->__pyx_kp_u__2);
   Py_CLEAR(clear_module_state->__pyx_n_s__5);
-  Py_CLEAR(clear_module_state->__pyx_n_s__53);
+  Py_CLEAR(clear_module_state->__pyx_n_s__54);
   Py_CLEAR(clear_module_state->__pyx_n_s_address);
   Py_CLEAR(clear_module_state->__pyx_n_s_all_readers_updated);
   Py_CLEAR(clear_module_state->__pyx_n_s_asyncio_coroutines);
@@ -3031,6 +3035,7 @@ static int __pyx_m_clear(PyObject *m) {
   Py_CLEAR(clear_module_state->__pyx_n_s_registerSocket);
   Py_CLEAR(clear_module_state->__pyx_n_s_result);
   Py_CLEAR(clear_module_state->__pyx_n_s_s);
+  Py_CLEAR(clear_module_state->__pyx_n_s_segment_size);
   Py_CLEAR(clear_module_state->__pyx_n_s_self);
   Py_CLEAR(clear_module_state->__pyx_n_s_send);
   Py_CLEAR(clear_module_state->__pyx_n_s_set);
@@ -3056,6 +3061,7 @@ static int __pyx_m_clear(PyObject *m) {
   Py_CLEAR(clear_module_state->__pyx_n_s_wait);
   Py_CLEAR(clear_module_state->__pyx_n_s_wait_for_one_event);
   Py_CLEAR(clear_module_state->__pyx_kp_u_with);
+  Py_CLEAR(clear_module_state->__pyx_int_0);
   Py_CLEAR(clear_module_state->__pyx_int_1);
   Py_CLEAR(clear_module_state->__pyx_int_neg_1);
   Py_CLEAR(clear_module_state->__pyx_tuple__4);
@@ -3075,6 +3081,7 @@ static int __pyx_m_clear(PyObject *m) {
   Py_CLEAR(clear_module_state->__pyx_tuple__43);
   Py_CLEAR(clear_module_state->__pyx_tuple__46);
   Py_CLEAR(clear_module_state->__pyx_tuple__48);
+  Py_CLEAR(clear_module_state->__pyx_tuple__49);
   Py_CLEAR(clear_module_state->__pyx_codeobj__7);
   Py_CLEAR(clear_module_state->__pyx_codeobj__10);
   Py_CLEAR(clear_module_state->__pyx_codeobj__12);
@@ -3102,10 +3109,10 @@ static int __pyx_m_clear(PyObject *m) {
   Py_CLEAR(clear_module_state->__pyx_codeobj__44);
   Py_CLEAR(clear_module_state->__pyx_codeobj__45);
   Py_CLEAR(clear_module_state->__pyx_codeobj__47);
-  Py_CLEAR(clear_module_state->__pyx_codeobj__49);
   Py_CLEAR(clear_module_state->__pyx_codeobj__50);
   Py_CLEAR(clear_module_state->__pyx_codeobj__51);
   Py_CLEAR(clear_module_state->__pyx_codeobj__52);
+  Py_CLEAR(clear_module_state->__pyx_codeobj__53);
   return 0;
 }
 #endif
@@ -3181,7 +3188,7 @@ static int __pyx_m_traverse(PyObject *m, visitproc visit, void *arg) {
   Py_VISIT(traverse_module_state->__pyx_n_s_TypeError);
   Py_VISIT(traverse_module_state->__pyx_kp_u__2);
   Py_VISIT(traverse_module_state->__pyx_n_s__5);
-  Py_VISIT(traverse_module_state->__pyx_n_s__53);
+  Py_VISIT(traverse_module_state->__pyx_n_s__54);
   Py_VISIT(traverse_module_state->__pyx_n_s_address);
   Py_VISIT(traverse_module_state->__pyx_n_s_all_readers_updated);
   Py_VISIT(traverse_module_state->__pyx_n_s_asyncio_coroutines);
@@ -3244,6 +3251,7 @@ static int __pyx_m_traverse(PyObject *m, visitproc visit, void *arg) {
   Py_VISIT(traverse_module_state->__pyx_n_s_registerSocket);
   Py_VISIT(traverse_module_state->__pyx_n_s_result);
   Py_VISIT(traverse_module_state->__pyx_n_s_s);
+  Py_VISIT(traverse_module_state->__pyx_n_s_segment_size);
   Py_VISIT(traverse_module_state->__pyx_n_s_self);
   Py_VISIT(traverse_module_state->__pyx_n_s_send);
   Py_VISIT(traverse_module_state->__pyx_n_s_set);
@@ -3269,6 +3277,7 @@ static int __pyx_m_traverse(PyObject *m, visitproc visit, void *arg) {
   Py_VISIT(traverse_module_state->__pyx_n_s_wait);
   Py_VISIT(traverse_module_state->__pyx_n_s_wait_for_one_event);
   Py_VISIT(traverse_module_state->__pyx_kp_u_with);
+  Py_VISIT(traverse_module_state->__pyx_int_0);
   Py_VISIT(traverse_module_state->__pyx_int_1);
   Py_VISIT(traverse_module_state->__pyx_int_neg_1);
   Py_VISIT(traverse_module_state->__pyx_tuple__4);
@@ -3288,6 +3297,7 @@ static int __pyx_m_traverse(PyObject *m, visitproc visit, void *arg) {
   Py_VISIT(traverse_module_state->__pyx_tuple__43);
   Py_VISIT(traverse_module_state->__pyx_tuple__46);
   Py_VISIT(traverse_module_state->__pyx_tuple__48);
+  Py_VISIT(traverse_module_state->__pyx_tuple__49);
   Py_VISIT(traverse_module_state->__pyx_codeobj__7);
   Py_VISIT(traverse_module_state->__pyx_codeobj__10);
   Py_VISIT(traverse_module_state->__pyx_codeobj__12);
@@ -3315,10 +3325,10 @@ static int __pyx_m_traverse(PyObject *m, visitproc visit, void *arg) {
   Py_VISIT(traverse_module_state->__pyx_codeobj__44);
   Py_VISIT(traverse_module_state->__pyx_codeobj__45);
   Py_VISIT(traverse_module_state->__pyx_codeobj__47);
-  Py_VISIT(traverse_module_state->__pyx_codeobj__49);
   Py_VISIT(traverse_module_state->__pyx_codeobj__50);
   Py_VISIT(traverse_module_state->__pyx_codeobj__51);
   Py_VISIT(traverse_module_state->__pyx_codeobj__52);
+  Py_VISIT(traverse_module_state->__pyx_codeobj__53);
   return 0;
 }
 #endif
@@ -3418,7 +3428,7 @@ static int __pyx_m_traverse(PyObject *m, visitproc visit, void *arg) {
 #define __pyx_n_s_TypeError __pyx_mstate_global->__pyx_n_s_TypeError
 #define __pyx_kp_u__2 __pyx_mstate_global->__pyx_kp_u__2
 #define __pyx_n_s__5 __pyx_mstate_global->__pyx_n_s__5
-#define __pyx_n_s__53 __pyx_mstate_global->__pyx_n_s__53
+#define __pyx_n_s__54 __pyx_mstate_global->__pyx_n_s__54
 #define __pyx_n_s_address __pyx_mstate_global->__pyx_n_s_address
 #define __pyx_n_s_all_readers_updated __pyx_mstate_global->__pyx_n_s_all_readers_updated
 #define __pyx_n_s_asyncio_coroutines __pyx_mstate_global->__pyx_n_s_asyncio_coroutines
@@ -3481,6 +3491,7 @@ static int __pyx_m_traverse(PyObject *m, visitproc visit, void *arg) {
 #define __pyx_n_s_registerSocket __pyx_mstate_global->__pyx_n_s_registerSocket
 #define __pyx_n_s_result __pyx_mstate_global->__pyx_n_s_result
 #define __pyx_n_s_s __pyx_mstate_global->__pyx_n_s_s
+#define __pyx_n_s_segment_size __pyx_mstate_global->__pyx_n_s_segment_size
 #define __pyx_n_s_self __pyx_mstate_global->__pyx_n_s_self
 #define __pyx_n_s_send __pyx_mstate_global->__pyx_n_s_send
 #define __pyx_n_s_set __pyx_mstate_global->__pyx_n_s_set
@@ -3506,6 +3517,7 @@ static int __pyx_m_traverse(PyObject *m, visitproc visit, void *arg) {
 #define __pyx_n_s_wait __pyx_mstate_global->__pyx_n_s_wait
 #define __pyx_n_s_wait_for_one_event __pyx_mstate_global->__pyx_n_s_wait_for_one_event
 #define __pyx_kp_u_with __pyx_mstate_global->__pyx_kp_u_with
+#define __pyx_int_0 __pyx_mstate_global->__pyx_int_0
 #define __pyx_int_1 __pyx_mstate_global->__pyx_int_1
 #define __pyx_int_neg_1 __pyx_mstate_global->__pyx_int_neg_1
 #define __pyx_k__3 __pyx_mstate_global->__pyx_k__3
@@ -3526,6 +3538,7 @@ static int __pyx_m_traverse(PyObject *m, visitproc visit, void *arg) {
 #define __pyx_tuple__43 __pyx_mstate_global->__pyx_tuple__43
 #define __pyx_tuple__46 __pyx_mstate_global->__pyx_tuple__46
 #define __pyx_tuple__48 __pyx_mstate_global->__pyx_tuple__48
+#define __pyx_tuple__49 __pyx_mstate_global->__pyx_tuple__49
 #define __pyx_codeobj__7 __pyx_mstate_global->__pyx_codeobj__7
 #define __pyx_codeobj__10 __pyx_mstate_global->__pyx_codeobj__10
 #define __pyx_codeobj__12 __pyx_mstate_global->__pyx_codeobj__12
@@ -3553,10 +3566,10 @@ static int __pyx_m_traverse(PyObject *m, visitproc visit, void *arg) {
 #define __pyx_codeobj__44 __pyx_mstate_global->__pyx_codeobj__44
 #define __pyx_codeobj__45 __pyx_mstate_global->__pyx_codeobj__45
 #define __pyx_codeobj__47 __pyx_mstate_global->__pyx_codeobj__47
-#define __pyx_codeobj__49 __pyx_mstate_global->__pyx_codeobj__49
 #define __pyx_codeobj__50 __pyx_mstate_global->__pyx_codeobj__50
 #define __pyx_codeobj__51 __pyx_mstate_global->__pyx_codeobj__51
 #define __pyx_codeobj__52 __pyx_mstate_global->__pyx_codeobj__52
+#define __pyx_codeobj__53 __pyx_mstate_global->__pyx_codeobj__53
 /* #### Code section: module_code ### */
 
 /* "string.from_py":13
@@ -7746,7 +7759,7 @@ static PyObject *__pyx_f_4msgq_7ipc_pyx_9SubSocket_setPtr(struct __pyx_obj_4msgq
  *     self.is_owner = False
  *     self.socket = ptr             # <<<<<<<<<<<<<<
  * 
- *   def connect(self, Context context, string endpoint, string address=b"127.0.0.1", bool conflate=False):
+ *   def connect(self, Context context, string endpoint, string address=b"127.0.0.1", bool conflate=False, size_t segment_size=0):
  */
   __pyx_v_self->socket = __pyx_v_ptr;
 
@@ -7768,8 +7781,8 @@ static PyObject *__pyx_f_4msgq_7ipc_pyx_9SubSocket_setPtr(struct __pyx_obj_4msgq
 /* "msgq/ipc_pyx.pyx":186
  *     self.socket = ptr
  * 
- *   def connect(self, Context context, string endpoint, string address=b"127.0.0.1", bool conflate=False):             # <<<<<<<<<<<<<<
- *     r = self.socket.connect(context.context, endpoint, address, conflate)
+ *   def connect(self, Context context, string endpoint, string address=b"127.0.0.1", bool conflate=False, size_t segment_size=0):             # <<<<<<<<<<<<<<
+ *     r = self.socket.connect(context.context, endpoint, address, conflate, True, segment_size)
  * 
  */
 
@@ -7793,11 +7806,12 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   std::string __pyx_v_endpoint;
   std::string __pyx_v_address;
   bool __pyx_v_conflate;
+  size_t __pyx_v_segment_size;
   #if !CYTHON_METH_FASTCALL
   CYTHON_UNUSED Py_ssize_t __pyx_nargs;
   #endif
   CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
-  PyObject* values[4] = {0,0,0,0};
+  PyObject* values[5] = {0,0,0,0,0};
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
@@ -7813,10 +7827,12 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   #endif
   __pyx_kwvalues = __Pyx_KwValues_FASTCALL(__pyx_args, __pyx_nargs);
   {
-    PyObject **__pyx_pyargnames[] = {&__pyx_n_s_context,&__pyx_n_s_endpoint,&__pyx_n_s_address,&__pyx_n_s_conflate,0};
+    PyObject **__pyx_pyargnames[] = {&__pyx_n_s_context,&__pyx_n_s_endpoint,&__pyx_n_s_address,&__pyx_n_s_conflate,&__pyx_n_s_segment_size,0};
     if (__pyx_kwds) {
       Py_ssize_t kw_args;
       switch (__pyx_nargs) {
+        case  5: values[4] = __Pyx_Arg_FASTCALL(__pyx_args, 4);
+        CYTHON_FALLTHROUGH;
         case  4: values[3] = __Pyx_Arg_FASTCALL(__pyx_args, 3);
         CYTHON_FALLTHROUGH;
         case  3: values[2] = __Pyx_Arg_FASTCALL(__pyx_args, 2);
@@ -7845,7 +7861,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
         }
         else if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 186, __pyx_L3_error)
         else {
-          __Pyx_RaiseArgtupleInvalid("connect", 0, 2, 4, 1); __PYX_ERR(0, 186, __pyx_L3_error)
+          __Pyx_RaiseArgtupleInvalid("connect", 0, 2, 5, 1); __PYX_ERR(0, 186, __pyx_L3_error)
         }
         CYTHON_FALLTHROUGH;
         case  2:
@@ -7861,6 +7877,13 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
           if (value) { values[3] = __Pyx_Arg_NewRef_FASTCALL(value); kw_args--; }
           else if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 186, __pyx_L3_error)
         }
+        CYTHON_FALLTHROUGH;
+        case  4:
+        if (kw_args > 0) {
+          PyObject* value = __Pyx_GetKwValue_FASTCALL(__pyx_kwds, __pyx_kwvalues, __pyx_n_s_segment_size);
+          if (value) { values[4] = __Pyx_Arg_NewRef_FASTCALL(value); kw_args--; }
+          else if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 186, __pyx_L3_error)
+        }
       }
       if (unlikely(kw_args > 0)) {
         const Py_ssize_t kwd_pos_args = __pyx_nargs;
@@ -7868,6 +7891,8 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
       }
     } else {
       switch (__pyx_nargs) {
+        case  5: values[4] = __Pyx_Arg_FASTCALL(__pyx_args, 4);
+        CYTHON_FALLTHROUGH;
         case  4: values[3] = __Pyx_Arg_FASTCALL(__pyx_args, 3);
         CYTHON_FALLTHROUGH;
         case  3: values[2] = __Pyx_Arg_FASTCALL(__pyx_args, 2);
@@ -7890,10 +7915,15 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
     } else {
       __pyx_v_conflate = ((bool)0);
     }
+    if (values[4]) {
+      __pyx_v_segment_size = __Pyx_PyInt_As_size_t(values[4]); if (unlikely((__pyx_v_segment_size == (size_t)-1) && PyErr_Occurred())) __PYX_ERR(0, 186, __pyx_L3_error)
+    } else {
+      __pyx_v_segment_size = ((size_t)0);
+    }
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("connect", 0, 2, 4, __pyx_nargs); __PYX_ERR(0, 186, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("connect", 0, 2, 5, __pyx_nargs); __PYX_ERR(0, 186, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -7908,7 +7938,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   return NULL;
   __pyx_L4_argument_unpacking_done:;
   if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_context), __pyx_ptype_4msgq_7ipc_pyx_Context, 1, "context", 0))) __PYX_ERR(0, 186, __pyx_L1_error)
-  __pyx_r = __pyx_pf_4msgq_7ipc_pyx_9SubSocket_4connect(((struct __pyx_obj_4msgq_7ipc_pyx_SubSocket *)__pyx_v_self), __pyx_v_context, __PYX_STD_MOVE_IF_SUPPORTED(__pyx_v_endpoint), __PYX_STD_MOVE_IF_SUPPORTED(__pyx_v_address), __pyx_v_conflate);
+  __pyx_r = __pyx_pf_4msgq_7ipc_pyx_9SubSocket_4connect(((struct __pyx_obj_4msgq_7ipc_pyx_SubSocket *)__pyx_v_self), __pyx_v_context, __PYX_STD_MOVE_IF_SUPPORTED(__pyx_v_endpoint), __PYX_STD_MOVE_IF_SUPPORTED(__pyx_v_address), __pyx_v_conflate, __pyx_v_segment_size);
 
   /* function exit code */
   goto __pyx_L0;
@@ -7925,7 +7955,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   return __pyx_r;
 }
 
-static PyObject *__pyx_pf_4msgq_7ipc_pyx_9SubSocket_4connect(struct __pyx_obj_4msgq_7ipc_pyx_SubSocket *__pyx_v_self, struct __pyx_obj_4msgq_7ipc_pyx_Context *__pyx_v_context, std::string __pyx_v_endpoint, std::string __pyx_v_address, bool __pyx_v_conflate) {
+static PyObject *__pyx_pf_4msgq_7ipc_pyx_9SubSocket_4connect(struct __pyx_obj_4msgq_7ipc_pyx_SubSocket *__pyx_v_self, struct __pyx_obj_4msgq_7ipc_pyx_Context *__pyx_v_context, std::string __pyx_v_endpoint, std::string __pyx_v_address, bool __pyx_v_conflate, size_t __pyx_v_segment_size) {
   int __pyx_v_r;
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
@@ -7942,15 +7972,15 @@ static PyObject *__pyx_pf_4msgq_7ipc_pyx_9SubSocket_4connect(struct __pyx_obj_4m
 
   /* "msgq/ipc_pyx.pyx":187
  * 
- *   def connect(self, Context context, string endpoint, string address=b"127.0.0.1", bool conflate=False):
- *     r = self.socket.connect(context.context, endpoint, address, conflate)             # <<<<<<<<<<<<<<
+ *   def connect(self, Context context, string endpoint, string address=b"127.0.0.1", bool conflate=False, size_t segment_size=0):
+ *     r = self.socket.connect(context.context, endpoint, address, conflate, True, segment_size)             # <<<<<<<<<<<<<<
  * 
  *     if r != 0:
  */
-  __pyx_v_r = __pyx_v_self->socket->connect(__pyx_v_context->context, __pyx_v_endpoint, __pyx_v_address, __pyx_v_conflate);
+  __pyx_v_r = __pyx_v_self->socket->connect(__pyx_v_context->context, __pyx_v_endpoint, __pyx_v_address, __pyx_v_conflate, 1, __pyx_v_segment_size);
 
   /* "msgq/ipc_pyx.pyx":189
- *     r = self.socket.connect(context.context, endpoint, address, conflate)
+ *     r = self.socket.connect(context.context, endpoint, address, conflate, True, segment_size)
  * 
  *     if r != 0:             # <<<<<<<<<<<<<<
  *       if errno.errno == errno.EADDRINUSE:
@@ -8057,7 +8087,7 @@ static PyObject *__pyx_pf_4msgq_7ipc_pyx_9SubSocket_4connect(struct __pyx_obj_4m
     }
 
     /* "msgq/ipc_pyx.pyx":189
- *     r = self.socket.connect(context.context, endpoint, address, conflate)
+ *     r = self.socket.connect(context.context, endpoint, address, conflate, True, segment_size)
  * 
  *     if r != 0:             # <<<<<<<<<<<<<<
  *       if errno.errno == errno.EADDRINUSE:
@@ -8068,8 +8098,8 @@ static PyObject *__pyx_pf_4msgq_7ipc_pyx_9SubSocket_4connect(struct __pyx_obj_4m
   /* "msgq/ipc_pyx.pyx":186
  *     self.socket = ptr
  * 
- *   def connect(self, Context context, string endpoint, string address=b"127.0.0.1", bool conflate=False):             # <<<<<<<<<<<<<<
- *     r = self.socket.connect(context.context, endpoint, address, conflate)
+ *   def connect(self, Context context, string endpoint, string address=b"127.0.0.1", bool conflate=False, size_t segment_size=0):             # <<<<<<<<<<<<<<
+ *     r = self.socket.connect(context.context, endpoint, address, conflate, True, segment_size)
  * 
  */
 
@@ -8864,7 +8894,7 @@ static void __pyx_pf_4msgq_7ipc_pyx_9PubSocket_2__dealloc__(struct __pyx_obj_4ms
  *   def __dealloc__(self):
  *     del self.socket             # <<<<<<<<<<<<<<
  * 
- *   def connect(self, Context context, string endpoint):
+ *   def connect(self, Context context, string endpoint, size_t segment_size=0):
  */
   delete __pyx_v_self->socket;
 
@@ -8882,8 +8912,8 @@ static void __pyx_pf_4msgq_7ipc_pyx_9PubSocket_2__dealloc__(struct __pyx_obj_4ms
 /* "msgq/ipc_pyx.pyx":227
  *     del self.socket
  * 
- *   def connect(self, Context context, string endpoint):             # <<<<<<<<<<<<<<
- *     r = self.socket.connect(context.context, endpoint)
+ *   def connect(self, Context context, string endpoint, size_t segment_size=0):             # <<<<<<<<<<<<<<
+ *     r = self.socket.connect(context.context, endpoint, True, segment_size)
  * 
  */
 
@@ -8905,11 +8935,12 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 ) {
   struct __pyx_obj_4msgq_7ipc_pyx_Context *__pyx_v_context = 0;
   std::string __pyx_v_endpoint;
+  size_t __pyx_v_segment_size;
   #if !CYTHON_METH_FASTCALL
   CYTHON_UNUSED Py_ssize_t __pyx_nargs;
   #endif
   CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
-  PyObject* values[2] = {0,0};
+  PyObject* values[3] = {0,0,0};
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
@@ -8925,10 +8956,12 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   #endif
   __pyx_kwvalues = __Pyx_KwValues_FASTCALL(__pyx_args, __pyx_nargs);
   {
-    PyObject **__pyx_pyargnames[] = {&__pyx_n_s_context,&__pyx_n_s_endpoint,0};
+    PyObject **__pyx_pyargnames[] = {&__pyx_n_s_context,&__pyx_n_s_endpoint,&__pyx_n_s_segment_size,0};
     if (__pyx_kwds) {
       Py_ssize_t kw_args;
       switch (__pyx_nargs) {
+        case  3: values[2] = __Pyx_Arg_FASTCALL(__pyx_args, 2);
+        CYTHON_FALLTHROUGH;
         case  2: values[1] = __Pyx_Arg_FASTCALL(__pyx_args, 1);
         CYTHON_FALLTHROUGH;
         case  1: values[0] = __Pyx_Arg_FASTCALL(__pyx_args, 0);
@@ -8953,25 +8986,41 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
         }
         else if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 227, __pyx_L3_error)
         else {
-          __Pyx_RaiseArgtupleInvalid("connect", 1, 2, 2, 1); __PYX_ERR(0, 227, __pyx_L3_error)
+          __Pyx_RaiseArgtupleInvalid("connect", 0, 2, 3, 1); __PYX_ERR(0, 227, __pyx_L3_error)
+        }
+        CYTHON_FALLTHROUGH;
+        case  2:
+        if (kw_args > 0) {
+          PyObject* value = __Pyx_GetKwValue_FASTCALL(__pyx_kwds, __pyx_kwvalues, __pyx_n_s_segment_size);
+          if (value) { values[2] = __Pyx_Arg_NewRef_FASTCALL(value); kw_args--; }
+          else if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 227, __pyx_L3_error)
         }
       }
       if (unlikely(kw_args > 0)) {
         const Py_ssize_t kwd_pos_args = __pyx_nargs;
         if (unlikely(__Pyx_ParseOptionalKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values + 0, kwd_pos_args, "connect") < 0)) __PYX_ERR(0, 227, __pyx_L3_error)
       }
-    } else if (unlikely(__pyx_nargs != 2)) {
-      goto __pyx_L5_argtuple_error;
     } else {
-      values[0] = __Pyx_Arg_FASTCALL(__pyx_args, 0);
-      values[1] = __Pyx_Arg_FASTCALL(__pyx_args, 1);
+      switch (__pyx_nargs) {
+        case  3: values[2] = __Pyx_Arg_FASTCALL(__pyx_args, 2);
+        CYTHON_FALLTHROUGH;
+        case  2: values[1] = __Pyx_Arg_FASTCALL(__pyx_args, 1);
+        values[0] = __Pyx_Arg_FASTCALL(__pyx_args, 0);
+        break;
+        default: goto __pyx_L5_argtuple_error;
+      }
     }
     __pyx_v_context = ((struct __pyx_obj_4msgq_7ipc_pyx_Context *)values[0]);
     __pyx_v_endpoint = __pyx_convert_string_from_py_std__in_string(values[1]); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 227, __pyx_L3_error)
+    if (values[2]) {
+      __pyx_v_segment_size = __Pyx_PyInt_As_size_t(values[2]); if (unlikely((__pyx_v_segment_size == (size_t)-1) && PyErr_Occurred())) __PYX_ERR(0, 227, __pyx_L3_error)
+    } else {
+      __pyx_v_segment_size = ((size_t)0);
+    }
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("connect", 1, 2, 2, __pyx_nargs); __PYX_ERR(0, 227, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("connect", 0, 2, 3, __pyx_nargs); __PYX_ERR(0, 227, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -8986,7 +9035,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   return NULL;
   __pyx_L4_argument_unpacking_done:;
   if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_context), __pyx_ptype_4msgq_7ipc_pyx_Context, 1, "context", 0))) __PYX_ERR(0, 227, __pyx_L1_error)
-  __pyx_r = __pyx_pf_4msgq_7ipc_pyx_9PubSocket_4connect(((struct __pyx_obj_4msgq_7ipc_pyx_PubSocket *)__pyx_v_self), __pyx_v_context, __PYX_STD_MOVE_IF_SUPPORTED(__pyx_v_endpoint));
+  __pyx_r = __pyx_pf_4msgq_7ipc_pyx_9PubSocket_4connect(((struct __pyx_obj_4msgq_7ipc_pyx_PubSocket *)__pyx_v_self), __pyx_v_context, __PYX_STD_MOVE_IF_SUPPORTED(__pyx_v_endpoint), __pyx_v_segment_size);
 
   /* function exit code */
   goto __pyx_L0;
@@ -9003,7 +9052,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   return __pyx_r;
 }
 
-static PyObject *__pyx_pf_4msgq_7ipc_pyx_9PubSocket_4connect(struct __pyx_obj_4msgq_7ipc_pyx_PubSocket *__pyx_v_self, struct __pyx_obj_4msgq_7ipc_pyx_Context *__pyx_v_context, std::string __pyx_v_endpoint) {
+static PyObject *__pyx_pf_4msgq_7ipc_pyx_9PubSocket_4connect(struct __pyx_obj_4msgq_7ipc_pyx_PubSocket *__pyx_v_self, struct __pyx_obj_4msgq_7ipc_pyx_Context *__pyx_v_context, std::string __pyx_v_endpoint, size_t __pyx_v_segment_size) {
   int __pyx_v_r;
   PyObject *__pyx_r = NULL;
   __Pyx_RefNannyDeclarations
@@ -9020,15 +9069,15 @@ static PyObject *__pyx_pf_4msgq_7ipc_pyx_9PubSocket_4connect(struct __pyx_obj_4m
 
   /* "msgq/ipc_pyx.pyx":228
  * 
- *   def connect(self, Context context, string endpoint):
- *     r = self.socket.connect(context.context, endpoint)             # <<<<<<<<<<<<<<
+ *   def connect(self, Context context, string endpoint, size_t segment_size=0):
+ *     r = self.socket.connect(context.context, endpoint, True, segment_size)             # <<<<<<<<<<<<<<
  * 
  *     if r != 0:
  */
-  __pyx_v_r = __pyx_v_self->socket->connect(__pyx_v_context->context, __pyx_v_endpoint);
+  __pyx_v_r = __pyx_v_self->socket->connect(__pyx_v_context->context, __pyx_v_endpoint, 1, __pyx_v_segment_size);
 
   /* "msgq/ipc_pyx.pyx":230
- *     r = self.socket.connect(context.context, endpoint)
+ *     r = self.socket.connect(context.context, endpoint, True, segment_size)
  * 
  *     if r != 0:             # <<<<<<<<<<<<<<
  *       if errno.errno == errno.EADDRINUSE:
@@ -9135,7 +9184,7 @@ static PyObject *__pyx_pf_4msgq_7ipc_pyx_9PubSocket_4connect(struct __pyx_obj_4m
     }
 
     /* "msgq/ipc_pyx.pyx":230
- *     r = self.socket.connect(context.context, endpoint)
+ *     r = self.socket.connect(context.context, endpoint, True, segment_size)
  * 
  *     if r != 0:             # <<<<<<<<<<<<<<
  *       if errno.errno == errno.EADDRINUSE:
@@ -9146,8 +9195,8 @@ static PyObject *__pyx_pf_4msgq_7ipc_pyx_9PubSocket_4connect(struct __pyx_obj_4m
   /* "msgq/ipc_pyx.pyx":227
  *     del self.socket
  * 
- *   def connect(self, Context context, string endpoint):             # <<<<<<<<<<<<<<
- *     r = self.socket.connect(context.context, endpoint)
+ *   def connect(self, Context context, string endpoint, size_t segment_size=0):             # <<<<<<<<<<<<<<
+ *     r = self.socket.connect(context.context, endpoint, True, segment_size)
  * 
  */
 
@@ -10746,7 +10795,7 @@ static int __Pyx_CreateStringTabAndInitStrings(void) {
     {&__pyx_n_s_TypeError, __pyx_k_TypeError, sizeof(__pyx_k_TypeError), 0, 0, 1, 1},
     {&__pyx_kp_u__2, __pyx_k__2, sizeof(__pyx_k__2), 0, 1, 0, 0},
     {&__pyx_n_s__5, __pyx_k__5, sizeof(__pyx_k__5), 0, 0, 1, 1},
-    {&__pyx_n_s__53, __pyx_k__53, sizeof(__pyx_k__53), 0, 0, 1, 1},
+    {&__pyx_n_s__54, __pyx_k__54, sizeof(__pyx_k__54), 0, 0, 1, 1},
     {&__pyx_n_s_address, __pyx_k_address, sizeof(__pyx_k_address), 0, 0, 1, 1},
     {&__pyx_n_s_all_readers_updated, __pyx_k_all_readers_updated, sizeof(__pyx_k_all_readers_updated), 0, 0, 1, 1},
     {&__pyx_n_s_asyncio_coroutines, __pyx_k_asyncio_coroutines, sizeof(__pyx_k_asyncio_coroutines), 0, 0, 1, 1},
@@ -10809,6 +10858,7 @@ static int __Pyx_CreateStringTabAndInitStrings(void) {
     {&__pyx_n_s_registerSocket, __pyx_k_registerSocket, sizeof(__pyx_k_registerSocket), 0, 0, 1, 1},
     {&__pyx_n_s_result, __pyx_k_result, sizeof(__pyx_k_result), 0, 0, 1, 1},
     {&__pyx_n_s_s, __pyx_k_s, sizeof(__pyx_k_s), 0, 0, 1, 1},
+    {&__pyx_n_s_segment_size, __pyx_k_segment_size, sizeof(__pyx_k_segment_size), 0, 0, 1, 1},
     {&__pyx_n_s_self, __pyx_k_self, sizeof(__pyx_k_self), 0, 0, 1, 1},
     {&__pyx_n_s_send, __pyx_k_send, sizeof(__pyx_k_send), 0, 0, 1, 1},
     {&__pyx_n_s_set, __pyx_k_set, sizeof(__pyx_k_set), 0, 0, 1, 1},
@@ -11077,14 +11127,14 @@ static CYTHON_SMALL_CODE int __Pyx_InitCachedConstants(void) {
   /* "msgq/ipc_pyx.pyx":186
  *     self.socket = ptr
  * 
- *   def connect(self, Context context, string endpoint, string address=b"127.0.0.1", bool conflate=False):             # <<<<<<<<<<<<<<
- *     r = self.socket.connect(context.context, endpoint, address, conflate)
+ *   def connect(self, Context context, string endpoint, string address=b"127.0.0.1", bool conflate=False, size_t segment_size=0):             # <<<<<<<<<<<<<<
+ *     r = self.socket.connect(context.context, endpoint, address, conflate, True, segment_size)
  * 
  */
-  __pyx_tuple__38 = PyTuple_Pack(6, __pyx_n_s_self, __pyx_n_s_context, __pyx_n_s_endpoint, __pyx_n_s_address, __pyx_n_s_conflate, __pyx_n_s_r); if (unlikely(!__pyx_tuple__38)) __PYX_ERR(0, 186, __pyx_L1_error)
+  __pyx_tuple__38 = PyTuple_Pack(7, __pyx_n_s_self, __pyx_n_s_context, __pyx_n_s_endpoint, __pyx_n_s_address, __pyx_n_s_conflate, __pyx_n_s_segment_size, __pyx_n_s_r); if (unlikely(!__pyx_tuple__38)) __PYX_ERR(0, 186, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_tuple__38);
   __Pyx_GIVEREF(__pyx_tuple__38);
-  __pyx_codeobj__39 = (PyObject*)__Pyx_PyCode_New(5, 0, 0, 6, 0, CO_OPTIMIZED|CO_NEWLOCALS, __pyx_empty_bytes, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_tuple__38, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_kp_s_msgq_repo_msgq_ipc_pyx_pyx, __pyx_n_s_connect, 186, __pyx_empty_bytes); if (unlikely(!__pyx_codeobj__39)) __PYX_ERR(0, 186, __pyx_L1_error)
+  __pyx_codeobj__39 = (PyObject*)__Pyx_PyCode_New(6, 0, 0, 7, 0, CO_OPTIMIZED|CO_NEWLOCALS, __pyx_empty_bytes, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_tuple__38, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_kp_s_msgq_repo_msgq_ipc_pyx_pyx, __pyx_n_s_connect, 186, __pyx_empty_bytes); if (unlikely(!__pyx_codeobj__39)) __PYX_ERR(0, 186, __pyx_L1_error)
 
   /* "msgq/ipc_pyx.pyx":195
  *         raise IpcError(endpoint)
@@ -11128,14 +11178,17 @@ static CYTHON_SMALL_CODE int __Pyx_InitCachedConstants(void) {
   /* "msgq/ipc_pyx.pyx":227
  *     del self.socket
  * 
- *   def connect(self, Context context, string endpoint):             # <<<<<<<<<<<<<<
- *     r = self.socket.connect(context.context, endpoint)
+ *   def connect(self, Context context, string endpoint, size_t segment_size=0):             # <<<<<<<<<<<<<<
+ *     r = self.socket.connect(context.context, endpoint, True, segment_size)
  * 
  */
-  __pyx_tuple__46 = PyTuple_Pack(4, __pyx_n_s_self, __pyx_n_s_context, __pyx_n_s_endpoint, __pyx_n_s_r); if (unlikely(!__pyx_tuple__46)) __PYX_ERR(0, 227, __pyx_L1_error)
+  __pyx_tuple__46 = PyTuple_Pack(5, __pyx_n_s_self, __pyx_n_s_context, __pyx_n_s_endpoint, __pyx_n_s_segment_size, __pyx_n_s_r); if (unlikely(!__pyx_tuple__46)) __PYX_ERR(0, 227, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_tuple__46);
   __Pyx_GIVEREF(__pyx_tuple__46);
-  __pyx_codeobj__47 = (PyObject*)__Pyx_PyCode_New(3, 0, 0, 4, 0, CO_OPTIMIZED|CO_NEWLOCALS, __pyx_empty_bytes, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_tuple__46, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_kp_s_msgq_repo_msgq_ipc_pyx_pyx, __pyx_n_s_connect, 227, __pyx_empty_bytes); if (unlikely(!__pyx_codeobj__47)) __PYX_ERR(0, 227, __pyx_L1_error)
+  __pyx_codeobj__47 = (PyObject*)__Pyx_PyCode_New(4, 0, 0, 5, 0, CO_OPTIMIZED|CO_NEWLOCALS, __pyx_empty_bytes, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_tuple__46, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_kp_s_msgq_repo_msgq_ipc_pyx_pyx, __pyx_n_s_connect, 227, __pyx_empty_bytes); if (unlikely(!__pyx_codeobj__47)) __PYX_ERR(0, 227, __pyx_L1_error)
+  __pyx_tuple__48 = PyTuple_Pack(1, __pyx_int_0); if (unlikely(!__pyx_tuple__48)) __PYX_ERR(0, 227, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_tuple__48);
+  __Pyx_GIVEREF(__pyx_tuple__48);
 
   /* "msgq/ipc_pyx.pyx":236
  *         raise IpcError(endpoint)
@@ -11144,10 +11197,10 @@ static CYTHON_SMALL_CODE int __Pyx_InitCachedConstants(void) {
  *     length = len(data)
  *     r = self.socket.send(<char*>data, length)
  */
-  __pyx_tuple__48 = PyTuple_Pack(4, __pyx_n_s_self, __pyx_n_s_data, __pyx_n_s_length, __pyx_n_s_r); if (unlikely(!__pyx_tuple__48)) __PYX_ERR(0, 236, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_tuple__48);
-  __Pyx_GIVEREF(__pyx_tuple__48);
-  __pyx_codeobj__49 = (PyObject*)__Pyx_PyCode_New(2, 0, 0, 4, 0, CO_OPTIMIZED|CO_NEWLOCALS, __pyx_empty_bytes, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_tuple__48, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_kp_s_msgq_repo_msgq_ipc_pyx_pyx, __pyx_n_s_send, 236, __pyx_empty_bytes); if (unlikely(!__pyx_codeobj__49)) __PYX_ERR(0, 236, __pyx_L1_error)
+  __pyx_tuple__49 = PyTuple_Pack(4, __pyx_n_s_self, __pyx_n_s_data, __pyx_n_s_length, __pyx_n_s_r); if (unlikely(!__pyx_tuple__49)) __PYX_ERR(0, 236, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_tuple__49);
+  __Pyx_GIVEREF(__pyx_tuple__49);
+  __pyx_codeobj__50 = (PyObject*)__Pyx_PyCode_New(2, 0, 0, 4, 0, CO_OPTIMIZED|CO_NEWLOCALS, __pyx_empty_bytes, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_tuple__49, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_kp_s_msgq_repo_msgq_ipc_pyx_pyx, __pyx_n_s_send, 236, __pyx_empty_bytes); if (unlikely(!__pyx_codeobj__50)) __PYX_ERR(0, 236, __pyx_L1_error)
 
   /* "msgq/ipc_pyx.pyx":246
  *         raise IpcError
@@ -11155,14 +11208,14 @@ static CYTHON_SMALL_CODE int __Pyx_InitCachedConstants(void) {
  *   def all_readers_updated(self):             # <<<<<<<<<<<<<<
  *     return self.socket.all_readers_updated()
  */
-  __pyx_codeobj__50 = (PyObject*)__Pyx_PyCode_New(1, 0, 0, 1, 0, CO_OPTIMIZED|CO_NEWLOCALS, __pyx_empty_bytes, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_tuple__17, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_kp_s_msgq_repo_msgq_ipc_pyx_pyx, __pyx_n_s_all_readers_updated, 246, __pyx_empty_bytes); if (unlikely(!__pyx_codeobj__50)) __PYX_ERR(0, 246, __pyx_L1_error)
+  __pyx_codeobj__51 = (PyObject*)__Pyx_PyCode_New(1, 0, 0, 1, 0, CO_OPTIMIZED|CO_NEWLOCALS, __pyx_empty_bytes, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_tuple__17, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_kp_s_msgq_repo_msgq_ipc_pyx_pyx, __pyx_n_s_all_readers_updated, 246, __pyx_empty_bytes); if (unlikely(!__pyx_codeobj__51)) __PYX_ERR(0, 246, __pyx_L1_error)
 
   /* "(tree fragment)":1
  * def __reduce_cython__(self):             # <<<<<<<<<<<<<<
  *     raise TypeError, "no default __reduce__ due to non-trivial __cinit__"
  * def __setstate_cython__(self, __pyx_state):
  */
-  __pyx_codeobj__51 = (PyObject*)__Pyx_PyCode_New(1, 0, 0, 1, 0, CO_OPTIMIZED|CO_NEWLOCALS, __pyx_empty_bytes, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_tuple__17, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_kp_s_stringsource, __pyx_n_s_reduce_cython, 1, __pyx_empty_bytes); if (unlikely(!__pyx_codeobj__51)) __PYX_ERR(1, 1, __pyx_L1_error)
+  __pyx_codeobj__52 = (PyObject*)__Pyx_PyCode_New(1, 0, 0, 1, 0, CO_OPTIMIZED|CO_NEWLOCALS, __pyx_empty_bytes, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_tuple__17, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_kp_s_stringsource, __pyx_n_s_reduce_cython, 1, __pyx_empty_bytes); if (unlikely(!__pyx_codeobj__52)) __PYX_ERR(1, 1, __pyx_L1_error)
 
   /* "(tree fragment)":3
  * def __reduce_cython__(self):
@@ -11170,7 +11223,7 @@ static CYTHON_SMALL_CODE int __Pyx_InitCachedConstants(void) {
  * def __setstate_cython__(self, __pyx_state):             # <<<<<<<<<<<<<<
  *     raise TypeError, "no default __reduce__ due to non-trivial __cinit__"
  */
-  __pyx_codeobj__52 = (PyObject*)__Pyx_PyCode_New(2, 0, 0, 2, 0, CO_OPTIMIZED|CO_NEWLOCALS, __pyx_empty_bytes, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_tuple__25, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_kp_s_stringsource, __pyx_n_s_setstate_cython, 3, __pyx_empty_bytes); if (unlikely(!__pyx_codeobj__52)) __PYX_ERR(1, 3, __pyx_L1_error)
+  __pyx_codeobj__53 = (PyObject*)__Pyx_PyCode_New(2, 0, 0, 2, 0, CO_OPTIMIZED|CO_NEWLOCALS, __pyx_empty_bytes, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_tuple__25, __pyx_empty_tuple, __pyx_empty_tuple, __pyx_kp_s_stringsource, __pyx_n_s_setstate_cython, 3, __pyx_empty_bytes); if (unlikely(!__pyx_codeobj__53)) __PYX_ERR(1, 3, __pyx_L1_error)
   __Pyx_RefNannyFinishContext();
   return 0;
   __pyx_L1_error:;
@@ -11181,6 +11234,7 @@ static CYTHON_SMALL_CODE int __Pyx_InitCachedConstants(void) {
 
 static CYTHON_SMALL_CODE int __Pyx_InitConstants(void) {
   if (__Pyx_CreateStringTabAndInitStrings() < 0) __PYX_ERR(0, 1, __pyx_L1_error);
+  __pyx_int_0 = PyInt_FromLong(0); if (unlikely(!__pyx_int_0)) __PYX_ERR(0, 1, __pyx_L1_error)
   __pyx_int_1 = PyInt_FromLong(1); if (unlikely(!__pyx_int_1)) __PYX_ERR(0, 1, __pyx_L1_error)
   __pyx_int_neg_1 = PyInt_FromLong(-1); if (unlikely(!__pyx_int_neg_1)) __PYX_ERR(0, 1, __pyx_L1_error)
   return 0;
@@ -12047,8 +12101,8 @@ if (!__Pyx_RefNanny) {
   /* "msgq/ipc_pyx.pyx":186
  *     self.socket = ptr
  * 
- *   def connect(self, Context context, string endpoint, string address=b"127.0.0.1", bool conflate=False):             # <<<<<<<<<<<<<<
- *     r = self.socket.connect(context.context, endpoint, address, conflate)
+ *   def connect(self, Context context, string endpoint, string address=b"127.0.0.1", bool conflate=False, size_t segment_size=0):             # <<<<<<<<<<<<<<
+ *     r = self.socket.connect(context.context, endpoint, address, conflate, True, segment_size)
  * 
  */
   __pyx_t_7 = __pyx_convert_string_from_py_std__in_string(__pyx_kp_b_127_0_0_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 186, __pyx_L1_error)
@@ -12056,13 +12110,16 @@ if (!__Pyx_RefNanny) {
   __pyx_t_7 = __pyx_convert_string_from_py_std__in_string(__pyx_kp_b_127_0_0_1); if (unlikely(PyErr_Occurred())) __PYX_ERR(0, 186, __pyx_L1_error)
   __pyx_t_3 = __pyx_convert_PyBytes_string_to_py_std__in_string(__pyx_t_7); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 186, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_5 = PyTuple_New(2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 186, __pyx_L1_error)
+  __pyx_t_5 = PyTuple_New(3); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 186, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   __Pyx_GIVEREF(__pyx_t_3);
   if (__Pyx_PyTuple_SET_ITEM(__pyx_t_5, 0, __pyx_t_3)) __PYX_ERR(0, 186, __pyx_L1_error);
   __Pyx_INCREF(Py_False);
   __Pyx_GIVEREF(Py_False);
   if (__Pyx_PyTuple_SET_ITEM(__pyx_t_5, 1, Py_False)) __PYX_ERR(0, 186, __pyx_L1_error);
+  __Pyx_INCREF(__pyx_int_0);
+  __Pyx_GIVEREF(__pyx_int_0);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_5, 2, __pyx_int_0)) __PYX_ERR(0, 186, __pyx_L1_error);
   __pyx_t_3 = 0;
   __pyx_t_3 = __Pyx_CyFunction_New(&__pyx_mdef_4msgq_7ipc_pyx_9SubSocket_5connect, __Pyx_CYFUNCTION_CCLASS, __pyx_n_s_SubSocket_connect, NULL, __pyx_n_s_msgq_ipc_pyx, __pyx_d, ((PyObject *)__pyx_codeobj__39)); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 186, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
@@ -12123,12 +12180,13 @@ if (!__Pyx_RefNanny) {
   /* "msgq/ipc_pyx.pyx":227
  *     del self.socket
  * 
- *   def connect(self, Context context, string endpoint):             # <<<<<<<<<<<<<<
- *     r = self.socket.connect(context.context, endpoint)
+ *   def connect(self, Context context, string endpoint, size_t segment_size=0):             # <<<<<<<<<<<<<<
+ *     r = self.socket.connect(context.context, endpoint, True, segment_size)
  * 
  */
   __pyx_t_3 = __Pyx_CyFunction_New(&__pyx_mdef_4msgq_7ipc_pyx_9PubSocket_5connect, __Pyx_CYFUNCTION_CCLASS, __pyx_n_s_PubSocket_connect, NULL, __pyx_n_s_msgq_ipc_pyx, __pyx_d, ((PyObject *)__pyx_codeobj__47)); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 227, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
+  __Pyx_CyFunction_SetDefaultsTuple(__pyx_t_3, __pyx_tuple__48);
   if (__Pyx_SetItemOnTypeDict((PyObject *)__pyx_ptype_4msgq_7ipc_pyx_PubSocket, __pyx_n_s_connect, __pyx_t_3) < 0) __PYX_ERR(0, 227, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   PyType_Modified(__pyx_ptype_4msgq_7ipc_pyx_PubSocket);
@@ -12140,7 +12198,7 @@ if (!__Pyx_RefNanny) {
  *     length = len(data)
  *     r = self.socket.send(<char*>data, length)
  */
-  __pyx_t_3 = __Pyx_CyFunction_New(&__pyx_mdef_4msgq_7ipc_pyx_9PubSocket_7send, __Pyx_CYFUNCTION_CCLASS, __pyx_n_s_PubSocket_send, NULL, __pyx_n_s_msgq_ipc_pyx, __pyx_d, ((PyObject *)__pyx_codeobj__49)); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 236, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_CyFunction_New(&__pyx_mdef_4msgq_7ipc_pyx_9PubSocket_7send, __Pyx_CYFUNCTION_CCLASS, __pyx_n_s_PubSocket_send, NULL, __pyx_n_s_msgq_ipc_pyx, __pyx_d, ((PyObject *)__pyx_codeobj__50)); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 236, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   if (__Pyx_SetItemOnTypeDict((PyObject *)__pyx_ptype_4msgq_7ipc_pyx_PubSocket, __pyx_n_s_send, __pyx_t_3) < 0) __PYX_ERR(0, 236, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
@@ -12152,7 +12210,7 @@ if (!__Pyx_RefNanny) {
  *   def all_readers_updated(self):             # <<<<<<<<<<<<<<
  *     return self.socket.all_readers_updated()
  */
-  __pyx_t_3 = __Pyx_CyFunction_New(&__pyx_mdef_4msgq_7ipc_pyx_9PubSocket_9all_readers_updated, __Pyx_CYFUNCTION_CCLASS, __pyx_n_s_PubSocket_all_readers_updated, NULL, __pyx_n_s_msgq_ipc_pyx, __pyx_d, ((PyObject *)__pyx_codeobj__50)); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 246, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_CyFunction_New(&__pyx_mdef_4msgq_7ipc_pyx_9PubSocket_9all_readers_updated, __Pyx_CYFUNCTION_CCLASS, __pyx_n_s_PubSocket_all_readers_updated, NULL, __pyx_n_s_msgq_ipc_pyx, __pyx_d, ((PyObject *)__pyx_codeobj__51)); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 246, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   if (__Pyx_SetItemOnTypeDict((PyObject *)__pyx_ptype_4msgq_7ipc_pyx_PubSocket, __pyx_n_s_all_readers_updated, __pyx_t_3) < 0) __PYX_ERR(0, 246, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
@@ -12163,7 +12221,7 @@ if (!__Pyx_RefNanny) {
  *     raise TypeError, "no default __reduce__ due to non-trivial __cinit__"
  * def __setstate_cython__(self, __pyx_state):
  */
-  __pyx_t_3 = __Pyx_CyFunction_New(&__pyx_mdef_4msgq_7ipc_pyx_9PubSocket_11__reduce_cython__, __Pyx_CYFUNCTION_CCLASS, __pyx_n_s_PubSocket___reduce_cython, NULL, __pyx_n_s_msgq_ipc_pyx, __pyx_d, ((PyObject *)__pyx_codeobj__51)); if (unlikely(!__pyx_t_3)) __PYX_ERR(1, 1, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_CyFunction_New(&__pyx_mdef_4msgq_7ipc_pyx_9PubSocket_11__reduce_cython__, __Pyx_CYFUNCTION_CCLASS, __pyx_n_s_PubSocket___reduce_cython, NULL, __pyx_n_s_msgq_ipc_pyx, __pyx_d, ((PyObject *)__pyx_codeobj__52)); if (unlikely(!__pyx_t_3)) __PYX_ERR(1, 1, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   if (PyDict_SetItem(__pyx_d, __pyx_n_s_reduce_cython, __pyx_t_3) < 0) __PYX_ERR(1, 1, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
@@ -12174,7 +12232,7 @@ if (!__Pyx_RefNanny) {
  * def __setstate_cython__(self, __pyx_state):             # <<<<<<<<<<<<<<
  *     raise TypeError, "no default __reduce__ due to non-trivial __cinit__"
  */
-  __pyx_t_3 = __Pyx_CyFunction_New(&__pyx_mdef_4msgq_7ipc_pyx_9PubSocket_13__setstate_cython__, __Pyx_CYFUNCTION_CCLASS, __pyx_n_s_PubSocket___setstate_cython, NULL, __pyx_n_s_msgq_ipc_pyx, __pyx_d, ((PyObject *)__pyx_codeobj__52)); if (unlikely(!__pyx_t_3)) __PYX_ERR(1, 3, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_CyFunction_New(&__pyx_mdef_4msgq_7ipc_pyx_9PubSocket_13__setstate_cython__, __Pyx_CYFUNCTION_CCLASS, __pyx_n_s_PubSocket___setstate_cython, NULL, __pyx_n_s_msgq_ipc_pyx, __pyx_d, ((PyObject *)__pyx_codeobj__53)); if (unlikely(!__pyx_t_3)) __PYX_ERR(1, 3, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   if (PyDict_SetItem(__pyx_d, __pyx_n_s_setstate_cython, __pyx_t_3) < 0) __PYX_ERR(1, 3, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
@@ -16852,7 +16910,7 @@ __Pyx_PyType_GetName(PyTypeObject* tp)
     if (unlikely(name == NULL) || unlikely(!PyUnicode_Check(name))) {
         PyErr_Clear();
         Py_XDECREF(name);
-        name = __Pyx_NewRef(__pyx_n_s__53);
+        name = __Pyx_NewRef(__pyx_n_s__54);
     }
     return name;
 }

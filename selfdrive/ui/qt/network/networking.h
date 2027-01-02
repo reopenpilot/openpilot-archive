@@ -59,11 +59,12 @@ public:
 
 private:
   LabelControl* ipLabel;
-  ButtonParamControl* tetheringToggle;
+  ToggleControl* tetheringToggle;
   ToggleControl* roamingToggle;
   ButtonControl* editApnButton;
   ButtonControl* hiddenNetworkButton;
-  ToggleControl* meteredToggle;
+  ToggleControl* cellularMeteredToggle;
+  MultiButtonControl* wifiMeteredToggle;
   WifiManager* wifi = nullptr;
   Params params;
 
@@ -72,7 +73,7 @@ signals:
   void requestWifiScreen();
 
 public slots:
-  void toggleTethering(int id);
+  void toggleTethering(bool enabled);
   void refresh();
 };
 

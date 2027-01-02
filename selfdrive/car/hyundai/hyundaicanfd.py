@@ -4,12 +4,11 @@ from openpilot.selfdrive.car.hyundai.values import HyundaiFlags
 
 
 class CanBus(CanBusBase):
-  def __init__(self, CP, hda2=None, fingerprint=None) -> None:
+  def __init__(self, CP, fingerprint=None, hda2=None) -> None:
     super().__init__(CP, fingerprint)
 
     if hda2 is None:
-      assert CP is not None
-      hda2 = CP.flags & HyundaiFlags.CANFD_HDA2.value
+      hda2 = CP.flags & HyundaiFlags.CANFD_HDA2.value if CP is not None else False
 
     # On the CAN-FD platforms, the LKAS camera is on both A-CAN and E-CAN. HDA2 cars
     # have a different harness than the HDA1 and non-HDA variants in order to split
@@ -45,10 +44,9 @@ def create_steering_messages(packer, CP, CAN, enabled, lat_active, apply_steer):
     "TORQUE_REQUEST": apply_steer,
     "LKA_ASSIST": 0,
     "STEER_REQ": 1 if lat_active else 0,
-    "STEER_MODE": 0,
     "HAS_LANE_SAFETY": 0,  # hide LKAS settings
     "NEW_SIGNAL_1": 0,
-    "NEW_SIGNAL_2": 0,
+    "DAMP_FACTOR": 100,  # can potentially tuned for better perf [3, 200]
   }
 
   if CP.flags & HyundaiFlags.CANFD_HDA2:
@@ -60,6 +58,26 @@ def create_steering_messages(packer, CP, CAN, enabled, lat_active, apply_steer):
     ret.append(packer.make_can_msg("LFA", CAN.ECAN, values))
 
   return ret
+
+def create_angle_steering_message(packer, CP, CAN, enabled, lat_active, apply_angle, torque_reduction_gain):
+  # without HDA2, straight to the MDPS. The camera's LFA message still goes through, for its warnings
+  if CP.flags & HyundaiFlags.CCNC:
+    return packer.make_can_msg("LFA_ALT", CAN.ECAN, {
+      "ADAS_ActvACILvl2Sta": 2 if lat_active else 1,
+      "ADAS_StrAnglReqVal": apply_angle,
+      "ADAS_ACIAnglTqRedcGainVal": torque_reduction_gain,
+    })
+
+  values = {
+    "NEW_SIGNAL_1": 3 if lat_active else 0,
+    "LKA_ICON": 2 if enabled else 1,
+    "TORQUE_REQUEST": 0,  # no torque request, which is -1024 if left out
+    "DAMP_FACTOR": 100,
+    "LKAS_ANGLE_ACTIVE": 2 if lat_active else 1,
+    "ADAS_StrAnglReqVal": apply_angle,
+    "ADAS_ACIAnglTqRedcGainVal": torque_reduction_gain,
+  }
+  return packer.make_can_msg("LKAS_ALT", CAN.ACAN, values)
 
 def create_suppress_lfa(packer, CAN, hda2_lfa_block_msg, hda2_alt_steering):
   suppress_msg = "CAM_0x362" if hda2_alt_steering else "CAM_0x2a4"
@@ -73,7 +91,12 @@ def create_suppress_lfa(packer, CAN, hda2_lfa_block_msg, hda2_alt_steering):
   values["RIGHT_LANE_LINE"] = 0
   return packer.make_can_msg(suppress_msg, CAN.ACAN, values)
 
-def create_buttons(packer, CP, CAN, cnt, btn):
+def create_buttons(packer, CP, CAN, cnt, btn, buttons_alt_msg):
+  if CP.flags & HyundaiFlags.CANFD_ALT_BUTTONS:
+    # The alt message also has settings such as the distance unit, so everything else in it is kept
+    values = buttons_alt_msg | {"COUNTER": cnt, "CRUISE_BUTTONS": btn}
+    return packer.make_can_msg("CRUISE_BUTTONS_ALT", CAN.ECAN, values)
+
   values = {
     "COUNTER": cnt,
     "SET_ME_1": 1,
@@ -113,12 +136,47 @@ def create_acc_cancel(packer, CP, CAN, cruise_info_copy):
   })
   return packer.make_can_msg("SCC_CONTROL", CAN.ECAN, values)
 
-def create_lfahda_cluster(packer, CAN, enabled, lane_keep_active):
+def create_lfahda_cluster(packer, CAN, enabled):
   values = {
     "HDA_ICON": 1 if enabled else 0,
-    "LFA_ICON": 2 if lane_keep_active else 0,
+    "LFA_ICON": 2 if enabled else 0,
   }
   return packer.make_can_msg("LFAHDA_CLUSTER", CAN.ECAN, values)
+
+
+def create_ccnc_mdps(packer, CP, CAN, mdps):
+  # The camera faults ("Check driver assistance system") when the MDPS reports its torque interface active
+  # for a controller other than the camera, so it gets the MDPS status with that interface idle
+  values = {k: v for k, v in mdps.items() if k != "COUNTER"}
+  if CP.flags & HyundaiFlags.CANFD_ANGLE_STEERING:
+    # It faults the same way with the angle interface active, and no log shows whether reporting it idle is enough
+    values["MDPS_ADASAciActvSta_Lv2"] = 1
+  else:
+    values.update({
+      "MDPS_LkaToiActvSta": 0,
+      "MDPS_LkaToiUnblSta": 1,
+    })
+  return packer.make_can_msg("MDPS", CAN.CAM, values)
+
+
+def create_ccnc_hud(packer, CAN, msg_161, msg_162, lat_active):
+  # The camera's cluster HUD, with the lane keeping icons and lane lines following openpilot.
+  # Both messages keep the camera's COUNTER: with counters of our own the camera reports a fault
+  # 0.5 s after openpilot takes over, and the MDPS and ESC then fault until the car is restarted
+  values = dict(msg_161)
+  values.update({
+    "LKA_ICON": 4 if lat_active else 3,
+    "LFA_ICON": 2 if lat_active else 0,
+    "LANELINE_LEFT": 6 if lat_active else 0,
+    "LANELINE_RIGHT": 6 if lat_active else 0,
+    "CENTERLINE": 1 if lat_active else 0,
+    "LCA_LEFT_ICON": 2 if lat_active else 0,
+    "LCA_RIGHT_ICON": 2 if lat_active else 0,
+  })
+  return [
+    packer.make_can_msg("CCNC_0x161", CAN.ECAN, values),
+    packer.make_can_msg("CCNC_0x162", CAN.ECAN, msg_162),
+  ]
 
 
 def create_acc_control(packer, CAN, enabled, accel_last, accel, stopping, gas_override, set_speed, hud_control):
@@ -172,15 +230,8 @@ def create_spas_messages(packer, CAN, frame, left_blink, right_blink):
   return ret
 
 
-def create_adrv_messages(packer, CAN, frame):
-  # messages needed to car happy after disabling
-  # the ADAS Driving ECU to do longitudinal control
-
+def create_fca_warning_light(packer, CAN, frame):
   ret = []
-
-  values = {
-  }
-  ret.append(packer.make_can_msg("ADRV_0x51", CAN.ACAN, values))
 
   if frame % 2 == 0:
     values = {
@@ -191,6 +242,20 @@ def create_adrv_messages(packer, CAN, frame):
       'SET_ME_9': 0x9,
     }
     ret.append(packer.make_can_msg("ADRV_0x160", CAN.ECAN, values))
+  return ret
+
+
+def create_adrv_messages(packer, CAN, frame):
+  # messages needed to car happy after disabling
+  # the ADAS Driving ECU to do longitudinal control
+
+  ret = []
+
+  values = {
+  }
+  ret.append(packer.make_can_msg("ADRV_0x51", CAN.ACAN, values))
+
+  ret.extend(create_fca_warning_light(packer, CAN, frame))
 
   if frame % 5 == 0:
     values = {

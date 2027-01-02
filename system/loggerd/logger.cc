@@ -55,7 +55,9 @@ kj::Array<capnp::word> logger_build_init_data() {
   for (auto& [key, value] : params_map) {
     auto lentry = lparams[j];
     lentry.setKey(key);
-    if ( !(params.getKeyType(key) & DONT_LOG) ) {
+    // FrogPilot variables
+    // an unknown key has no flag to say that it's private
+    if ( params.checkKey(key) && !(params.getKeyType(key) & DONT_LOG) ) {
       lentry.setValue(capnp::Data::Reader((const kj::byte*)value.data(), value.size()));
     }
     j++;

@@ -1,5 +1,6 @@
 #include "safety_declarations.h"
 #include "can_definitions.h"
+#include "crc.h"
 
 // include the safety policies.
 #include "safety/safety_defaults.h"
@@ -10,6 +11,8 @@
 #include "safety/safety_ford.h"
 #include "safety/safety_hyundai.h"
 #include "safety/safety_chrysler.h"
+#include "safety/safety_psa.h"
+#include "safety/safety_rivian.h"
 #include "safety/safety_subaru.h"
 #include "safety/safety_subaru_preglobal.h"
 #include "safety/safety_mazda.h"
@@ -18,10 +21,12 @@
 #include "safety/safety_volkswagen_pq.h"
 #include "safety/safety_elm327.h"
 #include "safety/safety_body.h"
+#include "safety/safety_byd.h"
 
 // CAN-FD only safety modes
 #ifdef CANFD
 #include "safety/safety_hyundai_canfd.h"
+#include "safety/safety_volkswagen_meb.h"
 #endif
 
 // from cereal.car.CarParams.SafetyModel
@@ -51,6 +56,10 @@
 #define SAFETY_FAW 26U
 #define SAFETY_BODY 27U
 #define SAFETY_HYUNDAI_CANFD 28U
+#define SAFETY_PSA 31U
+#define SAFETY_RIVIAN 33U
+#define SAFETY_VOLKSWAGEN_MEB 34U
+#define SAFETY_BYD 35U
 
 uint16_t current_safety_mode = SAFETY_SILENT;
 uint16_t current_safety_param = 0;
@@ -58,16 +67,9 @@ const safety_hooks *current_hooks = &nooutput_hooks;
 safety_config current_safety_config;
 
 bool safety_rx_hook(const CANPacket_t *to_push) {
-  bool controls_allowed_prev = controls_allowed;
-
   bool valid = rx_msg_safety_check(to_push, &current_safety_config, current_hooks);
   if (valid) {
     current_hooks->rx(to_push);
-  }
-
-  // reset mismatches on rising edge of controls_allowed to avoid rare race condition
-  if (controls_allowed && !controls_allowed_prev) {
-    heartbeat_engaged_mismatches = 0;
   }
 
   return valid;
@@ -274,8 +276,14 @@ void generic_rx_checks(bool stock_ecu_detected) {
   }
   regen_braking_prev = regen_braking;
 
+  // exit controls on rising edge of steering override/disengage
+  if (steering_disengage && !steering_disengage_prev) {
+    controls_allowed = false;
+  }
+  steering_disengage_prev = steering_disengage;
+
   // check if stock ECU is on bus broken by car harness
-  if ((safety_mode_cnt > RELAY_TRNS_TIMEOUT) && stock_ecu_detected && !gm_skip_relay_check) {
+  if ((safety_mode_cnt > RELAY_TRNS_TIMEOUT) && stock_ecu_detected) {
     relay_malfunction_set();
   }
 }
@@ -312,11 +320,15 @@ const safety_hook_config safety_hook_registry[] = {
   {SAFETY_MAZDA, &mazda_hooks},
   {SAFETY_BODY, &body_hooks},
   {SAFETY_FORD, &ford_hooks},
+  {SAFETY_RIVIAN, &rivian_hooks},
+  {SAFETY_TESLA, &tesla_hooks},
 #ifdef CANFD
   {SAFETY_HYUNDAI_CANFD, &hyundai_canfd_hooks},
+  {SAFETY_VOLKSWAGEN_MEB, &volkswagen_meb_hooks},
 #endif
 #ifdef ALLOW_DEBUG
-  {SAFETY_TESLA, &tesla_hooks},
+  {SAFETY_BYD, &byd_hooks},
+  {SAFETY_PSA, &psa_hooks},
   {SAFETY_SUBARU_PREGLOBAL, &subaru_preglobal_hooks},
   {SAFETY_VOLKSWAGEN_PQ, &volkswagen_pq_hooks},
   {SAFETY_ALLOUTPUT, &alloutput_hooks},
@@ -327,8 +339,6 @@ int set_safety_hooks(uint16_t mode, uint16_t param) {
   // reset state set by safety mode
   safety_mode_cnt = 0U;
   relay_malfunction = false;
-  enable_gas_interceptor = false;
-  gas_interceptor_prev = 0;
   gas_pressed = false;
   gas_pressed_prev = false;
   brake_pressed = false;
@@ -336,21 +346,28 @@ int set_safety_hooks(uint16_t mode, uint16_t param) {
   regen_braking = false;
   regen_braking_prev = false;
   cruise_engaged_prev = false;
+  steering_disengage = false;
+  steering_disengage_prev = false;
   vehicle_moving = false;
   acc_main_on = false;
-  lkas_on = false;
   cruise_button_prev = 0;
   desired_torque_last = 0;
   rt_torque_last = 0;
-  ts_angle_last = 0;
+  rt_angle_msgs = 0;
+  ts_angle_check_last = 0;
   desired_angle_last = 0;
+  curvature_state = (CurvatureSteeringState){0};
   ts_torque_check_last = 0;
   ts_steer_req_mismatch_last = 0;
   valid_steer_req_count = 0;
   invalid_steer_req_count = 0;
 
+  // OPGM variables
+  enable_gas_interceptor = false;
+
   // reset samples
   reset_sample(&vehicle_speed);
+  reset_sample(&vehicle_speed_2);
   reset_sample(&torque_meas);
   reset_sample(&torque_driver);
   reset_sample(&angle_meas);
@@ -385,13 +402,6 @@ int set_safety_hooks(uint16_t mode, uint16_t param) {
       current_safety_config.rx_checks[j].status = (RxStatus){0};
     }
   }
-
-  // FrogPilot variables
-  lkas_on = false;
-  lkas_pressed_prev = false;
-
-  cruise_main_prev = 0;
-
   return set_status;
 }
 
@@ -551,29 +561,28 @@ bool longitudinal_brake_checks(int desired_brake, const LongitudinalLimits limit
   return violation;
 }
 
-bool longitudinal_interceptor_checks(const CANPacket_t *to_send) {
-  return (!get_longitudinal_allowed() || brake_pressed_prev) && (GET_BYTE(to_send, 0) || GET_BYTE(to_send, 1));
-}
-
 // Safety checks for torque-based steering commands
 bool steer_torque_cmd_checks(int desired_torque, int steer_req, const SteeringLimits limits) {
   bool violation = false;
   uint32_t ts = microsecond_timer_get();
 
-  bool aol_allowed = (acc_main_on || lkas_on) && (alternative_experience & ALT_EXP_ALWAYS_ON_LATERAL);
   if (controls_allowed) {
-    // acc main must be on if controls are allowed
-    acc_main_on = controls_allowed;
-  }
+    // Some safety models support variable torque limit based on vehicle speed
+    int max_torque = limits.max_steer;
+    if (limits.dynamic_max_torque) {
+      // fudge the speed by 1 m/s, less what vehicle_speed's hundredths can round down
+      const float fudged_speed = (vehicle_speed.min / VEHICLE_SPEED_FACTOR) - 0.99;
+      max_torque = interpolate(limits.max_torque_lookup, fudged_speed) + 1;
+      max_torque = MIN(max_torque, limits.max_steer);
+    }
 
-  if (controls_allowed || aol_allowed) {
     // *** global torque limit check ***
-    violation |= max_limit_check(desired_torque, limits.max_steer, -limits.max_steer);
+    violation |= max_limit_check(desired_torque, max_torque, -max_torque);
 
     // *** torque rate limit check ***
     if (limits.type == TorqueDriverLimited) {
       violation |= driver_limit_check(desired_torque, desired_torque_last, &torque_driver,
-                                      limits.max_steer, limits.max_rate_up, limits.max_rate_down,
+                                      max_torque, limits.max_rate_up, limits.max_rate_down,
                                       limits.driver_torque_allowance, limits.driver_torque_factor);
     } else {
       violation |= dist_to_meas_check(desired_torque, desired_torque_last, &torque_meas,
@@ -593,7 +602,7 @@ bool steer_torque_cmd_checks(int desired_torque, int steer_req, const SteeringLi
   }
 
   // no torque if controls is not allowed
-  if (!(controls_allowed || aol_allowed) && (desired_torque != 0)) {
+  if (!controls_allowed && (desired_torque != 0)) {
     violation = true;
   }
 
@@ -635,7 +644,7 @@ bool steer_torque_cmd_checks(int desired_torque, int steer_req, const SteeringLi
   }
 
   // reset to 0 if either controls is not allowed or there's a violation
-  if (violation || !(controls_allowed || aol_allowed)) {
+  if (violation || !controls_allowed) {
     valid_steer_req_count = 0;
     invalid_steer_req_count = 0;
     desired_torque_last = 0;
@@ -650,13 +659,8 @@ bool steer_torque_cmd_checks(int desired_torque, int steer_req, const SteeringLi
 // Safety checks for angle-based steering commands
 bool steer_angle_cmd_checks(int desired_angle, bool steer_control_enabled, const SteeringLimits limits) {
   bool violation = false;
-  bool aol_allowed = (acc_main_on || lkas_on) && (alternative_experience & ALT_EXP_ALWAYS_ON_LATERAL);
-  if (controls_allowed) {
-    // acc main must be on if controls are allowed
-    acc_main_on = controls_allowed;
-  }
 
-  if ((controls_allowed || aol_allowed) && steer_control_enabled) {
+  if (controls_allowed && steer_control_enabled) {
     // convert floating point angle rate limits to integers in the scale of the desired angle on CAN,
     // add 1 to not false trigger the violation. also fudge the speed by 1 m/s so rate limits are
     // always slightly above openpilot's in case we read an updated speed in between angle commands
@@ -687,6 +691,32 @@ bool steer_angle_cmd_checks(int desired_angle, bool steer_control_enabled, const
       highest_desired_angle = CLAMP(highest_desired_angle, -limits.max_steer, limits.max_steer);
     }
 
+    // check not above ISO 11270 lateral accel
+    if (limits.angle_is_curvature) {
+      // ISO 11270
+      static const float ISO_LATERAL_ACCEL = 3.0;  // m/s^2
+
+      // Highway curves are rolled in the direction of the turn, add tolerance to compensate
+      static const float EARTH_G = 9.81;
+      static const float AVERAGE_ROAD_ROLL = 0.06;  // ~3.4 degrees, 6% superelevation
+      static const float MAX_LATERAL_ACCEL = ISO_LATERAL_ACCEL + (EARTH_G * AVERAGE_ROAD_ROLL);  // ~3.6 m/s^2
+
+      // Allow small tolerance by using minimum speed and rounding curvature up
+      const float speed_lower = MAX(vehicle_speed.min / VEHICLE_SPEED_FACTOR, 1.0);
+      const float speed_upper = MAX(vehicle_speed.max / VEHICLE_SPEED_FACTOR, 1.0);
+      const int max_curvature_upper = (MAX_LATERAL_ACCEL / (speed_lower * speed_lower) * limits.angle_deg_to_can) + 1.;
+      const int max_curvature_lower = (MAX_LATERAL_ACCEL / (speed_upper * speed_upper) * limits.angle_deg_to_can) - 1.;
+
+      // ensure that the curvature error doesn't try to enforce above this limit
+      if (desired_angle_last > 0) {
+        lowest_desired_angle = CLAMP(lowest_desired_angle, -max_curvature_lower, max_curvature_lower);
+        highest_desired_angle = CLAMP(highest_desired_angle, -max_curvature_upper, max_curvature_upper);
+      } else {
+        lowest_desired_angle = CLAMP(lowest_desired_angle, -max_curvature_upper, max_curvature_upper);
+        highest_desired_angle = CLAMP(highest_desired_angle, -max_curvature_lower, max_curvature_lower);
+      }
+    }
+
     // check for violation;
     violation |= max_limit_check(desired_angle, highest_desired_angle, lowest_desired_angle);
   }
@@ -699,9 +729,209 @@ bool steer_angle_cmd_checks(int desired_angle, bool steer_control_enabled, const
   }
 
   // No angle control allowed when controls are not allowed
-  violation |= !(controls_allowed || aol_allowed) && steer_control_enabled;
+  violation |= !controls_allowed && steer_control_enabled;
+
+  // reset to current angle if there's a violation. not when controls aren't allowed, since openpilot
+  // limits its first command from the last angle it sent, which can be older than the last measurement
+  if (!limits.inactive_angle_is_zero && violation) {
+    desired_angle_last = angle_meas.values[0];
+  }
 
   return violation;
+}
+
+bool rt_angle_rate_limit_check(const SteeringLimits limits) {
+  bool violation = false;
+  uint32_t ts = microsecond_timer_get();
+
+  // *** angle real time rate limit check ***
+  // max messages per MAX_RT_INTERVAL at a frequency, with a 1.2x buffer
+  int max_rt_msgs = ((float)limits.frequency * MAX_RT_INTERVAL / 1e6 * 1.2) + 1;
+  if ((int)rt_angle_msgs > max_rt_msgs) {
+    violation = true;
+  }
+
+  rt_angle_msgs += 1U;
+
+  // every RT_INTERVAL reset message counter
+  uint32_t ts_elapsed = get_ts_elapsed(ts, ts_angle_check_last);
+  if (ts_elapsed >= MAX_RT_INTERVAL) {
+    rt_angle_msgs = 0;
+    ts_angle_check_last = ts;
+  }
+
+  return violation;
+}
+
+float get_curvature_factor(const float speed, const AngleSteeringParams params) {
+  // Matches VehicleModel.curvature_factor()
+  return 1. / (1. - (params.slip_factor * (speed * speed))) / params.wheelbase;
+}
+
+float get_angle_from_curvature(const float curvature, const float curvature_factor, const AngleSteeringParams params) {
+  // Matches VehicleModel.get_steer_from_curvature()
+  static const float RAD_TO_DEG = 57.29577951308232;
+  return curvature * params.steer_ratio / curvature_factor * RAD_TO_DEG;
+}
+
+bool steer_angle_cmd_checks_vm(int desired_angle, bool steer_control_enabled, const SteeringLimits limits, const AngleSteeringParams params) {
+  // This check uses a simple vehicle model to allow for constant lateral acceleration and jerk limits across all speeds.
+  // TODO: remove the inaccurate breakpoint angle limiting function above and always use this one
+
+  // Highway curves are rolled in the direction of the turn, add tolerance to compensate
+  static const float EARTH_G = 9.81;
+  static const float AVERAGE_ROAD_ROLL = 0.06;  // ~3.4 degrees, 6% superelevation
+  static const float ISO_LATERAL_ACCEL = 3.0;  // ISO 11270, m/s^2
+
+  const float MAX_LATERAL_ACCEL = ISO_LATERAL_ACCEL + (EARTH_G * AVERAGE_ROAD_ROLL);  // ~3.6 m/s^2
+  // Lower than ISO 11270 lateral jerk limit, which is 5.0 m/s^3
+  const float MAX_LATERAL_JERK = 3.0 + (EARTH_G * AVERAGE_ROAD_ROLL);  // ~3.6 m/s^3
+
+  // fudge the speed by 1 m/s, less what vehicle_speed's hundredths can round down
+  const float fudged_speed = MAX((vehicle_speed.min / VEHICLE_SPEED_FACTOR) - 0.99, 1.0);
+  const float curvature_factor = get_curvature_factor(fudged_speed, params);
+
+  bool violation = false;
+
+  if (controls_allowed && steer_control_enabled) {
+    // *** ISO lateral jerk limit ***
+    // calculate maximum angle rate per second
+    const float max_curvature_rate_sec = MAX_LATERAL_JERK / (fudged_speed * fudged_speed);
+    const float max_angle_rate_sec = get_angle_from_curvature(max_curvature_rate_sec, curvature_factor, params);
+
+    // finally get max angle delta per frame
+    const float max_angle_delta = max_angle_rate_sec / (float)limits.frequency;
+    const int max_angle_delta_can = (max_angle_delta * limits.angle_deg_to_can) + 1.;
+
+    // NOTE: symmetric up and down limits
+    const int highest_desired_angle = desired_angle_last + max_angle_delta_can;
+    const int lowest_desired_angle = desired_angle_last - max_angle_delta_can;
+
+    violation |= max_limit_check(desired_angle, highest_desired_angle, lowest_desired_angle);
+
+    // *** ISO lateral accel limit ***
+    const float max_curvature = MAX_LATERAL_ACCEL / (fudged_speed * fudged_speed);
+    const float max_angle = get_angle_from_curvature(max_curvature, curvature_factor, params);
+    const int max_angle_can = (max_angle * limits.angle_deg_to_can) + 1.;
+
+    violation |= max_limit_check(desired_angle, max_angle_can, -max_angle_can);
+
+    // *** angle real time rate limit check ***
+    violation |= rt_angle_rate_limit_check(limits);
+  }
+  desired_angle_last = desired_angle;
+
+  // Angle should be close to current angle while not steering
+  if (!steer_control_enabled) {
+    const int max_inactive_angle = CLAMP(angle_meas.max, -limits.max_angle, limits.max_angle) + 1;
+    const int min_inactive_angle = CLAMP(angle_meas.min, -limits.max_angle, limits.max_angle) - 1;
+    violation |= max_limit_check(desired_angle, max_inactive_angle, min_inactive_angle);
+  }
+
+  // No angle control allowed when controls are not allowed
+  violation |= !controls_allowed && steer_control_enabled;
+
+  // reset to current angle if either controls is not allowed or there's a violation
+  if (violation || !controls_allowed) {
+    desired_angle_last = CLAMP(angle_meas.values[0], -limits.max_angle, limits.max_angle);
+  }
+
+  return violation;
+}
+
+// max messages per MAX_RT_INTERVAL at a frequency, with a 1.2x buffer
+int rt_max_msgs(const uint32_t frequency) {
+  const float max_rt_msgs = ((((float)frequency * (float)MAX_RT_INTERVAL) / 1e6) * 1.2) + 1.;
+  return (int)max_rt_msgs;
+}
+
+bool rt_curvature_rate_limit_check(const CurvatureSteeringLimits limits) {
+  bool violation = false;
+  uint32_t ts = microsecond_timer_get();
+
+  // *** curvature real time rate limit check ***
+  int max_rt_msgs = rt_max_msgs(limits.frequency);
+  uint32_t rt_msgs = curvature_state.rt_msgs + curvature_state.rt_msgs_prev;
+  if ((int)rt_msgs > max_rt_msgs) {
+    violation = true;
+  }
+  curvature_state.rt_msgs += 1U;
+
+  //roll the window every half interval
+  if (get_ts_elapsed(ts, curvature_state.ts_check_last) >= (MAX_RT_INTERVAL / 2U)) {
+    curvature_state.rt_msgs_prev = curvature_state.rt_msgs;
+    curvature_state.rt_msgs = 0U;
+    curvature_state.ts_check_last = ts;
+  }
+
+  return violation;
+}
+
+// Safety checks for curvature-based steering commands
+bool steer_curvature_cmd_checks(int desired_curvature, int steer_power, bool steer_control_enabled, const CurvatureSteeringLimits limits) {
+  // ISO 11270
+  static const float ISO_LATERAL_ACCEL = 3.0;  // m/s^2
+
+  static const float EARTH_G = 9.81;
+  static const float AVERAGE_ROAD_ROLL = 0.06;  // ~3.4 degrees, 6% superelevation
+
+  // Highway curves are rolled in the direction of the turn, add tolerance to compensate
+  const float MAX_LATERAL_ACCEL = ISO_LATERAL_ACCEL + (EARTH_G * AVERAGE_ROAD_ROLL);  // ~3.6 m/s^2
+  // Lower than ISO 11270 lateral jerk limit, which is 5.0 m/s^3
+  const float MAX_LATERAL_JERK = 3.0 + (EARTH_G * AVERAGE_ROAD_ROLL);  // ~3.6 m/s^3
+
+  // fudge the speed by just under 1 m/s, so the rounding of vehicle_speed never allows more than a fudge of 1 m/s
+  const float fudged_speed = MAX((vehicle_speed.min / VEHICLE_SPEED_FACTOR) - 0.99, 1.);
+  bool violation = false;
+
+  speed_mismatch_check(vehicle_speed_2.values[0] / VEHICLE_SPEED_FACTOR);
+
+  if (controls_allowed && steer_control_enabled) {
+    // *** absolute curvature cap ***
+    const bool curvature_limit_violation = max_limit_check(desired_curvature, limits.max_curvature, -limits.max_curvature);
+
+    // *** ISO lateral accel limit ***
+    const float max_curvature = MAX_LATERAL_ACCEL / (fudged_speed * fudged_speed);
+    const int max_curvature_can = (max_curvature * limits.curvature_to_can) + 1.;
+    const bool lateral_accel_violation = max_limit_check(desired_curvature, max_curvature_can, -max_curvature_can);
+
+    // *** ISO lateral jerk limit ***
+    const float max_curvature_rate_sec = MAX_LATERAL_JERK / (fudged_speed * fudged_speed);
+    const float max_curvature_delta = max_curvature_rate_sec / (float)limits.frequency;
+    const int max_curvature_delta_can = (max_curvature_delta * limits.curvature_to_can) + 1.;
+
+    const int highest_desired_curvature = curvature_state.desired_last + max_curvature_delta_can;
+    const int lowest_desired_curvature = curvature_state.desired_last - max_curvature_delta_can;
+    const bool rate_violation = max_limit_check(desired_curvature, highest_desired_curvature, lowest_desired_curvature);
+
+    // *** real time rate limit check ***
+    const bool rt_violation = rt_curvature_rate_limit_check(limits);
+    violation = curvature_limit_violation || lateral_accel_violation || rate_violation || rt_violation;
+  }
+  curvature_state.desired_last = desired_curvature;
+
+  // Curvature must be 0 while not steering
+  const bool inactive_curvature_violation = !steer_control_enabled && (desired_curvature != 0);
+
+  // *** steer power check ***
+  // allow power winddown after disengage to prevent EPS fault
+  const bool steer_power_violation = max_limit_check(steer_power, limits.max_steer_power, 0);
+  const bool inactive_power_violation = (steer_power != 0) && !steer_control_enabled;
+  const bool power_winddown_violation = !controls_allowed && (steer_power != 0) && (steer_power >= curvature_state.steer_power_last);
+  violation = violation || inactive_curvature_violation || steer_power_violation || inactive_power_violation || power_winddown_violation;
+  curvature_state.steer_power_last = steer_power;
+
+  if (violation) {
+    curvature_state.desired_last = 0;
+  }
+
+  return violation;
+}
+
+// every engagement resets the heartbeat mismatches, even if controls are already allowed from one openpilot refused
+void enter_controls(void) {
+  controls_allowed = true;
+  heartbeat_engaged_mismatches = 0U;
 }
 
 void pcm_cruise_check(bool cruise_engaged) {
@@ -710,7 +940,44 @@ void pcm_cruise_check(bool cruise_engaged) {
     controls_allowed = false;
   }
   if (cruise_engaged && !cruise_engaged_prev) {
-    controls_allowed = true;
+    enter_controls();
   }
   cruise_engaged_prev = cruise_engaged;
+}
+
+void speed_mismatch_check(const float speed_2) {
+  // Disable controls if speeds from two sources are too far apart.
+  // For safety modes that use speed to adjust torque or angle limits
+  const int MAX_SPEED_DELTA = (2 * (int)VEHICLE_SPEED_FACTOR) - 1;  // 2 m/s, less what vehicle_speed's hundredths can round away
+  const int speed_delta = ROUND(speed_2 * VEHICLE_SPEED_FACTOR) - vehicle_speed.values[0];
+  if (max_limit_check(speed_delta, MAX_SPEED_DELTA, -MAX_SPEED_DELTA)) {
+    controls_allowed = false;
+  }
+}
+
+// OPGM variables
+bool longitudinal_interceptor_checks(const CANPacket_t *to_send) {
+  bool gas_inactive = GET_BYTES(to_send, 0, 4) == 0U;
+  bool gas_valid = !brake_pressed_prev && get_longitudinal_allowed() && !regen_braking_prev;
+
+  return !((gas_inactive || gas_valid) && enable_gas_interceptor);
+}
+
+int gas_interceptor_get_gas(const CANPacket_t *to_push) {
+  int gas_track_1 = (GET_BYTE(to_push, 0) << 8) | GET_BYTE(to_push, 1);
+  int gas_track_2 = (GET_BYTE(to_push, 2) << 8) | GET_BYTE(to_push, 3);
+
+  return (gas_track_1 + gas_track_2) / 2;  // avg between 2 tracks
+}
+
+uint8_t gas_interceptor_get_counter(const CANPacket_t *to_push) {
+  return GET_BYTE(to_push, 4) & 0x0FU;
+}
+
+uint32_t gas_interceptor_compute_checksum(const CANPacket_t *to_push) {
+  return crc_checksum(to_push->data, 5, 0xD5U);
+}
+
+uint32_t gas_interceptor_get_checksum(const CANPacket_t *to_push) {
+  return GET_BYTE(to_push, 5);
 }

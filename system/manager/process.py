@@ -7,7 +7,6 @@ import subprocess
 from collections.abc import Callable, ValuesView
 from abc import ABC, abstractmethod
 from multiprocessing import Process
-from types import SimpleNamespace
 
 from setproctitle import setproctitle
 
@@ -17,15 +16,26 @@ import openpilot.system.sentry as sentry
 from openpilot.common.basedir import BASEDIR
 from openpilot.common.params import Params
 from openpilot.common.swaglog import cloudlog
+from openpilot.system.hardware import AGNOS, PC
+
+from openpilot.frogpilot.common import frogpilot_crash_reports
 
 WATCHDOG_FN = "/dev/shm/wd_"
 ENABLE_WATCHDOG = os.getenv("NO_WATCHDOG") is None
 
-# FrogPilot variables
-WATCHDOG_CORE_DUMP_TIMEOUT = 20
+MIN_RESTART_INTERVAL = 30  # s
+
+
+def allow_oom_kill() -> None:
+  # AGNOS never kills manager to free memory. Processes inherit that, and the device would freeze if one of them leaked
+  if AGNOS:
+    with open('/proc/self/oom_score_adj', 'w') as f:
+      f.write('0')
 
 
 def launcher(proc: str, name: str) -> None:
+  allow_oom_kill()
+
   try:
     # import the process
     mod = importlib.import_module(proc)
@@ -48,10 +58,16 @@ def launcher(proc: str, name: str) -> None:
     # can't install the crash handler because sys.excepthook doesn't play nice
     # with threads, so catch it here.
     sentry.capture_exception()
+
+    # FrogPilot variables
+    frogpilot_crash_reports.save_exception(name)
+
     raise
 
 
 def nativelauncher(pargs: list[str], cwd: str, name: str) -> None:
+  allow_oom_kill()
+
   os.environ['MANAGER_DAEMON'] = name
 
   # exec the process
@@ -70,7 +86,7 @@ def join_process(process: Process, timeout: float) -> None:
 class ManagerProcess(ABC):
   daemon = False
   sigkill = False
-  should_run: Callable[[bool, Params, car.CarParams, SimpleNamespace], bool]
+  should_run: Callable[[bool, Params, car.CarParams], bool]
   proc: Process | None = None
   enabled = True
   name = ""
@@ -79,9 +95,13 @@ class ManagerProcess(ABC):
   watchdog_max_dt: int | None = None
   watchdog_seen = False
   shutting_down = False
+  restart_if_crash = False
+  start_time = 0.0
 
   # FrogPilot variables
-  watchdog_abort_time = 0.0
+  frozen_since = 0
+
+  freeze_saver: Process
 
   @abstractmethod
   def prepare(self) -> None:
@@ -112,13 +132,18 @@ class ManagerProcess(ABC):
     if dt > self.watchdog_max_dt:
       if self.watchdog_seen and ENABLE_WATCHDOG:
         # FrogPilot variables
-        if self.watchdog_abort_time == 0:
-          cloudlog.error(f"Watchdog timeout for {self.name} (exitcode {self.proc.exitcode}) restarting ({started=})")
-          self.signal(signal.SIGABRT)
-          self.watchdog_abort_time = time.monotonic()
-        elif self.proc.exitcode is not None or time.monotonic() - self.watchdog_abort_time > WATCHDOG_CORE_DUMP_TIMEOUT:
-          self.watchdog_abort_time = 0.0
-          self.restart()
+        if not PC and self.last_watchdog_time > 0 and self.name == "ui" and self.proc.is_alive():
+          if self.last_watchdog_time != self.frozen_since:
+            self.frozen_since = self.last_watchdog_time
+
+            self.freeze_saver = Process(args=(self.proc.pid,), target=save_freeze)
+            self.freeze_saver.start()
+
+          if self.freeze_saver.is_alive():
+            return
+
+        cloudlog.error(f"Watchdog timeout for {self.name} (exitcode {self.proc.exitcode}) restarting ({started=})")
+        self.restart()
     else:
       self.watchdog_seen = True
 
@@ -211,7 +236,7 @@ class NativeProcess(ManagerProcess):
 
 
 class PythonProcess(ManagerProcess):
-  def __init__(self, name, module, should_run, enabled=True, sigkill=False, watchdog_max_dt=None):
+  def __init__(self, name, module, should_run, enabled=True, sigkill=False, watchdog_max_dt=None, restart_if_crash=False):
     self.name = name
     self.module = module
     self.should_run = should_run
@@ -219,6 +244,7 @@ class PythonProcess(ManagerProcess):
     self.sigkill = sigkill
     self.watchdog_max_dt = watchdog_max_dt
     self.launcher = launcher
+    self.restart_if_crash = restart_if_crash
 
   def prepare(self) -> None:
     if self.enabled:
@@ -236,6 +262,7 @@ class PythonProcess(ManagerProcess):
     cloudlog.info(f"starting python {self.module}")
     self.proc = Process(name=self.name, target=self.launcher, args=(self.module, self.name))
     self.proc.start()
+    self.start_time = time.monotonic()
     self.watchdog_seen = False
     self.shutting_down = False
 
@@ -251,7 +278,7 @@ class DaemonProcess(ManagerProcess):
     self.params = None
 
   @staticmethod
-  def should_run(started, params, CP, frogpilot_toggles):
+  def should_run(started, params, CP):
     return True
 
   def prepare(self) -> None:
@@ -287,13 +314,17 @@ class DaemonProcess(ManagerProcess):
 
 
 def ensure_running(procs: ValuesView[ManagerProcess], started: bool, params=None, CP: car.CarParams=None,
-                   not_run: list[str] | None=None, frogpilot_toggles=None) -> list[ManagerProcess]:
+                   not_run: list[str] | None=None) -> list[ManagerProcess]:
   if not_run is None:
     not_run = []
 
   running = []
   for p in procs:
-    if p.enabled and p.name not in not_run and p.should_run(started, params, CP, frogpilot_toggles):
+    if p.enabled and p.name not in not_run and p.should_run(started, params, CP):
+      # one that keeps crashing has to show up as not running, so openpilot turns off
+      if p.restart_if_crash and p.proc is not None and not p.proc.is_alive() and time.monotonic() - p.start_time > MIN_RESTART_INTERVAL:
+        cloudlog.error(f'Restarting {p.name} (exitcode {p.proc.exitcode})')
+        p.restart()
       running.append(p)
     else:
       p.stop(block=False)
@@ -304,3 +335,10 @@ def ensure_running(procs: ValuesView[ManagerProcess], started: bool, params=None
     p.start()
 
   return running
+
+
+# FrogPilot variables
+def save_freeze(pid: int) -> None:
+  allow_oom_kill()
+
+  frogpilot_crash_reports.save_freeze(pid)

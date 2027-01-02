@@ -6,7 +6,8 @@ from opendbc.can.parser import CANParser
 from openpilot.selfdrive.car.gm.values import DBC, CanBus
 from openpilot.selfdrive.car.interfaces import RadarInterfaceBase
 
-RADAR_HEADER_MSG = 1120
+RADAR_HEADER_MSG = 1120  # F_LRR_Obj_Header
+CAMERA_DATA_HEADER_MSG = 1056  # F_Vision_Obj_Header
 SLOT_1_MSG = RADAR_HEADER_MSG + 1
 NUM_SLOTS = 20
 
@@ -35,9 +36,7 @@ def create_radar_can_parser(car_fingerprint):
 class RadarInterface(RadarInterfaceBase):
   def __init__(self, CP):
     super().__init__(CP)
-
     self.rcp = None if CP.radarUnavailable else create_radar_can_parser(CP.carFingerprint)
-
     self.trigger_msg = LAST_RADAR_MSG
     self.updated_messages = set()
     self.radar_ts = CP.radarTimeStep
@@ -79,7 +78,7 @@ class RadarInterface(RadarInterfaceBase):
       cpt = self.rcp.vl[ii]
       # Zero distance means it's an empty target slot
       if cpt['TrkRange'] > 0.0:
-        targetId = cpt['TrkObjectID']
+        targetId = int(cpt['TrkObjectID'])
         currentTargets.add(targetId)
         if targetId not in self.pts:
           self.pts[targetId] = car.RadarData.RadarPoint.new_message()

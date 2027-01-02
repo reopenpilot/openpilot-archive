@@ -1,22 +1,49 @@
 import os
 import abc
+import math
 import unittest
 import importlib
 import numpy as np
 from collections.abc import Callable
 
 from opendbc.can.packer import CANPacker  # pylint: disable=import-error
-from panda import ALTERNATIVE_EXPERIENCE
+from panda import ALTERNATIVE_EXPERIENCE, Panda
 from panda.tests.libpanda import libpanda_py
 
 MAX_WRONG_COUNTERS = 5
 MAX_SAMPLE_VALS = 6
 VEHICLE_SPEED_FACTOR = 100
 
+MAX_SPEED_DELTA = 2.0  # m/s
+RT_INTERVAL = 250000
+TORQUE_SPEED_FUDGE = 0.99  # m/s
+
+# - Common curvature safety limits
+AVERAGE_ROAD_ROLL = 0.06  # ~3.4 degrees, 6% superelevation
+EARTH_G = 9.81
+MAX_LATERAL_ACCEL = 3.0 + (EARTH_G * AVERAGE_ROAD_ROLL)  # ~3.6 m/s^2
+MAX_LATERAL_JERK = 3.0 + (EARTH_G * AVERAGE_ROAD_ROLL)  # ~3.6 m/s^3
+CURVATURE_SPEED_FUDGE = 0.99  # m/s
+
 MessageFunction = Callable[[float], libpanda_py.CANPacket]
 
 def sign_of(a):
   return 1 if a > 0 else -1
+
+
+def away_round(x):
+  # non-banker's/away from zero rounding, C++ CANParser uses this style
+  return math.floor(x + 0.5) if x >= 0 else math.ceil(x - 0.5)
+
+
+def round_speed(v):
+  return round(v * VEHICLE_SPEED_FACTOR) / VEHICLE_SPEED_FACTOR
+
+
+def speeds_within_delta(speed, speed_2):
+  # safety compares the speeds in integer VEHICLE_SPEED_FACTOR units
+  delta = away_round(speed * VEHICLE_SPEED_FACTOR) - away_round(speed_2 * VEHICLE_SPEED_FACTOR)
+  return abs(delta) < MAX_SPEED_DELTA * VEHICLE_SPEED_FACTOR
 
 
 def make_msg(bus, addr, length=8, dat=None):
@@ -75,6 +102,20 @@ class PandaSafetyTestBase(unittest.TestCase):
   def _tx(self, msg):
     return self.safety.safety_tx_hook(msg)
 
+  def _check_required_msgs(self, msgs, ignored_msgs=()):
+    for missing in [*msgs, None]:
+      self._reset_safety_hooks()
+
+      for msg in [*ignored_msgs, *msgs]:
+        if msg is not missing:
+          self.assertTrue(self._rx(msg))
+
+      self.safety.set_controls_allowed(True)
+      self.safety.safety_tick_current_safety_config()
+
+      self.assertEqual(missing is None, self.safety.get_controls_allowed())
+      self.assertEqual(missing is None, self.safety.safety_config_valid())
+
   def _generic_limit_safety_check(self, msg_function: MessageFunction, min_allowed_value: float, max_allowed_value: float,
                                   min_possible_value: float, max_possible_value: float, test_delta: float = 1, inactive_value: float = 0,
                                   msg_allowed = True, additional_setup: Callable[[float], None] | None = None):
@@ -116,91 +157,6 @@ class PandaSafetyTestBase(unittest.TestCase):
       self._reset_safety_hooks()
       self.assertEqual(meas_min_func(), 0)
       self.assertEqual(meas_max_func(), 0)
-
-
-class GasInterceptorSafetyTest(PandaSafetyTestBase):
-
-  INTERCEPTOR_THRESHOLD = 0
-
-  cnt_gas_cmd = 0
-  cnt_user_gas = 0
-
-  packer: CANPackerPanda
-
-  @classmethod
-  def setUpClass(cls):
-    if cls.__name__ == "GasInterceptorSafetyTest" or cls.__name__.endswith("Base"):
-      cls.safety = None
-      raise unittest.SkipTest
-
-  def _interceptor_gas_cmd(self, gas: int):
-    values: dict[str, float | int] = {"COUNTER_PEDAL": self.__class__.cnt_gas_cmd & 0xF}
-    if gas > 0:
-      values["GAS_COMMAND"] = gas * 255.
-      values["GAS_COMMAND2"] = gas * 255.
-    self.__class__.cnt_gas_cmd += 1
-    return self.packer.make_can_msg_panda("GAS_COMMAND", 0, values)
-
-  def _interceptor_user_gas(self, gas: int):
-    values = {"INTERCEPTOR_GAS": gas, "INTERCEPTOR_GAS2": gas,
-              "COUNTER_PEDAL": self.__class__.cnt_user_gas}
-    self.__class__.cnt_user_gas += 1
-    return self.packer.make_can_msg_panda("GAS_SENSOR", 0, values)
-
-  # Skip non-interceptor user gas tests
-  def test_prev_gas(self):
-    pass
-
-  def test_disengage_on_gas(self):
-    pass
-
-  def test_alternative_experience_no_disengage_on_gas(self):
-    pass
-
-  def test_prev_gas_interceptor(self):
-    self._rx(self._interceptor_user_gas(0x0))
-    self.assertFalse(self.safety.get_gas_interceptor_prev())
-    self._rx(self._interceptor_user_gas(0x1000))
-    self.assertTrue(self.safety.get_gas_interceptor_prev())
-    self._rx(self._interceptor_user_gas(0x0))
-
-  def test_disengage_on_gas_interceptor(self):
-    for g in range(0x1000):
-      self._rx(self._interceptor_user_gas(0))
-      self.safety.set_controls_allowed(True)
-      self._rx(self._interceptor_user_gas(g))
-      remain_enabled = g <= self.INTERCEPTOR_THRESHOLD
-      self.assertEqual(remain_enabled, self.safety.get_controls_allowed())
-      self._rx(self._interceptor_user_gas(0))
-
-  def test_alternative_experience_no_disengage_on_gas_interceptor(self):
-    self.safety.set_controls_allowed(True)
-    self.safety.set_alternative_experience(ALTERNATIVE_EXPERIENCE.DISABLE_DISENGAGE_ON_GAS)
-    for g in range(0x1000):
-      self._rx(self._interceptor_user_gas(g))
-      # Test we allow lateral, but not longitudinal
-      self.assertTrue(self.safety.get_controls_allowed())
-      self.assertEqual(g <= self.INTERCEPTOR_THRESHOLD, self.safety.get_longitudinal_allowed())
-      # Make sure we can re-gain longitudinal actuation
-      self._rx(self._interceptor_user_gas(0))
-      self.assertTrue(self.safety.get_longitudinal_allowed())
-
-  def test_allow_engage_with_gas_interceptor_pressed(self):
-    self._rx(self._interceptor_user_gas(0x1000))
-    self.safety.set_controls_allowed(1)
-    self._rx(self._interceptor_user_gas(0x1000))
-    self.assertTrue(self.safety.get_controls_allowed())
-    self._rx(self._interceptor_user_gas(0))
-
-  def test_gas_interceptor_safety_check(self):
-    for gas in np.arange(0, 4000, 100):
-      for controls_allowed in [True, False]:
-        self.safety.set_controls_allowed(controls_allowed)
-        if controls_allowed:
-          send = True
-        else:
-          send = gas == 0
-        self.assertEqual(send, self._tx(self._interceptor_gas_cmd(gas)))
 
 
 class LongitudinalAccelSafetyTest(PandaSafetyTestBase, abc.ABC):
@@ -280,6 +236,8 @@ class TorqueSteeringSafetyTestBase(PandaSafetyTestBase, abc.ABC):
   MAX_RATE_UP = 0
   MAX_RATE_DOWN = 0
   MAX_TORQUE = 0
+  MAX_TORQUE_LOOKUP: tuple[list[float], list[int]] = ([0], [0])
+  DYNAMIC_MAX_TORQUE = False
   MAX_RT_DELTA = 0
   RT_INTERVAL = 0
 
@@ -291,23 +249,52 @@ class TorqueSteeringSafetyTestBase(PandaSafetyTestBase, abc.ABC):
       cls.safety = None
       raise unittest.SkipTest
 
+  @property
+  def _torque_speed_range(self):
+    if not self.DYNAMIC_MAX_TORQUE:
+      return [0]
+    else:
+      # test with more precision inside breakpoint range
+      min_speed = min(self.MAX_TORQUE_LOOKUP[0])
+      max_speed = max(self.MAX_TORQUE_LOOKUP[0])
+      return np.concatenate([np.arange(0, min_speed, 5), np.arange(min_speed, max_speed, 0.5), np.arange(max_speed, 40, 5)])
+
+  def _get_max_torque(self, speed):
+    if not self.DYNAMIC_MAX_TORQUE:
+      return self.MAX_TORQUE
+
+    # matches safety fudge
+    torque = int(np.interp(speed - TORQUE_SPEED_FUDGE, self.MAX_TORQUE_LOOKUP[0], self.MAX_TORQUE_LOOKUP[1]) + 1)
+    return min(torque, self.MAX_TORQUE)
+
   @abc.abstractmethod
   def _torque_cmd_msg(self, torque, steer_req=1):
     pass
+
+  @abc.abstractmethod
+  def _speed_msg(self, speed):
+    pass
+
+  def _reset_speed_measurement(self, speed):
+    for _ in range(MAX_SAMPLE_VALS):
+      self._rx(self._speed_msg(speed))
 
   def _set_prev_torque(self, t):
     self.safety.set_desired_torque_last(t)
     self.safety.set_rt_torque_last(t)
 
   def test_steer_safety_check(self):
-    for enabled in [0, 1]:
-      for t in range(int(-self.MAX_TORQUE * 1.5), int(self.MAX_TORQUE * 1.5)):
-        self.safety.set_controls_allowed(enabled)
-        self._set_prev_torque(t)
-        if abs(t) > self.MAX_TORQUE or (not enabled and abs(t) > 0):
-          self.assertFalse(self._tx(self._torque_cmd_msg(t)))
-        else:
-          self.assertTrue(self._tx(self._torque_cmd_msg(t)))
+    for speed in self._torque_speed_range:
+      self._reset_speed_measurement(speed)
+      max_torque = self._get_max_torque(speed)
+      for enabled in [0, 1]:
+        for t in range(int(-max_torque * 1.5), int(max_torque * 1.5)):
+          self.safety.set_controls_allowed(enabled)
+          self._set_prev_torque(t)
+          if abs(t) > max_torque or (not enabled and abs(t) > 0):
+            self.assertFalse(self._tx(self._torque_cmd_msg(t)))
+          else:
+            self.assertTrue(self._tx(self._torque_cmd_msg(t)))
 
   def test_non_realtime_limit_up(self):
     self.safety.set_controls_allowed(True)
@@ -338,42 +325,6 @@ class TorqueSteeringSafetyTestBase(PandaSafetyTestBase, abc.ABC):
     self.assertFalse(self._tx(self._torque_cmd_msg(self.MAX_TORQUE, 0)))
     for _ in range(10):
       self.assertFalse(self._tx(self._torque_cmd_msg(self.MAX_TORQUE, 1)))
-
-  # FrogPilot tests
-  def _toggle_aol(self, toggle_on):
-    """Toggles "Always On Lateral" On/Off"""
-    pass
-
-  def test_always_on_lateral(self):
-    if self._toggle_aol(True) is None:
-      raise unittest.SkipTest("AOL message not implemented for this safety mode")
-
-    self.safety.set_controls_allowed(False)
-
-    torque_cmd = self.MAX_RATE_UP  # Use the max rate
-
-    # Without alt exp, make sure steering is blocked
-    self.safety.set_alternative_experience(0)
-    self._set_prev_torque(0)
-    self.assertFalse(self._tx(self._torque_cmd_msg(torque_cmd)))
-
-    # With alt exp, but without main on, steering should be blocked
-    self.safety.set_alternative_experience(ALTERNATIVE_EXPERIENCE.ALWAYS_ON_LATERAL)
-    self._rx(self._toggle_aol(False))
-    self._set_prev_torque(0)
-    self.assertFalse(self._tx(self._torque_cmd_msg(torque_cmd)))
-    self.assertFalse(self.safety.get_longitudinal_allowed())
-
-    # With alt exp and main on, steering should be allowed
-    self._rx(self._toggle_aol(True))
-    self._set_prev_torque(0)
-    self.assertTrue(self._tx(self._torque_cmd_msg(torque_cmd)))
-    self.assertFalse(self.safety.get_longitudinal_allowed())
-
-    # Turn off main, steering should be blocked again
-    self._rx(self._toggle_aol(False))
-    self.safety.set_desired_torque_last(torque_cmd)
-    self.assertFalse(self._tx(self._torque_cmd_msg(torque_cmd)))
 
 
 class SteerRequestCutSafetyTest(TorqueSteeringSafetyTestBase, abc.ABC):
@@ -510,40 +461,44 @@ class DriverTorqueSteeringSafetyTest(TorqueSteeringSafetyTestBase, abc.ABC):
     # Tests down limits and driver torque blending
     self.safety.set_controls_allowed(True)
 
-    # Cannot stay at MAX_TORQUE if above DRIVER_TORQUE_ALLOWANCE
-    for sign in [-1, 1]:
-      for driver_torque in np.arange(0, self.DRIVER_TORQUE_ALLOWANCE * 2, 1):
-        self._reset_torque_driver_measurement(-driver_torque * sign)
-        self._set_prev_torque(self.MAX_TORQUE * sign)
-        should_tx = abs(driver_torque) <= self.DRIVER_TORQUE_ALLOWANCE
-        self.assertEqual(should_tx, self._tx(self._torque_cmd_msg(self.MAX_TORQUE * sign)))
+    for speed in self._torque_speed_range:
+      self._reset_speed_measurement(speed)
+      max_torque = self._get_max_torque(speed)
 
-    # arbitrary high driver torque to ensure max steer torque is allowed
-    max_driver_torque = int(self.MAX_TORQUE / self.DRIVER_TORQUE_FACTOR + self.DRIVER_TORQUE_ALLOWANCE + 1)
+      # Cannot stay at MAX_TORQUE if above DRIVER_TORQUE_ALLOWANCE
+      for sign in [-1, 1]:
+        for driver_torque in np.arange(0, self.DRIVER_TORQUE_ALLOWANCE * 2, 1):
+          self._reset_torque_driver_measurement(-driver_torque * sign)
+          self._set_prev_torque(max_torque * sign)
+          should_tx = abs(driver_torque) <= self.DRIVER_TORQUE_ALLOWANCE
+          self.assertEqual(should_tx, self._tx(self._torque_cmd_msg(max_torque * sign)))
 
-    # spot check some individual cases
-    for sign in [-1, 1]:
-      # Ensure we wind down factor units for every unit above allowance
-      driver_torque = (self.DRIVER_TORQUE_ALLOWANCE + 10) * sign
-      torque_desired = (self.MAX_TORQUE - 10 * self.DRIVER_TORQUE_FACTOR) * sign
-      delta = 1 * sign
-      self._set_prev_torque(torque_desired)
-      self._reset_torque_driver_measurement(-driver_torque)
-      self.assertTrue(self._tx(self._torque_cmd_msg(torque_desired)))
-      self._set_prev_torque(torque_desired + delta)
-      self._reset_torque_driver_measurement(-driver_torque)
-      self.assertFalse(self._tx(self._torque_cmd_msg(torque_desired + delta)))
+      # arbitrary high driver torque to ensure max steer torque is allowed
+      max_driver_torque = int(max_torque / self.DRIVER_TORQUE_FACTOR + self.DRIVER_TORQUE_ALLOWANCE + 1)
 
-      # If we're well past the allowance, minimum wind down is MAX_RATE_DOWN
-      self._set_prev_torque(self.MAX_TORQUE * sign)
-      self._reset_torque_driver_measurement(-max_driver_torque * sign)
-      self.assertTrue(self._tx(self._torque_cmd_msg((self.MAX_TORQUE - self.MAX_RATE_DOWN) * sign)))
-      self._set_prev_torque(self.MAX_TORQUE * sign)
-      self._reset_torque_driver_measurement(-max_driver_torque * sign)
-      self.assertTrue(self._tx(self._torque_cmd_msg(0)))
-      self._set_prev_torque(self.MAX_TORQUE * sign)
-      self._reset_torque_driver_measurement(-max_driver_torque * sign)
-      self.assertFalse(self._tx(self._torque_cmd_msg((self.MAX_TORQUE - self.MAX_RATE_DOWN + 1) * sign)))
+      # spot check some individual cases
+      for sign in [-1, 1]:
+        # Ensure we wind down factor units for every unit above allowance
+        driver_torque = (self.DRIVER_TORQUE_ALLOWANCE + 10) * sign
+        torque_desired = (max_torque - 10 * self.DRIVER_TORQUE_FACTOR) * sign
+        delta = 1 * sign
+        self._set_prev_torque(torque_desired)
+        self._reset_torque_driver_measurement(-driver_torque)
+        self.assertTrue(self._tx(self._torque_cmd_msg(torque_desired)))
+        self._set_prev_torque(torque_desired + delta)
+        self._reset_torque_driver_measurement(-driver_torque)
+        self.assertFalse(self._tx(self._torque_cmd_msg(torque_desired + delta)))
+
+        # If we're well past the allowance, minimum wind down is MAX_RATE_DOWN
+        self._set_prev_torque(max_torque * sign)
+        self._reset_torque_driver_measurement(-max_driver_torque * sign)
+        self.assertTrue(self._tx(self._torque_cmd_msg((max_torque - self.MAX_RATE_DOWN) * sign)))
+        self._set_prev_torque(max_torque * sign)
+        self._reset_torque_driver_measurement(-max_driver_torque * sign)
+        self.assertTrue(self._tx(self._torque_cmd_msg(0)))
+        self._set_prev_torque(max_torque * sign)
+        self._reset_torque_driver_measurement(-max_driver_torque * sign)
+        self.assertFalse(self._tx(self._torque_cmd_msg((max_torque - self.MAX_RATE_DOWN + 1) * sign)))
 
   def test_realtime_limits(self):
     self.safety.set_controls_allowed(True)
@@ -698,12 +653,44 @@ class MotorTorqueSteeringSafetyTest(TorqueSteeringSafetyTestBase, abc.ABC):
     self.assertEqual(self.safety.get_torque_meas_max(), 0)
 
 
+class SpeedMismatchSafetyTest(PandaSafetyTestBase, abc.ABC):
+
+  @classmethod
+  def setUpClass(cls):
+    if cls.__name__ == "SpeedMismatchSafetyTest":
+      cls.safety = None
+      raise unittest.SkipTest
+
+  @abc.abstractmethod
+  def _speed_msg(self, speed):
+    pass
+
+  @abc.abstractmethod
+  def _speed_msg_2(self, speed: float):
+    pass
+
+  def test_rx_hook_speed_mismatch(self):
+    for speed in np.arange(0, 40, 0.5):
+      for speed_delta in np.arange(-5, 5, 0.1):
+        speed_2 = round(max(speed + speed_delta, 0), 1)
+        # Set controls allowed in between rx since first message can reset it
+        self._rx(self._speed_msg(speed))
+        self.safety.set_controls_allowed(True)
+        self._rx(self._speed_msg_2(speed_2))
+
+        self.assertEqual(self.safety.get_controls_allowed(), speeds_within_delta(speed, speed_2), (speed, speed_2))
+
+
 class AngleSteeringSafetyTest(PandaSafetyTestBase):
 
+  STEER_ANGLE_MAX: float = 300
   DEG_TO_CAN: float
   ANGLE_RATE_BP: list[float]
   ANGLE_RATE_UP: list[float]  # windup limit
   ANGLE_RATE_DOWN: list[float]  # unwind limit
+
+  # Real time limits
+  LATERAL_FREQUENCY: int = -1  # Hz
 
   @classmethod
   def setUpClass(cls):
@@ -716,12 +703,15 @@ class AngleSteeringSafetyTest(PandaSafetyTestBase):
     pass
 
   @abc.abstractmethod
-  def _angle_cmd_msg(self, angle: float, enabled: bool):
+  def _angle_cmd_msg(self, angle: float, enabled: bool, increment_timer: bool = True):
     pass
 
   @abc.abstractmethod
   def _angle_meas_msg(self, angle: float):
     pass
+
+  def _get_steer_cmd_angle_max(self, speed):
+    return self.STEER_ANGLE_MAX
 
   def _set_prev_desired_angle(self, t):
     t = round(t * self.DEG_TO_CAN)
@@ -805,43 +795,240 @@ class AngleSteeringSafetyTest(PandaSafetyTestBase):
             should_tx = controls_allowed if steer_control_enabled else angle_cmd == angle_meas
             self.assertEqual(should_tx, self._tx(self._angle_cmd_msg(angle_cmd, steer_control_enabled)))
 
-  # FrogPilot tests
-  def _toggle_aol(self, toggle_on):
-    """Toggles "Always On Lateral" on/off"""
+  def test_first_angle_cmd(self):
+    # openpilot limits its first command from the last angle it sent, which can be older than the last measurement
+    for speed in (5., 15., 25.):
+      max_delta_down = np.interp(speed, self.ANGLE_RATE_BP, self.ANGLE_RATE_DOWN)
+      self._reset_speed_measurement(speed)
+      self._reset_angle_measurement(10)
+      self._rx(self._angle_meas_msg(11))
+
+      self.safety.set_controls_allowed(False)
+      self.assertTrue(self._tx(self._angle_cmd_msg(10, False)))
+
+      self.safety.set_controls_allowed(True)
+      self.assertTrue(self._tx(self._angle_cmd_msg(10 - max_delta_down, True)))
+
+  def test_angle_violation(self):
+    # If violation occurs, angle cmd is blocked until reset to 0. Matches behavior of torque safety modes
+    self.safety.set_controls_allowed(True)
+
+    for speed in (0., 1., 5., 10., 15., 50.):
+      self._tx(self._angle_cmd_msg(0, True))
+      self._reset_speed_measurement(speed)
+
+      for _ in range(20):
+        self.assertFalse(self._tx(self._angle_cmd_msg(self._get_steer_cmd_angle_max(speed), True)))
+      self.assertTrue(self._tx(self._angle_cmd_msg(0, True)))
+
+  def test_rt_limits(self):
+    # TODO: remove and check all safety modes
+    if self.LATERAL_FREQUENCY == -1:
+      raise unittest.SkipTest("No real time limits")
+
+    # Angle safety enforces real time limits by checking the message send frequency in a 250ms time window
+    self.safety.set_timer(0)
+    self.safety.set_controls_allowed(True)
+    max_rt_msgs = int(self.LATERAL_FREQUENCY * RT_INTERVAL / 1e6 * 1.2 + 1)  # 1.2x buffer
+
+    for i in range(max_rt_msgs * 2):
+      should_tx = i <= max_rt_msgs
+      self.assertEqual(should_tx, self._tx(self._angle_cmd_msg(0, True, increment_timer=False)))
+
+    # One under RT interval should do nothing
+    self.safety.set_timer(RT_INTERVAL - 1)
+    for _ in range(5):
+      self.assertFalse(self._tx(self._angle_cmd_msg(0, True, increment_timer=False)))
+
+    # Increment timer and send 1 message to reset RT window
+    self.safety.set_timer(RT_INTERVAL)
+    self.assertFalse(self._tx(self._angle_cmd_msg(0, True, increment_timer=False)))
+    for _ in range(5):
+      self.assertTrue(self._tx(self._angle_cmd_msg(0, True, increment_timer=False)))
+
+
+class CurvatureSteeringSafetyTest(PandaSafetyTestBase):
+  CURVATURE_TO_CAN: float
+  LATERAL_FREQUENCY: int  # Hz
+  MAX_CURVATURE_TEST: float
+  MAX_POWER: float
+  POWER_STEP: float
+
+  @classmethod
+  def setUpClass(cls):
+    if cls.__name__ == "CurvatureSteeringSafetyTest":
+      cls.safety = None
+      raise unittest.SkipTest
+
+  @abc.abstractmethod
+  def _curvature_cmd_msg(self, curvature: float, steer_req: bool, power: float = 50, increment_timer: bool = True):
     pass
 
-  def test_always_on_lateral(self):
-    if self._toggle_aol(True) is None:
-      raise unittest.SkipTest("AOL message not implemented for this safety mode")
+  @abc.abstractmethod
+  def _speed_msg(self, speed: float):
+    pass
 
-    self.safety.set_controls_allowed(False)
+  @abc.abstractmethod
+  def _speed_msg_2(self, speed: float):
+    pass
 
-    self._reset_angle_measurement(0)
-    self._reset_speed_measurement(1)
-    angle_cmd = self.ANGLE_RATE_UP[0] / 2.0  # Use half of the max angle rate
+  def _set_prev_desired_curvature(self, curvature: float):
+    self.safety.set_desired_curvature_last(round(curvature * self.CURVATURE_TO_CAN))
 
-    # Without alt exp, make sure steering is blocked
-    self.safety.set_alternative_experience(0)
-    self._set_prev_desired_angle(0)
-    self.assertFalse(self._tx(self._angle_cmd_msg(angle=angle_cmd, enabled=True)))
+  def _reset_speed_measurement(self, speed: float):
+    for _ in range(MAX_SAMPLE_VALS):
+      self._rx(self._speed_msg(speed))
+      self._rx(self._speed_msg_2(speed))
 
-    # With alt exp, but without main on, steering should be blocked
-    self.safety.set_alternative_experience(ALTERNATIVE_EXPERIENCE.ALWAYS_ON_LATERAL)
-    self._rx(self._toggle_aol(False))
-    self._set_prev_desired_angle(0)
-    self.assertFalse(self._tx(self._angle_cmd_msg(angle=angle_cmd, enabled=True)))
-    self.assertFalse(self.safety.get_longitudinal_allowed())
+  def test_vehicle_speed_measurements(self):
+    self._common_measurement_test(self._speed_msg, 0, 80, VEHICLE_SPEED_FACTOR, self.safety.get_vehicle_speed_min, self.safety.get_vehicle_speed_max)
 
-    # With alt exp and main on, steering should be allowed
-    self._rx(self._toggle_aol(True))
-    self._set_prev_desired_angle(0)
-    self.assertTrue(self._tx(self._angle_cmd_msg(angle=angle_cmd, enabled=True)))
-    self.assertFalse(self.safety.get_longitudinal_allowed())
+  def test_curvature_limit(self):
+    v = 1
+    for sign in (1, -1):
+      max_curvature = self.MAX_CURVATURE_TEST * sign
+      max_curvature_delta = MAX_LATERAL_JERK / v**2 / self.LATERAL_FREQUENCY * sign
 
-    # Turn off main, steering should be blocked again
-    self._rx(self._toggle_aol(False))
-    self._set_prev_desired_angle(angle_cmd)
-    self.assertFalse(self._tx(self._angle_cmd_msg(angle=angle_cmd, enabled=True)))
+      self._reset_speed_measurement(v)
+      self.safety.set_controls_allowed(True)
+      self._set_prev_desired_curvature(max_curvature)
+
+      self.assertTrue(self._tx(self._curvature_cmd_msg(max_curvature, True)))
+      self.assertTrue(self._tx(self._curvature_cmd_msg(max_curvature - max_curvature_delta, True)))
+      self.assertTrue(self._tx(self._curvature_cmd_msg(max_curvature, True)))
+      self.assertTrue(self.safety.get_controls_allowed())
+
+      self.assertFalse(self._tx(self._curvature_cmd_msg(max_curvature + max_curvature_delta, True)))
+
+  def test_iso_accel_limit(self):
+    speeds = [2., 5., 10., 15., 50.]
+    for v in speeds:
+      for sign in (1, -1):
+        fudged_speed = v - CURVATURE_SPEED_FUDGE
+        max_curvature = np.clip(MAX_LATERAL_ACCEL / fudged_speed**2, 0, self.MAX_CURVATURE_TEST) * sign
+        max_curvature_delta = MAX_LATERAL_JERK / fudged_speed**2 / self.LATERAL_FREQUENCY * sign
+
+        self._reset_speed_measurement(v)
+        self.safety.set_controls_allowed(True)
+        self._set_prev_desired_curvature(max_curvature)
+
+        self.assertTrue(self._tx(self._curvature_cmd_msg(max_curvature, True)), f"{v} {max_curvature} {max_curvature_delta}")
+        self.assertTrue(self._tx(self._curvature_cmd_msg(max_curvature - max_curvature_delta, True)), f"{v} {max_curvature} {max_curvature_delta}")
+        self.assertTrue(self._tx(self._curvature_cmd_msg(max_curvature, True)), f"{v} {max_curvature} {max_curvature_delta}")
+        self.assertTrue(self.safety.get_controls_allowed())
+
+        self.assertFalse(self._tx(self._curvature_cmd_msg(max_curvature + max_curvature_delta, True)), f"{v} {max_curvature} {max_curvature_delta}")
+
+  def test_iso_jerk_limit(self):
+    speeds = [0., 1., 2., 5., 10., 15., 50.]
+    for v in speeds:
+      for sign in (1, -1):
+        fudged_speed = max(v - CURVATURE_SPEED_FUDGE, 1)
+        max_curvature_delta = MAX_LATERAL_JERK / fudged_speed**2 / self.LATERAL_FREQUENCY * sign
+
+        self._reset_speed_measurement(v)
+        self.safety.set_controls_allowed(True)
+        self._set_prev_desired_curvature(max_curvature_delta)
+
+        self.assertTrue(self._tx(self._curvature_cmd_msg(max_curvature_delta, True)))
+        self.assertTrue(self._tx(self._curvature_cmd_msg(0, True)))
+        self.assertTrue(self._tx(self._curvature_cmd_msg(-max_curvature_delta, True)))
+        self.assertTrue(self.safety.get_controls_allowed())
+
+        self.assertFalse(self._tx(self._curvature_cmd_msg(max_curvature_delta, True)))
+
+        # after violation, prev is reset to 0, going past the jerk limit must fail
+        self.assertEqual(0, self.safety.get_desired_curvature_last())
+        self.assertFalse(self._tx(self._curvature_cmd_msg(2 * max_curvature_delta, True)))
+
+  def test_iso_limits_speed_rounding(self):
+    # newer openpilot keeps the speed in thousandths and fudges it by 1 m/s, never allow more than it does
+    for v in (2.004, 10.004, 30.004):
+      max_curvature_can = int(MAX_LATERAL_ACCEL / (v - 1)**2 * self.CURVATURE_TO_CAN + 1)
+      max_curvature_delta_can = int(MAX_LATERAL_JERK / (v - 1)**2 / self.LATERAL_FREQUENCY * self.CURVATURE_TO_CAN + 1)
+
+      self._reset_speed_measurement(v)
+      self.safety.set_controls_allowed(True)
+
+      for prev, limit in ((max_curvature_can, max_curvature_can), (0, max_curvature_delta_can)):
+        self.safety.set_desired_curvature_last(prev)
+        self.assertFalse(self._tx(self._curvature_cmd_msg((limit + 1) / self.CURVATURE_TO_CAN, True)), f"{v} {prev} {limit}")
+
+  def test_curvature_cmd_when_not_steering(self):
+    # Tests that only a zero curvature is allowed while the steer actuation bit is 0, regardless of controls allowed
+    for controls_allowed in (True, False):
+      self.safety.set_controls_allowed(controls_allowed)
+
+      for steer_req in (True, False):
+        for curvature_cmd in np.arange(-self.MAX_CURVATURE_TEST, self.MAX_CURVATURE_TEST, self.MAX_CURVATURE_TEST / 5):
+          self._set_prev_desired_curvature(curvature_cmd)
+
+          # controls_allowed is checked if actuation bit is 1, else the curvature must be zero (inactive)
+          should_tx = controls_allowed if steer_req else round(curvature_cmd * self.CURVATURE_TO_CAN) == 0
+          self.assertEqual(should_tx, self._tx(self._curvature_cmd_msg(curvature_cmd, steer_req, power=self.MAX_POWER if steer_req else 0)))
+
+  def test_power_limit(self):
+    for steer_req, power, should_tx in ((True, 0, True), (True, self.MAX_POWER, True), (True, self.MAX_POWER + self.POWER_STEP, False),
+                                        (False, 0, True), (False, self.POWER_STEP, False)):
+      self.safety.set_controls_allowed(True)
+      self.assertEqual(should_tx, self._tx(self._curvature_cmd_msg(0, steer_req, power=power)), (steer_req, power))
+
+  def test_power_without_control(self):
+    # When controls are not allowed, steer_req=True is gated only by the power check:
+    # steady or rising power is disallowed, but a strictly decreasing power (steering
+    # wind-down at disengagement) is permitted so the EPS torque authority ramps to zero
+    max_power, step = self.MAX_POWER, self.POWER_STEP
+    for steer_req, prev_power, power, should_tx in ((True, max_power - step, max_power, False), (True, max_power, max_power, False),
+                                                    (True, max_power, max_power - step, True), (True, max_power, 0, True), (True, 0, step, False),
+                                                    (False, max_power, max_power - step, False), (False, max_power, 0, True)):
+      self.safety.set_controls_allowed(True)
+      self.assertTrue(self._tx(self._curvature_cmd_msg(0, True, power=prev_power)))
+
+      self.safety.set_controls_allowed(False)
+      self.assertEqual(should_tx, self._tx(self._curvature_cmd_msg(0, steer_req, power=power)), (steer_req, prev_power, power))
+
+  def test_rt_limits(self):
+    # send rate is limited over a rolling 250ms window split into two half-interval buckets
+    self.safety.set_controls_allowed(True)
+    max_rt_msgs = int(self.LATERAL_FREQUENCY * RT_INTERVAL / 1e6 * 1.2 + 1)  # 1.2x buffer
+    half = RT_INTERVAL // 2
+
+    # too many messages within one window is blocked
+    self.safety.set_timer(0)
+    for i in range(max_rt_msgs * 2):
+      self.assertEqual(i <= max_rt_msgs, self._tx(self._curvature_cmd_msg(0, True, increment_timer=False)))
+
+    # shift the overflow into the previous bucket
+    self.safety.set_timer(half)
+    self.assertFalse(self._tx(self._curvature_cmd_msg(0, True, increment_timer=False)))
+
+    # previous bucket still counts within the half interval
+    self.safety.set_timer(half + 2 * RT_INTERVAL // 5)
+    self.assertFalse(self._tx(self._curvature_cmd_msg(0, True, increment_timer=False)))
+
+    # both buckets clear after a full interval
+    self.safety.set_timer(half + RT_INTERVAL)
+    self.assertFalse(self._tx(self._curvature_cmd_msg(0, True, increment_timer=False)))
+    self.safety.set_timer(half + 2 * RT_INTERVAL)
+    for _ in range(max_rt_msgs):
+      self.assertTrue(self._tx(self._curvature_cmd_msg(0, True, increment_timer=False)))
+
+  def test_rx_hook_speed_mismatch(self):
+    for speed in np.arange(0, 40, 0.5):
+      for speed_delta in np.arange(-5, 5, 0.1):
+        speed_2 = round(max(speed + speed_delta, 0), 1)
+        self._rx(self._speed_msg(speed))
+        self._rx(self._speed_msg_2(speed_2))
+        self.safety.set_controls_allowed(True)
+        self._tx(self._curvature_cmd_msg(0, True))
+
+        self.assertEqual(self.safety.get_controls_allowed(), speeds_within_delta(speed, speed_2), (speed, speed_2))
+
+    # both speeds are reset on safety mode init
+    self._reset_safety_hooks()
+    self.safety.set_controls_allowed(True)
+    self._tx(self._curvature_cmd_msg(0, True))
+    self.assertTrue(self.safety.get_controls_allowed())
 
 
 class PandaSafetyTest(PandaSafetyTestBase):
@@ -906,6 +1093,11 @@ class PandaSafetyTest(PandaSafetyTestBase):
       for attr in dir(test):
         if attr.startswith("Test") and attr != current_test:
           tc = getattr(test, attr)
+
+          # OPGM variables
+          if not issubclass(tc, PandaSafetyTest):
+            continue
+
           tx = tc.TX_MSGS
           if tx is not None and not attr.endswith('Base'):
             # No point in comparing different Tesla safety modes
@@ -922,18 +1114,34 @@ class PandaSafetyTest(PandaSafetyTestBase):
               continue
             if {attr, current_test}.issubset({'TestVolkswagenPqSafety', 'TestVolkswagenPqStockSafety', 'TestVolkswagenPqLongSafety'}):
               continue
-            if {attr, current_test}.issubset({'TestGmCameraSafety', 'TestGmCameraLongitudinalSafety', 'TestGmSdgmSafety', 'TestGmInterceptorSafety', 'TestGmCcLongitudinalSafety'}):
+            if {attr, current_test}.issubset({'TestGmCameraSafety', 'TestGmCameraLongitudinalSafety'}):
               continue
             if attr.startswith('TestFord') and current_test.startswith('TestFord'):
               continue
             if attr.startswith('TestHyundaiCanfd') and current_test.startswith('TestHyundaiCanfd'):
               continue
+            if {attr, current_test}.issubset({'TestHyundaiLongitudinalSafety', 'TestHyundaiLongitudinalSafetyCameraSCC'}):
+              continue
             if {attr, current_test}.issubset({'TestVolkswagenMqbSafety', 'TestVolkswagenMqbStockSafety', 'TestVolkswagenMqbLongSafety'}):
               continue
+            if attr.startswith('TestVolkswagenMeb') and current_test.startswith('TestVolkswagenMeb'):
+              continue
+
+            # OPGM variables
+            if attr.startswith("TestGm") and current_test.startswith("TestGm"):
+              continue
+
+            # Both Rivian modes send VDM_AdasSts to the stock ACC controller.
+            if {attr, current_test} == {'TestRivianStockSafety', 'TestRivianLongitudinalSafety'}:
+              tx = [m for m in tx if m != [0x162, 2]]
 
             # overlapping TX addrs, but they're not actuating messages for either car
             if attr == 'TestHyundaiCanfdHDA2LongEV' and current_test.startswith('TestToyota'):
               tx = list(filter(lambda m: m[0] not in [0x160, ], tx))
+
+            # Hyundai ccNC cluster HUD message overlaps with the Subaru preglobal ES_Distance message
+            if attr.startswith('TestHyundaiCanfdHDA1Ccnc') and current_test.startswith('TestSubaruPreglobal'):
+              tx = list(filter(lambda m: m[0] not in [0x161, ], tx))
 
             # Volkswagen MQB longitudinal actuating message overlaps with the Subaru lateral actuating message
             if attr == 'TestVolkswagenMqbLongSafety' and current_test.startswith('TestSubaru'):
@@ -947,10 +1155,19 @@ class PandaSafetyTest(PandaSafetyTestBase):
             if attr == 'TestVolkswagenMqbLongSafety' and current_test.startswith('TestHondaBoschRadarless'):
               tx = list(filter(lambda m: m[0] not in [0x30c, ], tx))
 
+            # Volkswagen MQB and MEB lane HUD messages overlap
+            if {attr[:17], current_test[:17]} == {'TestVolkswagenMeb', 'TestVolkswagenMqb'}:
+              tx = list(filter(lambda m: m[0] not in [0x397, ], tx))
+
             # TODO: Temporary, should be fixed in panda firmware, safety_honda.h
             if attr.startswith('TestHonda'):
               # exceptions for common msgs across different hondas
               tx = list(filter(lambda m: m[0] not in [0x1FA, 0x30C, 0x33D, 0x33DB], tx))
+
+            # the same LFAHDA_MFC, which other Hyundais send at 4 bytes
+            if current_test in ('TestHyundaiSafetyCameraSCCRefresh', 'TestHyundaiSafetyCanCanfdBlended') and attr.startswith('TestHyundai'):
+              tx = list(filter(lambda m: m[0] != 0x485, tx))
+
             all_tx.append([[m[0], m[1], attr] for m in tx])
 
     # make sure we got all the msgs
@@ -1142,3 +1359,214 @@ class PandaCarSafetyTest(PandaSafetyTest):
     self.safety.safety_tick_current_safety_config()
     self.assertFalse(self.safety.get_controls_allowed())
     self.assertFalse(self.safety.safety_config_valid())
+
+
+# OPGM variables
+libpanda_py.ffi.cdef("""
+typedef struct {
+  int addr;
+  int bus;
+  int len;
+} CanMsg;
+
+typedef struct {
+  const int addr;
+  const int bus;
+  const int len;
+  const bool check_checksum;
+  const uint8_t max_counter;
+  const bool quality_flag;
+  const uint32_t frequency;
+} CanMsgCheck;
+
+typedef struct {
+  bool msg_seen;
+  int index;
+  bool valid_checksum;
+  int wrong_counters;
+  bool valid_quality_flag;
+  uint8_t last_counter;
+  uint32_t last_timestamp;
+  bool lagging;
+} RxStatus;
+
+typedef struct {
+  const CanMsgCheck msg[3];
+  RxStatus status;
+} RxCheck;
+
+typedef struct {
+  RxCheck *rx_checks;
+  int rx_checks_len;
+  const CanMsg *tx_msgs;
+  int tx_msgs_len;
+} safety_config;
+""")
+libpanda_py.ffi.cdef("extern bool enable_gas_interceptor;")
+libpanda_py.ffi.cdef("extern safety_config current_safety_config;")
+
+
+def safety_config_lists(safety):
+  config = safety.current_safety_config
+
+  rx_checks = []
+  for rx_check in config.rx_checks[0:config.rx_checks_len]:
+    msgs = []
+    for msg in rx_check.msg:
+      if msg.addr != 0:
+        msgs.append((msg.addr, msg.bus, msg.len, msg.check_checksum, msg.max_counter, msg.quality_flag, msg.frequency))
+
+    rx_checks.append(tuple(msgs))
+
+  tx_msgs = [(msg.addr, msg.bus, msg.len) for msg in config.tx_msgs[0:config.tx_msgs_len]]
+
+  return rx_checks, tx_msgs
+
+
+class GasInterceptorSafetyTest(PandaCarSafetyTest):
+  cnt_gas_sensor = 0
+
+  NONZERO_GAS_CMDS = (b"\x00\x00\x00\x01\x00\x00", b"\x00\x00\x80\x00\x00\x00", b"\x00\x00\xff\xff\xff\xff", b"\x00\x01\x00\x00\x00\x00",
+                      b"\x00\x80\x00\x00\x00\x00", b"\x01\x00\x00\x00\x00\x00", b"\x80\x00\x00\x00\x00\x00", b"\xff\xff\xff\xff\xff\xff")
+  ZERO_GAS_CMDS = (b"\x00\x00\x00\x00\x00\x00", b"\x00\x00\x00\x00\xff\xff")
+
+  def _check_gas_cmds(self, nonzero_allowed):
+    for data in self.ZERO_GAS_CMDS:
+      self.assertTrue(self._tx(self._gas_cmd_msg(data)), data)
+
+    for data in self.NONZERO_GAS_CMDS:
+      self.assertEqual(nonzero_allowed, self._tx(self._gas_cmd_msg(data)), data)
+
+  def _gas_cmd_msg(self, data):
+    return make_msg(0, 0x200, 6, data)
+
+  def _gas_sensor_msg(self, gas_1, gas_2, bus=0):
+    values = {"COUNTER_PEDAL": self.cnt_gas_sensor % 16, "INTERCEPTOR_GAS": gas_1, "INTERCEPTOR_GAS2": gas_2}
+    self.__class__.cnt_gas_sensor += 1
+
+    return self.packer.make_can_msg_panda("GAS_SENSOR", bus, values)
+
+  def _user_gas_msg(self, gas):
+    return self._gas_sensor_msg(gas, gas)
+
+  def test_allow_engage_with_gas_pressed(self):
+    self._rx(self._user_gas_msg(self.GAS_PRESSED_THRESHOLD + 1))
+    self.assertTrue(self.safety.get_gas_pressed_prev())
+    self.safety.set_controls_allowed(True)
+    self._rx(self._user_gas_msg(self.GAS_PRESSED_THRESHOLD + 1))
+    self.assertTrue(self.safety.get_controls_allowed())
+    self._rx(self._user_gas_msg(self.GAS_PRESSED_THRESHOLD + 1))
+    self.assertTrue(self.safety.get_controls_allowed())
+
+  def test_enable_gas_interceptor_reset(self):
+    self.assertTrue(self.safety.enable_gas_interceptor)
+
+    self.safety.set_safety_hooks(Panda.SAFETY_NOOUTPUT, 0)
+
+    self.assertFalse(self.safety.enable_gas_interceptor)
+
+  def test_gas_cmd_brake_pressed(self):
+    self._rx(self._user_brake_msg(True))
+    self.safety.set_controls_allowed(True)
+
+    self._check_gas_cmds(False)
+
+    self._rx(self._user_brake_msg(False))
+
+    self._check_gas_cmds(True)
+
+  def test_gas_cmd_controls_allowed(self):
+    for speed in (0, self.STANDSTILL_THRESHOLD + 1):
+      self._rx(self._vehicle_moving_msg(speed))
+
+      for controls_allowed in (False, True):
+        self.safety.set_controls_allowed(controls_allowed)
+
+        self._check_gas_cmds(controls_allowed)
+
+  def test_gas_cmd_gas_pressed(self):
+    self._rx(self._user_gas_msg(self.GAS_PRESSED_THRESHOLD + 1))
+    self.safety.set_controls_allowed(True)
+
+    self._check_gas_cmds(False)
+
+    self._rx(self._user_gas_msg(0))
+
+    self._check_gas_cmds(True)
+
+  def test_gas_sensor_checksum(self):
+    msg = self._user_gas_msg(0xFFFF)
+    msg[0].data[5] ^= 0xFF
+
+    self.assertFalse(self._rx(msg))
+    self.assertFalse(self.safety.get_gas_pressed_prev())
+
+  def test_gas_sensor_counter(self):
+    # Skip 8 counters to trigger counter faults. A step of 9 looks like a step of 1 to a 3-bit counter read.
+    for i in range(MAX_WRONG_COUNTERS + 1):
+      for _ in range(8):
+        self._user_gas_msg(0)
+
+      if i < MAX_WRONG_COUNTERS:
+        self.safety.set_controls_allowed(True)
+        self._rx(self._user_gas_msg(0))
+      else:
+        self.assertFalse(self._rx(self._user_gas_msg(0)))
+        self.assertFalse(self.safety.get_controls_allowed())
+
+  def test_gas_sensor_other_buses(self):
+    for bus in (1, 2):
+      self._rx(self._gas_sensor_msg(0xFFFF, 0xFFFF, bus))
+
+      self.assertFalse(self.safety.get_gas_pressed_prev(), bus)
+
+    self._rx(self._user_gas_msg(0xFFFF))
+
+    for bus in (1, 2):
+      self._rx(self._gas_sensor_msg(0, 0, bus))
+
+      self.assertTrue(self.safety.get_gas_pressed_prev(), bus)
+
+  def test_gas_sensor_other_lengths(self):
+    for length in (5, 7, 8):
+      self._rx(make_msg(0, 0x201, length, b"\xff" * length))
+
+      self.assertFalse(self.safety.get_gas_pressed_prev(), length)
+
+  def test_gas_sensor_pressed(self):
+    threshold = self.GAS_PRESSED_THRESHOLD
+
+    readings = ((0, 0, False),
+                (0, threshold * 2 + 1, False),
+                (0, threshold * 2 + 2, True),
+                (1, 0xFFFF, True),
+                (0x00FF, 0x00FF, False),
+                (threshold, threshold, False),
+                (threshold, threshold + 1, False),
+                (threshold, threshold + 2, True),
+                (threshold + 1, threshold, False),
+                (threshold + 1, threshold + 1, True),
+                (threshold + 2, threshold, True),
+                (threshold * 2 + 1, 0, False),
+                (threshold * 2 + 2, 0, True),
+                (0xFF00, 0xFF00, True),
+                (0xFFFF, 1, True),
+                (0xFFFF, 0xFFFF, True))
+
+    for speed in (0, self.STANDSTILL_THRESHOLD + 1):
+      for brake_pressed in (False, True):
+        self._rx(self._vehicle_moving_msg(speed))
+        self._rx(self._user_brake_msg(brake_pressed))
+
+        for gas_1, gas_2, pressed in readings:
+          self._rx(self._gas_sensor_msg(gas_1, gas_2))
+
+          self.assertEqual(pressed, self.safety.get_gas_pressed_prev(), (gas_1, gas_2, speed, brake_pressed))
+
+  def test_gas_sensor_state(self):
+    for state in range(16):
+      for _ in range(MAX_WRONG_COUNTERS + 1):
+        msg = self.packer.make_can_msg_panda("GAS_SENSOR", 0, {"COUNTER_PEDAL": self.cnt_gas_sensor % 16, "STATE": state})
+        self.__class__.cnt_gas_sensor += 1
+
+        self.assertTrue(self._rx(msg), state)

@@ -13,6 +13,7 @@
 
 #include "cereal/gen/cpp/car.capnp.h"
 #include "cereal/messaging/messaging.h"
+#include "cereal/services.h"
 #include "common/params.h"
 #include "common/ratekeeper.h"
 #include "common/swaglog.h"
@@ -49,9 +50,6 @@ std::atomic<bool> ignition(false);
 
 ExitHandler do_exit;
 
-// FrogPilot variables
-static std::atomic<uint64_t> last_door_lock_command_time{0};
-
 bool check_all_connected(const std::vector<Panda *> &pandas) {
   for (const auto& panda : pandas) {
     if (!panda->connected()) {
@@ -80,7 +78,7 @@ bool safety_setter_thread(std::vector<Panda *> pandas) {
 
   // openpilot can switch between multiplexing modes for different FW queries
   while (true) {
-    if (do_exit || !check_all_connected(pandas) || !ignition) {
+    if (do_exit || !check_all_connected(pandas) || !ignition || !p.getBool("IsOnroad")) {
       return false;
     }
 
@@ -104,7 +102,7 @@ bool safety_setter_thread(std::vector<Panda *> pandas) {
   std::string params;
   LOGW("waiting for params to set safety model");
   while (true) {
-    if (do_exit || !check_all_connected(pandas) || !ignition) {
+    if (do_exit || !check_all_connected(pandas) || !ignition || !p.getBool("IsOnroad")) {
       return false;
     }
 
@@ -122,13 +120,6 @@ bool safety_setter_thread(std::vector<Panda *> pandas) {
   cereal::CarParams::SafetyModel safety_model;
   uint16_t safety_param;
 
-  std::string fp_params = p.get("FrogPilotCarParams");
-  AlignedBuffer fp_aligned_buf;
-  std::unique_ptr<capnp::FlatArrayMessageReader> fp_msg;
-  if (fp_params.size() > 0) {
-    fp_msg.reset(new capnp::FlatArrayMessageReader(fp_aligned_buf.align(fp_params.data(), fp_params.size())));
-  }
-
   auto safety_configs = car_params.getSafetyConfigs();
   uint16_t alternative_experience = car_params.getAlternativeExperience();
   for (uint32_t i = 0; i < pandas.size(); i++) {
@@ -141,14 +132,6 @@ bool safety_setter_thread(std::vector<Panda *> pandas) {
       // If no safety mode is specified, default to silent
       safety_model = cereal::CarParams::SafetyModel::SILENT;
       safety_param = 0U;
-    }
-
-    if (fp_msg) {
-      auto fp_root = fp_msg->getRoot<cereal::FrogPilotCarParams>();
-      auto fp_safety_configs = fp_root.getSafetyConfigs();
-      if (fp_safety_configs.size() > i) {
-        safety_param |= fp_safety_configs[i].getSafetyParam();
-      }
     }
 
     LOGW("panda %d: setting safety model: %d, param: %d, alternative experience: %d", i, (int)safety_model, safety_param, alternative_experience);
@@ -185,7 +168,7 @@ void can_send_thread(std::vector<Panda *> pandas, bool fake_send) {
 
   AlignedBuffer aligned_buf;
   std::unique_ptr<Context> context(Context::create());
-  std::unique_ptr<SubSocket> subscriber(SubSocket::create(context.get(), "sendcan"));
+  std::unique_ptr<SubSocket> subscriber(SubSocket::create(context.get(), "sendcan", "127.0.0.1", false, true, services.at("sendcan").queue_size));
   assert(subscriber != NULL);
   subscriber->setTimeout(100);
 
@@ -212,19 +195,6 @@ void can_send_thread(std::vector<Panda *> pandas, bool fake_send) {
     } else {
       LOGE("sendcan too old to send: %" PRIu64 ", %" PRIu64, nanos_since_boot(), event.getLogMonoTime());
     }
-
-    // FrogPilot variables
-    for (const cereal::CanData::Reader &can : event.getSendcan()) {
-      if (can.getAddress() == 0x750) {
-        last_door_lock_command_time.store(nanos_since_boot());
-        Panda *internal_panda = pandas[0];
-        const std::optional<health_t> state = internal_panda->get_state();
-        if (state && state->safety_mode_pkt == (uint8_t)cereal::CarParams::SafetyModel::NO_OUTPUT) {
-          internal_panda->set_safety_model(cereal::CarParams::SafetyModel::TOYOTA);
-        }
-        break;
-      }
-    }
   }
 }
 
@@ -238,15 +208,15 @@ void can_recv_thread(std::vector<Panda *> pandas) {
   std::vector<can_frame> raw_can_data;
 
   while (!do_exit && check_all_connected(pandas)) {
-    bool comms_healthy = true;
+    bool valid = true;
     raw_can_data.clear();
     for (const auto& panda : pandas) {
-      comms_healthy &= panda->can_receive(raw_can_data);
+      valid &= panda->can_receive(raw_can_data);
     }
 
     MessageBuilder msg;
     auto evt = msg.initEvent();
-    evt.setValid(comms_healthy);
+    evt.setValid(valid);
     auto canData = evt.initCan(raw_can_data.size());
     for (uint i = 0; i<raw_can_data.size(); i++) {
       canData[i].setAddress(raw_can_data[i].address);
@@ -260,7 +230,7 @@ void can_recv_thread(std::vector<Panda *> pandas) {
   }
 }
 
-std::optional<bool> send_panda_states(PubMaster *pm, const std::vector<Panda *> &pandas, bool spoofing_started) {
+std::optional<bool> send_panda_states(PubMaster *pm, const std::vector<Panda *> &pandas, bool is_onroad, bool spoofing_started) {
   bool ignition_local = false;
   const uint32_t pandas_cnt = pandas.size();
 
@@ -327,13 +297,19 @@ std::optional<bool> send_panda_states(PubMaster *pm, const std::vector<Panda *> 
       panda->set_power_saving(power_save_desired);
     }
 
-    // set safety mode to NO_OUTPUT when car is off. ELM327 is an alternative if we want to leverage athenad/connect
-    if (!ignition_local && (health.safety_mode_pkt != (uint8_t)(cereal::CarParams::SafetyModel::NO_OUTPUT)) && (nanos_since_boot() - last_door_lock_command_time.load() >= 2e9)) {
-      panda->set_safety_model(cereal::CarParams::SafetyModel::NO_OUTPUT);
-    }
+    // set safety mode to NO_OUTPUT when car is off or we're not onroad. ELM327 is an alternative if we want to leverage athenad/connect
+    bool should_close_relay = !ignition_local || !is_onroad;
 
-    if (!panda->comms_healthy()) {
-      evt.setValid(false);
+    // FrogPilot variables
+    static Params params;
+
+    if (!ignition_local && params.getBool("LockDoorsPending")) {
+      // ELM327 without OBD multiplexing
+      if ((health.safety_mode_pkt != (uint8_t)(cereal::CarParams::SafetyModel::ELM327)) || (health.safety_param_pkt != 1U)) {
+        panda->set_safety_model(cereal::CarParams::SafetyModel::ELM327, 1U);
+      }
+    } else if (should_close_relay && (health.safety_mode_pkt != (uint8_t)(cereal::CarParams::SafetyModel::NO_OUTPUT))) {
+      panda->set_safety_model(cereal::CarParams::SafetyModel::NO_OUTPUT);
     }
 
     auto ps = pss[i];
@@ -416,7 +392,6 @@ void send_peripheral_state(PubMaster *pm, Panda *panda) {
   // build msg
   MessageBuilder msg;
   auto evt = msg.initEvent();
-  evt.setValid(panda->comms_healthy());
 
   auto ps = evt.initPeripheralState();
   ps.setPandaType(panda->hw_type);
@@ -443,6 +418,7 @@ void panda_state_thread(std::vector<Panda *> pandas, bool spoofing_started) {
   PubMaster pm({"pandaStates", "peripheralState"});
 
   Panda *peripheral_panda = pandas[0];
+  bool engaged = false;
   bool is_onroad = false;
   bool is_onroad_last = false;
   std::future<bool> safety_future;
@@ -463,7 +439,8 @@ void panda_state_thread(std::vector<Panda *> pandas, bool spoofing_started) {
       send_peripheral_state(&pm, peripheral_panda);
     }
 
-    auto ignition_opt = send_panda_states(&pm, pandas, spoofing_started);
+    is_onroad = params.getBool("IsOnroad");
+    auto ignition_opt = send_panda_states(&pm, pandas, is_onroad, spoofing_started);
 
     if (!ignition_opt) {
       LOGE("Failed to get ignition_opt");
@@ -500,8 +477,6 @@ void panda_state_thread(std::vector<Panda *> pandas, bool spoofing_started) {
       }
     }
 
-    is_onroad = params.getBool("IsOnroad");
-
     // set new safety on onroad transition, after params are cleared
     if (is_onroad && !is_onroad_last) {
       if (!safety_future.valid() || safety_future.wait_for(0ms) == std::future_status::ready) {
@@ -514,13 +489,27 @@ void panda_state_thread(std::vector<Panda *> pandas, bool spoofing_started) {
     is_onroad_last = is_onroad;
 
     sm.update(0);
-    const bool engaged = sm.allAliveAndValid({"controlsState"}) && sm["controlsState"].getControlsState().getEnabled();
+    engaged = sm.allAliveAndValid({"controlsState"}) && sm["controlsState"].getControlsState().getEnabled();
 
     for (const auto &panda : pandas) {
       panda->send_heartbeat(engaged);
     }
 
     rk.keepTime();
+  }
+
+  // the safety setter could still be setting the car's safety mode
+  if (safety_future.valid()) {
+    safety_future.wait();
+  }
+
+  // Close relay on exit to prevent a fault
+  if (is_onroad && !engaged) {
+    for (auto &p : pandas) {
+      if (p->connected()) {
+        p->set_safety_model(cereal::CarParams::SafetyModel::NO_OUTPUT);
+      }
+    }
   }
 }
 
@@ -532,10 +521,15 @@ void peripheral_control_thread(Panda *panda, bool no_fan_control) {
 
   uint64_t last_driver_camera_t = 0;
   uint16_t prev_fan_speed = 999;
+  uint64_t last_fan_update_t = 0;
   uint16_t ir_pwr = 0;
   uint16_t prev_ir_pwr = 999;
 
+  Params params;
+
+  // TODO: can we merge these?
   FirstOrderFilter integ_lines_filter(0, 30.0, 0.05);
+  FirstOrderFilter integ_lines_filter_driver_view(0, 5.0, 0.05);
 
   while (!do_exit && panda->connected()) {
     sm.update(1000);
@@ -543,9 +537,12 @@ void peripheral_control_thread(Panda *panda, bool no_fan_control) {
     if (sm.updated("deviceState") && !no_fan_control) {
       // Fan speed
       uint16_t fan_speed = sm["deviceState"].getDeviceState().getFanSpeedPercentDesired();
-      if (fan_speed != prev_fan_speed || sm.frame % 100 == 0) {
+      uint64_t now = nanos_since_boot();
+      // Restore the requested speed after the panda's heartbeat fallback runs the fan.
+      if (fan_speed != prev_fan_speed || now - last_fan_update_t >= 5ULL * 1000000000) {
         panda->set_fan_speed(fan_speed);
         prev_fan_speed = fan_speed;
+        last_fan_update_t = now;
       }
     }
 
@@ -553,7 +550,12 @@ void peripheral_control_thread(Panda *panda, bool no_fan_control) {
       auto event = sm["driverCameraState"];
       int cur_integ_lines = event.getDriverCameraState().getIntegLines();
 
+      // ramp up IR faster for driver view
+      int driver_view_integ_lines = integ_lines_filter_driver_view.update(cur_integ_lines);
       cur_integ_lines = integ_lines_filter.update(cur_integ_lines);
+      if (params.getBool("IsDriverViewEnabled")) {
+        cur_integ_lines = driver_view_integ_lines;
+      }
       last_driver_camera_t = event.getLogMonoTime();
 
       if (cur_integ_lines <= CUTOFF_IL) {

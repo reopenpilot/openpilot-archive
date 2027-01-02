@@ -10,8 +10,12 @@ from openpilot.common.basedir import BASEDIR
 from openpilot.common.swaglog import cloudlog
 from openpilot.common.git import get_commit, get_origin, get_branch, get_short_branch, get_commit_date
 
-RELEASE_BRANCHES = ['FrogPilot', 'FrogPilot-Vetting']
+RELEASE_BRANCHES = ['FrogPilot', 'FrogPilot-GM-CSLC', 'FrogPilot-Old', 'FrogPilot-Previous', 'FrogPilot-Screen-Fix', 'FrogPilot-Vetting',
+                    'FrogPilot-Vetting-0.9.7']
 TESTED_BRANCHES = RELEASE_BRANCHES + ['FrogPilot-Staging', 'FrogPilot-Testing']
+
+# FrogPilot variables
+AUTOMATIC_UPDATE_BRANCHES = ["FrogPilot-Staging", "FrogPilot-Testing"]
 
 BUILD_METADATA_FILENAME = "build.json"
 
@@ -37,7 +41,9 @@ def is_prebuilt(path: str = BASEDIR) -> bool:
 
 @cache
 def is_dirty(cwd: str = BASEDIR) -> bool:
-  if not get_origin() or not get_short_branch():
+  origin = get_origin()
+  branch = get_branch()
+  if not origin or not branch:
     return True
 
   dirty = False
@@ -50,9 +56,6 @@ def is_dirty(cwd: str = BASEDIR) -> bool:
       except subprocess.CalledProcessError:
         pass
 
-      branch = get_branch()
-      if not branch:
-        return True
       dirty = (subprocess.call(["git", "diff-index", "--quiet", branch, "--"], cwd=cwd)) != 0
   except subprocess.CalledProcessError:
     cloudlog.exception("git subprocess failed while checking dirty")

@@ -4,7 +4,7 @@ import time
 
 import cereal.messaging as messaging
 
-from cereal import car, custom
+from cereal import car
 
 from panda import ALTERNATIVE_EXPERIENCE
 
@@ -14,11 +14,11 @@ from openpilot.common.swaglog import cloudlog
 
 from openpilot.selfdrive.pandad import can_list_to_can_capnp
 from openpilot.selfdrive.car.car_helpers import get_car, get_one_can
+from openpilot.selfdrive.car.chrysler.values import ChryslerFlags
 from openpilot.selfdrive.car.interfaces import CarInterfaceBase
 from openpilot.selfdrive.controls.lib.events import Events
 
-from openpilot.frogpilot.common import frogpilot_paths, frogpilot_variables
-from openpilot.frogpilot.controls.frogpilot_card import FrogPilotCard
+from openpilot.frogpilot.common import frogpilot_toggles_reader, frogpilot_utilities, frogpilot_variables
 
 REPLAY = "REPLAY" in os.environ
 
@@ -30,8 +30,8 @@ class Car:
 
   def __init__(self, CI=None):
     self.can_sock = messaging.sub_sock('can', timeout=20)
-    self.sm = messaging.SubMaster(['pandaStates', 'carControl', 'onroadEvents', 'frogpilotPlan'])
-    self.pm = messaging.PubMaster(['sendcan', 'carState', 'carParams', 'carOutput', 'frogpilotCarParams', 'frogpilotCarState'])
+    self.sm = messaging.SubMaster(['pandaStates', 'carControl', 'onroadEvents', 'frogpilotToggles'])
+    self.pm = messaging.PubMaster(['sendcan', 'carState', 'carParams', 'carOutput', 'realfastCarState'])
 
     self.can_rcv_cum_timeout_counter = 0
 
@@ -43,6 +43,9 @@ class Car:
 
     self.params = Params()
 
+    # FrogPilot variables
+    picked_car = frogpilot_variables.get_param(self.params, "PickedCar") or {}
+
     if CI is None:
       # wait for one pandaState and one CAN packet
       print("Waiting for CAN messages...")
@@ -50,26 +53,16 @@ class Car:
 
       num_pandas = len(messaging.recv_one_retry(self.sm.sock['pandaStates']).pandaStates)
       experimental_long_allowed = self.params.get_bool("ExperimentalLongitudinalEnabled")
-      self.CI, self.CP, self.FPCP = get_car(self.can_sock, self.pm.sock['sendcan'], experimental_long_allowed, self.params, num_pandas,
-                                            frogpilot_variables.get_frogpilot_toggles())
+      self.CI, self.CP = get_car(self.can_sock, self.pm.sock['sendcan'], experimental_long_allowed, num_pandas,
+                                 dsu_harness=frogpilot_variables.FrogPilotSettings(self.params).get_value("ToyotaDSUBypass"),
+                                 picked_platform=picked_car.get("platform"))
     else:
-      self.CI, self.CP, self.FPCP = CI, CI.CP, CI.CS.FPCP
+      self.CI, self.CP = CI, CI.CP
 
-    # set alternative experiences from parameters
-    self.disengage_on_accelerator = self.params.get_bool("DisengageOnAccelerator")
-    self.CP.alternativeExperience = 0
-    if not self.disengage_on_accelerator:
-      self.CP.alternativeExperience |= ALTERNATIVE_EXPERIENCE.DISABLE_DISENGAGE_ON_GAS
-
-    openpilot_enabled_toggle = self.params.get_bool("OpenpilotEnabledToggle")
-
-    controller_available = self.CI.CC is not None and openpilot_enabled_toggle
-
-    # FrogPilot variables
     if self.CP.secOcRequired:
       # Copy user key if available
       try:
-        with open(frogpilot_paths.PARAMS_CACHE_PATH / "SecOCKey") as f:
+        with open("/cache/params/SecOCKey") as f:
           user_key = f.readline().strip()
           if len(user_key) == 32:
             self.params.put("SecOCKey", user_key)
@@ -85,12 +78,31 @@ class Car:
 
         if len(saved_secoc_key) == 16:
           self.CP.secOcKeyAvailable = True
-          if controller_available:
+          self.CI.CS.secoc_key = saved_secoc_key
+          if self.CI.CC is not None:
             self.CI.CC.secoc_key = saved_secoc_key
         else:
           cloudlog.warning("Saved SecOC key is invalid")
 
-    self.CP.passive = not controller_available or (self.CP.secOcRequired and not self.CP.secOcKeyAvailable)
+    # set alternative experiences from parameters
+    self.disengage_on_accelerator = self.params.get_bool("DisengageOnAccelerator")
+    self.CP.alternativeExperience = 0
+    if not self.disengage_on_accelerator:
+      self.CP.alternativeExperience |= ALTERNATIVE_EXPERIENCE.DISABLE_DISENGAGE_ON_GAS
+
+    openpilot_enabled_toggle = self.params.get_bool("OpenpilotEnabledToggle")
+
+    controller_available = self.CI.CC is not None and openpilot_enabled_toggle and not self.CP.dashcamOnly
+    # without its key the car rejects our messages and faults
+    controller_available = controller_available and (self.CP.secOcKeyAvailable or not self.CP.secOcRequired)
+
+    # FrogPilot variables
+    self.CI = frogpilot_utilities.apply_taco_torque_hack(self.CI, self.params)
+
+    frogpilot_utilities.remember_pedal(self.CP, self.params)
+    controller_available &= not frogpilot_utilities.is_pedal_missing(self.CP, self.params)
+
+    self.CP.passive = not controller_available or self.CP.dashcamOnly
     if self.CP.passive:
       safety_config = car.CarParams.SafetyConfig.new_message()
       safety_config.safetyModel = car.CarParams.SafetyModel.noOutput
@@ -99,16 +111,16 @@ class Car:
     # Write previous route's CarParams
     prev_cp = self.params.get("CarParamsPersistent")
     if prev_cp is not None:
+      # OPGM variables
+      # A start that misses an add-on like a comma pedal gives the car its other name, which would drop the saved camera calibration and steering torque
+      with car.CarParams.from_bytes(prev_cp) as msg:
+        prev_CP = msg.as_builder()
+
+      if prev_CP.carFingerprint.removesuffix("_MODIFIED") == self.CP.carFingerprint.removesuffix("_MODIFIED"):
+        prev_CP.carFingerprint = self.CP.carFingerprint
+        prev_cp = prev_CP.to_bytes()
+
       self.params.put("CarParamsPrevRoute", prev_cp)
-
-    # FrogPilot variables
-    self.frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles()
-
-    self.frogpilot_card = FrogPilotCard(self)
-
-    fpcp_bytes = self.FPCP.to_bytes()
-    self.params.put("FrogPilotCarParams", fpcp_bytes)
-    self.params.put_nonblocking("FrogPilotCarParamsPersistent", fpcp_bytes)
 
     # Write CarParams for controls and radard
     cp_bytes = self.CP.to_bytes()
@@ -121,12 +133,22 @@ class Car:
     # card is driven by can recv, expected at 100Hz
     self.rk = Ratekeeper(100, print_delay_threshold=None)
 
+    # RealFast variables
+    self.newer_eps = self.CP.carName == "chrysler" and self.CP.flags & ChryslerFlags.RAM_1500_NEWER_EPS
+
+    # FrogPilot variables
+    self.car_confirmed = not picked_car or self.CP.fingerprintSource != car.CarParams.FingerprintSource.fixed
+
+    self.frogpilot_toggles_reader = frogpilot_toggles_reader.FrogPilotTogglesReader(self.sm)
+
+    self.fppm = messaging.PubMaster(["frogpilotCarState"])
+
   def state_update(self) -> car.CarState:
     """carState update loop, driven by can"""
 
     # Update carState from CAN
     can_strs = messaging.drain_sock_raw(self.can_sock, wait_for_one=True)
-    CS, FPCS = self.CI.update(self.CC_prev, can_strs, self.frogpilot_toggles)
+    CS = self.CI.update(self.CC_prev, can_strs)
 
     self.sm.update(0)
 
@@ -140,9 +162,9 @@ class Car:
       self.can_log_mono_time = messaging.log_from_bytes(can_strs[0]).logMonoTime
 
     # FrogPilot variables
-    FPCS = self.frogpilot_card.update(CS, FPCS, self.sm)
+    self.frogpilot_toggles = self.frogpilot_toggles_reader.update()
 
-    return CS, FPCS
+    return CS
 
   def update_events(self, CS: car.CarState) -> car.CarState:
     self.events.clear()
@@ -157,7 +179,7 @@ class Car:
 
     CS.events = self.events.to_msg()
 
-  def state_publish(self, CS: car.CarState, FPCS: custom.FrogPilotCarState):
+  def state_publish(self, CS: car.CarState):
     """carState and carParams publish loop"""
 
     # carParams - logged every 50 seconds (> 1 per segment)
@@ -167,17 +189,25 @@ class Car:
       cp_send.carParams = self.CP
       self.pm.send('carParams', cp_send)
 
-      # FrogPilot variables
-      fpcp_send = messaging.new_message('frogpilotCarParams')
-      fpcp_send.valid = True
-      fpcp_send.frogpilotCarParams = self.FPCP
-      self.pm.send('frogpilotCarParams', fpcp_send)
-
     # publish new carOutput
     co_send = messaging.new_message('carOutput')
     co_send.valid = self.sm.all_checks(['carControl'])
     co_send.carOutput.actuatorsOutput = self.last_actuators_output
     self.pm.send('carOutput', co_send)
+
+    # RealFast variables
+    if self.newer_eps:
+      realfast_send = messaging.new_message("realfastCarState")
+      realfast_send.valid = CS.canValid
+      realfast_send.realfastCarState.minSteerSpeed = self.CI.CS.min_steer_speed
+      realfast_send.realfastCarState.steeringAvailable = self.CI.CS.steering_available
+      self.pm.send("realfastCarState", realfast_send)
+
+    # FrogPilot variables
+    fpcs_send = messaging.new_message("frogpilotCarState")
+    fpcs_send.valid = CS.canValid
+    fpcs_send.frogpilotCarState = self.CI.CS.fp_ret
+    self.fppm.send("frogpilotCarState", fpcs_send)
 
     # kick off controlsd step while we actuate the latest carControl packet
     cs_send = messaging.new_message('carState')
@@ -186,12 +216,6 @@ class Car:
     cs_send.carState.canErrorCounter = self.can_rcv_cum_timeout_counter
     cs_send.carState.cumLagMs = -self.rk.remaining * 1000.
     self.pm.send('carState', cs_send)
-
-    # FrogPilot variables
-    fpcs_send = messaging.new_message('frogpilotCarState')
-    fpcs_send.valid = CS.canValid
-    fpcs_send.frogpilotCarState = FPCS
-    self.pm.send('frogpilotCarState', fpcs_send)
 
   def controls_update(self, CS: car.CarState, CC: car.CarControl):
     """control update loop, driven by carControl"""
@@ -212,14 +236,24 @@ class Car:
       self.CC_prev = CC
 
   def step(self):
-    CS, FPCS = self.state_update()
+    CS = self.state_update()
 
     self.update_events(CS)
 
-    self.state_publish(CS, FPCS)
+    self.state_publish(CS)
 
     initialized = (not any(e.name == EventName.controlsInitializing for e in self.sm['onroadEvents']) and
                    self.sm.seen['onroadEvents'])
+
+    # FrogPilot variables
+    # Without openpilot's messages in its first few seconds, this car's cruise control locks itself for the whole drive
+    if not initialized and self.CP.enableDsu:
+      initialized = self.frogpilot_toggles is not None and self.sm.seen["carControl"]
+
+    # A picked car starts only once all of its messages have come in
+    self.car_confirmed |= CS.canValid
+    initialized &= self.car_confirmed
+
     if not self.CP.passive and initialized:
       self.controls_update(CS, self.sm['carControl'])
 
@@ -230,9 +264,6 @@ class Car:
     while True:
       self.step()
       self.rk.monitor_time()
-
-      # Update FrogPilot variables
-      self.frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles(self.sm)
 
 
 def main():

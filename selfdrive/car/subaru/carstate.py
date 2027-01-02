@@ -1,5 +1,5 @@
 import copy
-from cereal import car, custom
+from cereal import car
 from opendbc.can.can_define import CANDefine
 from openpilot.common.conversions import Conversions as CV
 from openpilot.selfdrive.car.interfaces import CarStateBase
@@ -9,21 +9,18 @@ from openpilot.selfdrive.car import CanSignalRateCalculator
 
 
 class CarState(CarStateBase):
-  def __init__(self, CP, FPCP):
-    super().__init__(CP, FPCP)
+  def __init__(self, CP):
+    super().__init__(CP)
     can_define = CANDefine(DBC[CP.carFingerprint]["pt"])
     self.shifter_values = can_define.dv["Transmission"]["Gear"]
 
     self.angle_rate_calulator = CanSignalRateCalculator(50)
 
-  def update(self, cp, cp_cam, cp_body, frogpilot_toggles):
+  def update(self, cp, cp_cam, cp_body):
     ret = car.CarState.new_message()
-    fp_ret = custom.FrogPilotCarState.new_message()
 
     throttle_msg = cp.vl["Throttle"] if not (self.CP.flags & SubaruFlags.HYBRID) else cp_body.vl["Throttle_Hybrid"]
-    ret.gas = throttle_msg["Throttle_Pedal"] / 255.
-
-    ret.gasPressed = ret.gas > 1e-5
+    ret.gasPressed = throttle_msg["Throttle_Pedal"] > 1e-5
     if self.CP.flags & SubaruFlags.PREGLOBAL:
       ret.brakePressed = cp.vl["Brake_Pedal"]["Brake_Pedal"] > 0
     else:
@@ -63,11 +60,18 @@ class CarState(CarStateBase):
     can_gear = int(cp_transmission.vl["Transmission"]["Gear"])
     ret.gearShifter = self.parse_gear_shifter(self.shifter_values.get(can_gear, None))
 
-    ret.steeringAngleDeg = cp.vl["Steering_Torque"]["Steering_Angle"]
+    if not (self.CP.flags & SubaruFlags.LKAS_ANGLE):
+      steering_msg = "Steering_Torque"
+    else:
+      # Steering_Torque->Steering_Angle exists on SUBARU_FORESTER_2022, SUBARU_OUTBACK_2023, SUBARU_ASCENT_2023 where
+      # it is identical to Steering_2's signal. However, it is always zero on newer LKAS_ANGLE cars
+      # such as 2024+ Crosstrek, 2023+ Ascent, etc. Use a universal signal for LKAS_ANGLE cars.
+      steering_msg = "Steering_2"
+    ret.steeringAngleDeg = cp.vl[steering_msg]["Steering_Angle"]
 
     if not (self.CP.flags & SubaruFlags.PREGLOBAL):
       # ideally we get this from the car, but unclear if it exists. diagnostic software doesn't even have it
-      ret.steeringRateDeg = self.angle_rate_calulator.update(ret.steeringAngleDeg, cp.vl["Steering_Torque"]["COUNTER"])
+      ret.steeringRateDeg = self.angle_rate_calulator.update(ret.steeringAngleDeg, cp.vl[steering_msg]["COUNTER"])
 
     ret.steeringTorque = cp.vl["Steering_Torque"]["Steer_Torque_Sensor"]
     ret.steeringTorqueEps = cp.vl["Steering_Torque"]["Steer_Torque_Output"]
@@ -76,8 +80,13 @@ class CarState(CarStateBase):
     ret.steeringPressed = abs(ret.steeringTorque) > steer_threshold
 
     cp_cruise = cp_body if self.CP.flags & SubaruFlags.GLOBAL_GEN2 else cp
+    cp_es_status = cp_body if self.CP.flags & SubaruFlags.GLOBAL_GEN2 else cp_cam
     if self.CP.flags & SubaruFlags.HYBRID:
       ret.cruiseState.enabled = cp_cam.vl["ES_DashStatus"]['Cruise_Activated'] != 0
+      ret.cruiseState.available = cp_cam.vl["ES_DashStatus"]['Cruise_On'] != 0
+    elif self.CP.flags & SubaruFlags.LKAS_ANGLE:
+      # ES_Brake->Cruise_Activated can stay high when the user brakes at a stop on angle LKAS, ES_Status falls
+      ret.cruiseState.enabled = cp_es_status.vl["ES_Status"]['Cruise_Activated'] != 0
       ret.cruiseState.available = cp_cam.vl["ES_DashStatus"]['Cruise_On'] != 0
     else:
       ret.cruiseState.enabled = cp_cruise.vl["CruiseControl"]["Cruise_Activated"] != 0
@@ -108,7 +117,6 @@ class CarState(CarStateBase):
       self.es_lkas_state_msg = copy.copy(cp_cam.vl["ES_LKAS_State"])
       cp_es_brake = cp_body if self.CP.flags & SubaruFlags.GLOBAL_GEN2 else cp_cam
       self.es_brake_msg = copy.copy(cp_es_brake.vl["ES_Brake"])
-      cp_es_status = cp_body if self.CP.flags & SubaruFlags.GLOBAL_GEN2 else cp_cam
 
       # TODO: Hybrid cars don't have ES_Distance, need a replacement
       if not (self.CP.flags & SubaruFlags.HYBRID):
@@ -119,29 +127,19 @@ class CarState(CarStateBase):
         self.es_status_msg = copy.copy(cp_es_status.vl["ES_Status"])
         self.cruise_control_msg = copy.copy(cp_cruise.vl["CruiseControl"])
 
-      if frogpilot_toggles.subaru_sng:
-        self.brake_pedal_msg = copy.copy(cp.vl["Brake_Pedal"])
-        self.cruise_state = cp_cam.vl["ES_DashStatus"]["Cruise_State"]
-
     if not (self.CP.flags & SubaruFlags.HYBRID):
       self.es_distance_msg = copy.copy(cp_es_distance.vl["ES_Distance"])
-
-      if frogpilot_toggles.subaru_sng:
-        self.car_follow = cp_es_distance.vl["ES_Distance"]["Car_Follow"]
-        self.close_distance = cp_es_distance.vl["ES_Distance"]["Close_Distance"]
-        self.throttle_msg = copy.copy(cp.vl["Throttle"])
 
     self.es_dashstatus_msg = copy.copy(cp_cam.vl["ES_DashStatus"])
     if self.CP.flags & SubaruFlags.SEND_INFOTAINMENT:
       self.es_infotainment_msg = copy.copy(cp_cam.vl["ES_Infotainment"])
 
-    # FrogPilot CarState functions
-    if self.CP.flags & SubaruFlags.PREGLOBAL:
-      fp_ret.brakeLights = bool(cp_cam.vl["ES_Brake"]["Cruise_Brake_Lights"])
-    else:
-      fp_ret.brakeLights = bool(cp_cam.vl["ES_DashStatus"]["Brake_Lights"])
+    # FrogPilot variables
+    if self.CP.flags & SubaruFlags.SNG:
+      self.brake_pedal_msg = copy.copy(cp.vl["Brake_Pedal"])
+      self.brake_pedal_updated = len(cp.vl_all["Brake_Pedal"]["COUNTER"]) > 0
 
-    return ret, fp_ret
+    return ret
 
   @staticmethod
   def get_common_global_body_messages(CP):
@@ -180,7 +178,7 @@ class CarState(CarStateBase):
     return messages
 
   @staticmethod
-  def get_can_parser(CP, FPCP):
+  def get_can_parser(CP):
     messages = [
       # sig_address, frequency
       ("Dashlights", 10),
@@ -198,6 +196,9 @@ class CarState(CarStateBase):
     if CP.enableBsm:
       messages.append(("BSD_RCTA", 17))
 
+    if CP.flags & SubaruFlags.LKAS_ANGLE:
+      messages.append(("Steering_2", 50))
+
     if not (CP.flags & SubaruFlags.PREGLOBAL):
       if not (CP.flags & SubaruFlags.GLOBAL_GEN2):
         messages += CarState.get_common_global_body_messages(CP)
@@ -207,12 +208,11 @@ class CarState(CarStateBase):
     return CANParser(DBC[CP.carFingerprint]["pt"], messages, CanBus.main)
 
   @staticmethod
-  def get_cam_can_parser(CP, FPCP):
+  def get_cam_can_parser(CP):
     if CP.flags & SubaruFlags.PREGLOBAL:
       messages = [
         ("ES_DashStatus", 20),
         ("ES_Distance", 20),
-        ("ES_Brake", 20),
       ]
     else:
       messages = [

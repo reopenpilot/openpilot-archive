@@ -7,6 +7,7 @@
 #include <QTimer>
 #include <QColor>
 #include <QFuture>
+#include <QJsonObject>
 #include <QPolygonF>
 #include <QTransform>
 
@@ -16,7 +17,7 @@
 #include "common/timing.h"
 #include "system/hardware/hw.h"
 
-#include "frogpilot/ui/frogpilot_ui.h"
+#include "frogpilot/selfdrive/ui/qt/frogpilot_theme.h"
 
 const int UI_BORDER_SIZE = 30;
 const int UI_HEADER_HEIGHT = 420;
@@ -52,13 +53,6 @@ typedef enum UIStatus {
   STATUS_DISENGAGED,
   STATUS_OVERRIDE,
   STATUS_ENGAGED,
-
-  // FrogPilot statuses
-  STATUS_ALWAYS_ON_LATERAL_ACTIVE,
-  STATUS_CONDITIONAL_OVERRIDDEN,
-  STATUS_EXPERIMENTAL_MODE_ENABLED,
-  STATUS_NAVIGATION_ACTIVE,
-  STATUS_TRAFFIC_MODE_ENABLED,
 } UIStatus;
 
 enum PrimeType {
@@ -76,13 +70,6 @@ const QColor bg_colors [] = {
   [STATUS_DISENGAGED] = QColor(0x17, 0x33, 0x49, 0xc8),
   [STATUS_OVERRIDE] = QColor(0x91, 0x9b, 0x95, 0xf1),
   [STATUS_ENGAGED] = QColor(0x17, 0x86, 0x44, 0xf1),
-
-  // FrogPilot colors
-  [STATUS_ALWAYS_ON_LATERAL_ACTIVE] = QColor(0x0a, 0xba, 0xb5, 0xf1),
-  [STATUS_CONDITIONAL_OVERRIDDEN] = QColor(0xff, 0xff, 0x00, 0xf1),
-  [STATUS_EXPERIMENTAL_MODE_ENABLED] = QColor(0xda, 0x6f, 0x25, 0xf1),
-  [STATUS_NAVIGATION_ACTIVE] = QColor(0x31, 0xa1, 0xee, 0xf1),
-  [STATUS_TRAFFIC_MODE_ENABLED] = QColor(0xc9, 0x22, 0x31, 0xf1),
 };
 
 
@@ -97,6 +84,7 @@ typedef struct UIScene {
   // modelV2
   float lane_line_probs[4];
   float road_edge_stds[2];
+  float path_offset_z = 1.22f;
   QPolygonF track_vertices;
   QPolygonF lane_line_vertices[4];
   QPolygonF road_edge_vertices[2];
@@ -111,7 +99,6 @@ typedef struct UIScene {
   float driver_pose_coss[3];
   vec3 face_kpts_draw[std::size(default_face_kpts_3d)];
 
-  bool navigate_on_openpilot = false;
   cereal::LongitudinalPersonality personality;
 
   float light_sensor = -1;
@@ -125,7 +112,7 @@ class UIState : public QObject {
 
 public:
   UIState(QObject* parent = 0);
-  void updateStatus(FrogPilotUIState *fs);
+  void updateStatus();
   inline bool engaged() const {
     return scene.started && (*sm)["controlsState"].getControlsState().getEnabled();
   }
@@ -145,11 +132,25 @@ public:
 
   QTransform car_space_transform;
 
+  // FrogPilot variables
+  std::string toggles_json;
+
+  QJsonObject frogpilot_toggles;
+
+  std::unique_ptr<FrogPilotTheme> theme;
+
+  std::unique_ptr<PubMaster> fppm;
+
 signals:
-  void uiUpdate(const UIState &s, const FrogPilotUIState &fs);
+  void uiUpdate(const UIState &s);
   void offroadTransition(bool offroad);
+  void engagedChanged(bool engaged);
   void primeChanged(bool prime);
   void primeTypeChanged(PrimeType prime_type);
+  void devicePanelShown();
+
+  // FrogPilot variables
+  void frogpilotTogglesChanged();
 
 private slots:
   void update();
@@ -157,6 +158,7 @@ private slots:
 private:
   QTimer *timer;
   bool started_prev = false;
+  bool engaged_prev = false;
   PrimeType prime_type = PrimeType::UNKNOWN;
 };
 
@@ -183,8 +185,8 @@ private:
   FirstOrderFilter brightness_filter;
   QFuture<void> brightness_future;
 
-  void updateBrightness(const UIState &s, const FrogPilotUIState &fs);
-  void updateWakefulness(const UIState &s, const FrogPilotUIState &fs);
+  void updateBrightness(const UIState &s);
+  void updateWakefulness(const UIState &s);
   void setAwake(bool on);
 
 signals:
@@ -192,23 +194,18 @@ signals:
   void interactiveTimeout();
 
 public slots:
-  void resetInteractiveTimeout(int timeout = -1, int timeout_onroad = -1);
-  void update(const UIState &s, const FrogPilotUIState &fs);
+  void resetInteractiveTimeout(int timeout = -1);
+  void update(const UIState &s);
 };
 
 Device *device();
 
 void ui_update_params(UIState *s);
 int get_path_length_idx(const cereal::XYZTData::Reader &line, const float path_height);
-void update_model(UIState *s, FrogPilotUIState *fs,
+void update_model(UIState *s,
                   const cereal::ModelDataV2::Reader &model,
-                  const cereal::UiPlan::Reader &plan,
-                  const QJsonObject &frogpilot_toggles);
+                  const cereal::UiPlan::Reader &plan);
 void update_dmonitoring(UIState *s, const cereal::DriverStateV2::Reader &driverstate, float dm_fade_state, bool is_rhd);
 void update_leads(UIState *s, const cereal::RadarState::Reader &radar_state, const cereal::XYZTData::Reader &line);
 void update_line_data(const UIState *s, const cereal::XYZTData::Reader &line,
-                      float y_off, float z_off, QPolygonF *pvd, int max_idx, bool allow_invert);
-
-// FrogPilot variables
-void update_leads_frogpilot(UIState *s, FrogPilotUIState *fs, const cereal::FrogPilotRadarState::Reader &frogpilot_radar_state, const cereal::XYZTData::Reader &line);
-void update_radar_tracks(capnp::List<cereal::LiveTracks>::Reader &tracks_msg, cereal::XYZTData::Reader line, const UIState &s, const SubMaster &sm);
+                      float y_off, float z_off, QPolygonF *pvd, int max_idx, float max_distance, bool allow_invert);

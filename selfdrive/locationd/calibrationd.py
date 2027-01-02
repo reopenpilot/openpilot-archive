@@ -12,13 +12,14 @@ import capnp
 import numpy as np
 from typing import NoReturn
 
-from cereal import log
+from cereal import log, car
 import cereal.messaging as messaging
 from openpilot.common.conversions import Conversions as CV
 from openpilot.common.params import Params
 from openpilot.common.realtime import set_realtime_priority
 from openpilot.common.transformations.orientation import rot_from_euler, euler_from_rot
 from openpilot.common.swaglog import cloudlog
+from openpilot.selfdrive.locationd.helpers import same_vehicle
 
 MIN_SPEED_FILTER = 15 * CV.MPH_TO_MS
 MAX_VEL_ANGLE_STD = np.radians(0.25)
@@ -40,11 +41,12 @@ HEIGHT_INIT = np.array([1.22])
 # These values are needed to accommodate the model frame in the narrow cam of the C3
 PITCH_LIMITS = np.array([-0.09074112085129739, 0.17])
 YAW_LIMITS = np.array([-0.06912048084718224, 0.06912048084718235])
+LIMIT_HYSTERESIS = np.radians(0.25)  # once calibrated, the estimate wandering over a limit isn't a bad mount
 DEBUG = os.getenv("DEBUG") is not None
 
 
-def is_calibration_valid(rpy: np.ndarray) -> bool:
-  return (PITCH_LIMITS[0] < rpy[1] < PITCH_LIMITS[1]) and (YAW_LIMITS[0] < rpy[2] < YAW_LIMITS[1])  # type: ignore
+def is_calibration_valid(rpy: np.ndarray, margin: float = 0.0) -> bool:
+  return (PITCH_LIMITS[0] - margin < rpy[1] < PITCH_LIMITS[1] + margin) and (YAW_LIMITS[0] - margin < rpy[2] < YAW_LIMITS[1] + margin)  # type: ignore
 
 
 def sanity_clip(rpy: np.ndarray) -> np.ndarray:
@@ -79,10 +81,13 @@ class Calibrator:
           valid_blocks = msg.liveCalibration.validBlocks
           wide_from_device_euler = np.array(msg.liveCalibration.wideFromDeviceEuler)
           height = np.array(msg.liveCalibration.height)
+          if msg.liveCalibration.calStatus == log.LiveCalibrationData.Status.calibrated:
+            self.cal_status = log.LiveCalibrationData.Status.calibrated
       except Exception:
         cloudlog.exception("Error reading cached CalibrationParams")
 
     self.reset(rpy_init, valid_blocks, wide_from_device_euler, height)
+    self.seeded = self.valid_blocks > 0
     self.update_status()
 
   def reset(self, rpy_init: np.ndarray = RPY_INIT,
@@ -149,7 +154,7 @@ class Calibrator:
         self.cal_status = log.LiveCalibrationData.Status.recalibrating
       else:
         self.cal_status = log.LiveCalibrationData.Status.uncalibrated
-    elif is_calibration_valid(self.rpy):
+    elif is_calibration_valid(self.rpy, LIMIT_HYSTERESIS if self.cal_status == log.LiveCalibrationData.Status.calibrated else 0.0):
       self.cal_status = log.LiveCalibrationData.Status.calibrated
     else:
       self.cal_status = log.LiveCalibrationData.Status.invalid
@@ -159,8 +164,10 @@ class Calibrator:
     # TODO: add height spread check with smooth transition too
     spread_too_high = self.calib_spread[1] > MAX_ALLOWED_PITCH_SPREAD or self.calib_spread[2] > MAX_ALLOWED_YAW_SPREAD
     if spread_too_high and self.cal_status == log.LiveCalibrationData.Status.calibrated:
-      self.reset(self.rpys[self.block_idx - 1], valid_blocks=1, smooth_from=self.rpy)
+      self.reset(self.rpys[self.block_idx - 1], smooth_from=self.rpy)
       self.cal_status = log.LiveCalibrationData.Status.recalibrating
+      if self.param_put:
+        self.params.remove("CalibrationParams")
 
     write_this_cycle = (self.idx == 0) and (self.block_idx % (INPUTS_WANTED//5) == 5)
     if self.param_put and write_this_cycle:
@@ -218,7 +225,12 @@ class Calibrator:
     self.heights[self.block_idx] = moving_avg_with_linear_decay(self.heights[self.block_idx], new_height, self.idx, float(BLOCK_SIZE))
 
     self.idx = (self.idx + 1) % BLOCK_SIZE
-    if self.idx == 0:
+    if self.idx == 0 and not self.seeded:
+      # first block's rpy can be many degrees off on steep windshields, only change the warp
+      # without saving it which could trigger recalibration on completion
+      self.seeded = True
+      self.rpy = self.rpys[0].copy()
+    elif self.idx == 0:
       self.block_idx += 1
       self.valid_blocks = max(self.block_idx, self.valid_blocks)
       self.block_idx = self.block_idx % INPUTS_WANTED
@@ -236,7 +248,7 @@ class Calibrator:
     liveCalibration = msg.liveCalibration
     liveCalibration.validBlocks = self.valid_blocks
     liveCalibration.calStatus = self.cal_status
-    liveCalibration.calPerc = min(100 * (self.valid_blocks * BLOCK_SIZE + self.idx) // (INPUTS_NEEDED * BLOCK_SIZE), 100)
+    liveCalibration.calPerc = min(100 * ((self.seeded + self.valid_blocks) * BLOCK_SIZE + self.idx) // ((1 + INPUTS_NEEDED) * BLOCK_SIZE), 100)
     liveCalibration.rpyCalib = smooth_rpy.tolist()
     liveCalibration.rpyCalibSpread = self.calib_spread.tolist()
     liveCalibration.wideFromDeviceEuler = self.wide_from_device_euler.tolist()
@@ -260,15 +272,24 @@ def main() -> NoReturn:
   set_realtime_priority(1)
 
   pm = messaging.PubMaster(['liveCalibration'])
-  sm = messaging.SubMaster(['cameraOdometry', 'carState', 'carParams'], poll='cameraOdometry')
+  sm = messaging.SubMaster(['cameraOdometry', 'carState'], poll='cameraOdometry')
+
+  params_reader = Params()
+  with car.CarParams.from_bytes(params_reader.get("CarParams", block=True)) as msg:
+    CP = msg
+
+  last_carparams_data = params_reader.get("CarParamsPrevRoute")
+  if last_carparams_data is not None:
+    with car.CarParams.from_bytes(last_carparams_data) as last_CP:
+      if not same_vehicle(last_CP, CP) and "mock" not in (last_CP.carName, CP.carName):
+        params_reader.remove("CalibrationParams")
 
   calibrator = Calibrator(param_put=True)
+  calibrator.not_car = CP.notCar
 
   while 1:
     timeout = 0 if sm.frame == -1 else 100
     sm.update(timeout)
-
-    calibrator.not_car = sm['carParams'].notCar
 
     if sm.updated['cameraOdometry']:
       calibrator.handle_v_ego(sm['carState'].vEgo)

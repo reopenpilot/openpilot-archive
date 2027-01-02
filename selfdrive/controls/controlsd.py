@@ -7,9 +7,8 @@ from typing import SupportsFloat
 
 import cereal.messaging as messaging
 
-from cereal import car, custom, log
+from cereal import car, log
 from msgq.visionipc import VisionIpcClient, VisionStreamType
-from panda import ALTERNATIVE_EXPERIENCE
 
 
 from openpilot.common.conversions import Conversions as CV
@@ -21,12 +20,14 @@ from openpilot.common.swaglog import cloudlog
 
 from openpilot.selfdrive.car.car_helpers import get_car_interface, get_startup_event
 from openpilot.selfdrive.car.gm.values import CC_ONLY_CAR, GMFlags
+from openpilot.selfdrive.car.toyota.values import ToyotaFlags
 from openpilot.selfdrive.controls.lib.alertmanager import AlertManager, set_offroad_alert
-from openpilot.selfdrive.controls.lib.drive_helpers import ACTIVE_STATES, VCruiseHelper, clip_curvature
+from openpilot.selfdrive.controls.lib.drive_helpers import V_CRUISE_INITIAL, VCruiseHelper, clip_curvature
 from openpilot.selfdrive.controls.lib.events import Events, ET
-from openpilot.selfdrive.controls.lib.latcontrol import LatControl, MIN_LATERAL_CONTROL_SPEED
+from openpilot.selfdrive.controls.lib.latcontrol import LatControl
 from openpilot.selfdrive.controls.lib.latcontrol_pid import LatControlPID
 from openpilot.selfdrive.controls.lib.latcontrol_angle import LatControlAngle, STEER_ANGLE_SATURATION_THRESHOLD
+from openpilot.selfdrive.controls.lib.latcontrol_curvature import LatControlCurvature
 from openpilot.selfdrive.controls.lib.latcontrol_torque import LatControlTorque
 from openpilot.selfdrive.controls.lib.longcontrol import LongControl
 from openpilot.selfdrive.controls.lib.vehicle_model import VehicleModel
@@ -34,7 +35,8 @@ from openpilot.selfdrive.controls.lib.vehicle_model import VehicleModel
 from openpilot.system.hardware import HARDWARE
 
 from openpilot.frogpilot.common import frogpilot_utilities, frogpilot_variables
-from openpilot.frogpilot.controls.lib.neural_network_feedforward import LatControlNNFF
+from openpilot.frogpilot.selfdrive.car.frogpilot_car_events import FrogPilotCarEvents
+from openpilot.frogpilot.selfdrive.controls.lib.frogpilot_events import EventName as FrogPilotEventName, FrogPilotEvents
 
 SOFT_DISABLE_TIME = 3  # seconds
 LDW_MIN_SPEED = 31 * CV.MPH_TO_MS
@@ -53,20 +55,18 @@ Desire = log.Desire
 LaneChangeState = log.LaneChangeState
 LaneChangeDirection = log.LaneChangeDirection
 EventName = car.CarEvent.EventName
-
-# FrogPilot variables
-FrogPilotEventName = custom.FrogPilotCarEvent.EventName
-
 ButtonType = car.CarState.ButtonEvent.Type
 SafetyModel = car.CarParams.SafetyModel
 
 IGNORED_SAFETY_MODES = (SafetyModel.silent, SafetyModel.noOutput)
 CSID_MAP = {"1": EventName.roadCameraError, "2": EventName.wideRoadCameraError, "0": EventName.driverCameraError}
 ACTUATOR_FIELDS = tuple(car.CarControl.Actuators.schema.fields.keys())
+ACTIVE_STATES = (State.enabled, State.softDisabling, State.overriding)
 ENABLED_STATES = (State.preEnabled, *ACTIVE_STATES)
 
-# FrogPilot variables
-SHOWN_ONCE_EVENTS = {EventName.belowSteerSpeed, EventName.resumeRequired}
+# OPGM variables
+CC_LONG_HOLD_SPEED = 25 * CV.MPH_TO_MS  # m/s
+CC_LONG_HOLD_TIME = 2.3                 # s, the hold's acceleration floor closes the gap to CC_LONG_HOLD_SPEED over this time
 
 
 class Controls:
@@ -80,20 +80,16 @@ class Controls:
         self.CP = msg.as_builder()
       cloudlog.info("controlsd got CarParams")
 
-      # FrogPilot variables
-      with custom.FrogPilotCarParams.from_bytes(self.params.get("FrogPilotCarParams", block=True)) as fpmsg:
-        self.FPCP = fpmsg.as_builder()
-
       # Uses car interface helper functions, altering state won't be considered by card for actuation
-      self.CI = get_car_interface(self.CP, self.FPCP)
+      self.CI = get_car_interface(self.CP)
     else:
-      self.CI, self.CP, self.FPCP = CI, CI.CP, CI.CS.FPCP
+      self.CI, self.CP = CI, CI.CP
 
     # Ensure the current branch is cached, otherwise the first iteration of controlsd lags
     self.branch = get_short_branch()
 
     # Setup sockets
-    self.pm = messaging.PubMaster(['controlsState', 'carControl', 'onroadEvents', 'frogpilotControlsState', 'frogpilotOnroadEvents'])
+    self.pm = messaging.PubMaster(['controlsState', 'carControl', 'onroadEvents'])
 
     self.sensor_packets = ["accelerometer", "gyroscope"]
     self.camera_packets = ["roadCameraState", "driverCameraState", "wideRoadCameraState"]
@@ -103,17 +99,18 @@ class Controls:
     # TODO: de-couple controlsd with card/conflate on carState without introducing controls mismatches
     self.car_state_sock = messaging.sub_sock('carState', timeout=20)
 
-    ignore = self.sensor_packets + ['testJoystick']
+    ignore = self.sensor_packets + ['testJoystick', 'userFlag', 'frogpilotCarState', 'realfastCarState']
     if SIMULATION:
       ignore += ['driverCameraState', 'managerState']
     if REPLAY:
       # no vipc in replay will make them ignored anyways
       ignore += ['roadCameraState', 'wideRoadCameraState']
     self.sm = messaging.SubMaster(['deviceState', 'pandaStates', 'peripheralState', 'modelV2', 'liveCalibration',
-                                   'carOutput', 'driverMonitoringState', 'longitudinalPlan', 'liveLocationKalman',
-                                   'managerState', 'liveParameters', 'radarState', 'liveTorqueParameters', 'liveDelay',
-                                   'testJoystick', 'frogpilotCarState', 'frogpilotPlan'] + self.camera_packets + self.sensor_packets,
-                                  ignore_alive=ignore, ignore_avg_freq=ignore+['radarState', 'testJoystick'], ignore_valid=['testJoystick', ],
+                                   'carOutput', 'driverMonitoringState', 'longitudinalPlan', 'liveLocationKalman', 'liveDelay',
+                                   'managerState', 'liveParameters', 'radarState', 'liveTorqueParameters',
+                                   'testJoystick', 'userFlag', 'frogpilotCarState', 'realfastCarState'] + self.camera_packets + self.sensor_packets,
+                                  ignore_alive=ignore, ignore_avg_freq=ignore+['radarState', 'testJoystick'],
+                                  ignore_valid=['testJoystick', 'frogpilotCarState', 'realfastCarState'],
                                   frequency=int(1/DT_CTRL))
 
     self.joystick_mode = self.params.get_bool("JoystickDebugMode")
@@ -142,11 +139,13 @@ class Controls:
 
     self.LaC: LatControl
     if self.CP.steerControlType == car.CarParams.SteerControlType.angle:
-      self.LaC = LatControlAngle(self.CP, self.CI, DT_CTRL)
+      self.LaC = LatControlAngle(self.CP, self.CI)
+    elif self.CP.steerControlType == car.CarParams.SteerControlType.curvature:
+      self.LaC = LatControlCurvature(self.CP, self.CI)
     elif self.CP.lateralTuning.which() == 'pid':
-      self.LaC = LatControlPID(self.CP, self.CI, DT_CTRL)
+      self.LaC = LatControlPID(self.CP, self.CI)
     elif self.CP.lateralTuning.which() == 'torque':
-      self.LaC = LatControlTorque(self.CP, self.CI, DT_CTRL)
+      self.LaC = LatControlTorque(self.CP, self.CI)
 
     self.initialized = False
     self.state = State.disabled
@@ -164,23 +163,18 @@ class Controls:
     self.logged_comm_issue = None
     self.not_running_prev = None
     self.steer_limited_by_safety = False
-
-    # FrogPilot variables
     self.curvature = 0.0
-
     self.desired_curvature = 0.0
     self.experimental_mode = False
-    self.personality = self.read_personality_param()
+    self.initial_cruise_speed = self.read_initial_cruise_speed_param()
+    self.personality = self._personality_param = self.read_personality_param()
     self.v_cruise_helper = VCruiseHelper(self.CP)
     self.recalibrating_seen = False
+    self.startup_cruise_checked = False
 
     self.can_log_mono_time = 0
 
-    # FrogPilot variables
-    if car_recognized and self.CP.secOcRequired and not self.CP.secOcKeyAvailable:
-      self.startup_event = EventName.startupNoSecOcKey
-    else:
-      self.startup_event = get_startup_event(car_recognized, not self.CP.passive, len(self.CP.carFw) > 0)
+    self.startup_event = get_startup_event(car_recognized, not self.CP.passive, len(self.CP.carFw) > 0)
 
     if not sounds_available:
       self.events.add(EventName.soundsUnavailable, static=True)
@@ -190,36 +184,42 @@ class Controls:
         set_offroad_alert("Offroad_CarUnrecognized", True)
       else:
         set_offroad_alert("Offroad_NoFirmware", True)
+    elif self.CP.secOcRequired and not self.CP.secOcKeyAvailable and self.params.get_bool("OpenpilotEnabledToggle") and not self.CP.dashcamOnly:
+      self.events.add(EventName.startupNoSecOcKey, static=True)
     elif self.CP.passive:
       self.events.add(EventName.dashcamMode, static=True)
 
     # controlsd is driven by carState, expected at 100Hz
     self.rk = Ratekeeper(100, print_delay_threshold=None)
 
+    # OPGM variables
+    self.cc_long_fcw = False
+
+    pedal_long = self.CP.carFingerprint in CC_ONLY_CAR and self.CP.flags & GMFlags.PEDAL_LONG
+    set_offroad_alert("Offroad_PedalLong", pedal_long and not self.CP.passive and not self.params.get_bool("PedalLongNoticeDismissed"))
+
     # FrogPilot variables
-    self.distance_pressed_previously = False
-
-    self.display_timer = 0
-
-    self.experimental_mode_param = False
-
     self.frogpilot_events_prev = []
 
-    self.hidden_events = set()
-    self.shown_events = set()
+    self.checks_smart_dsu = (self.CP.carName == "toyota" and self.CP.flags & ToyotaFlags.SMART_DSU and self.CP.openpilotLongitudinalControl and
+                             not self.CP.passive)
 
-    self.has_menu = self.CP.carName == "gm" and not (self.CP.flags & GMFlags.NO_CAMERA.value or self.CP.carFingerprint in CC_ONLY_CAR)
+    self.holds_one_speed = frogpilot_utilities.holds_one_speed(self.CP)
 
-    self.frogpilot_AM = AlertManager()
-    self.frogpilot_events = Events(frogpilot=True)
+    self.CC_prev = car.CarControl.new_message()
 
-    self.frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles()
-    self.lat_smooth_seconds = frogpilot_utilities.get_model_lat_smooth_seconds(self.frogpilot_toggles.model)
-    self.using_custom_torque_params = False
+    self.frogpilot_car_events = FrogPilotCarEvents(self.CP)
+    self.frogpilot_events = FrogPilotEvents()
 
-    use_nnff = frogpilot_utilities.nnff_supported(self.CP.carFingerprint) and self.frogpilot_toggles.nnff_selected
-    if self.CP.lateralTuning.which() == "torque" and (use_nnff or self.frogpilot_toggles.nnff_lite_selected):
-      self.LaC = LatControlNNFF(self.CP, self.CI, DT_CTRL)
+    self.fppm = messaging.PubMaster(["frogpilotOnroadEvents"])
+
+    set_offroad_alert("Offroad_PickCar", not car_recognized)
+
+    if not self.CP.dashcamOnly and frogpilot_utilities.is_pedal_missing(self.CP, self.params) and self.params.get_bool("OpenpilotEnabledToggle"):
+      self.startup_event = None
+
+      self.frogpilot_events.add(FrogPilotEventName.pedalMissing, static=True)
+      set_offroad_alert("Offroad_PedalMissing", True)
 
   def set_initial_state(self):
     if REPLAY:
@@ -231,10 +231,6 @@ class Controls:
       if any(ps.controlsAllowed for ps in self.sm['pandaStates']):
         self.state = State.enabled
 
-  # FrogPilot variables
-  def contains_event_type(self, *event_types):
-    return any(self.events.contains(event_type) or self.frogpilot_events.contains(event_type) for event_type in event_types)
-
   def update_events(self, CS):
     """Compute onroadEvents from carState"""
 
@@ -243,6 +239,18 @@ class Controls:
     # FrogPilot variables
     self.frogpilot_events.clear()
 
+    if self.checks_smart_dsu and self.sm["frogpilotCarState"].smartDSUOutdated:
+      self.checks_smart_dsu = False
+
+      set_offroad_alert("Offroad_SmartDSUOutdated", True)
+
+    if self.holds_one_speed:
+      if CS.cruiseState.enabled and self.CP.dashcamOnly and not self.CS_prev.cruiseState.enabled:
+        self.frogpilot_events.add(FrogPilotEventName.dashcamCruiseOn)
+
+      if not self.CP.passive and self.sm.frame == int(frogpilot_variables.STEERING_ONLY_NOTE_DELAY / DT_CTRL):
+        self.frogpilot_events.add(FrogPilotEventName.steeringOnly)
+
     # Add joystick event, static on cars, dynamic on nonCars
     if self.joystick_mode:
       self.events.add(EventName.joystickDebug)
@@ -250,13 +258,7 @@ class Controls:
 
     # Add startup event
     if self.startup_event is not None:
-      # FrogPilot variables
-      if self.startup_event == FrogPilotEventName.customStartupAlert:
-        if self.frogpilot_toggles.startup_alert_top or self.frogpilot_toggles.startup_alert_bottom:
-          self.frogpilot_events.add(self.startup_event)
-      else:
-        self.events.add(self.startup_event)
-
+      self.events.add(self.startup_event)
       self.startup_event = None
 
     # Don't add any more events if not initialized
@@ -264,13 +266,22 @@ class Controls:
       self.events.add(EventName.controlsInitializing)
       return
 
-    # no more events while in dashcam mode
+    # Check for user flag (bookmark) press
+    # FrogPilot variables
+    if self.sm.updated["userFlag"] and self.params.get_bool("NoLogging"):
+      self.frogpilot_events.add(FrogPilotEventName.bookmarkNotSaved)
+    elif self.sm.updated['userFlag']:
+      prime_type = self.params.get("PrimeType")
+      paired = prime_type is not None and int(prime_type) >= 0
+      self.events.add(EventName.userFlag if paired else EventName.userBookmarkNotPaired)
+
+    # Don't add any more events while in dashcam mode
     if self.CP.passive:
       return
 
-    # Block resume if cruise never previously enabled
+    # Block resume if cruise never previously enabled. Volkswagens take the current speed, as their own cruise does
     resume_pressed = any(be.type in (ButtonType.accelCruise, ButtonType.resumeCruise) for be in CS.buttonEvents)
-    if not self.CP.pcmCruise and not self.v_cruise_helper.v_cruise_initialized and resume_pressed:
+    if not self.CP.pcmCruise and self.CP.carName != 'volkswagen' and not self.v_cruise_helper.v_cruise_initialized and resume_pressed:
       self.events.add(EventName.resumeBlocked)
 
     if not self.CP.notCar:
@@ -280,12 +291,15 @@ class Controls:
     if CS.canValid:
       self.events.add_from_msg(CS.events)
 
-      # FrogPilot variables
-      active_events = SHOWN_ONCE_EVENTS.intersection(self.events.names)
-      self.hidden_events |= self.shown_events - active_events
-      self.shown_events |= active_events
+      # Audible alert when stock cruise was already on at startup, since openpilot will cancel it
+      if not self.startup_cruise_checked:
+        self.startup_cruise_checked = True
+        if CS.cruiseState.enabled and not self.events.contains(ET.ENABLE) and not REPLAY and self.CP.carFingerprint not in CC_ONLY_CAR:
+          self.events.add(EventName.startupCruiseCanceled)
 
-      self.events.events = [event for event in self.events.events if event not in self.hidden_events]
+      # FrogPilot variables
+      frogpilot_car_events = self.frogpilot_car_events.update(self.sm["frogpilotCarState"], CS, self.enabled, self.CC_prev.longActive, self.sm).to_msg()
+      self.frogpilot_events.add_from_msg(frogpilot_car_events)
 
     # Create events for temperature, disk space, and memory
     if self.sm['deviceState'].thermalStatus >= ThermalStatus.red:
@@ -328,24 +342,12 @@ class Controls:
       direction = self.sm['modelV2'].meta.laneChangeDirection
       if (CS.leftBlindspot and direction == LaneChangeDirection.left) or \
          (CS.rightBlindspot and direction == LaneChangeDirection.right):
-        # FrogPilot variables
-        if self.frogpilot_toggles.loud_blindspot_alert:
-          self.frogpilot_events.add(FrogPilotEventName.laneChangeBlockedLoud)
-        else:
-          self.events.add(EventName.laneChangeBlocked)
+        self.events.add(EventName.laneChangeBlocked)
       else:
         if direction == LaneChangeDirection.left:
-          # FrogPilot variables
-          if self.sm['frogpilotPlan'].laneWidthLeft >= self.frogpilot_toggles.lane_detection_width or not self.frogpilot_toggles.nudgeless:
-            self.events.add(EventName.preLaneChangeLeft)
-          else:
-            self.frogpilot_events.add(FrogPilotEventName.noLaneAvailable)
+          self.events.add(EventName.preLaneChangeLeft)
         else:
-          # FrogPilot variables
-          if self.sm['frogpilotPlan'].laneWidthRight >= self.frogpilot_toggles.lane_detection_width or not self.frogpilot_toggles.nudgeless:
-            self.events.add(EventName.preLaneChangeRight)
-          else:
-            self.frogpilot_events.add(FrogPilotEventName.noLaneAvailable)
+          self.events.add(EventName.preLaneChangeRight)
     elif self.sm['modelV2'].meta.laneChangeState in (LaneChangeState.laneChangeStarting,
                                                     LaneChangeState.laneChangeFinishing):
       self.events.add(EventName.laneChange)
@@ -353,13 +355,8 @@ class Controls:
     for i, pandaState in enumerate(self.sm['pandaStates']):
       # All pandas must match the list of safetyConfigs, and if outside this list, must be silent or noOutput
       if i < len(self.CP.safetyConfigs):
-        # FrogPilot variables
-        expected_param = self.CP.safetyConfigs[i].safetyParam
-        if i < len(self.FPCP.safetyConfigs):
-          expected_param |= self.FPCP.safetyConfigs[i].safetyParam
-
         safety_mismatch = pandaState.safetyModel != self.CP.safetyConfigs[i].safetyModel or \
-                          pandaState.safetyParam != expected_param or \
+                          pandaState.safetyParam != self.CP.safetyConfigs[i].safetyParam or \
                           pandaState.alternativeExperience != self.CP.alternativeExperience
       else:
         safety_mismatch = pandaState.safetyModel not in IGNORED_SAFETY_MODES
@@ -382,6 +379,10 @@ class Controls:
       if not_running != self.not_running_prev:
         cloudlog.event("process_not_running", not_running=not_running, error=True)
       self.not_running_prev = not_running
+
+      # FrogPilot variables
+      if any(p.exitCode and p.name in not_running for p in self.sm["managerState"].processes):
+        self.frogpilot_events.add(FrogPilotEventName.openpilotCrashed)
     else:
       if not SIMULATION and not self.rk.lagging:
         if not self.sm.all_alive(self.camera_packets):
@@ -390,17 +391,28 @@ class Controls:
           self.events.add(EventName.cameraFrameRate)
     if not REPLAY and self.rk.lagging:
       self.events.add(EventName.controlsdLagging)
-    if len(self.sm['radarState'].radarErrors) or ((not self.rk.lagging or REPLAY) and not self.sm.all_checks(['radarState'])):
+    # the car's own cruise doesn't need openpilot's radar data, so then only a radar that stopped talking counts
+    radar_errors = self.sm['radarState'].radarErrors
+    radar_silent = (not self.rk.lagging or REPLAY) and not self.sm.all_alive(['radarState']) and 'radard' not in not_running
+    if car.RadarData.Error.canError in radar_errors or radar_silent:
+      self.events.add(EventName.radarFault)
+    elif self.CP.openpilotLongitudinalControl and car.RadarData.Error.radarUnavailableTemporary in radar_errors:
+      self.events.add(EventName.radarTempUnavailable)
+    elif self.CP.openpilotLongitudinalControl and len(radar_errors):
       self.events.add(EventName.radarFault)
     if not self.sm.valid['pandaStates']:
       self.events.add(EventName.usbError)
     if CS.canTimeout:
       self.events.add(EventName.canBusMissing)
-    elif not CS.canValid and (any(ps.ignitionLine or ps.ignitionCan for ps in self.sm['pandaStates']) or not self.frogpilot_toggles.force_onroad):
+    elif not CS.canValid:
       self.events.add(EventName.canError)
 
+      # FrogPilot variables
+      if self.sm["frogpilotCarState"].pedalLost:
+        self.frogpilot_events.add(FrogPilotEventName.pedalLost)
+
     # generic catch-all. ideally, a more specific event should be added above instead
-    has_disable_events = self.contains_event_type(ET.NO_ENTRY) and self.contains_event_type(ET.SOFT_DISABLE, ET.IMMEDIATE_DISABLE)
+    has_disable_events = self.events.contains(ET.NO_ENTRY) and (self.events.contains(ET.SOFT_DISABLE) or self.events.contains(ET.IMMEDIATE_DISABLE))
     no_system_errors = (not has_disable_events) or (len(self.events) == num_events)
     if not self.sm.all_checks() and no_system_errors:
       if not self.sm.all_alive():
@@ -428,7 +440,9 @@ class Controls:
         self.events.add(EventName.deviceFalling)
       if not self.sm['liveLocationKalman'].inputsOK:
         self.events.add(EventName.locationdTemporaryError)
-      if not self.sm['liveParameters'].valid and not TESTING_CLOSET and (not SIMULATION or REPLAY):
+      # the defaults of a message that was never received are not a paramsd failure
+      if self.sm.seen['liveParameters'] and not self.sm['liveParameters'].valid and \
+         cal_status == log.LiveCalibrationData.Status.calibrated and not TESTING_CLOSET and (not SIMULATION or REPLAY):
         self.events.add(EventName.paramsdTemporaryError)
 
     # conservative HW alert. if the data or frequency are off, locationd will throw an error
@@ -442,10 +456,20 @@ class Controls:
       if self.cruise_mismatch_counter > int(6. / DT_CTRL):
         self.events.add(EventName.cruiseMismatch)
 
+    # OPGM variables
+    if self.v_cruise_helper.cc_long:
+      # openpilot no longer slows for the car ahead after it hands back, so the FCW stays until the driver takes over
+      cancel_pressed = any(be.type == ButtonType.cancel for be in CS.buttonEvents)
+
+      if cancel_pressed or CS.brakePressed or not CS.cruiseState.available or CS.gasPressed or CS.regenBraking:
+        self.cc_long_fcw = False
+      elif self.enabled:
+        self.cc_long_fcw = True
+
     # Check for FCW
     stock_long_is_braking = self.enabled and not self.CP.openpilotLongitudinalControl and CS.aEgo < -1.25
     model_fcw = self.sm['modelV2'].meta.hardBrakePredicted and not CS.brakePressed and not stock_long_is_braking
-    planner_fcw = self.sm['longitudinalPlan'].fcw and self.enabled
+    planner_fcw = self.sm['longitudinalPlan'].fcw and (self.enabled or self.cc_long_fcw)
     if (planner_fcw or model_fcw) and not (self.CP.notCar and self.joystick_mode):
       self.events.add(EventName.fcw)
 
@@ -467,26 +491,19 @@ class Controls:
         self.events.add(EventName.noGps)
       if self.sm['liveLocationKalman'].gpsOK:
         self.distance_traveled = 0
-      self.distance_traveled += CS.vEgo * DT_CTRL
+      self.distance_traveled += abs(CS.vEgo) * DT_CTRL
 
       if self.sm['modelV2'].frameDropPerc > 20:
         self.events.add(EventName.modeldLagging)
-
-    # FrogPilot variables
-    # Add FrogPilot events
-    self.frogpilot_events.add_from_msg(self.sm['frogpilotPlan'].frogpilotEvents)
-
-    if frogpilot_utilities.block_user():
-      self.frogpilot_events.add(FrogPilotEventName.blockUser)
-
-    if self.sm["frogpilotCarState"].speedSensorsDisagree:
-      self.frogpilot_events.add(FrogPilotEventName.speedSensorsDisagree)
 
   def data_sample(self):
     """Receive data from sockets"""
 
     car_state = messaging.recv_one(self.car_state_sock)
     CS = car_state.carState if car_state else self.CS_prev
+
+    # FrogPilot variables
+    self.FPCS_prev = self.sm["frogpilotCarState"]
 
     self.sm.update(0)
 
@@ -531,7 +548,7 @@ class Controls:
   def state_transition(self, CS):
     """Compute conditional state transitions and execute actions on state transitions"""
 
-    self.v_cruise_helper.update_v_cruise(CS, self.enabled, self.is_metric, self.sm['frogpilotPlan'].speedLimitChanged, self.frogpilot_toggles)
+    self.v_cruise_helper.update_v_cruise(CS, self.enabled, self.is_metric)
 
     # decrement the soft disable timer at every step, as it's reset on
     # entrance in SOFT_DISABLING state
@@ -542,29 +559,29 @@ class Controls:
     # ENABLED, SOFT DISABLING, PRE ENABLING, OVERRIDING
     if self.state != State.disabled:
       # user and immediate disable always have priority in a non-disabled state
-      if self.contains_event_type(ET.USER_DISABLE):
-        self.state = State.disabled
-        self.current_alert_types.append(ET.USER_DISABLE)
-
-      elif self.contains_event_type(ET.IMMEDIATE_DISABLE):
+      if self.events.contains(ET.IMMEDIATE_DISABLE):
         self.state = State.disabled
         self.current_alert_types.append(ET.IMMEDIATE_DISABLE)
+
+      elif self.events.contains(ET.USER_DISABLE) or self.frogpilot_events.contains(ET.USER_DISABLE):
+        self.state = State.disabled
+        self.current_alert_types.append(ET.USER_DISABLE)
 
       else:
         # ENABLED
         if self.state == State.enabled:
-          if self.contains_event_type(ET.SOFT_DISABLE):
+          if self.events.contains(ET.SOFT_DISABLE) or self.frogpilot_events.contains(ET.SOFT_DISABLE):
             self.state = State.softDisabling
             self.soft_disable_timer = int(SOFT_DISABLE_TIME / DT_CTRL)
             self.current_alert_types.append(ET.SOFT_DISABLE)
 
-          elif self.contains_event_type(ET.OVERRIDE_LATERAL, ET.OVERRIDE_LONGITUDINAL):
+          elif self.events.contains(ET.OVERRIDE_LATERAL) or self.events.contains(ET.OVERRIDE_LONGITUDINAL):
             self.state = State.overriding
             self.current_alert_types += [ET.OVERRIDE_LATERAL, ET.OVERRIDE_LONGITUDINAL]
 
         # SOFT DISABLING
         elif self.state == State.softDisabling:
-          if not self.contains_event_type(ET.SOFT_DISABLE):
+          if not self.events.contains(ET.SOFT_DISABLE) and not self.frogpilot_events.contains(ET.SOFT_DISABLE):
             # no more soft disabling condition, so go back to ENABLED
             self.state = State.enabled
 
@@ -576,42 +593,42 @@ class Controls:
 
         # PRE ENABLING
         elif self.state == State.preEnabled:
-          if not self.contains_event_type(ET.PRE_ENABLE):
+          if not self.events.contains(ET.PRE_ENABLE):
             self.state = State.enabled
           else:
             self.current_alert_types.append(ET.PRE_ENABLE)
 
         # OVERRIDING
         elif self.state == State.overriding:
-          if self.contains_event_type(ET.SOFT_DISABLE):
+          if self.events.contains(ET.SOFT_DISABLE) or self.frogpilot_events.contains(ET.SOFT_DISABLE):
             self.state = State.softDisabling
             self.soft_disable_timer = int(SOFT_DISABLE_TIME / DT_CTRL)
             self.current_alert_types.append(ET.SOFT_DISABLE)
-          elif not self.contains_event_type(ET.OVERRIDE_LATERAL, ET.OVERRIDE_LONGITUDINAL):
+          elif not (self.events.contains(ET.OVERRIDE_LATERAL) or self.events.contains(ET.OVERRIDE_LONGITUDINAL)):
             self.state = State.enabled
           else:
             self.current_alert_types += [ET.OVERRIDE_LATERAL, ET.OVERRIDE_LONGITUDINAL]
 
     # DISABLED
     elif self.state == State.disabled:
-      if self.contains_event_type(ET.ENABLE):
-        if self.contains_event_type(ET.NO_ENTRY):
+      if self.events.contains(ET.ENABLE):
+        if self.events.contains(ET.NO_ENTRY) or self.frogpilot_events.contains(ET.NO_ENTRY):
           self.current_alert_types.append(ET.NO_ENTRY)
 
         else:
-          if self.contains_event_type(ET.PRE_ENABLE):
+          if self.events.contains(ET.PRE_ENABLE):
             self.state = State.preEnabled
-          elif self.contains_event_type(ET.OVERRIDE_LATERAL, ET.OVERRIDE_LONGITUDINAL):
+          elif self.events.contains(ET.OVERRIDE_LATERAL) or self.events.contains(ET.OVERRIDE_LONGITUDINAL):
             self.state = State.overriding
           else:
             self.state = State.enabled
           self.current_alert_types.append(ET.ENABLE)
-          self.v_cruise_helper.initialize_v_cruise(CS, self.experimental_mode, self.sm['frogpilotPlan'].slcSpeedLimit + self.sm['frogpilotPlan'].slcSpeedLimitOffset, self.frogpilot_toggles)
+          self.v_cruise_helper.initialize_v_cruise(CS, self.initial_cruise_speed)
 
     # Check if openpilot is engaged and actuators are enabled
     self.enabled = self.state in ENABLED_STATES
     self.active = self.state in ACTIVE_STATES
-    if self.active or self.sm['frogpilotCarState'].alwaysOnLateralEnabled:
+    if self.active:
       self.current_alert_types.append(ET.WARNING)
 
   def state_control(self, CS):
@@ -623,28 +640,15 @@ class Controls:
     sr = max(lp.steerRatio, 0.1)
     self.VM.update_params(x, sr)
 
-    # FrogPilot variables
     steer_angle_without_offset = math.radians(CS.steeringAngleDeg - lp.angleOffsetDeg)
     self.curvature = -self.VM.calc_curvature(steer_angle_without_offset, CS.vEgo, lp.roll)
 
     # Update Torque Params
     if self.CP.lateralTuning.which() == 'torque':
       torque_params = self.sm['liveTorqueParameters']
-      if self.sm.all_checks(['liveTorqueParameters']) and \
-         ((torque_params.useParams and not self.frogpilot_toggles.force_auto_tune_off) or self.frogpilot_toggles.force_auto_tune):
+      if self.sm.all_checks(['liveTorqueParameters']) and torque_params.useParams:
         self.LaC.update_live_torque_params(torque_params.latAccelFactorFiltered, torque_params.latAccelOffsetFiltered,
                                            torque_params.frictionCoefficientFiltered)
-
-        # FrogPilot variables
-        self.using_custom_torque_params = True
-      elif (not torque_params.useParams and self.using_custom_torque_params and not self.frogpilot_toggles.force_auto_tune) or \
-           self.frogpilot_toggles.use_custom_friction or self.frogpilot_toggles.use_custom_latAccelFactor:
-        self.LaC.update_live_torque_params(self.frogpilot_toggles.latAccelFactor, 0.0, self.frogpilot_toggles.friction)
-        self.using_custom_torque_params = self.frogpilot_toggles.use_custom_friction or self.frogpilot_toggles.use_custom_latAccelFactor
-
-      # FrogPilot variables
-      if self.sm.updated['liveDelay'] and hasattr(self.LaC, "update_live_delay"):
-        self.LaC.update_live_delay(self.sm['liveDelay'].lateralDelay)
 
     long_plan = self.sm['longitudinalPlan']
     model_v2 = self.sm['modelV2']
@@ -652,16 +656,11 @@ class Controls:
     CC = car.CarControl.new_message()
     CC.enabled = self.enabled
 
-    # FrogPilot variables
-    force_decel = (self.sm["driverMonitoringState"].awarenessStatus < 0.) or \
-                  (self.state == State.softDisabling)
-
     # Check which actuators can be enabled
-    standstill = CS.vEgo <= max(self.CP.minSteerSpeed, MIN_LATERAL_CONTROL_SPEED) or CS.standstill
-    CC.latActive = (self.active and (self.sm['frogpilotCarState'].alwaysOnLateralAllowed or not self.CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.ALWAYS_ON_LATERAL) or self.sm['frogpilotCarState'].alwaysOnLateralEnabled) and not CS.steerFaultTemporary and not CS.steerFaultPermanent and \
-                   (not standstill or self.joystick_mode) and self.sm['frogpilotPlan'].lateralCheck
-    CC.longActive = self.enabled and not self.contains_event_type(ET.OVERRIDE_LONGITUDINAL) and \
-                    (force_decel or not self.sm['frogpilotCarState'].pauseLongitudinal) and self.CP.openpilotLongitudinalControl
+    standstill = abs(CS.vEgo) <= max(self.CP.minSteerSpeed, 0.3) or CS.standstill
+    CC.latActive = self.active and not CS.steerFaultTemporary and not CS.steerFaultPermanent and \
+                   self.sm['realfastCarState'].steeringAvailable and (not standstill or self.CP.steerAtStandstill or self.joystick_mode)
+    CC.longActive = self.enabled and not self.events.contains(ET.OVERRIDE_LONGITUDINAL) and self.CP.openpilotLongitudinalControl
 
     actuators = CC.actuators
     actuators.longControlState = self.LoC.long_control_state
@@ -679,48 +678,38 @@ class Controls:
     if not CC.latActive:
       self.LaC.reset()
     if not CC.longActive:
-      # FrogPilot variables
-      if self.frogpilot_toggles.old_long_api:
-        self.LoC.reset_old_long(v_pid=CS.vEgo)
-      else:
-        self.LoC.reset()
+      self.LoC.reset()
 
     if not self.joystick_mode:
       # accel PID loop
       pid_accel_limits = self.CI.get_pid_accel_limits(self.CP, CS.vEgo, self.v_cruise_helper.v_cruise_kph * CV.KPH_TO_MS)
 
+      # OPGM variables
+      # The car's own cruise can't stop the car, so a forced slow-down or a soft disable holds 25 mph and openpilot keeps steering
+      if self.v_cruise_helper.cc_long and (self.sm['driverMonitoringState'].awarenessStatus < 0. or self.state == State.softDisabling):
+        pid_accel_limits = (max(pid_accel_limits[0], (CC_LONG_HOLD_SPEED - CS.vEgo) / CC_LONG_HOLD_TIME), pid_accel_limits[1])
+
       # FrogPilot variables
-      pid_accel_limits = (pid_accel_limits[0], min(pid_accel_limits[1], self.frogpilot_toggles.max_desired_acceleration))
-      if self.frogpilot_toggles.old_long_api:
-        t_since_plan = (self.sm.frame - self.sm.recv_frame['longitudinalPlan']) * DT_CTRL
-        actuators.accel = float(self.LoC.update_old_long(CC.longActive, CS, long_plan, pid_accel_limits, t_since_plan, self.frogpilot_toggles))
-      else:
-        actuators.accel = float(self.LoC.update(CC.longActive, CS, long_plan.aTarget, long_plan.shouldStop, pid_accel_limits, self.frogpilot_toggles))
+      if self.sm["frogpilotCarState"].pedalFaulted:
+        pid_accel_limits = (pid_accel_limits[0], 0.0)
+
+      actuators.accel = float(self.LoC.update(CC.longActive, CS, long_plan.aTarget, long_plan.shouldStop, pid_accel_limits))
 
       # Steering PID loop and lateral MPC
-      # FrogPilot variables
       # Reset desired curvature to current to avoid violating the limits on engage
       new_desired_curvature = model_v2.action.desiredCurvature if CC.latActive else self.curvature
-
       self.desired_curvature, curvature_limited = clip_curvature(CS.vEgo, self.desired_curvature, new_desired_curvature, lp.roll)
-
-      # FrogPilot variables
-      if self.sm.seen["liveDelay"]:
-        lat_delay = self.sm["liveDelay"].lateralDelay + self.lat_smooth_seconds
-      else:
-        lat_delay = self.CP.steerActuatorDelay + frogpilot_variables.LATERAL_DELAY_OFFSET + self.lat_smooth_seconds
+      lat_delay = self.sm["liveDelay"].lateralDelay
 
       actuators.curvature = self.desired_curvature
-      steer, steeringAngleDeg, lac_log = self.LaC.update(CC.latActive, CS, self.VM, lp,
-                                                         self.steer_limited_by_safety, self.desired_curvature,
-                                                         curvature_limited, lat_delay,
-                                                         self.sm['liveLocationKalman'],
-                                                         self.sm['modelV2'],
-                                                         self.frogpilot_toggles)
-
-      # FrogPilot variables
+      steer, lateral_output, lac_log = self.LaC.update(CC.latActive, CS, self.VM, lp,
+                                                       self.steer_limited_by_safety, self.desired_curvature,
+                                                       curvature_limited, lat_delay)
       actuators.steer = float(steer)
-      actuators.steeringAngleDeg = float(steeringAngleDeg)
+      if self.CP.steerControlType == car.CarParams.SteerControlType.curvature:
+        actuators.curvature = float(lateral_output)
+      else:
+        actuators.steeringAngleDeg = float(lateral_output)
     else:
       lac_log = log.ControlsState.LateralDebugState.new_message()
       if self.sm.recv_frame['testJoystick'] > 0:
@@ -744,12 +733,12 @@ class Controls:
         lac_log.output = actuators.steer
         lac_log.saturated = abs(actuators.steer) >= 0.9
 
-    # Send a "steering required alert" if saturation count has reached the limit
     if CS.steeringPressed:
       self.last_steering_pressed_frame = self.sm.frame
     recent_steer_pressed = (self.sm.frame - self.last_steering_pressed_frame)*DT_CTRL < 2.0
+
+    # Send a "steering required alert" if saturation count has reached the limit
     if lac_log.active and not recent_steer_pressed and not self.CP.notCar:
-      # FrogPilot variables
       clipped_speed = max(CS.vEgo, 0.3)
       actual_lateral_accel = self.curvature * (clipped_speed**2)
       desired_lateral_accel = model_v2.action.desiredCurvature * (clipped_speed**2)
@@ -757,10 +746,7 @@ class Controls:
       turning = abs(desired_lateral_accel) > 1.0
       # TODO: lac.saturated includes speed and other checks, should be pulled out
       if undershooting and turning and lac_log.saturated:
-        if self.frogpilot_toggles.goat_scream_alert:
-          self.frogpilot_events.add(FrogPilotEventName.goatSteerSaturated)
-        else:
-          self.events.add(EventName.steerSaturated)
+        self.events.add(EventName.steerSaturated)
 
     # Ensure no NaNs/Infs
     for p in ACTUATOR_FIELDS:
@@ -772,52 +758,21 @@ class Controls:
         cloudlog.error(f"actuators.{p} not finite {actuators.to_dict()}")
         setattr(actuators, p, 0.0)
 
-    # decrement personality on distance button press
+    # Decrement personality on distance button press
     if self.CP.openpilotLongitudinalControl:
       # FrogPilot variables
-      distance_pressed = False
+      # On some GM cars the first press only opens the car's own distance menu, so this follows the gap the car reports
+      if self.sm["frogpilotCarState"].leadDistanceBars:
+        personality_stepped = self.FPCS_prev.leadDistanceBars not in (0, self.sm["frogpilotCarState"].leadDistanceBars)
+      else:
+        personality_stepped = any(not be.pressed and be.type == ButtonType.gapAdjustCruise for be in CS.buttonEvents)
 
-      if self.frogpilot_toggles.distance_button_function == frogpilot_variables.BUTTON_FUNCTIONS["PERSONALITY_PROFILE"]:
-        distance_pressed |= any(not be.pressed and be.type == ButtonType.gapAdjustCruise for be in CS.buttonEvents)
-        if self.frogpilot_toggles.distance_long_button_function != frogpilot_variables.BUTTON_FUNCTIONS["NOTHING"] or \
-           self.frogpilot_toggles.distance_very_long_button_function != frogpilot_variables.BUTTON_FUNCTIONS["NOTHING"]:
-          distance_pressed &= not (self.sm['frogpilotCarState'].distanceLongPressed or self.sm['frogpilotCarState'].distanceVeryLongPressed)
-      if self.frogpilot_toggles.distance_long_button_function == frogpilot_variables.BUTTON_FUNCTIONS["PERSONALITY_PROFILE"]:
-        distance_pressed |= self.sm['frogpilotCarState'].distanceLongPressed
-      if self.frogpilot_toggles.distance_very_long_button_function == frogpilot_variables.BUTTON_FUNCTIONS["PERSONALITY_PROFILE"]:
-        distance_pressed |= self.sm['frogpilotCarState'].distanceVeryLongPressed
-      if self.frogpilot_toggles.lkas_button_function == frogpilot_variables.BUTTON_FUNCTIONS["PERSONALITY_PROFILE"]:
-        distance_pressed |= any(not be.pressed and be.type == ButtonType.lkas for be in CS.buttonEvents)
-
-      if not distance_pressed and self.distance_pressed_previously and \
-         not (self.sm['frogpilotCarState'].distanceVeryLongPressed and
-              self.frogpilot_toggles.distance_long_button_function == frogpilot_variables.BUTTON_FUNCTIONS["PERSONALITY_PROFILE"]):
-        if self.display_timer > 0 or not self.has_menu:
-          self.personality = (self.personality - 1) % 3
-          self.params.put_nonblocking('LongitudinalPersonality', str(self.personality))
-        self.display_timer = 350
-
-      self.distance_pressed_previously = distance_pressed
-
-      self.display_timer -= 1
-
-    # FrogPilot variables
-    self.update_frogpilot_variables(CS)
+      if personality_stepped:
+        self.personality = (self.personality - 1) % 3
+        self.params.put_nonblocking('LongitudinalPersonality', str(self.personality))
+        self.events.add(EventName.personalityChanged)
 
     return CC, lac_log
-
-  # FrogPilot variables
-  def update_frogpilot_variables(self, CS):
-    if self.frogpilot_toggles.conditional_experimental_mode:
-      self.experimental_mode = self.sm['frogpilotPlan'].experimentalMode
-    elif self.frogpilot_toggles.slc_fallback_experimental_mode:
-      self.experimental_mode = self.experimental_mode_param or self.sm['frogpilotPlan'].experimentalMode
-
-    if hasattr(self.LaC, "pid") and self.CP.lateralTuning.which() != "pid":
-      self.LaC.pid._k_p = self.frogpilot_toggles.steerKp
-
-    # Update FrogPilot variables
-    self.frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles(self.sm)
 
   def publish_logs(self, CS, start_time, CC, lac_log):
     """Send actuators and hud commands to the car, send controlsstate and MPC logging"""
@@ -830,18 +785,13 @@ class Controls:
     angular_rate_value = list(self.sm['liveLocationKalman'].angularVelocityCalibrated.value)
     if len(angular_rate_value) > 2:
       CC.angularVelocity = angular_rate_value
+    CC.currentCurvature = self.curvature
 
     CC.cruiseControl.override = self.enabled and not CC.longActive and self.CP.openpilotLongitudinalControl
     CC.cruiseControl.cancel = CS.cruiseState.enabled and (not self.enabled or not self.CP.pcmCruise)
     if self.joystick_mode and self.sm.recv_frame['testJoystick'] > 0 and self.sm['testJoystick'].buttons[0]:
       CC.cruiseControl.cancel = True
-
-    speeds = self.sm['longitudinalPlan'].speeds
-    if len(speeds):
-      CC.cruiseControl.resume = self.enabled and CS.cruiseState.standstill and speeds[-1] > 0.1
-
-      # FrogPilot variables
-      CC.cruiseControl.resume &= not self.sm['frogpilotPlan'].forcingStop
+    CC.cruiseControl.resume = CC.enabled and CS.cruiseState.standstill and not self.sm['longitudinalPlan'].shouldStop
 
     hudControl = CC.hudControl
     hudControl.setSpeed = float(self.v_cruise_helper.v_cruise_cluster_kph * CV.KPH_TO_MS)
@@ -881,22 +831,25 @@ class Controls:
     if self.enabled:
       clear_event_types.add(ET.NO_ENTRY)
 
-    alerts = self.events.create_alerts(self.current_alert_types, [self.CP, CS, self.sm, self.is_metric, self.soft_disable_timer, self.frogpilot_toggles])
+    pers = {v: k for k, v in log.LongitudinalPersonality.schema.enumerants.items()}[self.personality]
+    alerts = self.events.create_alerts(self.current_alert_types, [self.CP, CS, self.sm, self.is_metric, self.soft_disable_timer, pers])
+
+    # FrogPilot variables
+    alerts += self.frogpilot_events.create_alerts(self.current_alert_types, [self.CP, CS, self.sm, self.is_metric, self.soft_disable_timer, pers])
+
+    # A lost pedal's alerts take the place of comma's for the same CAN error
+    replacements = {f"canError/{alert.event_type}": alert for alert in alerts if alert.alert_type.startswith("pedalLost/")}
+
+    # A crash's alerts take the place of comma's for the same process
+    replacements |= {f"processNotRunning/{alert.event_type}": alert for alert in alerts if alert.alert_type.startswith("openpilotCrashed/")}
+
+    # Each goes in the spot of the one it replaces, since the first of two equal alerts shows
+    alerts = [replacements.get(alert.alert_type, alert) for alert in alerts if alert not in replacements.values()]
+
     self.AM.add_many(self.sm.frame, alerts)
     current_alert = self.AM.process_alerts(self.sm.frame, clear_event_types)
     if current_alert:
       hudControl.visualAlert = current_alert.visual_alert
-
-    # FrogPilot variables
-    frogpilot_alerts = self.frogpilot_events.create_alerts(self.current_alert_types, [self.CP, CS, self.sm, self.is_metric, self.soft_disable_timer, self.frogpilot_toggles])
-    self.frogpilot_AM.add_many(self.sm.frame, frogpilot_alerts)
-    current_frogpilot_alert = self.frogpilot_AM.process_alerts(self.sm.frame, clear_event_types)
-    if current_frogpilot_alert and current_alert and current_alert.alert_size != log.ControlsState.AlertSize.none and \
-       current_frogpilot_alert.priority > current_alert.priority:
-      current_alert = None
-
-    if current_frogpilot_alert and (not current_alert or current_alert.alert_size == log.ControlsState.AlertSize.none):
-      hudControl.visualAlert = current_frogpilot_alert.visual_alert
 
     if not self.CP.passive and self.initialized:
       CO = self.sm['carOutput']
@@ -929,9 +882,8 @@ class Controls:
     controlsState.curvature = self.curvature
     controlsState.desiredCurvature = self.desired_curvature
     controlsState.state = self.state
-    controlsState.engageable = not self.contains_event_type(ET.NO_ENTRY)
+    controlsState.engageable = not self.events.contains(ET.NO_ENTRY) and not self.frogpilot_events.contains(ET.NO_ENTRY)
     controlsState.longControlState = self.LoC.long_control_state
-    controlsState.vPid = float(self.LoC.v_pid)
     controlsState.vCruise = float(self.v_cruise_helper.v_cruise_kph)
     controlsState.vCruiseCluster = float(self.v_cruise_helper.v_cruise_cluster_kph)
     controlsState.upAccelCmd = float(self.LoC.pid.p)
@@ -943,11 +895,16 @@ class Controls:
     controlsState.experimentalMode = self.experimental_mode
     controlsState.personality = self.personality
 
+    # trigger the car's stock driver monitoring escalation
+    CC.driverMonitoringEscalation = controlsState.forceDecel
+
     lat_tuning = self.CP.lateralTuning.which()
     if self.joystick_mode:
       controlsState.lateralControlState.debugState = lac_log
     elif self.CP.steerControlType == car.CarParams.SteerControlType.angle:
       controlsState.lateralControlState.angleState = lac_log
+    elif self.CP.steerControlType == car.CarParams.SteerControlType.curvature:
+      controlsState.lateralControlState.curvatureState = lac_log
     elif lat_tuning == 'pid':
       controlsState.lateralControlState.pidState = lac_log
     elif lat_tuning == 'torque':
@@ -956,21 +913,12 @@ class Controls:
     self.pm.send('controlsState', dat)
 
     # onroadEvents - logged every second or on change
-    if (self.sm.frame % int(1. / DT_CTRL) == 0) or (self.events.names != self.events_prev) or (self.frogpilot_events.names != self.frogpilot_events_prev):
+    if (self.sm.frame % int(1. / DT_CTRL) == 0) or (self.events.names != self.events_prev):
       ce_send = messaging.new_message('onroadEvents', len(self.events))
       ce_send.valid = True
       ce_send.onroadEvents = self.events.to_msg()
       self.pm.send('onroadEvents', ce_send)
-
-      # FrogPilot variables
-      fpce_send = messaging.new_message('frogpilotOnroadEvents', len(self.frogpilot_events))
-      fpce_send.valid = True
-      fpce_send.frogpilotOnroadEvents = self.frogpilot_events.to_msg()
-      self.pm.send('frogpilotOnroadEvents', fpce_send)
     self.events_prev = self.events.names.copy()
-
-    # FrogPilot variables
-    self.frogpilot_events_prev = self.frogpilot_events.names.copy()
 
     # carControl
     cc_send = messaging.new_message('carControl')
@@ -979,21 +927,15 @@ class Controls:
     self.pm.send('carControl', cc_send)
 
     # FrogPilot variables
-    # frogpilotControlsState
-    frogpilot_dat = messaging.new_message('frogpilotControlsState')
-    frogpilot_dat.valid = CS.canValid
-    frogpilotControlsState = frogpilot_dat.frogpilotControlsState
+    # frogpilotOnroadEvents - logged every second or on change
+    if (self.sm.frame % int(1. / DT_CTRL) == 0) or (self.frogpilot_events.names != self.frogpilot_events_prev):
+      fpce_send = messaging.new_message("frogpilotOnroadEvents")
+      fpce_send.valid = True
+      fpce_send.frogpilotOnroadEvents.events = self.frogpilot_events.to_msg()
+      self.fppm.send("frogpilotOnroadEvents", fpce_send)
+    self.frogpilot_events_prev = self.frogpilot_events.names.copy()
 
-    if current_frogpilot_alert:
-      frogpilotControlsState.alertText1 = current_frogpilot_alert.alert_text_1
-      frogpilotControlsState.alertText2 = current_frogpilot_alert.alert_text_2
-      frogpilotControlsState.alertSize = current_frogpilot_alert.alert_size
-      frogpilotControlsState.alertStatus = current_frogpilot_alert.alert_status
-      frogpilotControlsState.alertBlinkingRate = current_frogpilot_alert.alert_rate
-      frogpilotControlsState.alertType = current_frogpilot_alert.alert_type
-      frogpilotControlsState.alertSound = current_frogpilot_alert.audible_alert
-
-    self.pm.send('frogpilotControlsState', frogpilot_dat)
+    self.CC_prev = CC
 
   def step(self):
     start_time = time.monotonic()
@@ -1017,6 +959,12 @@ class Controls:
 
     self.CS_prev = CS
 
+  def read_initial_cruise_speed_param(self):
+    try:
+      return int(self.params.get('InitialCruiseSpeedKph'))
+    except (ValueError, TypeError):
+      return V_CRUISE_INITIAL
+
   def read_personality_param(self):
     try:
       return int(self.params.get('LongitudinalPersonality'))
@@ -1026,13 +974,12 @@ class Controls:
   def params_thread(self, evt):
     while not evt.is_set():
       self.is_metric = self.params.get_bool("IsMetric")
-      self.experimental_mode_param = self.params.get_bool("ExperimentalMode") and self.CP.openpilotLongitudinalControl
-
-      # FrogPilot variables
-      if not (self.frogpilot_toggles.conditional_experimental_mode or self.frogpilot_toggles.slc_fallback_experimental_mode):
-        self.experimental_mode = self.experimental_mode_param
-
-      self.personality = self.read_personality_param()
+      self.is_ldw_enabled = self.params.get_bool("IsLdwEnabled")
+      self.experimental_mode = self.params.get_bool("ExperimentalMode") and self.CP.openpilotLongitudinalControl
+      self.initial_cruise_speed = self.read_initial_cruise_speed_param()
+      personality = self.read_personality_param()
+      if personality != self._personality_param:
+        self.personality = self._personality_param = personality
       if self.CP.notCar:
         self.joystick_mode = self.params.get_bool("JoystickDebugMode")
       time.sleep(0.1)

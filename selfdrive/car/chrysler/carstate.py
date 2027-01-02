@@ -1,23 +1,21 @@
-from cereal import car, custom
+from cereal import car
 from openpilot.common.conversions import Conversions as CV
 from opendbc.can.parser import CANParser
 from opendbc.can.can_define import CANDefine
 from openpilot.selfdrive.car.interfaces import CarStateBase
-from openpilot.selfdrive.car.chrysler.values import ChryslerFrogPilotFlags, DBC, STEER_THRESHOLD, RAM_CARS
+from openpilot.selfdrive.car.chrysler.values import DBC, NEWER_EPS_ALERT_SPEED, NEWER_EPS_ARMING_SPEED, NEWER_EPS_MAX_ANGLE, STEER_THRESHOLD, \
+                                                    RAM_CARS, ChryslerFlags
 
 
 class CarState(CarStateBase):
-  def __init__(self, CP, FPCP):
-    super().__init__(CP, FPCP)
+  def __init__(self, CP):
+    super().__init__(CP)
     self.CP = CP
     can_define = CANDefine(DBC[CP.carFingerprint]["pt"])
 
     self.auto_high_beam = 0
     self.button_counter = 0
     self.lkas_car_model = -1
-
-    # RealFast variables
-    self.button_message = "CRUISE_BUTTONS_ALT" if FPCP.fpFlags & ChryslerFrogPilotFlags.RAM_HD_ALT_BUTTONS else "CRUISE_BUTTONS"
 
     if CP.carFingerprint in RAM_CARS:
       self.shifter_values = can_define.dv["Transmission_Status"]["Gear_State"]
@@ -27,10 +25,20 @@ class CarState(CarStateBase):
     self.prev_distance_button = 0
     self.distance_button = 0
 
-  def update(self, cp, cp_cam, frogpilot_toggles):
+    # RealFast variables
+    self.low_speed_alert = False
+    self.steering_armed = False
+
+    self.min_steer_speed = NEWER_EPS_ARMING_SPEED
+
+    if CP.flags & ChryslerFlags.RAM_HD_ALT_BUTTONS:
+      self.button_message = "CRUISE_BUTTONS_ALT"
+    else:
+      self.button_message = "CRUISE_BUTTONS"
+
+  def update(self, cp, cp_cam):
 
     ret = car.CarState.new_message()
-    fp_ret = custom.FrogPilotCarState.new_message()
 
     self.prev_distance_button = self.distance_button
     self.distance_button = cp.vl[self.button_message]["ACC_Distance_Dec"]
@@ -43,12 +51,10 @@ class CarState(CarStateBase):
     ret.seatbeltUnlatched = cp.vl["ORC_1"]["SEATBELT_DRIVER_UNLATCHED"] == 1
 
     # brake pedal
-    ret.brake = 0
     ret.brakePressed = cp.vl["ESP_1"]['Brake_Pedal_State'] == 1  # Physical brake pedal switch
 
     # gas pedal
-    ret.gas = cp.vl["ECM_5"]["Accelerator_Position"]
-    ret.gasPressed = ret.gas > 1e-5
+    ret.gasPressed = cp.vl["ECM_5"]["Accelerator_Position"] > 1e-5
 
     # car speed
     if self.CP.carFingerprint in RAM_CARS:
@@ -105,16 +111,27 @@ class CarState(CarStateBase):
     self.lkas_car_model = cp_cam.vl["DAS_6"]["CAR_MODEL"]
     self.button_counter = cp.vl[self.button_message]["COUNTER"]
 
-    # FrogPilot CarState functions
-    fp_ret.brakeLights = bool(cp.vl["ESP_1"]["BRAKE_PRESSED_ACC"])
+    # RealFast variables
+    if self.CP.flags & ChryslerFlags.RAM_1500_NEWER_EPS:
+      self.steering_available = cp.vl["EPS_3"]["Activation_Status"] == 2
 
-    self.lkas_previously_enabled = self.lkas_enabled
-    if self.CP.carFingerprint in RAM_CARS:
-      self.lkas_enabled = cp.vl["Center_Stack_2"]["LKAS_Button"] or cp.vl["Center_Stack_1"]["LKAS_Button"]
-    else:
-      self.lkas_enabled = cp.vl["TRACTION_BUTTON"]["TOGGLE_LKAS"] == 1
+      if not ret.steerFaultTemporary and not self.steering_available:
+        self.low_speed_alert = True
+      elif ret.vEgo > NEWER_EPS_ALERT_SPEED:
+        self.low_speed_alert = False
 
-    return ret, fp_ret
+      if ret.vEgo >= NEWER_EPS_ARMING_SPEED:
+        self.steering_armed = True
+      elif abs(ret.steeringAngleDeg) > NEWER_EPS_MAX_ANGLE or ret.gearShifter != car.CarState.GearShifter.drive:
+        self.steering_armed = False
+
+      # The slowest the truck has steered since it was last armed
+      if not self.steering_armed:
+        self.min_steer_speed = NEWER_EPS_ARMING_SPEED
+      elif self.steering_available:
+        self.min_steer_speed = min(self.min_steer_speed, ret.vEgoRaw)
+
+    return ret
 
   @staticmethod
   def get_cruise_messages():
@@ -125,8 +142,7 @@ class CarState(CarStateBase):
     return messages
 
   @staticmethod
-  def get_can_parser(CP, FPCP):
-    button_message = "CRUISE_BUTTONS_ALT" if FPCP.fpFlags & ChryslerFrogPilotFlags.RAM_HD_ALT_BUTTONS else "CRUISE_BUTTONS"
+  def get_can_parser(CP):
     messages = [
       # sig_address, frequency
       ("ESP_1", 50),
@@ -134,7 +150,7 @@ class CarState(CarStateBase):
       ("ESP_6", 50),
       ("STEERING", 100),
       ("ECM_5", 50),
-      (button_message, 50),
+      ("CRUISE_BUTTONS", 50),
       ("STEERING_LEVERS", 10),
       ("ORC_1", 2),
       ("BCM_1", 1),
@@ -148,21 +164,23 @@ class CarState(CarStateBase):
         ("ESP_8", 50),
         ("EPS_3", 50),
         ("Transmission_Status", 50),
-        ("Center_Stack_1", 1),
-        ("Center_Stack_2", 1),
       ]
     else:
       messages += [
         ("GEAR", 50),
         ("SPEED_1", 100),
-        ("TRACTION_BUTTON", 1),
       ]
       messages += CarState.get_cruise_messages()
+
+    # RealFast variables
+    if CP.flags & ChryslerFlags.RAM_HD_ALT_BUTTONS:
+      messages.remove(("CRUISE_BUTTONS", 50))
+      messages.append(("CRUISE_BUTTONS_ALT", 50))
 
     return CANParser(DBC[CP.carFingerprint]["pt"], messages, 0)
 
   @staticmethod
-  def get_cam_can_parser(CP, FPCP):
+  def get_cam_can_parser(CP):
     messages = [
       ("DAS_6", 4),
     ]

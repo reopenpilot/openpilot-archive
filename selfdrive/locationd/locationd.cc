@@ -7,6 +7,8 @@
 #include <cmath>
 #include <vector>
 
+#include "cereal/services.h"
+
 using namespace EKFS;
 using namespace Eigen;
 
@@ -21,9 +23,9 @@ const double VALID_TIME_SINCE_RESET = 1.0; // s
 const double VALID_POS_STD = 50.0; // m
 const double MAX_RESET_TRACKER = 5.0;
 const double SANE_GPS_UNCERTAINTY = 1500.0; // m
-const double INPUT_INVALID_THRESHOLD = 0.5; // same as reset tracker
+const double INPUT_INVALID_LIMIT = 10.0; // 0.5 s of bad inputs at the 20 Hz reference rate
+const double INPUT_INVALID_RECOVERY = 10.0; // ~10 secs to resume after exceeding allowed bad inputs by one
 const double RESET_TRACKER_DECAY = 0.99995;
-const double DECAY = 0.9993; // ~10 secs to resume after a bad input
 const double MAX_FILTER_REWIND_TIME = 0.8; // s
 const double YAWRATE_CROSS_ERR_CHECK_FACTOR = 30;
 
@@ -41,23 +43,12 @@ const int    GPS_ORIENTATION_ERROR_RESET_CNT = 3;
 
 const bool   DEBUG = getenv("DEBUG") != nullptr && std::string(getenv("DEBUG")) != "0";
 
-template <typename ListType, typename Vector>
-static Vector floatlist2vector(const ListType& floatlist) {
-  Vector res(floatlist.size());
+static VectorXd floatlist2vector(const capnp::List<float, capnp::Kind::PRIMITIVE>::Reader& floatlist) {
+  VectorXd res(floatlist.size());
   for (int i = 0; i < floatlist.size(); i++) {
     res[i] = floatlist[i];
   }
   return res;
-}
-
-template <typename ListType>
-static VectorXd float64list2vector(const ListType& floatlist) {
-  return floatlist2vector<ListType, VectorXd>(floatlist);
-}
-
-template <typename ListType>
-static VectorXf float32list2vector(const ListType& floatlist) {
-  return floatlist2vector<ListType, VectorXf>(floatlist);
 }
 
 static Vector4d quat2vector(const Quaterniond& quat) {
@@ -74,11 +65,6 @@ static void init_measurement(cereal::LiveLocationKalman::Measurement::Builder me
   meas.setValid(valid);
 }
 
-static void init_xyz_measurement(cereal::LivePose::XYZMeasurement::Builder meas, const VectorXf& val, const VectorXf& std, bool valid) {
-  meas.setX(val[0]); meas.setY(val[1]); meas.setZ(val[2]);
-  meas.setXStd(std[0]); meas.setYStd(std[1]); meas.setZStd(std[2]);
-  meas.setValid(valid);
-}
 
 static MatrixXdr rotate_cov(const MatrixXdr& rot_matrix, const MatrixXdr& cov_in) {
   // To rotate a covariance matrix, the cov matrix needs to multiplied left and right by the transform matrix
@@ -105,30 +91,6 @@ Localizer::Localizer(LocalizerGnssSource gnss_source) {
   VectorXd ecef_pos = this->kf->get_x().segment<STATE_ECEF_POS_LEN>(STATE_ECEF_POS_START);
   this->converter = std::make_unique<LocalCoord>((ECEF) { .x = ecef_pos[0], .y = ecef_pos[1], .z = ecef_pos[2] });
   this->configure_gnss_source(gnss_source);
-}
-
-void Localizer::build_live_pose(cereal::LivePose::Builder& livePose, cereal::LiveLocationKalman::Reader& liveLocation) {
-  // Just copy the values from liveLocation to livePose for now
-  VectorXf orientation_ned = float32list2vector(liveLocation.getOrientationNED().getValue()), orientation_ned_std = float32list2vector(liveLocation.getOrientationNED().getStd());
-  init_xyz_measurement(livePose.initOrientationNED(), orientation_ned, orientation_ned_std, this->gps_mode);
-  VectorXf velocity_device = float32list2vector(liveLocation.getVelocityDevice().getValue()), velocity_device_std = float32list2vector(liveLocation.getVelocityDevice().getStd());
-  init_xyz_measurement(livePose.initVelocityDevice(), velocity_device, velocity_device_std, true);
-  VectorXf acceleration_device = float32list2vector(liveLocation.getAccelerationDevice().getValue()), acceleration_device_std = float32list2vector(liveLocation.getAccelerationDevice().getStd());
-  init_xyz_measurement(livePose.initAccelerationDevice(), acceleration_device, acceleration_device_std, true);
-  VectorXf ang_velocity_device = float32list2vector(liveLocation.getAngularVelocityDevice().getValue()), ang_velocity_device_std = float32list2vector(liveLocation.getAngularVelocityDevice().getStd());
-  init_xyz_measurement(livePose.initAngularVelocityDevice(), ang_velocity_device, ang_velocity_device_std, true);
-
-  if (DEBUG) {
-    VectorXd filter_state = float64list2vector(liveLocation.getFilterState().getValue()), filter_state_std = float64list2vector(liveLocation.getFilterState().getStd());
-    cereal::LivePose::FilterState::Builder filter_state_builder = livePose.initFilterState();
-    filter_state_builder.setValue(kj::arrayPtr(filter_state.data(), filter_state.size()));
-    filter_state_builder.setStd(kj::arrayPtr(filter_state_std.data(), filter_state_std.size()));
-    filter_state_builder.setValid(true);
-  }
-
-  livePose.setInputsOK(liveLocation.getInputsOK());
-  livePose.setPosenetOK(liveLocation.getPosenetOK());
-  livePose.setSensorsOK(liveLocation.getSensorsOK());
 }
 
 void Localizer::build_live_location(cereal::LiveLocationKalman::Builder& fix) {
@@ -262,14 +224,10 @@ VectorXd Localizer::get_stdev() {
 }
 
 bool Localizer::are_inputs_ok() {
-  return this->critical_services_valid(this->observation_values_invalid) && !this->observation_timings_invalid;
+  return this->critical_services_valid(this->observation_values_invalid);
 }
 
-void Localizer::observation_timings_invalid_reset(){
-  this->observation_timings_invalid = false;
-}
-
-void Localizer::handle_sensor(double current_time, const cereal::SensorEventData::Reader& log) {
+void Localizer::handle_sensor(double current_time, const cereal::SensorEventData::Reader& log, const std::string &service) {
   // TODO does not yet account for double sensor readings in the log
 
   // Ignore empty readings (e.g. in case the magnetometer had no data ready)
@@ -282,10 +240,10 @@ void Localizer::handle_sensor(double current_time, const cereal::SensorEventData
   // sensor time and log time should be close
   if (std::abs(current_time - sensor_time) > 0.1) {
     LOGE("Sensor reading ignored, sensor timestamp more than 100ms off from log time");
-    this->observation_timings_invalid = true;
+    this->observation_values_invalid[service] += 1.0;
     return;
   } else if (!this->is_timestamp_valid(sensor_time)) {
-    this->observation_timings_invalid = true;
+    this->observation_values_invalid[service] += 1.0;
     return;
   }
 
@@ -306,9 +264,9 @@ void Localizer::handle_sensor(double current_time, const cereal::SensorEventData
 
     if ((meas.norm() < ROTATION_SANITY_CHECK) && gyro_valid) {
       this->kf->predict_and_observe(sensor_time, OBSERVATION_PHONE_GYRO, { meas });
-      this->observation_values_invalid["gyroscope"] *= DECAY;
+      this->observation_values_invalid[service] *= this->input_invalid_decay[service];
     } else {
-      this->observation_values_invalid["gyroscope"] += 1.0;
+      this->observation_values_invalid[service] += 1.0;
     }
   }
 
@@ -319,14 +277,14 @@ void Localizer::handle_sensor(double current_time, const cereal::SensorEventData
     // TODO: reduce false positives and re-enable this check
     // check if device fell, estimate 10 for g
     // 40m/s**2 is a good filter for falling detection, no false positives in 20k minutes of driving
-    // this->device_fell |= (float64list2vector(v) - Vector3d(10.0, 0.0, 0.0)).norm() > 40.0;
+    // this->device_fell |= (floatlist2vector(v) - Vector3d(10.0, 0.0, 0.0)).norm() > 40.0;
 
     auto meas = Vector3d(-v[2], -v[1], -v[0]);
     if (meas.norm() < ACCEL_SANITY_CHECK) {
       this->kf->predict_and_observe(sensor_time, OBSERVATION_PHONE_ACCEL, { meas });
-      this->observation_values_invalid["accelerometer"] *= DECAY;
+      this->observation_values_invalid[service] *= this->input_invalid_decay[service];
     } else {
-      this->observation_values_invalid["accelerometer"] += 1.0;
+      this->observation_values_invalid[service] += 1.0;
     }
   }
 }
@@ -351,7 +309,7 @@ void Localizer::handle_gps(double current_time, const cereal::GpsLocationData::R
   bool gps_unreasonable = (Vector2d(log.getHorizontalAccuracy(), log.getVerticalAccuracy()).norm() >= SANE_GPS_UNCERTAINTY);
   bool gps_accuracy_insane = ((log.getVerticalAccuracy() <= 0) || (log.getSpeedAccuracy() <= 0) || (log.getBearingAccuracyDeg() <= 0));
   bool gps_lat_lng_alt_insane = ((std::abs(log.getLatitude()) > 90) || (std::abs(log.getLongitude()) > 180) || (std::abs(log.getAltitude()) > ALTITUDE_SANITY_CHECK));
-  bool gps_vel_insane = (float64list2vector(log.getVNED()).norm() > TRANS_SANITY_CHECK);
+  bool gps_vel_insane = (floatlist2vector(log.getVNED()).norm() > TRANS_SANITY_CHECK);
 
   if (!log.getHasFix() || gps_unreasonable || gps_accuracy_insane || gps_lat_lng_alt_insane || gps_vel_insane) {
     //this->gps_valid = false;
@@ -490,11 +448,11 @@ void Localizer::handle_car_state(double current_time, const cereal::CarState::Re
 }
 
 void Localizer::handle_cam_odo(double current_time, const cereal::CameraOdometry::Reader& log) {
-  VectorXd rot_device = this->device_from_calib * float64list2vector(log.getRot());
-  VectorXd trans_device = this->device_from_calib * float64list2vector(log.getTrans());
+  VectorXd rot_device = this->device_from_calib * floatlist2vector(log.getRot());
+  VectorXd trans_device = this->device_from_calib * floatlist2vector(log.getTrans());
 
   if (!this->is_timestamp_valid(current_time)) {
-    this->observation_timings_invalid = true;
+    this->observation_values_invalid["cameraOdometry"] += 1.0;
     return;
   }
 
@@ -503,8 +461,8 @@ void Localizer::handle_cam_odo(double current_time, const cereal::CameraOdometry
     return;
   }
 
-  VectorXd rot_calib_std = float64list2vector(log.getRotStd());
-  VectorXd trans_calib_std = float64list2vector(log.getTransStd());
+  VectorXd rot_calib_std = floatlist2vector(log.getRotStd());
+  VectorXd trans_calib_std = floatlist2vector(log.getTransStd());
 
   if ((rot_calib_std.minCoeff() <= MIN_STD_SANITY_CHECK) || (trans_calib_std.minCoeff() <= MIN_STD_SANITY_CHECK)) {
     this->observation_values_invalid["cameraOdometry"] += 1.0;
@@ -528,18 +486,18 @@ void Localizer::handle_cam_odo(double current_time, const cereal::CameraOdometry
     { rot_device }, { rot_device_cov });
   this->kf->predict_and_observe(current_time, OBSERVATION_CAMERA_ODO_TRANSLATION,
     { trans_device }, { trans_device_cov });
-  this->observation_values_invalid["cameraOdometry"] *= DECAY;
+  this->observation_values_invalid["cameraOdometry"] *= this->input_invalid_decay["cameraOdometry"];
   this->camodo_yawrate_distribution = Vector2d(rot_device[2], rotate_std(this->device_from_calib, rot_calib_std)[2]);
 }
 
 void Localizer::handle_live_calib(double current_time, const cereal::LiveCalibrationData::Reader& log) {
   if (!this->is_timestamp_valid(current_time)) {
-    this->observation_timings_invalid = true;
+    this->observation_values_invalid["liveCalibration"] += 1.0;
     return;
   }
 
   if (log.getRpyCalib().size() > 0) {
-    auto live_calib = float64list2vector(log.getRpyCalib());
+    auto live_calib = floatlist2vector(log.getRpyCalib());
     if ((live_calib.minCoeff() < -CALIB_RPY_SANITY_CHECK) || (live_calib.maxCoeff() > CALIB_RPY_SANITY_CHECK)) {
       this->observation_values_invalid["liveCalibration"] += 1.0;
       return;
@@ -549,7 +507,7 @@ void Localizer::handle_live_calib(double current_time, const cereal::LiveCalibra
     this->device_from_calib = euler2rot(this->calib);
     this->calib_from_device = this->device_from_calib.transpose();
     this->calibrated = log.getCalStatus() == cereal::LiveCalibrationData::Status::CALIBRATED;
-    this->observation_values_invalid["liveCalibration"] *= DECAY;
+    this->observation_values_invalid["liveCalibration"] *= this->input_invalid_decay["liveCalibration"];
   }
 }
 
@@ -560,7 +518,7 @@ void Localizer::reset_kalman(double current_time) {
 }
 
 void Localizer::finite_check(double current_time) {
-  bool all_finite = this->kf->get_x().array().isFinite().all() or this->kf->get_P().array().isFinite().all();
+  bool all_finite = this->kf->get_x().array().isFinite().all() and this->kf->get_P().array().isFinite().all();
   if (!all_finite) {
     LOGE("Non-finite values detected, kalman reset");
     this->reset_kalman(current_time);
@@ -631,9 +589,9 @@ void Localizer::handle_msg(const cereal::Event::Reader& log) {
   double t = log.getLogMonoTime() * 1e-9;
   this->time_check(t);
   if (log.isAccelerometer()) {
-    this->handle_sensor(t, log.getAccelerometer());
+    this->handle_sensor(t, log.getAccelerometer(), "accelerometer");
   } else if (log.isGyroscope()) {
-    this->handle_sensor(t, log.getGyroscope());
+    this->handle_sensor(t, log.getGyroscope(), "gyroscope");
   } else if (log.isGpsLocation()) {
     this->handle_gps(t, log.getGpsLocation(), GPS_QUECTEL_SENSOR_TIME_OFFSET);
   } else if (log.isGpsLocationExternal()) {
@@ -651,8 +609,8 @@ void Localizer::handle_msg(const cereal::Event::Reader& log) {
   this->update_reset_tracker();
 }
 
-void Localizer::build_location_message(
-  MessageBuilder& msg_builder, bool inputsOK, bool sensorsOK, bool gpsOK, bool msgValid) {
+kj::ArrayPtr<capnp::byte> Localizer::get_message_bytes(MessageBuilder& msg_builder, bool inputsOK,
+                                                       bool sensorsOK, bool gpsOK, bool msgValid) {
   cereal::Event::Builder evt = msg_builder.initEvent();
   evt.setValid(msgValid);
   cereal::LiveLocationKalman::Builder liveLoc = evt.initLiveLocationKalman();
@@ -660,19 +618,7 @@ void Localizer::build_location_message(
   liveLoc.setSensorsOK(sensorsOK);
   liveLoc.setGpsOK(gpsOK);
   liveLoc.setInputsOK(inputsOK);
-}
-
-void Localizer::build_pose_message(
-  MessageBuilder& msg_builder, MessageBuilder& location_msg_builder, bool inputsOK, bool sensorsOK, bool msgValid) {
-  cereal::Event::Builder evt = msg_builder.initEvent();
-  evt.setValid(msgValid);
-  cereal::LivePose::Builder livePose = evt.initLivePose();
-
-  cereal::LiveLocationKalman::Reader location_msg = location_msg_builder.getRoot<cereal::Event>().getLiveLocationKalman().asReader();
-  this->build_live_pose(livePose, location_msg);
-
-  livePose.setSensorsOK(sensorsOK);
-  livePose.setInputsOK(inputsOK);
+  return msg_builder.toBytes();
 }
 
 bool Localizer::is_gps_ok() {
@@ -681,7 +627,7 @@ bool Localizer::is_gps_ok() {
 
 bool Localizer::critical_services_valid(const std::map<std::string, double> &critical_services) {
   for (auto &kv : critical_services){
-    if (kv.second >= INPUT_INVALID_THRESHOLD){
+    if (kv.second >= this->input_invalid_threshold[kv.first]){
       return false;
     }
   }
@@ -744,24 +690,34 @@ int Localizer::locationd_thread() {
                                                           "carState", "accelerometer", "gyroscope"};
 
   SubMaster sm(service_list, {}, nullptr, {gps_location_socket});
-  PubMaster pm({"liveLocationKalman", "livePose"});
+  PubMaster pm({"liveLocationKalman"});
 
   uint64_t cnt = 0;
   bool filterInitialized = false;
   const std::vector<std::string> critical_input_services = {"cameraOdometry", "liveCalibration", "accelerometer", "gyroscope"};
   for (std::string service : critical_input_services) {
+    double frequency = services[service].frequency;
+    double invalid_limit = std::round(INPUT_INVALID_LIMIT * (frequency / 20.0));
+
+    this->input_invalid_decay.insert({service, std::pow(1.0 - 1.0 / (2.0 * invalid_limit), 1.0 / (INPUT_INVALID_RECOVERY * frequency))});
+    this->input_invalid_limit.insert({service, invalid_limit});
+    this->input_invalid_threshold.insert({service, invalid_limit - 0.5});
     this->observation_values_invalid.insert({service, 0.0});
   }
 
   while (!do_exit) {
     sm.update();
     if (filterInitialized){
-      this->observation_timings_invalid_reset();
       for (const char* service : service_list) {
         if (sm.updated(service) && sm.valid(service)){
           const cereal::Event::Reader log = sm[service];
           this->handle_msg(log);
         }
+      }
+
+      // recover in INPUT_INVALID_RECOVERY no matter how long the inputs were bad
+      for (auto &[service, count] : this->observation_values_invalid) {
+        count = std::min(count, this->input_invalid_limit[service]);
       }
     } else {
       filterInitialized = sm.allAliveAndValid();
@@ -778,20 +734,15 @@ int Localizer::locationd_thread() {
         this->ttff = std::max(1e-3, (sm[trigger_msg].getLogMonoTime() * 1e-9) - this->first_valid_log_time);
       }
 
-      MessageBuilder location_msg_builder, pose_msg_builder;
-      this->build_location_message(location_msg_builder, inputsOK, sensorsOK, gpsOK, filterInitialized);
-      this->build_pose_message(pose_msg_builder, location_msg_builder, inputsOK, sensorsOK, filterInitialized);
-
-      kj::ArrayPtr<capnp::byte> location_bytes = location_msg_builder.toBytes();
-      pm.send("liveLocationKalman", location_bytes.begin(), location_bytes.size());
-
-      kj::ArrayPtr<capnp::byte> pose_bytes = pose_msg_builder.toBytes();
-      pm.send("livePose", pose_bytes.begin(), pose_bytes.size());
+      MessageBuilder msg_builder;
+      kj::ArrayPtr<capnp::byte> bytes = this->get_message_bytes(msg_builder, inputsOK, sensorsOK, gpsOK, filterInitialized);
+      pm.send("liveLocationKalman", bytes.begin(), bytes.size());
 
       if (cnt % 1200 == 0 && gpsOK) {  // once a minute
         VectorXd posGeo = this->get_position_geodetic();
         std::string lastGPSPosJSON = util::string_format(
-          "{\"latitude\": %.15f, \"longitude\": %.15f, \"altitude\": %.15f}", posGeo(0), posGeo(1), posGeo(2));
+          "{\"latitude\": %.15f, \"longitude\": %.15f, \"altitude\": %.15f, \"unixTimestampMillis\": %ld}",
+          posGeo(0), posGeo(1), posGeo(2), this->unix_timestamp_millis);
         params.putNonBlocking("LastGPSPosition", lastGPSPosJSON);
       }
       cnt++;

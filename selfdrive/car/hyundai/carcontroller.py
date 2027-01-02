@@ -1,14 +1,17 @@
 from cereal import car
 from openpilot.common.conversions import Conversions as CV
-from openpilot.common.numpy_fast import clip
+from openpilot.common.filter_simple import FirstOrderFilter
+from openpilot.common.numpy_fast import clip, interp
 from openpilot.common.realtime import DT_CTRL
 from opendbc.can.packer import CANPacker
-from panda import ALTERNATIVE_EXPERIENCE
 from openpilot.selfdrive.car import apply_driver_steer_torque_limits, common_fault_avoidance
 from openpilot.selfdrive.car.hyundai import hyundaicanfd, hyundaican
 from openpilot.selfdrive.car.hyundai.hyundaicanfd import CanBus
 from openpilot.selfdrive.car.hyundai.values import HyundaiFlags, Buttons, CarControllerParams, CANFD_CAR, CAR
 from openpilot.selfdrive.car.interfaces import CarControllerBase
+from openpilot.selfdrive.car.lateral import apply_steer_angle_limits_vm, get_max_angle_delta_vm, get_max_angle_vm
+from openpilot.selfdrive.controls.lib.drive_helpers import rate_limit
+from openpilot.selfdrive.controls.lib.vehicle_model import VehicleModel
 
 VisualAlert = car.CarControl.HUDControl.VisualAlert
 LongCtrlState = car.CarControl.Actuators.LongControlState
@@ -18,6 +21,57 @@ LongCtrlState = car.CarControl.Actuators.LongControlState
 MAX_ANGLE = 85
 MAX_ANGLE_FRAMES = 89
 MAX_ANGLE_CONSECUTIVE_FRAMES = 2
+
+# On some HKG CAN and CAN FD cars, the cancel button (CF_Clu_CruiseSwState / CRUISE_BUTTONS = 4) is
+# a pause/resume toggle, not a dedicated cancel. Firing it mid-brake inadvertently can cause a re-enable attempt
+# and triggers the "SCC Conditions Not Met" alert. Delaying the button send lets factory SCC disengage
+# naturally on brake press. We send ~100 ms later if it fails to do so, or if we want to cancel for another reason.
+CANCEL_BUTTON_DELAY_FRAMES = 10
+
+# As the car speeds up, the angle at the lateral accel limit can shrink faster than the lateral jerk limit lets the command follow.
+# Taken at the speed this far ahead it doesn't, at any speed and steady acceleration (8/27 s is the least that does it)
+ANGLE_LIMIT_LOOKAHEAD = 0.3  # s
+
+
+def get_safety_CP():
+  # match safety: Kia's own steer ratio and wheelbase for the 2025 EV6 GT. No car with CANFD_ANGLE_STEERING turns more at the same angle
+  from openpilot.selfdrive.car.hyundai.interface import CarInterface
+  CP = CarInterface.get_non_essential_params(CAR.GENESIS_GV80_2025)
+  CP.steerRatio = 12.56
+  CP.wheelbase = 2.90
+  CP.centerToFront = CP.wheelbase * 0.4
+  return CP
+
+
+def apply_accel_steer_angle_limits(apply_angle, apply_angle_last, v_ego_raw, a_ego, steering_angle, lat_active, limits, VM):
+  # speeding up in a turn at the limit, the shared limits alone bring the angle back faster than safety allows
+  new_apply_angle = apply_steer_angle_limits_vm(apply_angle, apply_angle_last, v_ego_raw, steering_angle, lat_active, limits, VM)
+
+  if lat_active:
+    v_ego_raw = max(v_ego_raw, 1)
+    max_angle = get_max_angle_vm(v_ego_raw + max(a_ego, 0) * ANGLE_LIMIT_LOOKAHEAD, VM, limits)
+    # safety takes about 1 m/s off the speed
+    max_angle_delta = get_max_angle_delta_vm(max(v_ego_raw - 1, 1), VM, limits)
+    new_apply_angle = rate_limit(clip(new_apply_angle, -max_angle, max_angle), apply_angle_last, -max_angle_delta, max_angle_delta)
+
+  return float(new_apply_angle)
+
+
+def compute_torque_reduction_gain(steering_torque, v_ego, last_gain):
+  # how much of its torque the MDPS uses to follow the angle. Like stock, it gives way as the driver turns against it,
+  # earlier at low speeds
+  ceiling = interp(v_ego, [0.5, 1.5], [1.0, 0.85])  # full torque at near-stop
+  shelf = interp(v_ego, [2, 11], [0.45, 0.6])
+  floor = interp(v_ego, [2, 22], [0.1, 0.3])
+
+  bp1 = interp(v_ego, [2, 11], [75, 125])
+  bp2 = interp(v_ego, [2, 11], [125, 150])
+  bp3 = interp(v_ego, [2, 11], [175, 275])
+  bp4 = interp(v_ego, [2, 22], [400, 700])
+  target = interp(abs(steering_torque), [bp1, bp2, bp3, bp4], [ceiling, shelf, shelf, floor])
+
+  gain = rate_limit(target, last_gain, -0.014, 0.004)
+  return round(gain / 0.004) * 0.004
 
 
 def process_hud_alert(enabled, fingerprint, hud_control):
@@ -57,30 +111,65 @@ class CarController(CarControllerBase):
     self.apply_steer_last = 0
     self.car_fingerprint = CP.carFingerprint
     self.last_button_frame = 0
+    self.cancel_counter = 0
+
+    self.angle_filter = FirstOrderFilter(0.0, 0.1, DT_CTRL)
+    self.apply_angle_last = 0
+    self.lat_active_last = False
+    self.torque_reduction_gain_last = 0
+
+    if CP.flags & HyundaiFlags.CANFD_ANGLE_STEERING:
+      self.VM = VehicleModel(get_safety_CP())
+
+  def update_angle_steering(self, CC, CS):
+    # engaging while the driver steers can start beyond the lateral accel limit, and safety blocks those commands.
+    # wait for the driver to release the wheel, and for it to be back inside the limit
+    max_angle = min(get_max_angle_vm(max(CS.out.vEgoRaw, 1), self.VM, self.params), self.params.ANGLE_LIMITS.STEER_ANGLE_MAX)
+    can_start = not CS.out.steeringPressed and abs(CS.out.steeringAngleDeg) < max_angle
+    lat_active = CC.latActive and (self.lat_active_last or can_start)
+
+    # safety resets to its latest measured angle until controls are allowed, so send one more inactive command to start from the same angle
+    lat_active, self.lat_active_last = lat_active and self.lat_active_last, lat_active
+
+    if lat_active:
+      # EPS is sensitive to small jitter from the model's angle at low speed. Smooth to fix uncomfortable response
+      self.angle_filter.update_alpha(interp(CS.out.vEgo, [5, 10, 20], [0.2, 0.1, 0.0]))
+      self.angle_filter.update(CC.actuators.steeringAngleDeg)
+      self.torque_reduction_gain_last = compute_torque_reduction_gain(CS.out.steeringTorque, CS.out.vEgoRaw, self.torque_reduction_gain_last)
+    else:
+      self.angle_filter.x = CS.out.steeringAngleDeg
+      self.torque_reduction_gain_last = 0
+
+    self.apply_angle_last = apply_accel_steer_angle_limits(self.angle_filter.x, self.apply_angle_last, CS.out.vEgoRaw, CS.out.aEgo,
+                                                           CS.out.steeringAngleDeg, lat_active, self.params, self.VM)
+    return lat_active
 
   def update(self, CC, CS, now_nanos, frogpilot_toggles):
     actuators = CC.actuators
     hud_control = CC.hudControl
 
-    # FrogPilot variables
-    if frogpilot_toggles.taco_tune_hacks:
-      self.params = CS.params
+    # steering angle
+    if self.CP.flags & HyundaiFlags.CANFD_ANGLE_STEERING:
+      apply_steer_req = self.update_angle_steering(CC, CS)
+      apply_steer = 0
 
     # steering torque
-    new_steer = int(round(actuators.steer * self.params.STEER_MAX))
-    apply_steer = apply_driver_steer_torque_limits(new_steer, self.apply_steer_last, CS.out.steeringTorque, self.params)
+    else:
+      # FrogPilot variables
+      if self.params.TACO_TORQUE_HACK:
+        self.params.update_taco_torque_hack(CS.out.vEgoRaw)
+        self.apply_steer_last = clip(self.apply_steer_last, -self.params.STEER_MAX, self.params.STEER_MAX)
 
-    # FrogPilot variables
-    if frogpilot_toggles.taco_tune_hacks:
-      apply_steer = clip(apply_steer, -self.params.STEER_MAX, self.params.STEER_MAX)
+      new_steer = int(round(actuators.steer * self.params.STEER_MAX))
+      apply_steer = apply_driver_steer_torque_limits(new_steer, self.apply_steer_last, CS.out.steeringTorque, self.params)
 
-    # >90 degree steering fault prevention
-    self.angle_limit_counter, apply_steer_req = common_fault_avoidance(abs(CS.out.steeringAngleDeg) >= MAX_ANGLE, CC.latActive,
-                                                                       self.angle_limit_counter, MAX_ANGLE_FRAMES,
-                                                                       MAX_ANGLE_CONSECUTIVE_FRAMES)
+      # >90 degree steering fault prevention
+      self.angle_limit_counter, apply_steer_req = common_fault_avoidance(abs(CS.out.steeringAngleDeg) >= MAX_ANGLE, CC.latActive,
+                                                                         self.angle_limit_counter, MAX_ANGLE_FRAMES,
+                                                                         MAX_ANGLE_CONSECUTIVE_FRAMES)
 
-    if not CC.latActive:
-      apply_steer = 0
+      if not CC.latActive:
+        apply_steer = 0
 
     # Hold torque with induced temporary fault when cutting the actuation bit
     torque_fault = CC.latActive and not apply_steer_req
@@ -92,11 +181,8 @@ class CarController(CarControllerBase):
     stopping = actuators.longControlState == LongCtrlState.stopping
     set_speed_in_units = hud_control.setSpeed * (CV.MS_TO_KPH if CS.is_metric else CV.MS_TO_MPH)
 
-    # FrogPilot variables
-    lane_keep_active = CC.enabled or CC.latActive
-
     # HUD messages
-    sys_warning, sys_state, left_lane_warning, right_lane_warning = process_hud_alert(lane_keep_active, self.car_fingerprint,
+    sys_warning, sys_state, left_lane_warning, right_lane_warning = process_hud_alert(CC.enabled, self.car_fingerprint,
                                                                                       hud_control)
 
     can_sends = []
@@ -104,9 +190,9 @@ class CarController(CarControllerBase):
     # *** common hyundai stuff ***
 
     # tester present - w/ no response (keeps relevant ECU disabled)
-    if self.frame % 100 == 0 and not (self.CP.flags & HyundaiFlags.CANFD_CAMERA_SCC.value) and self.CP.openpilotLongitudinalControl:
+    if self.frame % 100 == 0 and not (self.CP.flags & (HyundaiFlags.CANFD_CAMERA_SCC | HyundaiFlags.CAMERA_SCC)) and self.CP.openpilotLongitudinalControl:
       # for longitudinal control, either radar or ADAS driving ECU
-      addr, bus = 0x7d0, 0
+      addr, bus = 0x7d0, self.CAN.ECAN if self.CP.flags & HyundaiFlags.CANFD else 0
       if self.CP.flags & HyundaiFlags.CANFD_HDA2.value:
         addr, bus = 0x730, self.CAN.ECAN
       can_sends.append([addr, 0, b"\x02\x3E\x80\x00\x00\x00\x00\x00", bus])
@@ -115,13 +201,21 @@ class CarController(CarControllerBase):
       if self.CP.flags & HyundaiFlags.ENABLE_BLINKERS:
         can_sends.append([0x7b1, 0, b"\x02\x3E\x80\x00\x00\x00\x00\x00", self.CAN.ECAN])
 
+    # Delay the cancel button send so the brake can disengage factory SCC first.
+    # Reset whenever openpilot is no longer requesting cancel.
+    self.cancel_counter = self.cancel_counter + 1 if CC.cruiseControl.cancel else 0
+
     # CAN-FD platforms
     if self.CP.carFingerprint in CANFD_CAR:
       hda2 = self.CP.flags & HyundaiFlags.CANFD_HDA2
       hda2_long = hda2 and self.CP.openpilotLongitudinalControl
 
       # steering control
-      can_sends.extend(hyundaicanfd.create_steering_messages(self.packer, self.CP, self.CAN, lane_keep_active, apply_steer_req, apply_steer))
+      if self.CP.flags & HyundaiFlags.CANFD_ANGLE_STEERING:
+        can_sends.append(hyundaicanfd.create_angle_steering_message(self.packer, self.CP, self.CAN, CC.enabled, apply_steer_req, self.apply_angle_last,
+                                                                    self.torque_reduction_gain_last))
+      else:
+        can_sends.extend(hyundaicanfd.create_steering_messages(self.packer, self.CP, self.CAN, CC.enabled, apply_steer_req, apply_steer))
 
       # prevent LFA from activating on HDA2 by sending "no lane lines detected" to ADAS ECU
       if self.frame % 5 == 0 and hda2:
@@ -129,8 +223,12 @@ class CarController(CarControllerBase):
                                                           self.CP.flags & HyundaiFlags.CANFD_HDA2_ALT_STEERING))
 
       # LFA and HDA icons
-      if self.frame % 5 == 0 and (not hda2 or hda2_long):
-        can_sends.append(hyundaicanfd.create_lfahda_cluster(self.packer, self.CAN, CC.enabled, lane_keep_active))
+      if self.CP.flags & HyundaiFlags.CCNC:
+        can_sends.append(hyundaicanfd.create_ccnc_mdps(self.packer, self.CP, self.CAN, CS.mdps))
+        if self.frame % 5 == 0:
+          can_sends.extend(hyundaicanfd.create_ccnc_hud(self.packer, self.CAN, CS.ccnc_161, CS.ccnc_162, CC.latActive))
+      elif self.frame % 5 == 0 and (not hda2 or hda2_long):
+        can_sends.append(hyundaicanfd.create_lfahda_cluster(self.packer, self.CAN, CC.enabled))
 
       # blinkers
       if hda2 and self.CP.flags & HyundaiFlags.ENABLE_BLINKERS:
@@ -139,6 +237,8 @@ class CarController(CarControllerBase):
       if self.CP.openpilotLongitudinalControl:
         if hda2:
           can_sends.extend(hyundaicanfd.create_adrv_messages(self.packer, self.CAN, self.frame))
+        elif not (self.CP.flags & HyundaiFlags.CANFD_CAMERA_SCC):
+          can_sends.extend(hyundaicanfd.create_fca_warning_light(self.packer, self.CAN, self.frame))
         if self.frame % 2 == 0:
           can_sends.append(hyundaicanfd.create_acc_control(self.packer, self.CAN, CC.enabled, self.accel_last, accel, stopping, CC.cruiseControl.override,
                                                            set_speed_in_units, hud_control))
@@ -147,10 +247,22 @@ class CarController(CarControllerBase):
         # button presses
         can_sends.extend(self.create_button_messages(CC, CS, use_clu11=False))
     else:
-      can_sends.append(hyundaican.create_lkas11(self.packer, self.frame, self.CP, apply_steer, apply_steer_req,
-                                                torque_fault, CS.lkas11, sys_warning, sys_state, lane_keep_active,
-                                                hud_control.leftLaneVisible, hud_control.rightLaneVisible,
-                                                left_lane_warning, right_lane_warning))
+      if self.CP.flags & HyundaiFlags.CANFD_HDA2:
+        # cars with both CAN and CAN FD messages steer over CAN FD with HDA2
+        can_sends.extend(hyundaicanfd.create_steering_messages(self.packer, self.CP, self.CAN, CC.enabled, apply_steer_req, apply_steer))
+
+        # prevent LFA from activating by sending "no lane lines detected" to ADAS ECU
+        if self.frame % 5 == 0:
+          can_sends.append(hyundaicanfd.create_suppress_lfa(self.packer, self.CAN, CS.hda2_lfa_block_msg, False))
+      else:
+        can_sends.append(hyundaican.create_lkas11(self.packer, self.frame, self.CP, self.CAN, apply_steer, apply_steer_req,
+                                                  torque_fault, CS.lkas11, sys_warning, sys_state, CC.enabled,
+                                                  hud_control.leftLaneVisible, hud_control.rightLaneVisible,
+                                                  left_lane_warning, right_lane_warning))
+
+      # 100 Hz MDPS status for the camera, on the G90s whose radar sends FCA11
+      if self.car_fingerprint == CAR.GENESIS_G90 and self.CP.flags & HyundaiFlags.USE_FCA and not self.CP.openpilotLongitudinalControl:
+        can_sends.append(hyundaican.create_mdps12(self.packer, self.frame, CS.mdps12, self.CAN))
 
       if not self.CP.openpilotLongitudinalControl:
         can_sends.extend(self.create_button_messages(CC, CS, use_clu11=True))
@@ -161,16 +273,15 @@ class CarController(CarControllerBase):
         use_fca = self.CP.flags & HyundaiFlags.USE_FCA.value
         can_sends.extend(hyundaican.create_acc_commands(self.packer, CC.enabled, accel, jerk, int(self.frame / 2),
                                                         hud_control, set_speed_in_units, stopping,
-                                                        CC.cruiseControl.override, use_fca,
-                                                        CS.main_cruise_on or not self.CP.alternativeExperience & ALTERNATIVE_EXPERIENCE.ALWAYS_ON_LATERAL))
+                                                        CC.cruiseControl.override, use_fca, self.CP))
 
       # 20 Hz LFA MFA message
       if self.frame % 5 == 0 and self.CP.flags & HyundaiFlags.SEND_LFA.value:
-        can_sends.append(hyundaican.create_lfahda_mfc(self.packer, lane_keep_active))
+        can_sends.append(hyundaican.create_lfahda_mfc(self.packer, self.frame, CC.enabled, self.CP, self.CAN))
 
       # 5 Hz ACC options
       if self.frame % 20 == 0 and self.CP.openpilotLongitudinalControl:
-        can_sends.extend(hyundaican.create_acc_opt(self.packer))
+        can_sends.extend(hyundaican.create_acc_opt(self.packer, self.CP))
 
       # 2 Hz front radar options
       if self.frame % 50 == 0 and self.CP.openpilotLongitudinalControl:
@@ -180,6 +291,8 @@ class CarController(CarControllerBase):
     new_actuators.steer = apply_steer / self.params.STEER_MAX
     new_actuators.steerOutputCan = apply_steer
     new_actuators.accel = accel
+    if self.CP.flags & HyundaiFlags.CANFD_ANGLE_STEERING:
+      new_actuators.steeringAngleDeg = self.apply_angle_last
 
     self.frame += 1
     return new_actuators, can_sends
@@ -187,35 +300,37 @@ class CarController(CarControllerBase):
   def create_button_messages(self, CC: car.CarControl, CS: car.CarState, use_clu11: bool):
     can_sends = []
     if use_clu11:
-      if CC.cruiseControl.cancel:
-        can_sends.append(hyundaican.create_clu11(self.packer, self.frame, CS.clu11, Buttons.CANCEL, self.CP))
+      if self.cancel_counter > CANCEL_BUTTON_DELAY_FRAMES:
+        can_sends.append(hyundaican.create_clu11(self.packer, self.frame, CS.clu11, Buttons.CANCEL, self.CP, self.CAN))
       elif CC.cruiseControl.resume:
         # send resume at a max freq of 10Hz
         if (self.frame - self.last_button_frame) * DT_CTRL > 0.1:
           # send 25 messages at a time to increases the likelihood of resume being accepted
-          can_sends.extend([hyundaican.create_clu11(self.packer, self.frame, CS.clu11, Buttons.RES_ACCEL, self.CP)] * 25)
+          can_sends.extend([hyundaican.create_clu11(self.packer, self.frame, CS.clu11, Buttons.RES_ACCEL, self.CP, self.CAN)] * 25)
           if (self.frame - self.last_button_frame) * DT_CTRL >= 0.15:
             self.last_button_frame = self.frame
     else:
+      hda2 = self.CP.flags & HyundaiFlags.CANFD_HDA2
       if (self.frame - self.last_button_frame) * DT_CTRL > 0.25:
         # cruise cancel
         if CC.cruiseControl.cancel:
-          if self.CP.flags & HyundaiFlags.CANFD_ALT_BUTTONS:
+          # Here we send ACC message to cancel, not buttons. Don't delay
+          if self.CP.flags & HyundaiFlags.CANFD_ALT_BUTTONS and not hda2:
             can_sends.append(hyundaicanfd.create_acc_cancel(self.packer, self.CP, self.CAN, CS.cruise_info))
             self.last_button_frame = self.frame
-          else:
+          elif self.cancel_counter > CANCEL_BUTTON_DELAY_FRAMES:
             for _ in range(20):
-              can_sends.append(hyundaicanfd.create_buttons(self.packer, self.CP, self.CAN, CS.buttons_counter+1, Buttons.CANCEL))
+              can_sends.append(hyundaicanfd.create_buttons(self.packer, self.CP, self.CAN, CS.buttons_counter+1, Buttons.CANCEL, CS.buttons_alt_msg))
             self.last_button_frame = self.frame
 
         # cruise standstill resume
         elif CC.cruiseControl.resume:
-          if self.CP.flags & HyundaiFlags.CANFD_ALT_BUTTONS:
-            # TODO: resume for alt button cars
+          if self.CP.flags & HyundaiFlags.CANFD_ALT_BUTTONS and not hda2:
+            # TODO: resume for alt button cars without HDA2
             pass
           else:
             for _ in range(20):
-              can_sends.append(hyundaicanfd.create_buttons(self.packer, self.CP, self.CAN, CS.buttons_counter+1, Buttons.RES_ACCEL))
+              can_sends.append(hyundaicanfd.create_buttons(self.packer, self.CP, self.CAN, CS.buttons_counter+1, Buttons.RES_ACCEL, CS.buttons_alt_msg))
             self.last_button_frame = self.frame
 
     return can_sends

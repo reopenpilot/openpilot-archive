@@ -3,8 +3,6 @@ from pathlib import Path
 
 from openpilot.system.hardware import PC
 
-from openpilot.frogpilot.common import frogpilot_paths
-
 DEFAULT_DOWNLOAD_CACHE_ROOT = "/tmp/comma_download_cache"
 
 class Paths:
@@ -13,16 +11,11 @@ class Paths:
     return os.path.join(str(Path.home()), ".comma" + os.environ.get("OPENPILOT_PREFIX", ""))
 
   @staticmethod
-  def log_root(HD=False, konik=False, raw=False) -> str:
+  def log_root() -> str:
     if os.environ.get('LOG_ROOT', False):
       return os.environ['LOG_ROOT']
     elif PC:
       return str(Path(Paths.comma_home()) / "media" / "0" / "realdata")
-    # FrogPilot variables
-    elif not raw and frogpilot_paths.HD_PATH.is_file() or HD:
-      return f"{frogpilot_paths.HD_LOGS_PATH}/"
-    elif not raw and frogpilot_paths.KONIK_PATH.is_file() or konik:
-      return f"{frogpilot_paths.KONIK_LOGS_PATH}/"
     else:
       return '/data/media/0/realdata/'
 

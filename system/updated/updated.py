@@ -21,7 +21,7 @@ from openpilot.selfdrive.controls.lib.alertmanager import set_offroad_alert
 from openpilot.system.hardware import AGNOS, HARDWARE
 from openpilot.system.version import get_build_metadata
 
-from openpilot.frogpilot.common import frogpilot_paths, frogpilot_utilities, frogpilot_variables
+from openpilot.frogpilot.system.updated import frogpilot_updated
 
 LOCK_FILE = os.getenv("UPDATER_LOCK_FILE", "/tmp/safe_staging_overlay.lock")
 STAGING_ROOT = os.getenv("UPDATER_STAGING_ROOT", "/data/safe_staging")
@@ -33,8 +33,8 @@ FINALIZED = os.path.join(STAGING_ROOT, "finalized")
 
 OVERLAY_INIT = Path(os.path.join(BASEDIR, ".overlay_init"))
 
-DAYS_NO_CONNECTIVITY_MAX = 365 * 100     # do not allow to engage after this many days
-DAYS_NO_CONNECTIVITY_PROMPT = 365 * 100  # send an offroad prompt after this many days
+DAYS_NO_CONNECTIVITY_MAX = float("inf")     # do not allow to engage after this many days
+DAYS_NO_CONNECTIVITY_PROMPT = float("inf")  # send an offroad prompt after this many days
 
 class UserRequest:
   NONE = 0
@@ -179,7 +179,7 @@ def init_overlay() -> None:
   cloudlog.info(f"git diff output:\n{git_diff}")
 
 
-def finalize_update(update_progress) -> None:
+def finalize_update() -> None:
   """Take the current OverlayFS merged view and finalize a copy outside of
   OverlayFS, ready to be swapped-in at BASEDIR. Copy using shutil.copytree"""
 
@@ -190,20 +190,25 @@ def finalize_update(update_progress) -> None:
   # Copy the merged overlay view and set the update ready flag
   if os.path.exists(FINALIZED):
     shutil.rmtree(FINALIZED)
-  update_progress.copy_tree(OVERLAY_MERGED, FINALIZED)
+  shutil.copytree(OVERLAY_MERGED, FINALIZED, symlinks=True)
 
   run(["git", "reset", "--hard"], FINALIZED)
   run(["git", "submodule", "foreach", "--recursive", "git", "reset", "--hard"], FINALIZED)
 
-  # FrogPilot variables
-  if os.path.isfile(frogpilot_paths.BACKUP_PATH):
-    os.remove(frogpilot_paths.BACKUP_PATH)
+  cloudlog.info("Starting git cleanup in finalized update")
+  t = time.monotonic()
+  try:
+    run(["git", "gc"], FINALIZED)
+    run(["git", "lfs", "prune"], FINALIZED)
+    cloudlog.event("Done git cleanup", duration=time.monotonic() - t)
+  except subprocess.CalledProcessError:
+    cloudlog.exception(f"Failed git cleanup, took {time.monotonic() - t:.3f} s")
 
   set_consistent_flag(True)
   cloudlog.info("done finalizing overlay")
 
 
-def handle_agnos_update(update_progress) -> None:
+def handle_agnos_update() -> None:
   from openpilot.system.hardware.tici.agnos import flash_agnos_update, get_target_slot_number
 
   cur_version = HARDWARE.get_os_version()
@@ -214,11 +219,6 @@ def handle_agnos_update(update_progress) -> None:
   if cur_version == updated_version:
     return
 
-  # FrogPilot variables
-  if HARDWARE.get_device_type() not in ("tici", "tizi"):
-    set_offroad_alert("Offroad_UnsupportedDevice", True)
-    raise RuntimeError(f"AGNOS {updated_version} is not for this device")
-
   # prevent an openpilot getting swapped in with a mismatched or partially downloaded agnos
   set_consistent_flag(False)
 
@@ -227,15 +227,8 @@ def handle_agnos_update(update_progress) -> None:
 
   manifest_path = os.path.join(OVERLAY_MERGED, "system/hardware/tici/agnos.json")
 
-  # FrogPilot variables
-  c3_manifest_path = os.path.join(OVERLAY_MERGED, "system/hardware/tici/c3_agnos.json")
-  if HARDWARE.get_device_type() in ("tici", "tizi") and os.path.exists(c3_manifest_path):
-    manifest_path = c3_manifest_path
-
-  update_progress.start_agnos(manifest_path)
-
   target_slot_number = get_target_slot_number()
-  flash_agnos_update(manifest_path, target_slot_number, cloudlog, report_progress=update_progress.report_agnos)
+  flash_agnos_update(manifest_path, target_slot_number, cloudlog)
   set_offroad_alert("Offroad_NeosUpdate", False)
 
 
@@ -270,8 +263,11 @@ class Updater:
   @property
   def update_available(self) -> bool:
     if os.path.isdir(OVERLAY_MERGED) and len(self.branches) > 0:
-      hash_mismatch = self.get_commit_hash(OVERLAY_MERGED) != self.branches[self.target_branch]
-      branch_mismatch = self.get_branch(OVERLAY_MERGED) != self.target_branch
+      # a restart invalidates the finalized update, so it has to be fetched again
+      downloaded = os.path.isfile(os.path.join(FINALIZED, ".overlay_consistent"))
+      path = OVERLAY_MERGED if downloaded else BASEDIR
+      hash_mismatch = self.get_commit_hash(path) != self.branches[self.target_branch]
+      branch_mismatch = self.get_branch(path) != self.target_branch
       return hash_mismatch or branch_mismatch
     return False
 
@@ -363,7 +359,7 @@ class Updater:
     setup_git_options(OVERLAY_MERGED)
     output = run(["git", "ls-remote", "--heads"], OVERLAY_MERGED)
 
-    self.branches = defaultdict(lambda: None)
+    self.branches.clear()
     for line in output.split('\n'):
       ls_remotes_re = r'(?P<commit_sha>\b[0-9a-f]{5,40}\b)(\s+)(refs\/heads\/)(?P<branch_name>.*$)'
       x = re.fullmatch(ls_remotes_re, line.strip())
@@ -380,10 +376,12 @@ class Updater:
       cloudlog.info(f"up to date on {cur_branch} ({str(cur_commit)[:7]})")
 
   def fetch_update(self) -> None:
-    cloudlog.info("attempting git fetch inside staging overlay")
+    # avoid the checkout, finalize copy, and git gc when check_for_update found nothing new
+    if self.branches and not self.update_available:
+      cloudlog.info("already up to date, skipping fetch")
+      return
 
-    # FrogPilot variables
-    update_progress = frogpilot_utilities.UpdateProgress(self.params)
+    cloudlog.info("attempting git fetch inside staging overlay")
 
     self.params.put("UpdaterState", "downloading...")
 
@@ -394,7 +392,7 @@ class Updater:
     setup_git_options(OVERLAY_MERGED)
 
     branch = self.target_branch
-    git_fetch_output = frogpilot_utilities.run_git_with_progress(["git", "fetch", "--progress", "origin", branch], OVERLAY_MERGED, update_progress)
+    git_fetch_output = run(["git", "fetch", "origin", branch], OVERLAY_MERGED)
     cloudlog.info("git fetch success: %s", git_fetch_output)
 
     cloudlog.info("git reset in progress")
@@ -411,18 +409,31 @@ class Updater:
 
     # TODO: show agnos download progress
     if AGNOS:
-      handle_agnos_update(update_progress)
+      # FrogPilot variables
+      # Not at the top, since it loads requests, 10 MB that only a download needs
+      from openpilot.system.hardware.tici.agnos import FrogPilotUnsupportedManifestError
+
+      try:
+        handle_agnos_update()
+      except FrogPilotUnsupportedManifestError:
+        set_offroad_alert("Offroad_BranchUnsupported", True, extra_text=branch)
+        set_offroad_alert("Offroad_NeosUpdate", False)
+        self.params.remove("UpdaterTargetBranch")
+
+        return
 
     # Create the finalized, ready-to-swap update
     self.params.put("UpdaterState", "finalizing update...")
-    finalize_update(update_progress)
+    finalize_update()
     cloudlog.info("finalize success!")
 
-    # FrogPilot variables
-    self.params.put("Updated", frogpilot_utilities.get_phoenix_time())
 
 def main() -> None:
   params = Params()
+
+  if params.get_bool("DisableUpdates"):
+    cloudlog.warning("updates are disabled by the DisableUpdates param")
+    exit(0)
 
   with open(LOCK_FILE, 'w') as ov_lock_fd:
     try:
@@ -439,6 +450,10 @@ def main() -> None:
     if Path(os.path.join(STAGING_ROOT, "old_openpilot")).is_dir():
       cloudlog.event("update installed")
 
+    if not params.get("InstallDate"):
+      t = datetime.datetime.utcnow().isoformat()
+      params.put("InstallDate", t.encode('utf8'))
+
     updater = Updater()
     update_failed_count = 0 # TODO: Load from param?
     wait_helper = WaitTimeHelper()
@@ -449,24 +464,10 @@ def main() -> None:
     # set initial state
     params.put("UpdaterState", "idle")
 
-    # FrogPilot variables
-    frogpilot_utilities.clear_update_progress(params)
-
     # Run the update loop
     first_run = True
-
-    # FrogPilot variables
-    install_date_set = params.get("InstallDate", encoding='utf-8') is not None
-
-    frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles()
-
     while True:
       wait_helper.ready_event.clear()
-
-      # FrogPilot variables
-      frogpilot_toggles = frogpilot_variables.get_frogpilot_toggles()
-
-      manual_update_requested = wait_helper.user_request != UserRequest.NONE
 
       # Attempt an update
       exception = None
@@ -481,12 +482,6 @@ def main() -> None:
           first_run = False
           wait_helper.sleep(60)
           continue
-
-        # FrogPilot variables
-        # Format "InstallDate" to Phoenix time zone
-        if not install_date_set:
-          params.put("InstallDate", frogpilot_utilities.get_phoenix_time())
-          install_date_set = True
 
         update_failed_count += 1
 
@@ -503,10 +498,8 @@ def main() -> None:
         elif wait_helper.user_request == UserRequest.CHECK:
           cloudlog.info("skipping fetch, only checking")
         # FrogPilot variables
-        elif not manual_update_requested and not frogpilot_toggles.automatic_updates:
+        elif not user_requested_fetch and not frogpilot_updated.is_automatic(params):
           cloudlog.info("skipping fetch, automatic updates are off")
-        elif not manual_update_requested and not params.get_bool("IsOffroad"):
-          cloudlog.info("skipping fetch, vehicle is onroad")
         else:
           updater.fetch_update()
           write_time_to_param(params, "UpdaterLastFetchTime")
@@ -525,19 +518,23 @@ def main() -> None:
         exception = str(e)
         OVERLAY_INIT.unlink(missing_ok=True)
 
+      wait_helper.user_request = UserRequest.NONE
+
       try:
+        params.put("UpdaterState", "idle")
         update_successful = (update_failed_count == 0)
         updater.set_params(update_successful, update_failed_count, exception)
       except Exception:
         cloudlog.exception("uncaught updated exception while setting params, shouldn't happen")
 
       # infrequent attempts if we successfully updated recently
-      wait_helper.user_request = UserRequest.NONE
+      wait_time = 5*60 if update_failed_count > 0 else 1.5*60*60
 
       # FrogPilot variables
-      params.put("UpdaterState", "idle")
-
-      wait_helper.sleep(None)
+      if update_failed_count == 0 and params.get_bool("UpdateAvailable"):
+        frogpilot_updated.wait_to_restart(updater.get_commit_hash(FINALIZED), params, wait_helper, wait_time)
+      else:
+        wait_helper.sleep(wait_time)
 
 
 if __name__ == "__main__":

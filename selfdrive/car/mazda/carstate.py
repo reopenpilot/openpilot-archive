@@ -1,16 +1,13 @@
-from cereal import car, custom
+from cereal import car
 from openpilot.common.conversions import Conversions as CV
 from opendbc.can.can_define import CANDefine
 from opendbc.can.parser import CANParser
 from openpilot.selfdrive.car.interfaces import CarStateBase
 from openpilot.selfdrive.car.mazda.values import DBC, LKAS_LIMITS, MazdaFlags
 
-# FrogPilot variables
-STANDSTILL_LOCKOUT_TIME = 3.5
-
 class CarState(CarStateBase):
-  def __init__(self, CP, FPCP):
-    super().__init__(CP, FPCP)
+  def __init__(self, CP):
+    super().__init__(CP)
 
     can_define = CANDefine(DBC[CP.carFingerprint]["pt"])
     self.shifter_values = can_define.dv["GEAR"]["GEAR"]
@@ -19,21 +16,16 @@ class CarState(CarStateBase):
     self.acc_active_last = False
     self.low_speed_alert = False
     self.lkas_allowed_speed = False
+    self.lkas_blocked = False
     self.lkas_disabled = False
+    self.stop_block_frames = 0
 
     self.prev_distance_button = 0
     self.distance_button = 0
 
-    # FrogPilot variables
-    self.main_on_at_start = True
-    self.standstill_lockout = False
-
-    self.standstill_nanos = 0
-
-  def update(self, cp, cp_cam, frogpilot_toggles):
+  def update(self, cp, cp_cam):
 
     ret = car.CarState.new_message()
-    fp_ret = custom.FrogPilotCarState.new_message()
 
     self.prev_distance_button = self.distance_button
     self.distance_button = cp.vl["CRZ_BTNS"]["DISTANCE_LESS"]
@@ -67,17 +59,14 @@ class CarState(CarStateBase):
     ret.steeringTorqueEps = cp.vl["STEER_TORQUE"]["STEER_TORQUE_MOTOR"]
     ret.steeringRateDeg = cp.vl["STEER_RATE"]["STEER_ANGLE_RATE"]
 
-    # TODO: this should be from 0 - 1.
     ret.brakePressed = cp.vl["PEDALS"]["BRAKE_ON"] == 1
-    ret.brake = cp.vl["BRAKE"]["BRAKE_PRESSURE"]
 
     ret.seatbeltUnlatched = cp.vl["SEATBELT"]["DRIVER_SEATBELT"] == 0
     ret.doorOpen = any([cp.vl["DOORS"]["FL"], cp.vl["DOORS"]["FR"],
                         cp.vl["DOORS"]["BL"], cp.vl["DOORS"]["BR"]])
 
     # TODO: this should be from 0 - 1.
-    ret.gas = cp.vl["ENGINE_DATA"]["PEDAL_GAS"]
-    ret.gasPressed = ret.gas > 0
+    ret.gasPressed = cp.vl["ENGINE_DATA"]["PEDAL_GAS"] > 0
 
     # Either due to low speed or hands off
     lkas_blocked = cp.vl["STEER_RATE"]["LKAS_BLOCK"] == 1
@@ -92,12 +81,15 @@ class CarState(CarStateBase):
     else:
       self.lkas_allowed_speed = True
 
-      # FrogPilot variables
-      if cp.ts_nanos["ENGINE_DATA"]["SPEED"] > 0 and ret.standstill:
-        self.standstill_lockout = True
-        self.standstill_nanos = cp.ts_nanos["ENGINE_DATA"]["SPEED"]
-      elif cp.ts_nanos["ENGINE_DATA"]["SPEED"] - self.standstill_nanos > STANDSTILL_LOCKOUT_TIME * 1e9 or not lkas_blocked:
-        self.standstill_lockout = False
+      # The EPS blocks steering at every stop, until about 3 seconds after the car moves off
+      if ret.standstill and (not self.lkas_blocked or self.stop_block_frames > 0):
+        self.stop_block_frames = LKAS_LIMITS.STOP_BLOCK_FRAMES
+      elif lkas_blocked:
+        self.stop_block_frames = max(self.stop_block_frames - 1, 0)
+      else:
+        self.stop_block_frames = 0
+
+    self.lkas_blocked = lkas_blocked
 
     # TODO: the signal used for available seems to be the adaptive cruise signal, instead of the main on
     #       it should be used for carState.cruiseState.nonAdaptive instead
@@ -115,7 +107,7 @@ class CarState(CarStateBase):
     # Check if LKAS is disabled due to lack of driver torque when all other states indicate
     # it should be enabled (steer lockout). Don't warn until we actually get lkas active
     # and lose it again, i.e, after initial lkas activation
-    ret.steerFaultTemporary = self.lkas_allowed_speed and lkas_blocked and not self.standstill_lockout
+    ret.steerFaultTemporary = self.lkas_allowed_speed and lkas_blocked and self.stop_block_frames == 0
 
     self.acc_active_last = ret.cruiseState.enabled
 
@@ -127,17 +119,10 @@ class CarState(CarStateBase):
     self.cam_laneinfo = cp_cam.vl["CAM_LANEINFO"]
     ret.steerFaultPermanent = cp_cam.vl["CAM_LKAS"]["ERR_BIT_1"] == 1
 
-    # FrogPilot CarState functions
-    self.lkas_previously_enabled = self.lkas_enabled
-    self.lkas_enabled = cp.vl["MSG_05"]["LKAS_BUTTON"] == 1
-
-    if cp.vl["CRZ_CTRL"]["CRZ_READY"] == 1:
-      self.main_on_at_start = ret.cruiseState.available and not ret.cruiseState.enabled and self.main_on_at_start
-
-    return ret, fp_ret
+    return ret
 
   @staticmethod
-  def get_can_parser(CP, FPCP):
+  def get_can_parser(CP):
     messages = [
       # sig_address, frequency
       ("BLINK_INFO", 10),
@@ -161,13 +146,10 @@ class CarState(CarStateBase):
         ("BSM", 10),
       ]
 
-      # FrogPilot variables
-      messages.append(("MSG_05", 10))
-
     return CANParser(DBC[CP.carFingerprint]["pt"], messages, 0)
 
   @staticmethod
-  def get_cam_can_parser(CP, FPCP):
+  def get_cam_can_parser(CP):
     messages = []
 
     if CP.flags & MazdaFlags.GEN1:

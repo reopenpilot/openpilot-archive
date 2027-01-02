@@ -4,6 +4,7 @@
 from libc.stdint cimport uint8_t, uint16_t, uint32_t, uint64_t
 from libcpp cimport bool
 from libcpp.pair cimport pair
+from libcpp.set cimport set
 from libcpp.string cimport string
 from libcpp.vector cimport vector
 from libcpp.unordered_map cimport unordered_map
@@ -23,6 +24,11 @@ cdef extern from "common_dbc.h":
     SUBARU_CHECKSUM,
     CHRYSLER_CHECKSUM
     HKG_CAN_FD_CHECKSUM,
+    PSA_CHECKSUM,
+    RIVIAN_CHECKSUM,
+    TESLA_CHECKSUM,
+    BYD_CHECKSUM,
+    HYUNDAI_CHECKSUM,
 
   cdef struct Signal:
     string name
@@ -72,6 +78,9 @@ cdef extern from "common.h":
     bool bus_timeout
     CANParser(int, string, vector[pair[uint32_t, int]]) except +
     void update_strings(vector[string]&, vector[SignalValue]&, bool) except +
+
+    # FrogPilot variables
+    set[string] invalid_messages
 
   cdef cppclass CANPacker:
    CANPacker(string)

@@ -83,5 +83,19 @@ class TestPubSubSockets(unittest.TestCase):
       assert recvd is None
 
 
+# FrogPilot variables
+class TestReaderLimit(unittest.TestCase):
+  def test_25_readers(self):
+    sock = random_sock()
+    pub_sock = msgq.pub_sock(sock)
+    sub_socks = [msgq.sub_sock(sock) for _ in range(25)]
+    msg = random_bytes()
+
+    pub_sock.send(msg)
+
+    for sub_sock in sub_socks:
+      self.assertEqual(sub_sock.receive(non_blocking=True), msg)
+
+
 if __name__ == "__main__":
   unittest.main()

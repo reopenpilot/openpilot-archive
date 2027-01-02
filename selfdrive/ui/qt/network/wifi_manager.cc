@@ -10,8 +10,8 @@
 #include "selfdrive/ui/qt/util.h"
 
 bool compare_by_strength(const Network &a, const Network &b) {
-  return std::tuple(a.connected, strengthLevel(a.strength), b.ssid) >
-         std::tuple(b.connected, strengthLevel(b.strength), a.ssid);
+  return std::tuple(a.connected, a.saved, strengthLevel(a.strength), b.ssid) >
+         std::tuple(b.connected, b.saved, strengthLevel(b.strength), a.ssid);
 }
 
 template <typename T = QDBusMessage, typename... Args>
@@ -113,6 +113,7 @@ void WifiManager::refreshFinished(QDBusPendingCallWatcher *watcher) {
     return;
   }
 
+  const QDBusObjectPath active_wifi_connection = getActiveWifiConnection();
   for (const QDBusObjectPath &path : watcher_reply.value()) {
     QDBusReply<QVariantMap> reply = call(path.path(), NM_DBUS_INTERFACE_PROPERTIES, "GetAll", NM_DBUS_INTERFACE_ACCESS_POINT);
     if (!reply.isValid()) {
@@ -127,10 +128,12 @@ void WifiManager::refreshFinished(QDBusPendingCallWatcher *watcher) {
     // May be multiple access points for each SSID.
     // Use first for ssid and security type, then update connected status and strength using all
     if (!seenNetworks.contains(ssid)) {
-      seenNetworks[ssid] = {ssid, 0U, ConnectedType::DISCONNECTED, getSecurityType(properties)};
+      seenNetworks[ssid] = {ssid, 0U, ConnectedType::DISCONNECTED, getSecurityType(properties), isKnownConnection(ssid)};
     }
 
-    if (path.path() == activeAp) {
+    // fall back to ActiveConnection during momentary AP roaming or low strength networks. matches GNOME shell behavior
+    // https://github.com/GNOME/gnome-shell/blob/3f8b174274fac7d69477523d4873ef8253e1ed49/js/ui/status/network.js#L810-L819
+    if (path.path() == activeAp || (!active_wifi_connection.path().isEmpty() && getConnectionPath(ssid) == active_wifi_connection)) {
       seenNetworks[ssid].connected = (ssid == connecting_to_network) ? ConnectedType::CONNECTING : ConnectedType::CONNECTED;
     }
 
@@ -187,6 +190,7 @@ SecurityType WifiManager::getSecurityType(const QVariantMap &properties) {
 void WifiManager::connect(const Network &n, const bool is_hidden, const QString &password, const QString &username) {
   setCurrentConnecting(n.ssid);
   forgetConnection(n.ssid);  // Clear all connections that may already exist to the network we are connecting
+  new_network = n.ssid;
   Connection connection;
   connection["connection"]["type"] = "802-11-wireless";
   connection["connection"]["uuid"] = QUuid::createUuid().toString().remove('{').remove('}');
@@ -207,7 +211,10 @@ void WifiManager::connect(const Network &n, const bool is_hidden, const QString 
   connection["ipv4"]["dns-priority"] = 600;
   connection["ipv6"]["method"] = "ignore";
 
-  call(NM_DBUS_PATH_SETTINGS, NM_DBUS_INTERFACE_SETTINGS, "AddConnection", QVariant::fromValue(connection));
+  QDBusMessage response = call(NM_DBUS_PATH_SETTINGS, NM_DBUS_INTERFACE_SETTINGS, "AddConnection", QVariant::fromValue(connection));
+  if (response.type() == QDBusMessage::InvalidMessage) {
+    setCurrentConnecting("");
+  }
 }
 
 void WifiManager::deactivateConnectionBySsid(const QString &ssid) {
@@ -232,6 +239,17 @@ QVector<QDBusObjectPath> WifiManager::getActiveConnections() {
   return qdbus_cast<QVector<QDBusObjectPath>>(result);
 }
 
+QDBusObjectPath WifiManager::getActiveWifiConnection() {
+  // Returns first Connection settings path from ActiveConnections with Type 802-11-wireless
+  for (const auto &active_conn : getActiveConnections()) {
+    QString type = call<QString>(active_conn.path(), NM_DBUS_INTERFACE_PROPERTIES, "Get", NM_DBUS_INTERFACE_ACTIVE_CONNECTION, "Type");
+    if (type == "802-11-wireless") {
+      return call<QDBusObjectPath>(active_conn.path(), NM_DBUS_INTERFACE_PROPERTIES, "Get", NM_DBUS_INTERFACE_ACTIVE_CONNECTION, "Connection");
+    }
+  }
+  return QDBusObjectPath();
+}
+
 bool WifiManager::isKnownConnection(const QString &ssid) {
   return !getConnectionPath(ssid).path().isEmpty();
 }
@@ -240,6 +258,13 @@ void WifiManager::forgetConnection(const QString &ssid) {
   const QDBusObjectPath &path = getConnectionPath(ssid);
   if (!path.path().isEmpty()) {
     call(path.path(), NM_DBUS_INTERFACE_SETTINGS_CONNECTION, "Delete");
+  }
+}
+
+void WifiManager::forgetNewNetwork() {
+  if (!new_network.isEmpty() && new_network == connecting_to_network) {
+    forgetConnection(new_network);
+    new_network = "";
   }
 }
 
@@ -277,11 +302,36 @@ QString WifiManager::getAdapter(const uint adapter_type) {
 
 void WifiManager::stateChange(unsigned int new_state, unsigned int previous_state, unsigned int change_reason) {
   raw_adapter_state = new_state;
-  if (new_state == NM_DEVICE_STATE_NEED_AUTH && change_reason == NM_DEVICE_STATE_REASON_SUPPLICANT_DISCONNECT && !connecting_to_network.isEmpty()) {
-    forgetConnection(connecting_to_network);
-    emit wrongPassword(connecting_to_network);
+  if (new_state == NM_DEVICE_STATE_DISCONNECTED) {
+    // Guard: forget A while connecting to B fires CONNECTION_REMOVED. Don't clear B's state
+    // if B is still a known connection.
+    if (change_reason != NM_DEVICE_STATE_REASON_NEW_ACTIVATION &&
+        !(change_reason == NM_DEVICE_STATE_REASON_CONNECTION_REMOVED && isKnownConnection(connecting_to_network))) {
+      connecting_to_network = "";
+    }
+  } else if ((new_state == NM_DEVICE_STATE_NEED_AUTH && change_reason == NM_DEVICE_STATE_REASON_SUPPLICANT_DISCONNECT &&
+              previous_state == NM_DEVICE_STATE_CONFIG) ||
+             (new_state == NM_DEVICE_STATE_FAILED && change_reason == NM_DEVICE_STATE_REASON_NO_SECRETS)) {
+    // - strong network rejects with NEED_AUTH+SUPPLICANT_DISCONNECT
+    // - weak/gone network fails with FAILED+NO_SECRETS
+    // previous_state guard: real auth failures come from CONFIG (supplicant handshake).
+    // Stale NEED_AUTH from a prior connection during network switching arrives with
+    // previous_state=DISCONNECTED and must be ignored to avoid a false wrong password dialog.
+    if (!connecting_to_network.isEmpty()) {
+      const QString ssid = connecting_to_network;
+      forgetNewNetwork();
+      connecting_to_network = "";
+      emit wrongPassword(ssid);
+    }
+  } else if ((new_state == NM_DEVICE_STATE_PREPARE || new_state == NM_DEVICE_STATE_CONFIG) && connecting_to_network.isEmpty()) {
+    // Set connecting status when NetworkManager connects to known networks on its own
+    const QString ssid = knownConnections.value(getActiveWifiConnection());
+    if (!ssid.isEmpty()) {
+      setCurrentConnecting(ssid);
+    }
   } else if (new_state == NM_DEVICE_STATE_ACTIVATED) {
     connecting_to_network = "";
+    new_network = "";
     refreshNetworks();
   }
 }
@@ -326,13 +376,20 @@ Connection WifiManager::getConnectionSettings(const QDBusObjectPath &path) {
 
 void WifiManager::initConnections() {
   const QDBusReply<QList<QDBusObjectPath>> response = call(NM_DBUS_PATH_SETTINGS, NM_DBUS_INTERFACE_SETTINGS, "ListConnections");
+  bool all_read = response.isValid();
   for (const QDBusObjectPath &path : response.value()) {
     const Connection settings = getConnectionSettings(path);
+    all_read &= !settings.isEmpty();
     if (settings.value("connection").value("type") == "802-11-wireless") {
       knownConnections[path] = settings.value("802-11-wireless").value("ssid").toString();
     } else if (settings.value("connection").value("id") == "lte") {
       lteConnectionPath = path;
     }
+  }
+
+  // A connection that wasn't read could be the hotspot, and adding another would bring back the default password
+  if (all_read && !isKnownConnection(tethering_ssid)) {
+    addTetheringConnection();
   }
 }
 
@@ -353,6 +410,7 @@ void WifiManager::activateModemConnection(const QDBusObjectPath &path) {
 }
 
 // function matches tici/hardware.py
+// FIXME: it can mistakenly show CELL when connected to WIFI
 NetworkType WifiManager::currentNetworkType() {
   auto primary_conn = call<QDBusObjectPath>(NM_DBUS_PATH, NM_DBUS_INTERFACE_PROPERTIES, "Get", NM_DBUS_INTERFACE, "PrimaryConnection");
   auto primary_type = call<QString>(primary_conn.path(), NM_DBUS_INTERFACE_PROPERTIES, "Get", NM_DBUS_INTERFACE_ACTIVE_CONNECTION, "Type");
@@ -370,6 +428,44 @@ NetworkType WifiManager::currentNetworkType() {
     }
   }
   return NetworkType::NONE;
+}
+
+MeteredType WifiManager::currentNetworkMetered() {
+  MeteredType metered = MeteredType::UNKNOWN;
+  for (const auto &active_conn : getActiveConnections()) {
+    QString type = call<QString>(active_conn.path(), NM_DBUS_INTERFACE_PROPERTIES, "Get", NM_DBUS_INTERFACE_ACTIVE_CONNECTION, "Type");
+    if (type == "802-11-wireless") {
+      QDBusObjectPath conn = call<QDBusObjectPath>(active_conn.path(), NM_DBUS_INTERFACE_PROPERTIES, "Get", NM_DBUS_INTERFACE_ACTIVE_CONNECTION, "Connection");
+      if (!conn.path().isEmpty()) {
+        Connection settings = getConnectionSettings(conn);
+        int metered_prop = settings.value("connection").value("metered").toInt();
+        if (metered_prop == NM_METERED_YES) {
+          metered = MeteredType::YES;
+        } else if (metered_prop == NM_METERED_NO) {
+          metered = MeteredType::NO;
+        }
+      }
+      break;
+    }
+  }
+  return metered;
+}
+
+std::optional<QDBusPendingCall> WifiManager::setCurrentNetworkMetered(MeteredType metered) {
+  for (const auto &active_conn : getActiveConnections()) {
+    QString type = call<QString>(active_conn.path(), NM_DBUS_INTERFACE_PROPERTIES, "Get", NM_DBUS_INTERFACE_ACTIVE_CONNECTION, "Type");
+    if (type == "802-11-wireless") {
+      if (!isTetheringEnabled()) {
+        QDBusObjectPath conn = call<QDBusObjectPath>(active_conn.path(), NM_DBUS_INTERFACE_PROPERTIES, "Get", NM_DBUS_INTERFACE_ACTIVE_CONNECTION, "Connection");
+        if (!conn.path().isEmpty()) {
+          Connection settings = getConnectionSettings(conn);
+          settings["connection"]["metered"] = static_cast<int>(metered);
+          return asyncCall(conn.path(), NM_DBUS_INTERFACE_SETTINGS_CONNECTION, "Update", QVariant::fromValue(settings));
+        }
+      }
+    }
+  }
+  return std::nullopt;
 }
 
 void WifiManager::updateGsmSettings(bool roaming, QString apn, bool metered) {
@@ -438,10 +534,7 @@ void WifiManager::addTetheringConnection() {
   connection["ipv4"]["route-metric"] = 1100;
   connection["ipv6"]["method"] = "ignore";
 
-  auto path = call<QDBusObjectPath>(NM_DBUS_PATH_SETTINGS, NM_DBUS_INTERFACE_SETTINGS, "AddConnection", QVariant::fromValue(connection));
-  if (!path.path().isEmpty()) {
-    knownConnections[path] = tethering_ssid;
-  }
+  asyncCall(NM_DBUS_PATH_SETTINGS, NM_DBUS_INTERFACE_SETTINGS, "AddConnection", QVariant::fromValue(connection));
 }
 
 void WifiManager::tetheringActivated(QDBusPendingCallWatcher *call) {
@@ -460,7 +553,7 @@ void WifiManager::tetheringActivated(QDBusPendingCallWatcher *call) {
 void WifiManager::setTetheringEnabled(bool enabled) {
   if (enabled) {
     if (!isKnownConnection(tethering_ssid)) {
-      addTetheringConnection();
+      initConnections();
     }
 
     auto pending_call = activateWifiConnection(tethering_ssid);
@@ -484,7 +577,7 @@ bool WifiManager::isTetheringEnabled() {
 
 QString WifiManager::getTetheringPassword() {
   if (!isKnownConnection(tethering_ssid)) {
-    addTetheringConnection();
+    initConnections();
   }
   const QDBusObjectPath &path = getConnectionPath(tethering_ssid);
   if (!path.path().isEmpty()) {
