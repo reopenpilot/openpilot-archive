@@ -4028,6 +4028,20 @@ curl -fsSL https://bit.ly/reopenpilot | bash -s 'fp/FrogPilot-Staging'
 > <br>
 > 
 > 
+> > <details><summary>20240611-2332</summary>
+> >
+> > #### fp-FrogPilot-Staging-20240611-2332
+> >
+> > ```
+> > https://smiskol.com/fork/reopenpilot/fp-FrogPilot-Staging-20240611-2332
+> > ```
+> > ```
+> > curl -fsSL https://bit.ly/reopenpilot | bash -s fp-FrogPilot-Staging-20240611-2332
+> > ```
+> >
+> > </details>
+> >
+> 
 > > <details><summary>20240729-2257</summary>
 > >
 > > #### fp-FrogPilot-Staging-20240729-2257
